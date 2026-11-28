@@ -6,9 +6,9 @@
     "to": "2026-11-22",
     "timezone": "UTC"
   },
-  "observation_at": "2026-11-28T22:02:45.538615+00:00",
+  "observation_at": "2026-11-28T22:17:33.824423+00:00",
   "packet_sha256": "a3976f8583ab22ed5158795b7052b9c32f81e7e8597e6252cfe0f5e44820269d",
-  "acquisition_state_sha256": "bc5c241d14853b7b10646c4d0300998aed9115e422a7a0d02f706abaf8fd9150",
+  "acquisition_state_sha256": "179808099beb9a0e88f8aea993668a493fa19833ad59ca5a04f2816a999a4807",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -6115,7 +6115,8 @@
         "historical_backfill": false,
         "metadata_observed_at": "2026-11-28T10:19:51.455659+00:00",
         "preparation_first_seen_at": "2026-11-24T12:25:29.506481+00:00"
-      }
+      },
+      "acquisition_receipt_sha256": "b022253c6087dc2c7c5324899564312be80f1fecf9d9e179625a6d1e304ee28a"
     },
     "0b756237ec754529ab88fbde7c0021aab323a097b10caafaca8542edc2008cb8": {
       "input_fingerprint": "81dac9fb427b68569efe7ddd53bebc30de64b153bb4b839b65faa309a24b6952",
@@ -6455,8 +6456,35 @@
         "discovery_query": "generative AI sustained attention task switching",
         "historical_backfill": false,
         "metadata_observed_at": "2026-11-27T22:40:40.585021+00:00",
-        "preparation_first_seen_at": "2026-11-18T19:24:14.225611+00:00"
-      }
+        "preparation_first_seen_at": "2026-11-18T19:24:14.225611+00:00",
+        "complete_reading_attempt": {
+          "status": "model_output_truncated",
+          "stage": "synthesis",
+          "last_at": "2026-11-28",
+          "next_at": "2026-11-30",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1983044/pdf",
+              "status": "full_document_retrieved",
+              "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1983044/pdf",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1983044/pdf"
+            }
+          ],
+          "format_input_sha256": "c16948f5271e0b954de4743f1c17c797914312172d31fcc967beae7107588dea",
+          "format_failures": 1,
+          "retry_after": "2026-11-28T22:30:20.374503+00:00"
+        }
+      },
+      "acquisition_receipt_sha256": "cec9dd5f4160c547fcb2c9fddf37e01f2421eae309dc1def7c02684002965931"
     },
     "7d4cccf44ea08d57e955c85f62fbb4ee6a9c5dfa799527a265c33dd52aef9c40": {
       "input_fingerprint": "5b82e566eccf8da29899cf7fc899a0546c222e64aef25178d3c94d58b6c1dea1",
@@ -6660,7 +6688,8 @@
         "historical_backfill": false,
         "metadata_observed_at": "2026-11-26T22:58:08.124133+00:00",
         "preparation_first_seen_at": "2026-11-16T21:05:56.138909+00:00"
-      }
+      },
+      "acquisition_receipt_sha256": "a01b15ffefc99b9cf38e95cebd246f30871dc6963cb71760583f1ca1d250cbe7"
     },
     "9f786f4fa7c356b2a14edcf17c9a702f9b54eeca26cf721dd6d5ca7e8f1c1a93": {
       "input_fingerprint": "f9565d5d93f04d928288aa618ce129f0cc8154fe2ed2021aedfc481e7d122db3",
@@ -11591,5 +11620,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "7111207155998de416cbf293e4d385a323b6081941da938fed9d3ebd4b4daeec"
+  "metadata_sha256": "c5bfaa44ce68063536fa622ddaffd65fae3f86e95f034fc999f289d98ab75760"
 }
