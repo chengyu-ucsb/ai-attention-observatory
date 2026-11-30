@@ -36,7 +36,7 @@ const doc={createElement:tag=>new Element(tag),createElementNS:(_ns,tag)=>new El
 const prefix=app.slice(0,app.lastIndexOf('$("[data-route]").forEach('));
 assert(prefix.length>10000,"Unable to load application functions");
 const ctx=vm.createContext({document:doc,URL,console,window:{scrollTo(){}}});
-vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading};",ctx);
+vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading,cardContext,matchesSearch};",ctx);
 const nodes=root=>[root,...root.children.flatMap(nodes)];
 const match=(root,cls)=>nodes(root).find(n=>n.className.split(" ").includes(cls));
 const matching=(root,cls)=>nodes(root).filter(n=>n.className.split(" ").includes(cls));
@@ -116,8 +116,9 @@ for(const r of db){
    }
  }
  if(family!=="research"){
-  for(const cls of ["automatic-evidence","rv-original-figure","rv-context-grid","rv-source-excerpts","reviewed-evidence"])
+  for(const cls of ["automatic-evidence","rv-original-figure","rv-context-grid","rv-source-excerpts"])
    assert(!match(page,cls),"Unrelated research context leaked into "+r.title);
+  if(r.visual?.kind!=="reviewed_comparison")assert(!match(page,"reviewed-evidence"));
   assert(!pageText.includes("How it was studied"));
  }
  if(digest.status==="editorially_written_from_indexed_sections")edited++;else sourceOnly++;
@@ -129,7 +130,10 @@ for(const r of db){
  if(digest.status==="journal_abstract_preview"){
   assert(!match(page,"rv-ai-notice"),"A publisher’s abstract must not be labeled as an AI summary");
   assert.equal(match(page,"rv-section-title").textContent,"From the published abstract");
- }else assert.equal(match(page,"rv-ai-notice").textContent,"AI-generated summary. AI can make mistakes.");
+ }else if(match(page,"rv-abstract-account")){
+  assert(!match(page,"rv-ai-notice")&&!match(page,"automatic-evidence"));
+  assert.equal(match(page,"rv-section-title").textContent,"From the abstract");
+ }else if(!match(page,"rv-machine-account"))assert.equal(match(page,"rv-ai-notice").textContent,"AI-generated summary. AI can make mistakes.");
  assert.equal(page.getAttribute("data-reading-view"),"overview");
  assert(!match(page,"rv-panel-overview").hidden,"The finding and material limits must be available without a click");
  assert(!/\[object (?:HTML\w+Element|Object)\]/.test(textContent(page)),"Broken object rendering: "+r.title);
@@ -158,6 +162,13 @@ assert(workflow.includes("cp assets/reading-*.svg assets/feed.xsl _site/assets/"
 vm.runInContext("TEST.showLibrary()",ctx);
 const cards=matching(libraryContainer,"library-story");
 assert.equal(cards.length,db.length,"All searchable readings must use the visual library card");
+const cardLeads=new Set(matching(libraryContainer,"library-summary").flatMap(summary=>
+ summary.children.filter(node=>node.tag==="p").map(node=>node.textContent)));
+for(const row of db){
+ const plain=row.plain_reading;
+ if(plain?.lead&&["reviewed","prepared"].includes(plain.status)&&plain.lead!==row.display_headline)
+  assert(cardLeads.has(plain.lead),"Missing prepared card text: "+row.title);
+}
 assert.equal(matching(libraryContainer,"story-visual-card").length,db.filter(row=>row.editorial_art?.src&&row.editorial_art.status!=="needs_review").length,"Show every accepted card illustration and withhold unapproved ones");
 for(const r of db.filter(x=>/^[^a-z]*[A-Z][^a-z]*$/.test(x.title)&&x.title.length>25)){
  const label=vm.runInContext("TEST.readableSourceTitle(database.find(x=>x.title===selectedTitle))",
@@ -185,8 +196,45 @@ assert(!match(paperContainer,"story-visual-reading"),"New articles must not add 
 const automatic=match(paperContainer,"automatic-evidence");
 assert(automatic,"A new unrecognized DOI must receive a data-grounded evidence graphic");
 assert.equal(matching(automatic,"auto-evidence-item").length,3,"Evidence figure needs three supported sections");
+assert.equal(matching(automatic,"auto-evidence-source").length,1,"A shared source belongs on the figure once");
+assert(!match(automatic,"auto-evidence-n"),"Evidence headings should read without decorative numbers");
 assert(!match(paperContainer,"rv-context-grid"),"Do not repeat all the visual evidence as text cards");
 assert(textContent(automatic).includes("cannot establish a causal mechanism"));
+// The same prepared wording reaches the archive and detail page. An empty work
+// item never promotes a stale or overly technical preview to a finished lead.
+const plainLead="Students described how they checked a suggestion before using it.";
+const plainFixture={...future,plain_reading:{status:"reviewed",lead:plainLead,basis:"Abstract",
+ detail:"Participants answered questions about yesterday’s task.",limit:"Participants described their own behavior."}};
+ctx.selected=plainFixture;vm.runInContext("TEST.showPaper(selected)",ctx);
+assert(proseText(match(paperContainer,"rv-summary-idea")).includes(plainLead));
+assert.equal(vm.runInContext("TEST.cardContext(selected).label",ctx),"Based on the abstract");
+assert(vm.runInContext("TEST.matchesSearch(selected,'checked a suggestion')",ctx));
+const plainOverview=match(paperContainer,"rv-plain-context");
+assert(proseText(plainOverview).includes(plainFixture.plain_reading.detail));
+assert(proseText(plainOverview).includes(plainFixture.plain_reading.limit));
+assert(!vm.runInContext("TEST.cardContext(selected).text",ctx).includes(plainFixture.plain_reading.limit));
+ctx.selected={...plainFixture,plain_reading:{status:"needs_review",lead:""}};
+assert.equal(vm.runInContext("TEST.cardContext(selected)",ctx),null);
+// A future checked article can have older licensed extracts and a terse legacy snapshot.
+const checkedReading={...future,title:"Two practice formats in one class",reading:{...future.reading,level:"full_text",
+ methods:"One class tried two activities in consecutive weeks. Students used a tutor first and a quiz second.",
+ findings:"The log counted practice sessions. Half the sessions included an answer to the opening question.",
+ interpretation:"The authors suggest that some students opened the activity to look at the questions.",
+ limitations:"Every student tried the tutor first, so practice and topic could explain the difference.",
+ digest:{...future.reading.digest,status:"editorially_written_from_indexed_sections",editorial_basis:"publisher_full_article_paraphrased",finding_source:"editorial"}},
+ analysis:{fulltext_url:"https://example.org/study",methods:"Older indexed paper section."}};
+ctx.selected=checkedReading;vm.runInContext("TEST.showPaper(selected)",ctx);
+const studyOverview=match(paperContainer,"rv-panel-overview"),account=match(studyOverview,"rv-study-account");
+assert(account&&!hiddenBySection(account),"Full study account must be available on the first view");
+for(const field of ["methods","findings","interpretation","limitations"])assert(proseText(account).includes(checkedReading.reading[field]),field);
+assert(!match(studyOverview,"automatic-evidence")&&!proseText(account).includes("Older indexed paper section."));
+assert(proseText(match(paperContainer,"rv-source-row")).includes("Based on the full article"));
+const framework={...checkedReading,reader_genre:"conceptual",reading:{...checkedReading.reading,findings:"",
+ digest:{...checkedReading.reading.digest,status:"conceptual_framework",finding:"",finding_source:"none"}}};
+ctx.selected=framework;vm.runInContext("TEST.showPaper(selected)",ctx);
+assert(match(paperContainer,"rv-study-account"));
+assert(!proseText(match(paperContainer,"rv-panel-overview")).includes("What the researchers observed"));
+assert(proseText(match(paperContainer,"rv-panel-overview")).includes("What the framework proposes"));
 const unknown={...future,doi:"10.9999/unknown-2027",
  reading:{level:"abstract",digest:{idea:"What helps people manage attention?",status:"automatically_condensed_source_text",finding:"",finding_source:"none"}},
  visual:{kind:"illustration_only",reason:"insufficient_indexed_evidence"}};
@@ -374,6 +422,40 @@ for(const key of ['source_url','source_version','source_sha256','original_summar
  assert(!match(paperContainer,'rv-artwork'),'Changed source cannot inherit an old comparison: '+key);
 }
 
+// A factual bar chart retains real table headings, unrounded visible values
+// and a zero-based scale. Stale source versions are handled above.
+const chartFixture=JSON.parse(JSON.stringify(withComparison));
+Object.assign(chartFixture.visual,{headers:["Tool","Score (out of 7)"],rows:[["A","1.20"],["B","1.87"]],
+ chart:{kind:"bar",unit:"points",maximum:7}});
+ctx.selected=chartFixture;vm.runInContext('TEST.showPaper(selected)',ctx);
+let bars=matching(paperContainer,"evidence-bar-fill");
+assert.equal(bars.length,2);
+assert.equal(parseFloat(bars[0].style.width),100*1.20/7);
+assert.equal(bars[0].parentNode.getAttribute("aria-hidden"),"true");
+assert(proseText(match(paperContainer,"reviewed-comparison-table")).includes("1.20"));
+ctx.selected.visual.chart.maximum=1;vm.runInContext('TEST.showPaper(selected)',ctx);
+assert.equal(matching(paperContainer,"evidence-bar-fill").length,0);
+assert(match(paperContainer,"reviewed-comparison-table"));
+const noteComparison=JSON.parse(JSON.stringify(chartFixture));
+noteComparison.reading.original_summary=false;
+noteComparison.visual.reading_id="verified-notes";
+noteComparison.visual.source.notes_sha256="5".repeat(64);
+noteComparison.verified_article_review={source_checked:"2026-11-23",original_paraphrases_only:true,
+ fulltext_url:noteComparison.visual.source.url,source_version:noteComparison.visual.source.version,
+ note_sha256:noteComparison.visual.source.notes_sha256};
+ctx.selected=noteComparison;vm.runInContext('TEST.showPaper(selected)',ctx);
+assert(match(paperContainer,"reviewed-evidence"),"Current checked article notes can support a table");
+ctx.selected.verified_article_review.note_sha256="4".repeat(64);vm.runInContext('TEST.showPaper(selected)',ctx);
+assert(!match(paperContainer,"reviewed-evidence"),"An earlier set of notes cannot support the table");
+const sourceComparison=JSON.parse(JSON.stringify(withComparison));
+sourceComparison.kind="nonacademic";sourceComparison.reader_genre="reporting";
+delete sourceComparison.doi;delete sourceComparison.visual.doi;
+sourceComparison.visual.record_url=sourceComparison.url;
+ctx.selected=sourceComparison;vm.runInContext('TEST.showPaper(selected)',ctx);
+assert(match(paperContainer,"reviewed-evidence"),"Source-bound reporting comparison should render");
+ctx.selected.url+="-other";vm.runInContext('TEST.showPaper(selected)',ctx);
+assert(!match(paperContainer,"reviewed-evidence"),"A different URL cannot inherit the comparison");
+
 const conceptualOriginal={...original,research_type:"conceptual_framework"};
 ctx.selected=conceptualOriginal;vm.runInContext("TEST.showPaper(selected)",ctx);
 assert.equal(match(paperContainer,"rv-headline").textContent,vm.runInContext("TEST.readingHeadline(selected)",ctx));
@@ -485,7 +567,7 @@ for(const doi of visualDoi){
 const idea=db.find(x=>x.doi==="10.58304/ijts.260930");
 if(idea){
  ctx.selected=idea;vm.runInContext("TEST.showPaper(selected)",ctx);
- assert(match(paperContainer,"rv-claim"),"Important specific findings should be immediately readable");
+ assert(match(paperContainer,"rv-claim")||match(paperContainer,"rv-study-account"),"Important specific findings should be immediately readable");
  assert(match(paperContainer,"article-data-visual"),"Specific source-grounded method graphic missing");
 } // Journals still awaiting venue screening must not be forced into the public library.
 const adjacent=db.find(x=>x.doi==="10.3389/fpsyg.2026.1930030");
@@ -655,9 +737,26 @@ const excerptLead="Researchers examined how workers use chatbots to plan their t
 ctx.selected={kind:"scholarly",title:"Chatbots at work",abstract_text:excerptLead,reading:{level:"abstract",digest:{
  status:"automatically_condensed_source_text",explain:excerptLead,explain_source:"abstract_excerpt"}}};
 vm.runInContext("TEST.showPaper(selected)",ctx);
-const leadSection=match(paperContainer,"rv-summary-idea");
-assert.equal(leadSection.children[0].textContent,"From the abstract");
-assert.equal(leadSection.children[1].textContent,excerptLead);
+assert.equal(match(paperContainer,"rv-section-title").textContent,"From the abstract");
+assert.equal(proseText(match(paperContainer,"rv-abstract-account")),excerptLead);
+ctx.selected.abstract_text+=" The students practiced with a tutor on a different topic. A clipped finding reported 61";
+vm.runInContext("TEST.showPaper(selected)",ctx);
+assert(proseText(match(paperContainer,"rv-abstract-account")).endsWith("different topic."));
+assert(!proseText(match(paperContainer,"rv-panel-overview")).includes("61"));
+ctx.selected.abstract_text="Abstract reasoning was part of both tasks. Students compared two images (Fig. 2";
+vm.runInContext("TEST.showPaper(selected)",ctx);
+assert.equal(proseText(match(paperContainer,"rv-abstract-account")),"Abstract reasoning was part of both tasks.");
+ctx.selected.reading.machine_account={source_url:"https://example.org/checked-source",source_version:"publishedVersion",
+ review_status:"machine_checked_not_independently_reviewed",study_design:"Students took turns using two tools.",
+ reported_results:"The authors counted individual practice sessions.",limitations:"The topics changed between tasks."};
+vm.runInContext("TEST.showPaper(selected)",ctx);
+assert(!match(paperContainer,"rv-abstract-account"));
+for(const k of ["study_design","reported_results","limitations"])assert(proseText(match(paperContainer,"rv-machine-account")).includes(ctx.selected.reading.machine_account[k]));
+assert.equal(match(paperContainer,"rv-byline-link").href,"https://example.org/checked-source");
+assert(proseText(match(paperContainer,"rv-ai-notice")).includes("No independent review"));
+ctx.selected.reading.machine_account.review_status="partial";
+vm.runInContext("TEST.showPaper(selected)",ctx);
+assert(!match(paperContainer,"rv-machine-account")&&match(paperContainer,"rv-abstract-account"));
 // Older signed records may contain a clean summary and a second audit-prefixed
 // digest. Preserve the source-specific limit while excluding internal notes.
 const qualifiedOriginal=JSON.parse(JSON.stringify(original));

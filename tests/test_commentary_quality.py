@@ -9,6 +9,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 import build_public
+from publication_fixtures import article_covers_ready
 import editorial_source_reviews
 import news_quality
 from condense_readings import annotate
@@ -67,7 +68,7 @@ class EditorialIntegrityTests(unittest.TestCase):
             root=Path(d)
             (root/"library.json").write_text(json.dumps(rows))
             (root/"weekly.json").write_text(json.dumps({"run":{},"items":rows}))
-            with patch.object(build_public,"DATA",root):
+            with patch.object(build_public,"DATA",root), article_covers_ready():
                 selected,week=build_public.build()
             pending=json.loads((root/"public-pending-sources.json").read_text())
             audit=json.loads((root/"source-quality-audit.json").read_text())
@@ -117,6 +118,32 @@ class EditorialIntegrityTests(unittest.TestCase):
             article["thesis"] = subject
             self.assertIsNone(news_quality.commentary_topic(family))
 
+    def test_checked_explanation_can_clarify_the_buyers_role(self):
+        url = "https://www.techpolicy.press/when-an-ai-agent-says-i-agree-whos-consenting/"
+        rows = json.loads((ROOT / "data/library.json").read_text())
+        record = next(row for row in rows if row.get("url") == url)
+        reviewed = editorial_source_reviews.apply([record])[0]
+        reviewed["source_review"]["thesis"] = (
+            "An AI shopping assistant clicks to buy something. What shows that the buyer "
+            "authorized that particular purchase and what can the merchant check?")
+        published = annotate(reviewed)
+        self.assertEqual(news_quality.commentary_topic(published), "direct")
+        published["source_review"]["reasoning"] = "Companies build commercial platforms for online sales."
+        self.assertIsNone(news_quality.commentary_topic(published))
+        published["source_review"]["reasoning"] = "A buyer delegates a spending decision to the software."
+        published["reading"]["digest"]["longform"]["thesis"] = (
+            "The AI chip manufacturer announced new quarterly revenue targets.")
+        self.assertIsNone(news_quality.commentary_topic(published))
+
+    def test_official_feature_name_supports_a_plain_language_guide(self):
+        rows = json.loads((ROOT / "data/library.json").read_text())
+        apple = next(row for row in rows if row.get("url") ==
+                     "https://developer.apple.com/documentation/appintents/focus/")
+        published = annotate(apple)
+        self.assertEqual(news_quality.commentary_topic(published), "adjacent")
+        published["source"] = "Publisher RSS / Google News RSS"
+        self.assertIsNone(news_quality.commentary_topic(published))
+
     def test_real_family_article_stays_private_on_rebuild_and_in_stale_issue_input(self):
         publication = json.loads((ROOT / 'data/original-readings.json').read_text())['articles']
         notes = {n['id']: n for n in publication if n['id'].startswith('checked-eff-')}
@@ -127,7 +154,7 @@ class EditorialIntegrityTests(unittest.TestCase):
             root=Path(d)
             (root/"library.json").write_text(json.dumps(rows))
             (root/"weekly.json").write_text(json.dumps({"run":{},"items":rows}))
-            with patch.object(build_public,"DATA",root):
+            with patch.object(build_public,"DATA",root), article_covers_ready():
                 selected,week=build_public.build()
             audit=json.loads((root/"source-quality-audit.json").read_text())
             pending=json.loads((root/"public-pending-sources.json").read_text())
@@ -190,7 +217,7 @@ class EditorialIntegrityTests(unittest.TestCase):
                 (data / folder).mkdir()
                 (data / folder / (date + '.json')).write_text((ROOT / 'data' / folder / (date + '.json')).read_text())
             (data / 'issue-editorial.json').write_text((ROOT / 'data/issue-editorial.json').read_text())
-            with patch.object(build_public, 'DATA', data), patch.object(build_public, 'attach_art'):
+            with patch.object(build_public, 'DATA', data), article_covers_ready():
                 selected, _ = build_public.build()
             public_ids = {build_public.record_id(row) for row in selected}
             self.assertTrue(additions <= public_ids, additions - public_ids)

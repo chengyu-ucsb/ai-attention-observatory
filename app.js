@@ -397,6 +397,11 @@ function route(event){
   closeNavigation();
   const heading=$("#"+page+" h1");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
  }
+ if(page==="about" && new URLSearchParams(raw.split("?")[1]||"").get("section")==="article-process"){
+  const heading=$("#article-process");
+  if(event?.type==="hashchange")heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start",behavior:"instant"});
+ }
  if(page==="issue"){
   focusIssueTerm(raw);
   const source=new URLSearchParams(raw.split("?")[1]||"").get("source");
@@ -504,11 +509,17 @@ function issueProse(value,section={},issue=S.issue||{},from=0,to=String(value||"
 function compactIssueReading(section,label="Read the full analysis",issue=S.issue||{}){
  const text=String(section.text||""),full=issueProse(text,section,issue);
  if(text.length<260)return full;
- let end=text.length;
- for(const match of text.matchAll(/[.!?][”’"']?(?=\s|$)/g)){
-  const prefix=text.slice(0,match.index+match[0].length);
-  if(/\b(?:e\.g|i\.e|et al|Dr|Mr|Ms|Prof|Fig|vs|[A-Z])\.$/i.test(prefix))continue;
-  end=match.index+match[0].length;break;
+ // Keep an author's opening paragraph together, including the observation
+ // and its qualification. Older one-paragraph editions open with three sentences.
+ const paragraphEnd=text.search(/\n\s*\n/);
+ let end=paragraphEnd>=0?paragraphEnd:text.length;
+ if(paragraphEnd<0){
+  let sentences=0;
+  for(const match of text.matchAll(/[.!?][”’"']?(?=\s|$)/g)){
+   const prefix=text.slice(0,match.index+match[0].length);
+   if(/\b(?:e\.g|i\.e|et al|Dr|Mr|Ms|Prof|Fig|vs)\.$/i.test(prefix)||/\b[A-Z]\.$/.test(prefix))continue;
+   if(++sentences===3){end=prefix.length;break;}
+  }
  }
  for(const span of issueTextSpans(text,section,issue))if(span.start<end&&span.end>end)end=span.end;
  if(end===text.length)return full;
@@ -562,6 +573,51 @@ function textSentences(value){
  const text=String(value||"").replace(/\s+/g," ").trim();
  if(!text)return [];
  return typeof Intl!=="undefined"&&Intl.Segmenter?Array.from(new Intl.Segmenter("en",{granularity:"sentence"}).segment(text),x=>x.segment).reduce((parts,segment)=>{if(parts.length&&!/\s$/.test(parts[parts.length-1])&&!/^\s/.test(segment))parts[parts.length-1]+=segment;else parts.push(segment);return parts;},[]).map(segment=>segment.trim()):text.split(/(?<=[.!?])\s+(?=[A-Z“])/);
+}
+// Work only with text already cleared for the public reader. A stored abstract
+// may end mid-word. Never turn an unfinished excerpt into a sentence.
+function abstractSentences(value){
+ const text=String(value||"").trim().replace(/^(?:Abstract|ABSTRACT|abstract)(?:\s*[:.–—-]\s*|\s+(?=[A-Z]))/,"");
+ const parts=textSentences(text);
+ // A clipped “(Fig. 2” can be segmented into two unfinished fragments.
+ while(parts.length){
+  const last=parts.at(-1);
+  if(/[.!?][”’"'\])]*$/.test(last)&&!/(?:\.\.\.|…)\s*$/.test(last)&&
+     !/\b(?:e\.g|i\.e|et al|figs?|eqs?|vol|dr|mr|ms|prof|vs)\.$/i.test(last))break;
+  parts.pop();
+ }
+ return parts;
+}
+function preparedLead(x){
+ const reading=x.plain_reading;
+ if(!["prepared","reviewed"].includes(reading?.status)||typeof reading.lead!=="string")return null;
+ const text=reading.lead.trim();
+ if(!text||text===readingHeadline(x))return null;
+ return {text,label:reading.basis==="Abstract"?"Based on the abstract":""};
+}
+function cardContext(x){
+ if(x.plain_reading)return preparedLead(x);
+ const d=x.reading?.digest||{},machine=x.reading?.machine_account;
+ if(machine?.review_status==="machine_checked_not_independently_reviewed"){
+  const text=[machine.research_question,machine.study_design].find(s=>s&&s.length<=430);
+  if(text)return {text,label:"From the machine-checked summary"};
+ }
+ if(d.status==="automatically_condensed_source_text"){
+  const sentences=abstractSentences(x.card_abstract||x.abstract_text);
+  const excerpt=sentences.slice(0,2).join(" ");
+  const text=excerpt.length<=310?excerpt:sentences[0]||"";
+  if(text&&text.length<=430)return {text,label:"From the abstract"};
+  return null;
+ }
+ const text=[d.explain,d.idea].find(s=>s&&s!==x.title&&s!==readingHeadline(x)&&s.length<=430);
+ return text?{text,label:""}:null;
+}
+function cardSummary(preview){
+ if(!preview)return null;
+ const summary=make("div","library-summary");
+ if(preview.label)summary.append(make("small","",preview.label));
+ summary.append(make("p","",preview.text));
+ return summary;
 }
 function compactReading(value,label="Read the full context"){
  const parts=textSentences(value),box=make("div","compact-reading");
@@ -694,7 +750,7 @@ function renderEditorial(){
   const articleTitle=make("h3");articleTitle.append(btn(shortIdea(x),()=>goto("paper",id(x))));
   const foot=make("div","editorial-foot");
   add(foot,make("span","",x.venue||"Original source"),btn("Explore",()=>goto("paper",id(x)),"editorial-cta"));
-  add(card,editorialMedia(x,"editorial"),label,articleTitle,foot);root.append(card)
+  add(card,editorialMedia(x,"editorial"),label,articleTitle,cardSummary(preparedLead(x)),foot);root.append(card)
  }
 }
 
@@ -716,7 +772,7 @@ function renderPerspectives(){
     const title=make("h3");title.append(btn(shortIdea(x),()=>goto("paper",id(x))));
     const bottom=make("div","perspective-bottom");
     add(bottom,make("span","",x.venue||"Original source"),btn("Read summary",()=>goto("paper",id(x)),"editorial-cta"));
-    add(item,editorialMedia(x,"perspective"),icon,label,title,bottom);container.append(item);
+    add(item,editorialMedia(x,"perspective"),icon,label,title,cardSummary(preparedLead(x)),bottom);container.append(item);
   }
  }
 }
@@ -771,7 +827,8 @@ function showLibrary(requestedPage){
   const metadata=[attribution,x.venue,x.published?date(x.published):"",publicationContext(x)].filter(Boolean);
   if(metadata.length)foot.append(make("span","card-source-meta",metadata.join(" · ")));
   if(/^(Earlier|Historical)/.test(x.source_group||""))foot.append(make("span","", "Earlier foundation"));
-  add(body,make("span","card-type",readingKind(x)),h,foot);
+  add(body,make("span","card-type",readingKind(x)),h);
+  add(body,cardSummary(cardContext(x)),foot);
   const colorIndex=themes.findIndex(theme=>theme[0]===x.lane);
   if(colorIndex>=0)c.setAttribute("data-theme",String(colorIndex));
   add(c,image,body);box.append(c);
@@ -965,30 +1022,55 @@ function additionalArtwork(x){
 
 function reviewedEvidenceArtwork(x){
  const spec=x.visual||{},reading=x.reading||{},source=spec.source||{};
- if(spec.kind!=="reviewed_comparison"||!reading.original_summary||
-    spec.reading_id!==reading.original_summary_id||spec.doi!==x.doi||
-    source.url!==reading.source_url||source.version!==reading.source_version||
-    source.sha256!==reading.source_sha256||!httpsSourceUrl(source.url)||
+ const notes=x.verified_article_review||{};
+ const sameArticle=spec.doi?spec.doi===x.doi:spec.record_url&&spec.record_url===x.url;
+ const checkedNotes=spec.reading_id==="verified-notes"&&!reading.original_summary&&
+  notes.original_paraphrases_only===true&&notes.source_checked&&
+  source.url===notes.fulltext_url&&source.version===notes.source_version&&
+  /^[a-f0-9]{64}$/.test(source.notes_sha256)&&source.notes_sha256===notes.note_sha256;
+ const mediaNotes=x.source_review||{};
+ const checkedMedia=spec.reading_id==="editorial-notes"&&x.kind==="nonacademic"&&
+  spec.record_url===x.url&&source.version==="checked_editorial_notes"&&
+  source.url===mediaNotes.source_url&&mediaNotes.source_checked&&
+  /^[a-f0-9]{64}$/.test(source.notes_sha256)&&source.notes_sha256===mediaNotes.note_sha256;
+ const checkedReading=reading.original_summary&&spec.reading_id&&spec.reading_id===reading.original_summary_id&&
+  source.url===reading.source_url&&source.version===reading.source_version&&
+  /^[a-f0-9]{64}$/.test(source.sha256)&&source.sha256===reading.source_sha256;
+ if(spec.kind!=="reviewed_comparison"||!sameArticle||!source.version||!httpsSourceUrl(source.url)||
+    !(checkedNotes||checkedReading||checkedMedia)||
     !Array.isArray(spec.headers)||!Array.isArray(spec.rows)||
     spec.headers.length<2||spec.headers.length>4||spec.rows.length>6||
     !spec.rows.every(row=>Array.isArray(row)&&row.length===spec.headers.length))return null;
  const figure=make("figure","article-concept-art article-data-visual evidence-graphic reviewed-evidence");
- add(figure,make("p","eyebrow","Source table, simplified"),make("h3","figure-insight-title",spec.title));
+ add(figure,make("h3","figure-insight-title",spec.title),make("p","figure-intro",spec.description));
  const table=make("table","matrix-table reviewed-comparison-table");
  table.setAttribute("aria-label",spec.description);
  const thead=make("thead",""),heading=make("tr","");
  for(const label of spec.headers){const th=make("th","",label);th.setAttribute("scope","col");heading.append(th);}
  thead.append(heading);table.append(thead);
  const tbody=make("tbody","");
+ const chart=spec.chart;
+ const bars=chart?.kind==="bar"&&spec.headers.length===2&&Number.isFinite(chart.maximum)&&chart.maximum>0&&
+  spec.rows.every(row=>typeof row[1]==="string"&&/^\d+(?:\.\d+)?$/.test(row[1])&&Number(row[1])<=chart.maximum);
  for(const row of spec.rows){
   const tr=make("tr","");
-  row.forEach((value,index)=>{const cell=make(index?"td":"th","",value);if(!index)cell.setAttribute("scope","row");tr.append(cell);});
+  row.forEach((value,index)=>{
+   const cell=make(index?"td":"th","",value);
+   if(!index)cell.setAttribute("scope","row");
+   else if(bars){
+    const track=make("span","evidence-bar-track"),fill=make("span","evidence-bar-fill");
+    track.setAttribute("aria-hidden","true");
+    fill.style.width=(100*Number(value)/chart.maximum)+"%";
+    track.append(fill);cell.append(track);
+   }
+   tr.append(cell);
+  });
   tbody.append(tr);
  }
  table.append(tbody);
  const caption=make("figcaption","concept-note",spec.caption);
  caption.append(link(source.attribution+" · "+source.locator,source.url,"rv-secondary-link"));
- const tableScroll=make("div","reviewed-table-scroll");
+ const tableScroll=make("div","reviewed-table-scroll"+(spec.headers.length===2?" reviewed-table-compact":""));
  tableScroll.setAttribute("role","region");
  tableScroll.setAttribute("aria-label",spec.title+" comparison table");
  tableScroll.setAttribute("tabindex","0");
@@ -1003,16 +1085,20 @@ function automaticEvidenceArtwork(x){
  const figure=make("figure","article-concept-art article-data-visual automatic-evidence");
  figure.setAttribute("aria-label","Study details");
  const board=make("div","auto-evidence-board");
+ const sources=blocks.map(block=>{
+  const basis=block.source||(block.label==="Reported finding"?spec.finding_source:spec.basis);
+  return ({abstract:"Source: abstract",editorial:"Source: editorial note",full_text:"Source: full text"})[basis]||"";
+ });
+ const shared=sources.every(source=>source===sources[0]);
  blocks.forEach((block,i)=>{
   const item=make("div","auto-evidence-item");
-  add(item,make("span","auto-evidence-n",String(i+1).padStart(2,"0")),
-    make("strong","auto-evidence-label",block.label),make("p","auto-evidence-text",block.text));
-  const source=block.source||(block.label==="Reported finding"?spec.finding_source:spec.basis);
-  item.append(make("small","auto-evidence-source",source==="abstract"?"Source: abstract":source==="editorial"?"Source: editorial note":"Source: full text"));
+  add(item,make("strong","auto-evidence-label",block.label),make("p","auto-evidence-text",block.text));
+  if(!shared&&sources[i])item.append(make("small","auto-evidence-source",sources[i]));
   if(block.text.length>240)item.className+=" auto-evidence-wide";
   board.append(item);
  });
  figure.append(board);
+ if(shared&&sources[0])figure.append(make("figcaption","auto-evidence-source",sources[0]));
  return figure;
 }
 function conceptArtwork(x){
@@ -1234,6 +1320,15 @@ function showPaper(x){
  const conceptual=genre==="conceptual",proposal=genre==="proposal",review=genre==="review";
  const journalEditorial=genre==="editorial",reporting=genre==="reporting",product=genre==="guide";
  const edited=d.status==="editorially_written_from_indexed_sections";
+ // These four fields come from the checked article. Other full-text fields
+ // can be licensed extracts, so depth alone cannot identify editorial prose.
+ const reviewedAccount=research&&!original&&!proposal&&r.level==="full_text"&&
+  d.editorial_basis==="publisher_full_article_paraphrased"&&r.methods&&r.limitations&&
+  (conceptual?r.interpretation:r.findings);
+ const machine=research&&!original&&!reviewedAccount&&r.machine_account?.review_status==="machine_checked_not_independently_reviewed"&&
+  httpsSourceUrl(r.machine_account.source_url)?r.machine_account:null;
+ const abstract=research&&!original&&!machine&&d.status==="automatically_condensed_source_text"?
+  abstractSentences(x.abstract_text).join(" "):"";
  const abstractPreview=d.status==="journal_abstract_preview"||(journalEditorial&&!deep.thesis&&Boolean(x.abstract_text));
  // Backward compatibility for previously cached article payloads that mixed
  // an intake notice into the public digest. Current exports supply clean text.
@@ -1254,14 +1349,20 @@ function showPaper(x){
   if(!text||used.has(key))return "";
   used.add(key);return text;
  }
- const leadText=abstractPreview?"":research?((original||edited||d.status==="conceptual_framework")?d.idea:d.explain):
+ const leadText=abstractPreview||abstract||machine?"":research?((original||edited||d.status==="conceptual_framework")?d.idea:d.explain):
   (deep.thesis||(x.kind==="scholarly"?"":d.explain)||d.idea);
- const lead=fresh(leadText);
- const leadParagraph=!lead?null:d.explain_source==="abstract_excerpt"
-  ?add(make("div","rv-summary-idea"),make("span","rv-source-meta","From the abstract"),make("p","",lead))
+ const plain=preparedLead(x);
+ // The full abstract already appears below. Avoid quoting its opening twice.
+ const displayedAbstract=abstract||(abstractPreview?x.abstract_text:"")||"";
+ const plainInAbstract=plain&&displayedAbstract.includes(plain.text);
+ const lead=fresh(plain&&!plainInAbstract?plain.text:leadText);
+ const leadLabel=plain?plain.label:d.explain_source==="abstract_excerpt"?"From the abstract":"";
+ const leadParagraph=!lead?null:leadLabel
+  ?add(make("div","rv-summary-idea"),make("span","rv-source-meta",leadLabel),make("p","",lead))
   :make("p","rv-summary-idea",lead);
  if(leadParagraph)intro.append(leadParagraph);
- if(research&&(original||edited||conceptual)){
+ if(research&&!abstract&&!machine&&(original||edited||conceptual)&&
+    !(reviewedAccount&&[r.methods,r.findings,r.interpretation,r.limitations].includes(d.explain))){
   const overview=fresh(d.explain);
   if(overview)intro.append(layerButton("More context","Overview",readingProse(overview),"rv-overview"));
  }
@@ -1269,19 +1370,22 @@ function showPaper(x){
  const byline=[author,x.venue,date(x.published)].filter((v,i,a)=>v&&v!=="Undated"&&a.indexOf(v)===i);
  const sourceRow=make("div","rv-source-row");
  if(byline.length)sourceRow.append(make("span","",byline.join(" · ")));
- const basis=research?(original&&r.source_version?checkedSourceLabel(r):readingBasisName(x)):"";
+ const basis=abstract?"Abstract excerpt":machine?"Machine-checked full document":reviewedAccount?"Based on the full article":research?(original&&r.source_version?checkedSourceLabel(r):readingBasisName(x)):"";
  if(basis)sourceRow.append(make("span","",basis));
- const primaryUrl=httpsSourceUrl(original?r.source_url:x.url);
+ const machineMedia=!research&&deep.source_depth==="machine_read_full_article"&&deep.review_status==="machine_checked_not_independently_reviewed";
+ const primaryUrl=httpsSourceUrl(original?r.source_url:machine?machine.source_url:machineMedia?deep.source_url:x.url);
  if(primaryUrl)sourceRow.append(link("Read original",primaryUrl,"rv-byline-link"));
  intro.append(sourceRow);
- if(!abstractPreview)intro.append(make("p","rv-ai-notice","AI-generated summary. AI can make mistakes."));
+ if(!abstractPreview&&!abstract)intro.append(make("p","rv-ai-notice",machine||machineMedia?
+  "AI-generated summary. Its claims were checked against the retrieved document by a model. No independent review is recorded.":
+  "AI-generated summary. AI can make mistakes."));
  if(editorialArt(x)){const lede=make("div","rv-lede-layout");add(lede,intro,editorialMedia(x,"reading"));head.append(lede);}else head.append(intro);
  add(main,btn("All readings",()=>goto("library"),"rv-back"),head);
  const layout=make("div","rv-layout"),story=make("div","rv-story"),side=make("aside","rv-sidebar");
  const body=make("section","rv-content"),analysis=make("section","rv-analysis"),evidencePanel=make("section","rv-evidence-panel");
  const sections=research?{label:"Discussion",overview:conceptual?"Proposal and boundaries":proposal?"Proposed design":review?"Review findings and scope":"Findings and study design",context:"The authors’ explanation"}:
   {label:"Context",overview:product?"Features and use":reporting?"Events and perspectives":"The argument and its examples",context:product?"Trade-offs and limits":"Background and points of tension"};
- const heading=abstractPreview?"From the published abstract":proposal?"What the researchers propose":journalEditorial?"The editorial’s argument":conceptual?"What the paper proposes":review?"What the review found":research?(d.finding?"What the study found":"Inside the study"):product?"How it works":reporting?"What happened":"The argument";
+ const heading=abstract?"From the abstract":abstractPreview?"From the published abstract":proposal?"What the researchers propose":journalEditorial?"The editorial’s argument":conceptual?"What the paper proposes":review?"What the review found":research?(d.finding?"What the study found":"Inside the study"):product?"How it works":reporting?"What happened":"The argument";
  body.append(add(make("div","rv-section-head"),make("h2","rv-section-title",heading)));
  function paragraph(parent,label,value,cls="rv-longform-part"){
   const text=fresh(value);if(!text)return;
@@ -1289,25 +1393,53 @@ function showPaper(x){
   if(label)section.append(make("h3","",label));
   section.append(readingProse(text));parent.append(section);
  }
+ if(plain){
+  const context=make("div","rv-plain-context");
+  for(const key of ["detail","limit"]){
+   const value=x.plain_reading[key];
+   if(typeof value==="string")paragraph(context,"",value);
+  }
+  if(context.children.length)body.append(context);
+ }
+ const reviewedVisual=reviewedEvidenceArtwork(x);
  if(research){
-  const graphic=proposal?null:reviewedEvidenceArtwork(x)||(original?null:conceptArtwork(x));
-  const art=conceptual&&graphic?.className.includes("automatic-evidence")?null:graphic;
+  const graphic=reviewedVisual||(proposal||machine||original?null:conceptArtwork(x));
+  const art=(conceptual||reviewedAccount||abstract||machine)&&graphic?.className.includes("automatic-evidence")?null:graphic;
   const auto=Boolean(art?.className.includes("automatic-evidence"));
-  if(!auto){
+  if(abstract){
+   body.append(readingProse(abstract,"rv-abstract-account"));
+  }else if(machine){
+   const account=make("div","rv-longform rv-machine-account");
+   paragraph(account,"Research question",machine.research_question);
+   paragraph(account,proposal?"Proposed design":review?"What the authors reviewed":"Study design",machine.study_design);
+   if(!conceptual&&!proposal)paragraph(account,review?"What the studies showed":"Reported results",machine.reported_results);
+   paragraph(account,conceptual||proposal?"The authors’ proposal":"The authors’ interpretation",machine.authors_interpretation);
+   paragraph(account,"Study limitations",machine.limitations);
+   paragraph(conceptual||proposal?account:analysis,"Evidence and context",machine.critical_context);
+   paragraph(analysis,"Open question",machine.open_question);
+   body.append(account);
+  }else if(reviewedAccount){
+   const account=make("div","rv-longform rv-study-account");
+   paragraph(account,conceptual?"How the authors developed the framework":review?"What the authors reviewed":"How the study worked",r.methods);
+   if(!conceptual)paragraph(account,review?"What the studies showed":"What the researchers observed",r.findings);
+   paragraph(account,conceptual?"What the framework proposes":"How the authors interpret it",r.interpretation);
+   paragraph(account,conceptual?"What still needs testing":review?"Limits of the evidence":"What the design leaves open",r.limitations);
+   body.append(account);
+  }else if(!auto){
    const result=proposal?"":conceptual?(d.interpretation||d.explain||d.idea):d.finding;
    const claim=fresh(result);
    if(claim)body.append(add(make("div","rv-claim"),readingBullets(claim)));
   }
   if(art)body.append(add(make("div","rv-artwork"),art));
   const context=make("div","rv-context-grid");
-  if(!auto){
+  if(!auto&&!reviewedAccount&&!abstract&&!machine){
    paragraph(context,proposal?"Proposed design":conceptual?"How the authors developed it":review?"What the authors reviewed":"How it was studied",d.approach,"rv-context");
    paragraph(context,proposal||conceptual?"What still needs testing":"Study limitations",limitText(d.limitation,"limitation"),"rv-context");
    if(context.children.length)body.append(context);
   }
   // The overview already carries the concrete result. A Discussion chapter is
   // for an identifiable explanation or proposal from the authors.
-  if(conceptual||/\b(?:authors?|researchers?)\s+(?:also\s+)?(?:suggest|propos|argu|interpret|hypothes|speculat|attribut|explain|recommend)/i.test(d.interpretation||"")){
+  if(!reviewedAccount&&!abstract&&!machine&&(conceptual||/\b(?:authors?|researchers?)\s+(?:also\s+)?(?:suggest|propos|argu|interpret|hypothes|speculat|attribut|explain|recommend)/i.test(d.interpretation||""))){
    paragraph(analysis,conceptual?"Applying the framework":"The authors’ explanation",d.interpretation,"rv-take");
   }
   if(!original&&conceptual){
@@ -1315,12 +1447,10 @@ function showPaper(x){
     const cutAt=phase.indexOf(":");paragraph(analysis,cutAt>0?phase.slice(0,cutAt):"",cutAt>0?phase.slice(cutAt+1):phase);
    }
   }
-  if(!original&&deep.research_question&&!proposal){
-   for(const [label,value] of [["Research question",deep.research_question],["Study design",deep.study_design],["Reported results",deep.reported_results],["The authors’ explanation",deep.authors_interpretation],["Study limitations",deep.limitations]])paragraph(analysis,label,value);
-  }
   const reader=sourceReader(x);if(reader)evidencePanel.append(reader);
  }else{
   const article=make("div","rv-longform");
+  if(plain&&!abstractPreview)paragraph(article,"",deep.thesis);
   if(abstractPreview){
    const abstract=String(x.abstract_text||"").trim();
    if(abstract)article.append(compactReading(abstract,"Read the full abstract"));
@@ -1331,13 +1461,14 @@ function showPaper(x){
    paragraph(article,"",deep.reasoning);
    paragraph(article,product?"In use":reporting?"Details from the story":"An example",deep.examples);
    paragraph(analysis,product?"Trade-offs":reporting?"An open issue":"A point of tension",deep.tension);
-   paragraph(analysis,product?"Scope of the guidance":reporting?"Scope of the reporting":"Scope of the argument",limitText(deep.qualification,"qualification"));
+   paragraph(article,product?"Scope of the guidance":reporting?"Scope of the reporting":"Scope of the argument",limitText(deep.qualification,"qualification"));
    if(!article.children.length&&!analysis.children.length){
     if(x.kind==="scholarly"&&x.abstract_text)paragraph(article,"From the published abstract",x.abstract_text);
     else paragraph(article,"",d.explain||r.overview);
    }
   }
   if(article.children.length)body.append(article);
+  if(reviewedVisual)body.append(add(make("div","rv-artwork"),reviewedVisual));
   if(!article.children.length&&analysis.children.length){for(const part of Array.from(analysis.children))article.append(part);body.append(article);}
 
  }
@@ -1400,7 +1531,7 @@ function showPaper(x){
   for(const companion of companions){
    const article=make("div","rv-excerpt");
    add(article,add(make("h3"),link(readingHeadline(companion),readingPath(companion),"rv-related-item")),
-    make("p","",readingKind(companion)));
+    make("p","",readingKind(companion)),cardSummary(preparedLead(companion)));
    const originalUrl=httpsSourceUrl(companion.reading?.source_url)||httpsSourceUrl(companion.url);
    if(originalUrl)article.append(link("Read the original story",originalUrl,"rv-secondary-link"));
    coverage.append(article);
@@ -1422,7 +1553,7 @@ function showPaper(x){
 let libraryPromise=null;
 const articlePromises=new Map();
 function matchesSearch(x,q){
- const text=[x.title,x.display_headline,readingKind(x),x.venue,x.search_text,x.abstract_text,x.preview,x.reading?.findings,x.reading?.methods,...Object.values(x.reading?.digest||{}).filter(v=>typeof v==="string"),(x.authors||[]).join(" ")].join(" ").toLowerCase();
+ const text=[x.title,x.display_headline,x.plain_reading?.lead,readingKind(x),x.venue,x.search_text,x.abstract_text,x.preview,x.reading?.findings,x.reading?.methods,...Object.values(x.reading?.digest||{}).filter(v=>typeof v==="string"),(x.authors||[]).join(" ")].join(" ").toLowerCase();
  return text.includes(String(q).toLowerCase());
 }
 async function jsonPayload(path,immutable=false){

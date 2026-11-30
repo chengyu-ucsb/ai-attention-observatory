@@ -12,6 +12,8 @@ from pathlib import Path
 
 from reading_headlines import reader_genre, reader_headline
 from reader_issue import feed_snapshot
+from article_art import canonical_identity, validated_override
+from article_art_queue import review_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 CARD_FIELDS = ('title', 'display_headline', 'authors', 'published', 'venue', 'doi', 'url', 'kind',
@@ -45,8 +47,16 @@ def article(record):
     # fingerprints and per-field evidence receipts stay in the editorial index.
     page = pick(record, CARD_FIELDS + ('abstract_text', 'abstract_source', 'preview',
                                       'framework_notes', 'visual'))
+    if record.get('plain_reading'):
+        page['plain_reading'] = pick(record['plain_reading'], ('status', 'lead', 'basis', 'detail', 'limit'))
+    if (record.get('visual') or {}).get('reading_id') == 'verified-notes':
+        page['verified_article_review'] = pick(record.get('verified_article_review') or {},
+            ('fulltext_url', 'source_version', 'note_sha256', 'source_checked', 'original_paraphrases_only'))
     if record.get('source_review'):
-        page['source_review'] = pick(record['source_review'], ('source_url',))
+        fields = ('source_url',)
+        if (record.get('visual') or {}).get('reading_id') == 'editorial-notes':
+            fields += ('source_checked', 'note_sha256')
+        page['source_review'] = pick(record['source_review'], fields)
     if record.get('analysis'):
         page['analysis'] = pick(record['analysis'], ('fulltext_url', 'methods', 'results',
                                 'discussion', 'limitations', 'original_paraphrases_only', 'figures'))
@@ -57,10 +67,12 @@ def article(record):
     detail = pick(reading, READING_FIELDS + ('original_summary_id', 'source_sha256', 'overview',
                   'methods', 'findings', 'interpretation', 'limitations', 'reported_findings'))
     digest = reading.get('digest') or {}
+    if reading.get('machine_account'):
+        detail['machine_account'] = reading['machine_account']
     detail['digest'] = pick(digest, DIGEST_FIELDS + ('approach', 'finding', 'interpretation',
                               'limitation', 'approach_source', 'limitation_source', 'tags'))
     if digest.get('longform'):
-        fields = ('source_depth', 'thesis', 'reasoning', 'examples', 'tension', 'qualification',
+        fields = ('source_depth', 'source_url', 'review_status', 'thesis', 'reasoning', 'examples', 'tension', 'qualification',
                   'research_question', 'study_design', 'reported_results', 'authors_interpretation',
                   'limitations')
         detail['digest']['longform'] = pick(digest['longform'], fields)
@@ -72,7 +84,12 @@ def card(record, article_url):
     reading = record.get('reading') or {}
     digest = reading.get('digest') or {}
     result = pick(record, CARD_FIELDS + ('editorial_art',))
+    if record.get('plain_reading'):
+        result['plain_reading'] = pick(record['plain_reading'], ('status', 'lead', 'basis'))
     result['reading'] = {key: reading[key] for key in READING_FIELDS if key in reading}
+    if reading.get('machine_account'):
+        result['reading']['machine_account'] = {k: v for k, v in reading['machine_account'].items()
+            if k in ('research_question', 'study_design', 'review_status') and len(v) <= 430}
     result['reading']['digest'] = {key: digest[key] for key in DIGEST_FIELDS if key in digest}
     # Presence is sufficient for collection statistics/ranking; no findings are
     # shortened into a new public assertion in the index.
@@ -85,6 +102,9 @@ def card(record, article_url):
     longform = digest.get('longform') or {}
     if longform.get('source_depth'):
         result['reading']['digest']['longform'] = {'source_depth': longform['source_depth']}
+    if digest.get('status') == 'automatically_condensed_source_text' and record.get('abstract_text'):
+        # The card displays only complete opening sentences from the public excerpt.
+        result['card_abstract'] = record['abstract_text'][:520]
     # Preserve phrase-search order using only already screened public fields.
     search_values = [record.get('abstract_text', ''), record.get('preview', ''),
                      reading.get('findings', ''), reading.get('methods', '')]
@@ -106,10 +126,28 @@ def build(root=ROOT, *, pages_data=None):
     if pages_data and destination.resolve() == data.resolve():
         raise ValueError('Pages compatibility files need a separate destination from editorial inputs')
     destination.mkdir(parents=True, exist_ok=True)
+    weekly = json.loads((data / 'public-weekly.json').read_text())
+    commission_state = data / 'article-art-state.json'
+    commissioning = {}
+    if commission_state.is_file():
+        commissioning = json.loads(commission_state.read_text(encoding='utf-8')).get('commissioning', {})
+    if commissioning or (data / 'article-art-overrides.json').is_file() or Path(root).resolve() == ROOT.resolve():
+        approved = commissioning.get('approved', {})
+        validated = set()
+        for record in [*records, *weekly.get('items', [])]:
+            identity = canonical_identity(record)
+            cover = record.get('editorial_art') or {}
+            receipt = review_fingerprint(identity, cover)
+            if approved.get(identity) != receipt:
+                raise ValueError(f'reader_requires_reviewed_commission: {identity}')
+            if receipt not in validated:
+                actual = validated_override(Path(root).resolve(), identity, cover)
+                if review_fingerprint(identity, actual) != receipt:
+                    raise ValueError(f'reader_requires_intact_commission_files: {identity}')
+                validated.add(receipt)
     pages = [article(record) for record in records]
     cards = [card(page, immutable(destination, 'articles', page)) for page in pages]
     index_url = immutable(destination, 'indexes', cards)
-    weekly = json.loads((data / 'public-weekly.json').read_text())
     run = weekly.get('run') or {}
     backlog_path = data / 'fulltext-backfill-state.json'
     backlog = json.loads(backlog_path.read_text()) if backlog_path.exists() else {}
@@ -136,6 +174,11 @@ def build(root=ROOT, *, pages_data=None):
                 'library_count': sum(not r.get('companion_to') for r in records)}
     (destination / 'reader-manifest.json').write_bytes(encoded(manifest))
     if pages_data:
+        # Publish only the pending canonical IDs from this build. Acquisition,
+        # review notes and the internal state never enter this public handoff.
+        if commissioning:
+            pending = commissioning["pending"]
+            (destination / "art-commissions.json").write_bytes(encoded({"pending": sorted(pending)}))
         current = json.loads((data / 'public-issue.json').read_text())
         if current.get('status') == 'published':
             public_issue = feed_snapshot(current)

@@ -419,7 +419,8 @@ def check(page, url, width, out):
     expect(page.locator('.rv-source-title')).to_be_visible()
     expect(page.locator('.rv-coverage-table')).to_have_count(0)
     expect(page.locator('.rv-content')).to_contain_text('n = 47')
-    expect(page.locator('.automatic-evidence')).to_contain_text('Source: abstract')
+    expect(page.locator('.rv-abstract-account')).to_have_count(1)
+    expect(page.locator('.rv-source-row')).to_contain_text('Abstract excerpt')
     overflow(); screenshot('source-reading')
     choose_section(page, 'article-section', 'overview')
     # A full-width long card must not leave other paragraphs in a narrow,
@@ -535,6 +536,18 @@ def check(page, url, width, out):
     expect(page.locator('#topic-filter')).to_have_value('Joint attention fixture')
     expect(page.locator('.library-story')).to_have_count(1)
     check_nested_cards(page)
+    navigate('library')
+    page.get_by_role('link', name='How articles are added').click()
+    process = page.locator('.process-map')
+    expect(page.locator('#article-process')).to_be_focused()
+    expect(process).to_be_visible()
+    expect(process.locator('.process-stage')).to_have_count(3)
+    expect(process.locator('.process-example img')).to_have_attribute('alt', re.compile('timer'))
+    expect(process.locator('.process-weekly a')).to_have_attribute('href', '#issue')
+    overflow()
+    screenshot('article-process')
+    process.locator('.process-example').click()
+    expect(page.locator('#paper-content .rv-headline')).to_have_text('Who finishes an AI practice exam?')
     assert not errors, errors
 
 
@@ -1221,6 +1234,48 @@ def check_collection_boundaries(page, url, width):
             expect(paper.locator('.rv-headline')).to_have_text(row['display_headline'])
         family = 'research' if row['reader_genre'] in research else 'product' if row['reader_genre'] == 'guide' else 'media'
         expect(paper.locator('.rv-article')).to_have_attribute('data-source-family', family)
+        reading = row.get('reading') or {}
+        plain = row.get('plain_reading') or {}
+        if plain.get('status') in ('reviewed', 'prepared') and plain.get('lead'):
+            expect(paper).to_contain_text(plain['lead'])
+            for key in ('detail', 'limit'):
+                if plain.get(key):
+                    expect(paper).to_contain_text(plain[key])
+        visual = row.get('visual') or {}
+        if visual.get('kind') == 'reviewed_comparison':
+            figure = paper.locator('.reviewed-evidence')
+            expect(figure).to_be_visible()
+            expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
+            chart = visual.get('chart') or {}
+            if chart.get('kind') == 'bar':
+                tracks = figure.locator('.evidence-bar-track')
+                expect(tracks).to_have_count(len(visual['rows']))
+                for i, (_, score) in enumerate(visual['rows']):
+                    ratio = tracks.nth(i).evaluate(
+                        '(el) => el.firstElementChild.getBoundingClientRect().width / el.getBoundingClientRect().width')
+                    assert abs(ratio - float(score) / chart['maximum']) < 0.01, (identifier, width, score)
+        if (family == 'research' and row['reader_genre'] != 'proposal' and not reading.get('original_summary')
+                and reading.get('level') == 'full_text'
+                and reading.get('digest', {}).get('editorial_basis') == 'publisher_full_article_paraphrased'):
+            overview = paper.locator('#article-overview')
+            account = overview.locator('.rv-study-account')
+            expect(account).to_be_visible()
+            expect(overview.locator('.automatic-evidence')).to_have_count(0)
+            content = ' '.join(account.inner_text().split())
+            for field in ['methods', 'findings', 'interpretation', 'limitations']:
+                if reading.get(field):
+                    # A passage already visible in the introduction is shown only once.
+                    intro = paper.locator('.rv-intro-copy, .rv-plain-context').all_inner_texts()
+                    assert ' '.join(reading[field].split()) in content + ' ' + ' '.join(
+                        ' '.join(intro).split()), (identifier, width, field)
+            expect(paper.locator('.rv-source-row')).to_contain_text('Based on the full article')
+        if (family == 'research' and reading.get('digest', {}).get('status') == 'automatically_condensed_source_text'
+                and row.get('abstract_text') and not reading.get('machine_account')):
+            account = paper.locator('#article-overview .rv-abstract-account')
+            expect(account).to_be_visible()
+            expect(paper.locator('.rv-ai-notice')).to_have_count(0)
+            assert len(account.inner_text().split()) > 3, (identifier, width)
+            assert account.inner_text().rstrip().endswith(('.', '!', '?', '”', '"', "'", ')', ']')), (identifier, width)
         if row['reader_genre'] in media:
             headline = paper.locator('.rv-headline').inner_text()
             assert len(headline) <= 55 and len(headline.split()) <= 10, (identifier, headline)

@@ -9,6 +9,7 @@ from news_quality import useful_description
 from source_lineage import prepare
 from original_readings import note_for
 from reading_depth import has_article_sections
+from verified_full_article_notes import apply as apply_verified_full_article_notes
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 LIB=ROOT/"data/library.json"
 STOP=("abstract unavailable","bibliographic metadata only","no abstract", "abstract not available")
@@ -64,12 +65,15 @@ def make_note(r):
     framework=r.get("framework_notes") or {}
     licensed=has_article_sections(r)
     if licensed:
-        approach=clean(full.get("methods"))[:1500]
+        def section(name, excerpt_limit):
+            text=clean(full.get(name))
+            return text if full.get("original_paraphrases_only") else text[:excerpt_limit]
+        approach=section("methods",1500)
         # Only the Results/Findings section can populate the reported-results field.
         # Discussion is interpretation and is kept separate to prevent overstating claims.
-        results=clean(full.get("results"))[:3000]
-        interpretation=clean(full.get("discussion"))[:1800]
-        caveat=clean(full.get("limitations"))[:1000]
+        results=section("results",3000)
+        interpretation=section("discussion",1800)
+        caveat=section("limitations",1000)
         abstract=src or clean(r.get("preview"))
         introduction=first_two(sentences(abstract),410) if abstract else ""
         kind="Original full-article editorial reading" if full.get("original_paraphrases_only") else "Licensed full-text excerpts"
@@ -140,6 +144,10 @@ def make_note(r):
 
 def main():
     records=prepare(json.loads(LIB.read_text()))
+    # Source-checked notes can supply a publisher-verified original date that
+    # bibliographic intake lacked. Attach and persist that evidence before the
+    # weekly window is frozen, not only later in the public projection.
+    apply_verified_full_article_notes(records)
     counts={}
     for r in records:
         r["reading"]=make_note(r)

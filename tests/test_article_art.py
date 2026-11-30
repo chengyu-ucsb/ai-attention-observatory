@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import article_art as art
 import build_public
+from publication_fixtures import article_covers_ready
+import stage_article_art
 from build_visuals import visual_spec
 
 
@@ -36,7 +38,94 @@ def png(width=12, height=8):
             chunk(b"IDAT", zlib.compress((b"\x00" + b"\xe0\x01\x22" * width) * height)) + chunk(b"IEND", b""))
 
 
+class PagesCoverStagingTests(unittest.TestCase):
+    def test_all_curated_collection_needs_no_generated_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            src = "assets/editorial-covers/tutor.webp"
+            thumb = "assets/editorial-covers/tutor-320.webp"
+            (root / src).parent.mkdir(parents=True)
+            (root / src).write_bytes(b"cover")
+            (root / thumb).write_bytes(b"thumbnail")
+            (root / "data").mkdir()
+            records = [{"title": "Tutor", "editorial_art": {"status": "ready", "src": src, "thumbnail_src": thumb}},
+                       {"title": "Pending cover", "editorial_art": {"status": "needs_review"}}]
+            (root / "data/public-library.json").write_text(json.dumps(records))
+            destination = root / "_site"
+            stage_article_art.stage(root, destination)
+            self.assertEqual((destination / src).read_bytes(), b"cover")
+            self.assertEqual((destination / thumb).read_bytes(), b"thumbnail")
+            self.assertFalse((destination / "assets/article-art").exists())
+
+    def test_generated_cover_stages_and_a_referenced_missing_thumbnail_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            src = "assets/article-art/generated.svg"
+            thumb = "assets/article-art/generated-small.svg"
+            (root / src).parent.mkdir(parents=True)
+            (root / src).write_text("<svg/>")
+            (root / "data").mkdir()
+            record = {"title": "Generated", "editorial_art": {"status": "ready", "src": src}}
+            manifest = root / "data/public-library.json"
+            manifest.write_text(json.dumps([record]))
+            destination = root / "_site"
+            stage_article_art.stage(root, destination)
+            self.assertEqual((destination / src).read_text(), "<svg/>")
+            record["editorial_art"]["thumbnail_src"] = thumb
+            manifest.write_text(json.dumps([record]))
+            with self.assertRaisesRegex(FileNotFoundError, "generated-small"):
+                stage_article_art.stage(root, destination)
+
+
 class ArticleArtTests(unittest.TestCase):
+    def test_source_settings_change_the_drawn_scene_on_both_render_paths(self):
+        def fixture(*subjects):
+            return {"visual_subjects": list(subjects), "motif": "learning",
+                    "arrangement": "side_by_side"}
+
+        # Dashboard gets a custom scene; the workshop uses the motif renderer.
+        custom = fixture("dashboard", "writing")
+        general = fixture("craft", "writing")
+        self.assertIsNotNone(art.render_contextual_scene(custom))
+        self.assertIsNone(art.render_contextual_scene(general))
+        for spec in (custom, general):
+            svg = art.render_svg("one", {}, spec)
+            self.assertEqual(svg, art.render_svg("another", {}, spec, microvariation=False))
+            palette = art.PRINT_PALETTES[art.SUBJECTS[spec["visual_subjects"][0]][2]]
+            self.assertTrue(all(color.encode() in svg for color in
+                                (palette.ink, palette.paper, palette.wall, palette.accent, palette.second)))
+            self.assertNotIn(art.RED.encode(), svg)
+        # A new setting has its own light and surfaces even without the spot inks.
+        def geometry(spec):
+            nodes = ET.fromstring("<svg>" + "".join(art.scene_canvas(spec).parts) + "</svg>")
+            return [(node.tag, node.get("d"), node.get("cx"), node.get("cy")) for node in nodes]
+
+        rooms = {}
+        for subject, (_, _, setting) in art.SUBJECTS.items():
+            rooms.setdefault(setting, geometry(fixture(subject, "writing")))
+        self.assertEqual(set(rooms), set(art.PRINT_PALETTES))
+        self.assertEqual(len({tuple(shapes) for shapes in rooms.values()}), len(rooms))
+
+    def test_distinct_tasks_remain_legible_in_shared_settings_at_card_size(self):
+        import art_similarity
+        # The papers in each pair share a physical setting and primary object.
+        cases = (
+            ("stress", "wellbeing", "music", "effort"),
+            ("teacher", "reflection", "metacognition", "writing"),
+            ("undergraduate", "learning", "practice", "stress"),
+            ("network", "autonomy", "agency", "ballot"),
+        )
+        for primary, motif, left, right in cases:
+            specs = [{"visual_subjects": [primary, subject], "motif": motif,
+                      "arrangement": "side_by_side"} for subject in (left, right)]
+            for width, height in ((120, 76), (76, 58)):
+                with self.subTest(subjects=(left, right), size=(width, height)):
+                    images = [art.render_svg("", {}, spec) for spec in specs]
+                    metrics = art_similarity.compare(*(art_similarity.rasterize(image, width, height)
+                                                       for image in images))
+                    self.assertFalse(metrics["full_mean_difference"] < .025 and
+                                     metrics["foreground_mean_difference"] < .12, metrics)
+
     def test_k12_evidence_review_is_distinct_from_scale_measurement(self):
         import art_similarity
         rows = public_records()
@@ -146,7 +235,9 @@ class ArticleArtTests(unittest.TestCase):
                 a = r["editorial_art"]
                 self.assertEqual(a["kind"], "editorial_illustration")
                 self.assertIn("Not a depiction of study results", a["alt"])
-                self.assertIn(r["title"], a["concept"])
+                # Article metadata can contain non-breaking spaces while the
+                # renderer deliberately collapses display whitespace.
+                self.assertIn(" ".join(r["title"].split()), " ".join(a["concept"].split()))
                 if a["status"] == "needs_review":
                     self.assertTrue(a["review_reasons"])
                     self.assertNotIn("src", a)
@@ -454,9 +545,8 @@ class ArticleArtTests(unittest.TestCase):
         self.assertIn(row["title"], spec["concept"])
 
     def test_newly_admitted_readings_have_valid_art_after_real_rebuild(self):
-        # Test the current registry, not only the last checked-in projection.
-        # Newly admitted commentary may need review rather than topic fallback
-        # artwork. Keep the real build-before-validation production order.
+        # Rebuild from the editorial inputs to exercise every source kind and
+        # companion before inspecting the actual assets in the public selection.
         import original_readings
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -468,16 +558,10 @@ class ArticleArtTests(unittest.TestCase):
             self.assertTrue(rebuilt)
             for row in rebuilt:
                 illustration = row["editorial_art"]
-                if illustration["status"] == "ready":
-                    self.assertTrue((root / illustration["src"]).is_file())
-                else:
-                    self.assertEqual(illustration["status"], "needs_review")
-                    self.assertTrue(illustration["review_reasons"])
-                    self.assertNotIn("src", illustration)
-                    self.assertNotIn("thumbnail_src", illustration)
-                if illustration["semantic_basis"] != "editor_selected":
-                    self.assertIn(row["title"], illustration["concept"])
-                    self.assertIn("Not a depiction of study results", illustration["alt"])
+                self.assertEqual(illustration["status"], "ready")
+                self.assertEqual(illustration["semantic_basis"], "editor_selected")
+                self.assertTrue((root / illustration["src"]).is_file())
+                self.assertTrue((root / illustration["thumbnail_src"]).is_file())
 
     def test_canonical_identity_normalizes_doi_tracking_but_not_meaningful_urls(self):
         variants = ({"doi": "10.1234/ABC"}, {"doi": "https://doi.org/10.1234/abc"},
@@ -676,17 +760,23 @@ class PublicationBoundaryTests(unittest.TestCase):
     def test_full_build_preserves_all_evidence_when_art_is_enabled(self):
         with tempfile.TemporaryDirectory() as d:
             data = Path(d) / "data"
-            data.mkdir()
-            for name in ("library.json", "weekly.json"):
-                (data / name).write_bytes((ROOT / "data" / name).read_bytes())
+            shutil.copytree(ROOT / "data", data)
+            shutil.copytree(ROOT / "assets/editorial-covers", Path(d) / "assets/editorial-covers")
             with patch.object(build_public, "DATA", data):
-                with patch.object(build_public, "attach_art", lambda *args, **kwargs: None):
+                with article_covers_ready():
                     baseline, baseline_week = build_public.build()
                 decorated, decorated_week = build_public.build()
-            for row in decorated:
-                row.pop("editorial_art", None)
-            self.assertEqual(baseline, decorated)
-            self.assertEqual(baseline_week, decorated_week)
+            # Newly eligible records can legitimately await original art. For
+            # every published identity, adding its art must preserve evidence.
+            def evidence(record):
+                return {key: value for key, value in record.items() if key != "editorial_art"}
+
+            self.assertTrue(decorated)
+            for original, published in ((baseline, decorated), (baseline_week["items"], decorated_week["items"])):
+                before = {art.canonical_identity(row): evidence(row) for row in original}
+                for row in published:
+                    self.assertEqual(row["editorial_art"]["semantic_basis"], "editor_selected")
+                    self.assertEqual(evidence(row), before[art.canonical_identity(row)])
 
     def test_checked_in_featured_overrides_resolve_to_real_assets(self):
         overrides = art.load_overrides(ROOT)
@@ -715,13 +805,23 @@ class PublicationBoundaryTests(unittest.TestCase):
             # Keep the accepted heading for this real source so the fixture
             # reaches the artwork gate rather than the editorial heading queue.
             (data / "reading-headlines.json").write_bytes((ROOT / "data/reading-headlines.json").read_bytes())
+            # This is a genuinely commissioned source from the public corpus.
+            identity = art.canonical_identity(valid)
+            register = json.loads((ROOT / "data/article-art-overrides.json").read_text())
+            cover = register["overrides"][identity]
+            (data / "article-art-overrides.json").write_text(json.dumps({
+                **register, "overrides": {identity: cover}}))
+            for path in (cover["src"], cover["thumbnail_src"]):
+                target = Path(d) / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, target)
             with patch.object(build_public, "DATA", data):
                 selected, week = build_public.build()
-            self.assertEqual(len(selected), 1)
-            self.assertEqual(len(week["items"]), 1)
+            self.assertEqual([art.canonical_identity(row) for row in selected], [identity])
+            self.assertEqual([art.canonical_identity(row) for row in week["items"]], [identity])
             a = selected[0]["editorial_art"]
-            self.assertTrue((Path(d) / a["src"]).is_file())
-            self.assertEqual(len(list((Path(d) / "assets/article-art").glob("*.svg"))), 1)
+            self.assertEqual(a["src"], cover["src"])
+            self.assertEqual(a["thumbnail_src"], cover["thumbnail_src"])
             self.assertEqual(selected[0]["visual"], visual_spec(selected[0]))
             hidden = json.loads((data / "public-pending-sources.json").read_text())
             self.assertTrue(hidden)

@@ -8,8 +8,10 @@ import datetime as dt
 import json
 from collections import Counter
 from pathlib import Path
-from condense_readings import annotate
-from build_visuals import visual_spec
+from condense_readings import annotate, machine_research_account
+from build_visuals import visual_spec, visual_assessment
+from article_art import canonical_identity
+from plain_reading import prepare_plain_reading
 from article_art_queue import attach_persistent_art as attach_art
 from search_plan import source_class
 from verified_full_article_notes import apply as apply_checked_sections
@@ -33,7 +35,9 @@ def readable(record):
     level=reading.get("level")
     if level=="citation_only":return False
     if record.get("kind")=="scholarly":
-        if level=="full_text":return has_article_sections(record)
+        if level=="full_text":
+            return has_article_sections(record) or bool(reading.get("machine_account")
+                and reading["machine_account"]==machine_research_account(record))
         # Scholarly sources must contain real abstract text, not title-based synopsis.
         return level=="abstract" and len(record.get("abstract_text") or "")>=90
     # Nonacademic descriptions and editorial annotations can be used if attributable
@@ -112,6 +116,9 @@ def build():
     apply_original_readings(all_records)
     headlines_path = DATA / "reading-headlines.json"
     headlines = json.loads(headlines_path.read_text()) if headlines_path.exists() else headline_register()
+    leads_path = DATA / "plain-reading-leads.json"
+    leads = json.loads(leads_path.read_text()) if leads_path.is_file() else {}
+    reading_reviews = {}
     selected=[]
     pending=[]
     headline_queue=[]
@@ -155,6 +162,19 @@ def build():
         if not readable(published):
             held["insufficient_source_text"]+=1
             continue
+        # Archive, companions, hand-checked notes and weekly additions all enter
+        # here. Review only source-eligible text, including readings awaiting a
+        # headline or cover. These presentation passes cannot admit a record.
+        published["reader_genre"] = reader_genre(published)
+        published["visual"] = visual_spec(published)
+        plain = prepare_plain_reading(published, leads)
+        published["plain_reading"] = plain
+        reading_reviews[canonical_identity(published)] = {
+            "title": published.get("title", ""),
+            "source_date": published.get("published") or "",
+            "summary": {key: plain[key] for key in ("status", "reason", "basis_sha256")},
+            "visual": visual_assessment(published),
+        }
         heading = headline_decision(published, headlines)
         if heading["status"] == "review_needed":
             headline_queue.append(review_item(published, heading))
@@ -168,21 +188,20 @@ def build():
                 held["heading_awaiting_editorial_review"] += 1
                 continue
         published["display_headline"] = heading["headline"]
-        published["reader_genre"] = reader_genre(published)
         published["source_quality"]=quality
         published["source_group"]=source_class(source, editorial_topic=quality.get("topic") if source.get("kind")=="nonacademic" else None)
-        published["visual"]=visual_spec(published)
         selected.append(published)
     (DATA/"headline-review-queue.json").write_text(json.dumps(
         {"version":1,"items":headline_queue},ensure_ascii=False,indent=2)+"\n")
-    # Editorial illustrations are a separate presentation layer, created only
-    # after every source-depth and publication gate above has passed. They never
-    # alter evidence graphics, source provenance, eligibility, or public counts.
+    # Evaluate every otherwise-admitted record before filtering the public card
+    # and weekly projections. A pending artwork job cannot admit its own source.
     art_root=DATA.parent if DATA.name=="data" else DATA
-    attach_art(selected,root=art_root,manifest=DATA/"article-art-overrides.json",
-               state_path=DATA/"article-art-state.json",previous_public=DATA/"public-library.json")
-    print(json.dumps({"article_art_retry_status": dict(sorted(Counter(
-        (item.get("editorial_art") or {}).get("retry_status", "unknown") for item in selected).items()))}))
+    eligible_count=len(selected)
+    selected=attach_art(selected,root=art_root,manifest=DATA/"article-art-overrides.json",
+                        state_path=DATA/"article-art-state.json",previous_public=DATA/"public-library.json",
+                        commissioned_only=True)
+    if len(selected)<eligible_count:
+        held["awaiting_commissioned_cover"]=eligible_count-len(selected)
     selection_ids={record_id(x) for x in selected}
     canonical=[x for x in selected if not x.get("companion_to")]
     by_id={record_id(x):x for x in canonical}
@@ -221,6 +240,19 @@ def build():
     run.pop("candidates",None)
     run["last_seven_days"]=len(items)
     projected={"run":run,"items":items}
+    public_ids = {canonical_identity(record) for record in selected}
+    weekly_ids = {canonical_identity(record) for record in items}
+    for key, review in reading_reviews.items():
+        review["published"] = key in public_ids
+    counts = {field: dict(sorted(Counter(row[field]["status"] for row in reading_reviews.values()).items()))
+              for field in ("summary", "visual")}
+    ordered = sorted(sorted(reading_reviews), key=lambda key: (
+        key in weekly_ids, reading_reviews[key]["source_date"]), reverse=True)
+    review_report = {"version": 1, "total": len(reading_reviews), "counts": counts,
+                     "pending": {field: [key for key in ordered if reading_reviews[key][field]["status"] == "needs_review"]
+                                 for field in ("summary", "visual")},
+                     "articles": dict(sorted(reading_reviews.items()))}
+    (DATA / "reading-review.json").write_text(json.dumps(review_report, ensure_ascii=False, indent=2) + "\n")
     (DATA/"source-quality-audit.json").write_text(json.dumps({
         "version":1,
         "internal_scholarly_total":sum(x.get("kind")=="scholarly" for x in all_records),

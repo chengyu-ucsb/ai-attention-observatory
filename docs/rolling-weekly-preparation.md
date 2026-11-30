@@ -44,6 +44,14 @@ both directions: changing a phase, date or week does not clear a cooldown.
 Publisher feeds similarly reuse the existing validated
 `data/editorial-feed-cache.json` and its persisted host pauses.
 
+The live scholarly state keeps the two most recent completed publication weeks.
+Older window payloads are moved, without rewriting them, to validated,
+deterministically compressed weekly files under `data/academic-discovery-archive/`
+before the workflow commits. This
+keeps the active resumable state below GitHub's per-file limit while preserving
+older query rows for explicit historical recovery. Global provider cooldowns
+and unresolved date retries remain in the live state.
+
 Preparation traverses the target week's daily scholarly query slices, resuming
 unfinished searches and replaying completed exact queries without another
 request. An overall request ceiling applies across all general searches,

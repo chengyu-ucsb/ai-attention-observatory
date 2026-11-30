@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "preparation_reading_run",
+  "phase": "closed",
+  "reading_policy_version": 2,
+  "started_at": "2026-11-30T15:32:47.302970+00:00",
+  "finished_at": "2026-11-30T15:33:46.149842+00:00",
+  "publication_window": {
+    "from": "2026-11-23",
+    "to": "2026-11-29",
+    "timezone": "UTC"
+  },
+  "bindings": {
+    "packet.json": "54ad6b2746d0534174ce33a218d955906d763ae595944c11468f00ed97dd12af",
+    "acquisition.json": "4e0ab0ac7355736fef5a6834fc22c7dc3f237012dea890d6f576fcbc210dc851",
+    "readings.json": "eb09f5334273b862d5a580ea7f083d5cb84e2d5f0ff4d302a3dd8baa7d4a1ae6"
+  },
+  "stages": {
+    "acquire": {
+      "checked_at": "2026-11-30T15:32:47.578199+00:00",
+      "selected_records": 70,
+      "attempted_records": 12,
+      "attempted_stages": 12,
+      "completed_records": 11,
+      "pending_records": 59,
+      "deferred_retry_records": 28,
+      "statuses": {
+        "access_blocked": 4,
+        "partial_full_text_not_reviewed": 3,
+        "pending": 4,
+        "pending_routes": 27,
+        "rate_limited": 9,
+        "source_unavailable": 4,
+        "temporarily_unavailable": 19
+      },
+      "excluded": {},
+      "duplicate_records": 0,
+      "stop_reason": "record_limit",
+      "known_sources_only": false,
+      "limit": 12,
+      "time_budget_seconds": 480,
+      "item_time_budget_seconds": 60,
+      "max_candidates_per_provider_stage": 8,
+      "active_provider_pauses": {
+        "provider:CORE": "2026-11-30T15:52:13.816332+00:00"
+      },
+      "scope": "Selected previous-week records only; not comprehensive web coverage.",
+      "model_used": false,
+      "publication_or_review_performed": false
+    },
+    "review": {
+      "attempted": 0,
+      "documents_retrieved": 0,
+      "partial_inputs": 0,
+      "summaries_completed": 0,
+      "failed": 0,
+      "failure_reasons": {},
+      "failure_stages": {},
+      "article_accounts": 0,
+      "evidence_only_readings": 0,
+      "source_text_saved": false,
+      "skipped_no_model": false,
+      "selection": {
+        "considered": 3,
+        "eligible": 0,
+        "deferred_by_limit": 0,
+        "skipped": {
+          "retry_cooldown": 3
+        }
+      }
+    },
+    "revalidate": {
+      "attempted": 0,
+      "source_text_saved": false,
+      "approved": false
+    },
+    "apply": {
+      "machine_checked_readings_applied": 0,
+      "approved": false,
+      "source_text_saved": false,
+      "publication_window": {
+        "from": "2026-11-23",
+        "to": "2026-11-29",
+        "timezone": "UTC"
+      }
+    }
+  },
+  "approved": false,
+  "source_text_saved": false,
+  "note": "Bounded source acquisition and machine checking are not independent or expert approval. Missing, partial, deferred and failed readings remain gaps. The edition may use explicitly labelled substantive abstracts under its existing evidence policy."
+}

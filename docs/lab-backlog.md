@@ -102,8 +102,13 @@ Status: six scenarios. The November 23 reading shelf prompted a matched
 disclosure contrast: visitors change AI versus human copyediting attribution
 while the fictional excerpt, methods and answer choices stay identical. The
 linked conceptual paper proposes a mechanism; it does not establish an effect.
-Next: audit the disclosure control with a screen reader and avoid adding more
-questions without a distinct reasoning goal.
+Next: audit the disclosure control with a screen reader. The November 30
+issue suggests a separate design comparison: show the source before the
+summary in one condition and after it in the other, holding both texts
+constant. Use a fictional reading with one explicit evidence limit and use
+the comparison only to demonstrate the interface choice, not to estimate
+attention or learning. Do not build it before the pending accessibility
+and release checks are complete.
 
 - Review the current published issue for a meaningful task-design tension.
 - Add one concise scenario with reflection, hint, full answer and feedback, or

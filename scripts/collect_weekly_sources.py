@@ -6,6 +6,7 @@ transient; complete text coverage is not semantic review or reuse permission.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
@@ -1145,8 +1146,12 @@ def html_refresh_plan(row, routes, record, window):
     is eligible. Locator-only and redirect-only sources require separate review.
     """
     meta = row.get('document', {})
+    retained_revision = meta.get('html_extraction_version', 'article-body-v0')
+    # A worker running an older parser must not replace a newer extraction,
+    # even when this source has never been read by that older revision.
+    if int(retained_revision.removeprefix('article-body-v')) >= int(HTML_EXTRACTION_VERSION.removeprefix('article-body-v')):
+        return None
     if (row.get('source_refreshes') or row.get('source_refresh_hold') or not row['complete'] or not is_html_document(meta)
-            or meta.get('html_extraction_version') == HTML_EXTRACTION_VERSION
             or len(row.get('html_refresh_attempts', [])) >= MAX_HTML_REFRESH_ATTEMPTS
             or any(attempt['version'] == HTML_EXTRACTION_VERSION
                    for attempt in row.get('html_refresh_attempts', []))
@@ -1314,8 +1319,17 @@ def _run_window(payload, state=None, *, window, now=None, limit=10, time_budget=
                                else 'replaced_input_version'), 'observed_at': now.isoformat()})
     order = sorted(selected)
     state['input_fingerprint'] = digest([(key, state['records'][key]['fingerprint']) for key in order])
-    if state['input_fingerprint'] != previous.get('input_fingerprint'):
+    if previous.get('publication_window') != window or not order:
         state['cursor'] = 0
+    elif state['input_fingerprint'] != previous.get('input_fingerprint'):
+        # The cursor names the next record in the previous sorted queue. New
+        # or revised search results must not restart acquisition at the front.
+        old_order = sorted(previous['records'])
+        if old_order:
+            next_key = old_order[previous['cursor'] % len(old_order)]
+            state['cursor'] = bisect_left(order, next_key) % len(order)
+        else:
+            state['cursor'] = 0
     attempted = 0; attempted_records = set(); stop = 'queue_checked'
     # Rotate through every eligible input, including records later held by
     # publication quality screening. Quality is not an acquisition gate.
