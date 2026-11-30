@@ -35,6 +35,10 @@ def valid_source(source):
         checked = source["verified_on"]
         if date.fromisoformat(checked).isoformat() != checked:
             return False
+        published = source.get("published")
+        if published is not None and (date.fromisoformat(published).isoformat() != published
+                                      or published > checked):
+            return False
         url = urlsplit(source["verified_url"])
         if url.scheme != "https" or not url.hostname or url.username or url.password:
             return False
@@ -67,7 +71,7 @@ def clear_previous_review(row):
     # Newly attached reviews remember overwritten metadata. Legacy reviews did
     # not, so avoid guessing whether their topic/type or OA locator predated us.
     for key, state in (previous or {}).get("previous_metadata", {}).items():
-        if key not in ("research_type", "open_access_url"):
+        if key not in ("research_type", "open_access_url", "published", "publication_date_provenance"):
             continue
         if not isinstance(state, dict) or "present" not in state:
             continue
@@ -104,7 +108,8 @@ def apply(rows, manifest=None):
         if submitted not in ("HTML", "PDF", "XML", "JATS", "TEI"):
             continue
         previous_metadata = {key: {"present": key in row, "value": deepcopy(row.get(key))}
-                             for key in ("research_type", "open_access_url")}
+                             for key in ("research_type", "open_access_url", "published",
+                                         "publication_date_provenance")}
         checked = {
             "provenance": "Full-article synthesis of verified publisher HTML; original paraphrases" if submitted == "HTML" and "source_format" not in source
                           else f"Original paraphrases from the checked {submitted} article",
@@ -121,6 +126,16 @@ def apply(rows, manifest=None):
         if source.get("research_type"):
             row["research_type"] = source["research_type"]
         row["verified_article_review"] = checked
+        if not row.get("published") and source.get("published"):
+            row["published"] = source["published"]
+            row["publication_date_provenance"] = {
+                "status": "day_known",
+                "source": "Editor-verified original publisher article",
+                "field": "original_publication_date",
+                "value": source["published"],
+                "source_url": url,
+                "checked_at": source["verified_on"],
+            }
         if not row.get("analysis"):
             row["analysis"] = {**checked, "license": row.get("open_access_license") or
                "Open reading; excerpt redistribution not assumed", "figures": [],

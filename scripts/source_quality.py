@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RULES=ROOT/"data/venue-standards.json"
 
 AI=re.compile(r"\b(?:generative(?:\s+artificial)?\s+ai|chatgpt|gpt[- ]based|genai|copilot|llms?|large language models?|artificial intelligence|ai[- ](?:assisted|based|powered|generated|enabled)|human[- ]ai|\bAI\b)\b",re.I)
-FOCUS=re.compile(r"(?:\battention\b|attentional|sustained focus|distraction|interruptions?|task[- ]switching|multitask|cognitive (?:offload|effort|engagement|load|control|autonomy|process)|critical thinking|metacognit|self[- ]regulat|reasoning|human[- ]ai collaboration|cognitive dependency|ai dependenc|(?:learner|student|learning) engagement|learning (?:strategy|strategies)|collaborative prompt|problem.solv|pedagogical scaffolding|digital well[- ]?being|digital distraction|attention economy|epistemic agency)",re.I)
+FOCUS=re.compile(r"(?:\battention\b|attentional|sustained focus|distraction|interruptions?|task[- ]switching|multitask|cognitive (?:offload|effort|engagement|load|control|autonomy|process)|critical[- ]thinking|metacognit|self[- ]regulat|reasoning|human[- ]ai collaboration|cognitive dependency|ai dependenc|(?:learner|student|learning) engagement|learning (?:strategy|strategies)|collaborative prompt|problem.solv|pedagogical scaffolding|digital well[- ]?being|digital distraction|attention economy|epistemic agency)",re.I)
 # Specific human experiences that can surface under vocabulary outside the
 # founding themes. A named human context keeps model benchmarks out.
 HUMAN_EXPERIENCE = re.compile(
@@ -56,6 +56,13 @@ def venue_class(venue,rules=None):
 def topic_class(record):
     title=str(record.get("title") or "")
     abstract=str(record.get("abstract_text") or "")
+    checked = record.get("verified_article_review") or {}
+    checked_valid = (record.get("source_review_status") == "editorially_checked_full_article"
+            and checked.get("original_paraphrases_only") is True
+            and bool(checked.get("note_sha256")))
+    if checked_valid:
+        abstract += " " + " ".join(str(checked.get(key) or "")
+                                      for key in ("methods", "results", "discussion", "limitations"))
     # An institutional synthesis may provide a structured report rather than
     # an abstract. Its signed original reading carries the reviewed topic.
     if not abstract and record.get("research_type") == "research_synthesis":
@@ -77,7 +84,7 @@ def topic_class(record):
         return "off_topic"
     if direct and emerging:
         return "direct"
-    if direct and focused and (FOCUS.search(title) or (len(abstract)>160 and FOCUS.search(abstract))):
+    if direct and focused and (checked_valid or FOCUS.search(title) or (len(abstract)>160 and FOCUS.search(abstract))):
         return "direct"
     if not direct and attention and ADJACENT.search(title):
         return "adjacent"
