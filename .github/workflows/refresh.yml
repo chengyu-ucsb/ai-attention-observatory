@@ -112,6 +112,9 @@ jobs:
       - name: Reconcile and adopt the strict previous-week closeout
         if: env.MODE == 'weekly'
         run: python scripts/preparation_pipeline.py closeout --expected-week "${{ steps.closeout_scope.outputs.week }}" --max-requests 48 --max-feed-requests 24 --time-budget 240
+      - name: Archive inactive scholarly discovery windows before repository save
+        if: always() && !cancelled() && env.MODE == 'weekly'
+        run: python scripts/archive_academic_discovery.py --keep-weeks 2
       - name: Verify nominated weekly brief leads
         if: env.MODE == 'weekly'
         run: python scripts/brief_intake.py
