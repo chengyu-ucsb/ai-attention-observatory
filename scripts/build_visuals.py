@@ -12,9 +12,12 @@ import json
 import math
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from article_art import canonical_identity
 from editorial_source_reviews import editorial_note_digest
 from verified_full_article_notes import note_digest
+
+REVIEWED_KINDS = frozenset(("reviewed_comparison", "reviewed_sequence", "reviewed_model"))
 
 REVIEWED_VISUALS = Path(__file__).resolve().parents[1] / "data/reviewed-visuals.json"
 
@@ -67,53 +70,136 @@ def matches_reading(record: dict, visual: dict) -> bool:
             and source.get("notes_sha256") == notes.get("note_sha256") == note_digest(notes))
 
 
+def safe_source_url(value) -> bool:
+    if not isinstance(value, str) or any(c.isspace() for c in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return bool(parsed.scheme == "https" and parsed.hostname
+                    and not parsed.username and not parsed.password)
+    except ValueError:
+        return False
+
+
+def text_field(value, limit) -> bool:
+    return isinstance(value, str) and bool(compact(value, limit))
+
+
 def valid_bar_chart(chart, rows, headers) -> bool:
-    if not isinstance(chart, dict) or chart.get("kind") != "bar" or len(headers) != 2:
+    if not isinstance(chart, dict):
+        return False
+    columns = {"bar": 2, "grouped_bar": 3}.get(chart.get("kind"))
+    if columns is None or len(headers) != columns:
         return False
     maximum = chart.get("maximum")
     if (type(maximum) not in (int, float) or not math.isfinite(maximum) or maximum <= 0
-            or not isinstance(chart.get("unit"), str) or not compact(chart["unit"], 60)):
+            or chart.get("minimum", 0) != 0
+            or not text_field(chart.get("unit"), 60)):
         return False
-    return len(rows) >= 2 and all(isinstance(row[1], str)
-                                  and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", row[1])
-                                  and float(row[1]) <= maximum for row in rows)
+    return len(rows) >= 2 and all(isinstance(value, str)
+                                  and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value)
+                                  and float(value) <= maximum
+                                  for row in rows for value in row[1:])
+
+
+def valid_nodes(nodes, minimum=2, maximum=6) -> bool:
+    if not isinstance(nodes, list) or not minimum <= len(nodes) <= maximum:
+        return False
+    if not all(isinstance(node, dict)
+               and isinstance(node.get("id"), str)
+               and re.fullmatch(r"[a-z][a-z0-9-]{0,49}", node["id"])
+               and text_field(node.get("title"), 80)
+               and text_field(node.get("detail"), 220) for node in nodes):
+        return False
+    return len({node["id"] for node in nodes}) == len(nodes)
+
+
+def valid_visual_structure(visual: dict) -> bool:
+    kind = visual.get("kind")
+    if kind == "reviewed_comparison":
+        headers, rows = visual.get("headers"), visual.get("rows")
+        if (not isinstance(headers, list) or not 2 <= len(headers) <= 4
+                or not isinstance(rows, list) or not 1 <= len(rows) <= 6
+                or not all(text_field(cell, 100) for cell in headers)
+                or not all(isinstance(row, list) and len(row) == len(headers)
+                           and all(text_field(cell, 180) for cell in row) for row in rows)):
+            return False
+        if visual.get("layout", "table") not in ("table", "cards"):
+            return False
+        if visual.get("layout") == "cards" and (not 2 <= len(rows) <= 4 or "chart" in visual):
+            return False
+        return "chart" not in visual or valid_bar_chart(visual["chart"], rows, headers)
+    if kind == "reviewed_sequence":
+        return (visual.get("basis") in ("study_procedure", "proposed_process")
+                and valid_nodes(visual.get("steps"))
+                and not any(key in visual for key in ("chart", "rows", "edges")))
+    if kind == "reviewed_model":
+        nodes, edges = visual.get("nodes"), visual.get("edges")
+        if (visual.get("basis") != "proposed_model" or not valid_nodes(nodes, 3, 5)
+                or not isinstance(edges, list) or not 2 <= len(edges) <= 6
+                or any(key in visual for key in ("chart", "rows", "steps"))):
+            return False
+        identities = {node["id"] for node in nodes}
+        pairs = []
+        for edge in edges:
+            if (not isinstance(edge, dict) or edge.get("from") not in identities
+                    or edge.get("to") not in identities or edge["from"] == edge["to"]
+                    or not text_field(edge.get("label"), 100)):
+                return False
+            pairs.append((edge["from"], edge["to"]))
+        if len(set(pairs)) != len(pairs):
+            return False
+        # A detached idea cannot be smuggled into the diagram by listing it.
+        reached = {nodes[0]["id"]}
+        while True:
+            expanded = reached | {node for pair in pairs if reached.intersection(pair) for node in pair}
+            if expanded == reached:
+                return reached == identities
+            reached = expanded
+    return False
+
+
+def registered_for_record(record: dict, visual: dict) -> bool:
+    if not isinstance(visual, dict):
+        return False
+    return bool((visual.get("doi") and visual["doi"] == record.get("doi"))
+                or (not visual.get("doi") and visual.get("record_url")
+                    and visual["record_url"] == record.get("url")))
 
 
 def reviewed_visual(record: dict, candidates: list | None = None) -> dict | None:
-    """Only attach a checked visual to the exact source version it describes.
+    """Attach exactly one checked visual to the source version it describes.
 
-    The content hash detects later edits; it does not establish independent
-    review. These original factual comparisons contain no copied source image.
+    Content hashes detect later edits, not independent human review. All
+    displays are original adaptations, and no value is inferred by the renderer.
+    An ambiguous duplicate registry entry fails closed instead of winning by order.
     """
-    for visual in reviewed_visuals() if candidates is None else candidates:
-        try:
-            source, review = visual["source"], visual["review"]
-            if (visual["kind"] != "reviewed_comparison"
-                    or not matches_reading(record, visual)
-                    or visual["rights"] != "original_factual_display_no_source_image"
-                    or review["kind"] != "ai_source_check"
-                    or review["status"] != "checked"
-                    or review["payload_sha256"] != visual_digest(visual)):
-                continue
-            if not source["url"].startswith("https://"):
-                continue
-            if not all(compact(visual.get(key), 600) for key in ("title", "description", "caption")):
-                continue
-            if not all(compact(source.get(key), 200) for key in ("locator", "attribution")):
-                continue
-            headers, rows = visual["headers"], visual["rows"]
-            if (not isinstance(headers, list) or not 2 <= len(headers) <= 4
-                    or not isinstance(rows, list) or not 1 <= len(rows) <= 6
-                    or not all(compact(cell, 100) for cell in headers)
-                    or not all(isinstance(row, list) and len(row) == len(headers)
-                               and all(compact(cell, 180) for cell in row) for row in rows)):
-                continue
-            if "chart" in visual and not valid_bar_chart(visual["chart"], rows, headers):
-                continue
-            return deepcopy(visual)
-        except (KeyError, TypeError, ValueError, AttributeError):
-            continue
-    return None
+    registry = reviewed_visuals() if candidates is None else candidates
+    if not isinstance(registry, list):
+        return None
+    matches = [v for v in registry if registered_for_record(record, v)]
+    if len(matches) != 1:
+        return None
+    visual = matches[0]
+    try:
+        source, review = visual["source"], visual["review"]
+        if (visual["kind"] not in REVIEWED_KINDS
+                or not text_field(visual.get("id"), 100)
+                or sum(isinstance(v, dict) and v.get("id") == visual["id"] for v in registry) != 1
+                or not matches_reading(record, visual)
+                or visual["rights"] != "original_factual_display_no_source_image"
+                or review["kind"] != "ai_source_check"
+                or review["status"] != "checked"
+                or review["payload_sha256"] != visual_digest(visual)
+                or not safe_source_url(source["url"])):
+            return None
+        if not all(text_field(visual.get(key), 600) for key in ("title", "description", "caption")):
+            return None
+        if not all(text_field(source.get(key), 200) for key in ("locator", "attribution")):
+            return None
+        return deepcopy(visual) if valid_visual_structure(visual) else None
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
 
 
 def compact(value: object, limit: int = 600) -> str:
@@ -137,6 +223,8 @@ def visual_spec(record: dict) -> dict:
     checked = reviewed_visual(record)
     if checked:
         return checked
+    if any(registered_for_record(record, visual) for visual in reviewed_visuals()):
+        return {"kind": "illustration_only", "reason": "reviewed_visual_requires_recheck"}
     if reading.get("original_summary"):
         # Avoid mixing old DOI-specific/extracted graphics with a versioned summary.
         return {"kind": "illustration_only", "reason": "original_summary_has_separate_evidence_locators"}
@@ -189,19 +277,25 @@ def find_adaptation(record: dict) -> dict:
                   or analysis.get("fulltext_url") or record.get("url") or "")
     # visual_spec has already checked the actual registry against this version.
     visual = record.get("visual") or {}
-    if visual.get("kind") == "reviewed_comparison" and reviewed_visual(record, [visual]):
+    if visual.get("kind") in REVIEWED_KINDS and reviewed_visual(record, [visual]):
+        chart = visual.get("chart") or {}
+        format_name = ("sequence" if visual["kind"] == "reviewed_sequence"
+                       else "concept_model" if visual["kind"] == "reviewed_model"
+                       else "grouped_bar_chart" if chart.get("kind") == "grouped_bar"
+                       else "bar_chart" if chart else "comparison_cards"
+                       if visual.get("layout") == "cards" else "comparison_table")
         return {"status": "ready", "reason": "source_checked_adaptation",
-                "format": "bar_chart" if visual.get("chart") else "comparison_table",
+                "format": format_name,
                 "source_url": visual["source"]["url"], "locators": [visual["source"]["locator"]]}
     # A corrected reading must bring its previous adaptation back to review
     # even if the revised notes no longer mention the original table.
     for entry in reviewed_visuals():
-        if not isinstance(entry, dict) or not isinstance(entry.get("source"), dict) or not entry["source"].get("locator"):
-            continue
-        if ((entry.get("doi") and entry["doi"] == record.get("doi"))
-                or (entry.get("record_url") and entry["record_url"] == record.get("url"))):
+        if registered_for_record(record, entry):
+            previous_source = entry.get("source")
+            locator = previous_source.get("locator") if isinstance(previous_source, dict) else None
             return {"status": "needs_review", "reason": "recheck_registered_adaptation",
-                    "source_url": source_url, "locators": [entry["source"]["locator"]]}
+                    "source_url": source_url,
+                    "locators": [locator] if text_field(locator, 200) else []}
 
     sections = list(notes.get("source_sections") or [])
     editorial = record.get("source_review") or {}

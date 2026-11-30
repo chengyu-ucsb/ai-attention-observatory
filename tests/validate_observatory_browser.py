@@ -1058,13 +1058,22 @@ def check_registered_readings(page, url, width, out, payloads, *, fallback=False
         if 'preprint' in reading['source_version']:
             expect(paper.locator('.rv-source-row')).to_contain_text(re.compile('preprint', re.I))
         expect(paper.locator('.automatic-evidence, .rv-original-figure')).to_have_count(0)
-        if row.get('visual', {}).get('kind') == 'reviewed_comparison':
+        visual = row.get('visual') or {}
+        if visual.get('kind') in ('reviewed_comparison', 'reviewed_sequence', 'reviewed_model'):
             expect(paper.locator('.reviewed-evidence')).to_have_count(1)
-            table = paper.locator('.reviewed-comparison-table')
-            expect(table).to_have_attribute('aria-label', row['visual']['description'])
-            for comparison in row['visual']['rows']:
-                for cell in comparison:
-                    expect(table).to_contain_text(cell)
+            if visual['kind'] == 'reviewed_comparison':
+                table = paper.locator('.reviewed-comparison-table')
+                expect(table).to_have_attribute('aria-label', visual['description'])
+                for comparison in visual['rows']:
+                    for cell in comparison:
+                        expect(table).to_contain_text(cell)
+            elif visual['kind'] == 'reviewed_sequence':
+                expect(paper.locator('.evidence-step')).to_have_count(len(visual['steps']))
+                for step in visual['steps']:
+                    expect(paper.locator('.reviewed-evidence')).to_contain_text(step['detail'])
+            else:
+                expect(paper.locator('.evidence-relation')).to_have_count(len(visual['edges']))
+                expect(paper.locator('.evidence-kind-label')).to_have_text('Proposed relationships')
             expect(paper.locator('.reviewed-evidence a')).to_have_attribute('href', reading['source_url'])
         else:
             expect(paper.locator('.rv-artwork')).to_have_count(0)
@@ -1242,18 +1251,45 @@ def check_collection_boundaries(page, url, width):
                 if plain.get(key):
                     expect(paper).to_contain_text(plain[key])
         visual = row.get('visual') or {}
-        if visual.get('kind') == 'reviewed_comparison':
+        if visual.get('kind') in ('reviewed_comparison', 'reviewed_sequence', 'reviewed_model'):
             figure = paper.locator('.reviewed-evidence')
             expect(figure).to_be_visible()
             expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
             chart = visual.get('chart') or {}
-            if chart.get('kind') == 'bar':
+            if chart.get('kind') in ('bar', 'grouped_bar'):
                 tracks = figure.locator('.evidence-bar-track')
-                expect(tracks).to_have_count(len(visual['rows']))
-                for i, (_, score) in enumerate(visual['rows']):
+                values = [score for row in visual['rows'] for score in row[1:]]
+                expect(tracks).to_have_count(len(values))
+                for i, score in enumerate(values):
                     ratio = tracks.nth(i).evaluate(
                         '(el) => el.firstElementChild.getBoundingClientRect().width / el.getBoundingClientRect().width')
                     assert abs(ratio - float(score) / chart['maximum']) < 0.01, (identifier, width, score)
+            if chart or visual.get('layout') == 'cards':
+                switches = figure.locator('.evidence-view-button')
+                expect(switches).to_have_count(2)
+                expect(switches.nth(0)).to_have_attribute('aria-pressed', 'true')
+                expect(figure.locator('.reviewed-table-scroll')).not_to_be_visible()
+                switches.nth(1).focus()
+                page.keyboard.press('Enter')
+                expect(switches.nth(1)).to_have_attribute('aria-pressed', 'true')
+                expect(figure.locator('.reviewed-comparison-table')).to_be_visible()
+                switches.nth(0).click()
+                expect(figure.locator('.reviewed-table-scroll')).not_to_be_visible()
+            if visual['kind'] == 'reviewed_sequence':
+                expect(figure.locator('.evidence-step')).to_have_count(len(visual['steps']))
+                expected = 'Study procedure' if visual['basis'] == 'study_procedure' else 'Proposed process'
+                expect(figure.locator('.evidence-kind-label')).to_have_text(expected)
+            if visual['kind'] == 'reviewed_model':
+                expect(figure.locator('.evidence-relation')).to_have_count(len(visual['edges']))
+                expect(figure.locator('.evidence-kind-label')).to_have_text('Proposed relationships')
+                node_buttons = figure.locator('.evidence-model-node')
+                expect(node_buttons).to_have_count(len(visual['nodes']))
+                expect(figure.locator('.evidence-model-path')).to_have_count(len(visual['edges']))
+                node_buttons.last.focus()
+                page.keyboard.press('Enter')
+                expect(node_buttons.last).to_have_attribute('aria-pressed', 'true')
+                expect(figure.locator('.evidence-node-definition:visible')).to_have_count(1)
+                expect(figure.locator('.evidence-node-definition:visible')).to_contain_text(visual['nodes'][-1]['detail'])
         if (family == 'research' and row['reader_genre'] != 'proposal' and not reading.get('original_summary')
                 and reading.get('level') == 'full_text'
                 and reading.get('digest', {}).get('editorial_basis') == 'publisher_full_article_paraphrased'):
