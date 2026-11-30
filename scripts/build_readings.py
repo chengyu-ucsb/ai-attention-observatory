@@ -9,6 +9,7 @@ from news_quality import useful_description
 from source_lineage import prepare
 from original_readings import note_for
 from reading_depth import has_article_sections
+from verified_full_article_notes import apply as apply_verified_full_article_notes
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 LIB=ROOT/"data/library.json"
 STOP=("abstract unavailable","bibliographic metadata only","no abstract", "abstract not available")
@@ -143,6 +144,10 @@ def make_note(r):
 
 def main():
     records=prepare(json.loads(LIB.read_text()))
+    # Source-checked notes can supply a publisher-verified original date that
+    # bibliographic intake lacked. Attach and persist that evidence before the
+    # weekly window is frozen, not only later in the public projection.
+    apply_verified_full_article_notes(records)
     counts={}
     for r in records:
         r["reading"]=make_note(r)

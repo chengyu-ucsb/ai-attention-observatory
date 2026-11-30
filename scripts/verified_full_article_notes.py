@@ -131,6 +131,7 @@ def apply(rows, manifest=None):
             row["publication_date_provenance"] = {
                 "status": "day_known",
                 "source": "Editor-verified original publisher article",
+                "basis": "editor_verified_original_publication_date",
                 "field": "original_publication_date",
                 "value": source["published"],
                 "source_url": url,
