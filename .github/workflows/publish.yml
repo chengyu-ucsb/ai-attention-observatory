@@ -85,6 +85,9 @@ jobs:
           ref: main
       - name: Build safe public reading library and RSS
         run: |
+          python scripts/seed_editorial.py
+          python scripts/build_readings.py
+          python scripts/build_weekly.py
           python scripts/build_public.py
           python scripts/source_audit.py
           python scripts/export_zotero_backlog.py
