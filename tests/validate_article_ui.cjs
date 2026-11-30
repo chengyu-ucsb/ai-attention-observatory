@@ -36,7 +36,7 @@ const doc={createElement:tag=>new Element(tag),createElementNS:(_ns,tag)=>new El
 const prefix=app.slice(0,app.lastIndexOf('$("[data-route]").forEach('));
 assert(prefix.length>10000,"Unable to load application functions");
 const ctx=vm.createContext({document:doc,URL,console,window:{scrollTo(){}}});
-vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading,cardContext,matchesSearch,reviewedEvidenceArtwork,reviewedEvidenceStructure};",ctx);
+vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading,cardContext,matchesSearch,reviewedEvidenceArtwork,reviewedEvidenceStructure,disconnectEvidenceModels};",ctx);
 const nodes=root=>[root,...root.children.flatMap(nodes)];
 const match=(root,cls)=>nodes(root).find(n=>n.className.split(" ").includes(cls));
 const matching=(root,cls)=>nodes(root).filter(n=>n.className.split(" ").includes(cls));
@@ -194,6 +194,57 @@ for(const record of visualRecords){
  ctx.selected=unreviewed;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null);
  const unsafe=structuredClone(record);unsafe.visual.source.url="javascript:alert(1)";
  ctx.selected=unsafe;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null);
+}
+// Geometry follows actual wrapped node bounds and releases observers on replacement.
+const measuredModel=visualRecords.find(record=>record.visual.kind==="reviewed_model");
+if(measuredModel){
+ const originalBounds=Element.prototype.getBoundingClientRect;
+ const originalConnection=Object.getOwnPropertyDescriptor(Element.prototype,"isConnected");
+ let mockNodeHeight=90;
+ const rectangle=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+ Element.prototype.getBoundingClientRect=function(){
+  if(this.className==="evidence-model-stage")return rectangle(40,100,246,parseFloat(this.style.height)||320);
+  if(this.className==="evidence-model-node"){
+   const stage=this.parentNode.getBoundingClientRect(),width=.34*stage.width;
+   return rectangle(stage.left+parseFloat(this.style.left)/100*stage.width-width/2,
+    stage.top+parseFloat(this.style.top)/100*stage.height-mockNodeHeight/2,width,mockNodeHeight);
+  }
+  return rectangle(0,0,0,0);
+ };
+ Object.defineProperty(Element.prototype,"isConnected",{get(){return true},configurable:true});
+ const observers=[];
+ ctx.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];this.disconnected=false;observers.push(this)}observe(node){this.observed.push(node)}disconnect(){this.disconnected=true}};
+ ctx.selected=measuredModel;
+ const modelFigure=vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx);
+ const stage=match(modelFigure,"evidence-model-stage"),buttons=matching(modelFigure,"evidence-model-node");
+ const paths=nodes(modelFigure).filter(node=>node.getAttribute("class")==="evidence-model-path");
+ const outside=(point,box)=>point.x<box.left||point.x>box.right||point.y<box.top||point.y>box.bottom;
+ const assertEndpoints=()=>{
+  const bounds=stage.getBoundingClientRect();
+  paths.forEach((path,index)=>{
+   const points=path.getAttribute("d").replace(/[MQ]/g,"").trim().split(/\s+/).map(Number);
+   const start={x:bounds.left+points[0]/1000*bounds.width,y:bounds.top+points[1]/760*bounds.height};
+   const end={x:bounds.left+points[4]/1000*bounds.width,y:bounds.top+points[5]/760*bounds.height};
+   const edge=measuredModel.visual.edges[index];
+   const from=buttons[measuredModel.visual.nodes.findIndex(node=>node.id===edge.from)].getBoundingClientRect();
+   const to=buttons[measuredModel.visual.nodes.findIndex(node=>node.id===edge.to)].getBoundingClientRect();
+   assert(outside(start,from)&&outside(end,to),"Arrow endpoints cannot hide beneath wrapped node buttons");
+  });
+ };
+ assert.equal(observers.length,1);
+ assert.equal(observers[0].observed.length,1+buttons.length,"Observe node heights as well as the stage");
+ assertEndpoints();
+ const initialPath=paths[0].getAttribute("d"),initialHeight=stage.getBoundingClientRect().height;
+ mockNodeHeight=120;observers[0].callback();assertEndpoints();
+ assert.notEqual(paths[0].getAttribute("d"),initialPath,"Font/wrap changes must redraw connectors");
+ assert(stage.getBoundingClientRect().height>initialHeight,"Taller labels need enough space inside the stage");
+ vm.runInContext("TEST.showPaper(selected)",ctx);
+ assert(observers[0].disconnected,"Replacing a reading must disconnect its graph observer");
+ vm.runInContext("TEST.disconnectEvidenceModels()",ctx);
+ assert(observers.every(observer=>observer.disconnected),"Navigation cleanup must release every observer");
+ delete ctx.ResizeObserver;
+ if(originalBounds)Element.prototype.getBoundingClientRect=originalBounds;else delete Element.prototype.getBoundingClientRect;
+ if(originalConnection)Object.defineProperty(Element.prototype,"isConnected",originalConnection);else delete Element.prototype.isConnected;
 }
 for(const record of visualRecords.filter(record=>record.visual.kind==="reviewed_sequence")){
  const invalid=structuredClone(record);invalid.visual.steps[1].id=invalid.visual.steps[0].id;
