@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 from condense_readings import annotate, machine_research_account
 from build_visuals import visual_spec, visual_assessment
+from visual_work_queue import write_work_queue
 from article_art import canonical_identity
 from plain_reading import prepare_plain_reading
 from article_art_queue import attach_persistent_art as attach_art
@@ -253,6 +254,9 @@ def build():
                                  for field in ("summary", "visual")},
                      "articles": dict(sorted(reading_reviews.items()))}
     (DATA / "reading-review.json").write_text(json.dumps(review_report, ensure_ascii=False, indent=2) + "\n")
+    # The same source-aware assessment feeds the recurring visual editor.
+    # Rebuild from this exact projection; an old queue never admits a source.
+    write_work_queue(DATA, review_report=review_report, weekly_ids=weekly_ids)
     (DATA/"source-quality-audit.json").write_text(json.dumps({
         "version":1,
         "internal_scholarly_total":sum(x.get("kind")=="scholarly" for x in all_records),

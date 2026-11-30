@@ -18,4 +18,10 @@ Read the identified table, figure or passage. For counts, check the group, unit,
 
 Store accepted comparisons in [reviewed-visuals.json](../data/reviewed-visuals.json). Use an existing entry with the same type of source receipt as a working example. The record binds the labels, rows, chart scale, caption and source locator to their review. If prose explains a candidate better, save a `text_only` entry keyed by canonical ID with its current `source_fingerprint` and a brief `reason`. A change in the supporting evidence reopens that decision. If the numbers or relevant source passage are unavailable, keep the candidate pending.
 
+The [evidence-visual workflow](evidence-visuals.md) extends that contract to
+comparison cards, grouped bars, study procedures and proposed concept maps.
+The public build also writes `data/visual-work-queue.json`; the recurring visual
+editor consumes its bounded next-work list. Use the queue's source-bound
+cooldown for unavailable material so other useful visuals can proceed.
+
 After rebuilding, inspect both the card and the reading page. Check narrow-screen labels, the table headers, the linked source and the qualification next to the comparison. The weekly composer uses earlier published headlines to consider which question this week's sources can advance. Archived issues retain their publication text.

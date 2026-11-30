@@ -530,3 +530,12 @@ experiments while keeping earlier activities available. The
 ### Plain-language summaries and evidence visuals
 
 The public build reviews every source-eligible reading, including archive additions, companion pieces and items awaiting a headline or cover. Cards and reading pages share a short introduction. Article pages can also show verified comparisons with source links. The same pass runs after source corrections. See the [editorial workflow](docs/reading-review.md) and [current review register](data/reading-review.json).
+
+Source-checked evidence visuals now share reusable comparison cards, tables,
+single and grouped bars, study procedures, and proposed relationship maps.
+The [visual workflow](docs/evidence-visuals.md) describes choosing a useful
+format, binding it to its source, reviewing the real layout, and publishing it.
+`scripts/build_public.py` refreshes `data/visual-work-queue.json` on every build;
+`python scripts/visual_work_queue.py --limit 4` supplies a bounded editor batch.
+Blocked sources retain their reason and cooldown without preventing later
+candidates from being reviewed.

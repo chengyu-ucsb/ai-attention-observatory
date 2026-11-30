@@ -36,7 +36,7 @@ const doc={createElement:tag=>new Element(tag),createElementNS:(_ns,tag)=>new El
 const prefix=app.slice(0,app.lastIndexOf('$("[data-route]").forEach('));
 assert(prefix.length>10000,"Unable to load application functions");
 const ctx=vm.createContext({document:doc,URL,console,window:{scrollTo(){}}});
-vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading,cardContext,matchesSearch};",ctx);
+vm.runInContext(prefix+"\nconst TEST={showPaper,showLibrary,shortIdea,ideaInfo,processedIdea,matchesSourceType,renderBacklog,issueSourceShelfItem,readableSourceTitle,readingHeadline,readingKind,readingBasisName,editorialImage,make,S,readingParagraphs,sourceFields,readingBullets,sourceFamily,compactReading,cardContext,matchesSearch,reviewedEvidenceArtwork,reviewedEvidenceStructure,disconnectEvidenceModels};",ctx);
 const nodes=root=>[root,...root.children.flatMap(nodes)];
 const match=(root,cls)=>nodes(root).find(n=>n.className.split(" ").includes(cls));
 const matching=(root,cls)=>nodes(root).filter(n=>n.className.split(" ").includes(cls));
@@ -118,7 +118,7 @@ for(const r of db){
  if(family!=="research"){
   for(const cls of ["automatic-evidence","rv-original-figure","rv-context-grid","rv-source-excerpts"])
    assert(!match(page,cls),"Unrelated research context leaked into "+r.title);
-  if(r.visual?.kind!=="reviewed_comparison")assert(!match(page,"reviewed-evidence"));
+  if(!["reviewed_comparison","reviewed_sequence","reviewed_model"].includes(r.visual?.kind))assert(!match(page,"reviewed-evidence"));
   assert(!pageText.includes("How it was studied"));
  }
  if(digest.status==="editorially_written_from_indexed_sections")edited++;else sourceOnly++;
@@ -138,6 +138,123 @@ for(const r of db){
  assert(!match(page,"rv-panel-overview").hidden,"The finding and material limits must be available without a click");
  assert(!/\[object (?:HTML\w+Element|Object)\]/.test(textContent(page)),"Broken object rendering: "+r.title);
  checked++;
+}
+// New reviewed diagrams retain the exact checked source binding and useful text.
+const visualRecords=db.filter(record=>["reviewed_comparison","reviewed_sequence","reviewed_model"].includes(record.visual?.kind));
+for(const record of visualRecords){
+ ctx.selected=record;
+ const figure=vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx);
+ assert(figure,"Accepted visual must render: "+record.visual.id);
+ const spec=record.visual,figureText=textContent(figure);
+ assert(figureText.includes(spec.caption),"Material limit must remain beside every graphic");
+ assert.equal(match(figure,"rv-secondary-link").href,spec.source.url);
+ if(spec.kind==="reviewed_sequence"){
+  assert.equal(matching(figure,"evidence-step").length,spec.steps.length);
+  for(const step of spec.steps)assert(figureText.includes(step.title)&&figureText.includes(step.detail));
+  assert.equal(match(figure,"evidence-kind-label").textContent,spec.basis==="study_procedure"?"Study procedure":"Proposed process");
+ }
+ if(spec.kind==="reviewed_model"){
+  assert.equal(matching(figure,"evidence-relation").length,spec.edges.length);
+  assert.equal(match(figure,"evidence-kind-label").textContent,"Proposed relationships");
+  for(const node of spec.nodes)assert(figureText.includes(node.title)&&figureText.includes(node.detail));
+  for(const edge of spec.edges)assert(figureText.includes(edge.label));
+  const modelButtons=matching(figure,"evidence-model-node"),definitions=matching(figure,"evidence-node-definition");
+  const graphPaths=nodes(figure).filter(node=>node.getAttribute("class")==="evidence-model-path");
+  assert.equal(modelButtons.length,spec.nodes.length,"The graph must show each idea exactly once");
+  assert.equal(graphPaths.length,spec.edges.length,"Every proposed relationship needs its own graph edge");
+  assert.equal(definitions.filter(panel=>!panel.hidden).length,1);
+  const last=spec.nodes.length-1;modelButtons[last].onclick();
+  assert.equal(modelButtons[last].getAttribute("aria-pressed"),"true");
+  assert.equal(definitions[last].hidden,false);
+  assert.equal(modelButtons.filter(button=>button.getAttribute("aria-pressed")==="true").length,1);
+  assert.equal(definitions.filter(panel=>!panel.hidden).length,1);
+  assert.equal(modelButtons[last].getAttribute("aria-controls"),definitions[last].id);
+  graphPaths.forEach((path,index)=>assert.equal(path.getAttribute("data-active"),String(spec.edges[index].from===spec.nodes[last].id||spec.edges[index].to===spec.nodes[last].id)));
+  assert.equal(new Set(graphPaths.map(path=>path.getAttribute("d"))).size,spec.edges.length,"Loop and shortcut edges must remain separate");
+ }
+ if(spec.chart||spec.layout==="cards"){
+  const buttons=matching(figure,"evidence-view-button"),table=match(figure,"reviewed-table-scroll");
+  const graphic=match(figure,spec.chart?"evidence-bars":"evidence-comparison-cards");
+  assert.equal(buttons.length,2);assert.equal(buttons[0].getAttribute("aria-pressed"),"true");
+  assert(table.hidden&&!graphic.hidden);
+  buttons[1].onclick();assert(!table.hidden&&graphic.hidden);assert.equal(buttons[1].getAttribute("aria-pressed"),"true");
+  buttons[0].onclick();assert(table.hidden&&!graphic.hidden);
+  for(const row of spec.rows)for(const value of row)assert(textContent(table).includes(value));
+  if(spec.chart){
+   const fills=matching(graphic,"evidence-bar-fill"),values=spec.rows.flatMap(row=>row.slice(1));
+   assert.equal(fills.length,values.length);
+   values.forEach((value,index)=>assert.equal(fills[index].style.width,(100*Number(value)/spec.chart.maximum)+"%"));
+   assert.equal(match(graphic,"evidence-axis-unit").textContent,spec.chart.unit);
+   assert.equal(match(graphic,"evidence-bar-axis").children[0].textContent,"0");
+  }
+ }
+ const changed=structuredClone(record);changed.visual.source.url="https://example.org/changed-source";
+ ctx.selected=changed;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null,"Source changed but diagram remains visible");
+ const unreviewed=structuredClone(record);unreviewed.visual.review.status="pending";
+ ctx.selected=unreviewed;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null);
+ const unsafe=structuredClone(record);unsafe.visual.source.url="javascript:alert(1)";
+ ctx.selected=unsafe;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null);
+}
+// Geometry follows actual wrapped node bounds and releases observers on replacement.
+const measuredModel=visualRecords.find(record=>record.visual.kind==="reviewed_model");
+if(measuredModel){
+ const originalBounds=Element.prototype.getBoundingClientRect;
+ const originalConnection=Object.getOwnPropertyDescriptor(Element.prototype,"isConnected");
+ let mockNodeHeight=90;
+ const rectangle=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+ Element.prototype.getBoundingClientRect=function(){
+  if(this.className==="evidence-model-stage")return rectangle(40,100,246,parseFloat(this.style.height)||320);
+  if(this.className==="evidence-model-node"){
+   const stage=this.parentNode.getBoundingClientRect(),width=.34*stage.width;
+   return rectangle(stage.left+parseFloat(this.style.left)/100*stage.width-width/2,
+    stage.top+parseFloat(this.style.top)/100*stage.height-mockNodeHeight/2,width,mockNodeHeight);
+  }
+  return rectangle(0,0,0,0);
+ };
+ Object.defineProperty(Element.prototype,"isConnected",{get(){return true},configurable:true});
+ const observers=[];
+ ctx.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];this.disconnected=false;observers.push(this)}observe(node){this.observed.push(node)}disconnect(){this.disconnected=true}};
+ ctx.selected=measuredModel;
+ const modelFigure=vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx);
+ const stage=match(modelFigure,"evidence-model-stage"),buttons=matching(modelFigure,"evidence-model-node");
+ const paths=nodes(modelFigure).filter(node=>node.getAttribute("class")==="evidence-model-path");
+ const outside=(point,box)=>point.x<box.left||point.x>box.right||point.y<box.top||point.y>box.bottom;
+ const assertEndpoints=()=>{
+  const bounds=stage.getBoundingClientRect();
+  paths.forEach((path,index)=>{
+   const points=path.getAttribute("d").replace(/[MQ]/g,"").trim().split(/\s+/).map(Number);
+   const start={x:bounds.left+points[0]/1000*bounds.width,y:bounds.top+points[1]/760*bounds.height};
+   const end={x:bounds.left+points[4]/1000*bounds.width,y:bounds.top+points[5]/760*bounds.height};
+   const edge=measuredModel.visual.edges[index];
+   const from=buttons[measuredModel.visual.nodes.findIndex(node=>node.id===edge.from)].getBoundingClientRect();
+   const to=buttons[measuredModel.visual.nodes.findIndex(node=>node.id===edge.to)].getBoundingClientRect();
+   assert(outside(start,from)&&outside(end,to),"Arrow endpoints cannot hide beneath wrapped node buttons");
+  });
+ };
+ assert.equal(observers.length,1);
+ assert.equal(observers[0].observed.length,1+buttons.length,"Observe node heights as well as the stage");
+ assertEndpoints();
+ const initialPath=paths[0].getAttribute("d"),initialHeight=stage.getBoundingClientRect().height;
+ mockNodeHeight=120;observers[0].callback();assertEndpoints();
+ assert.notEqual(paths[0].getAttribute("d"),initialPath,"Font/wrap changes must redraw connectors");
+ assert(stage.getBoundingClientRect().height>initialHeight,"Taller labels need enough space inside the stage");
+ vm.runInContext("TEST.showPaper(selected)",ctx);
+ assert(observers[0].disconnected,"Replacing a reading must disconnect its graph observer");
+ vm.runInContext("TEST.disconnectEvidenceModels()",ctx);
+ assert(observers.every(observer=>observer.disconnected),"Navigation cleanup must release every observer");
+ delete ctx.ResizeObserver;
+ if(originalBounds)Element.prototype.getBoundingClientRect=originalBounds;else delete Element.prototype.getBoundingClientRect;
+ if(originalConnection)Object.defineProperty(Element.prototype,"isConnected",originalConnection);else delete Element.prototype.isConnected;
+}
+for(const record of visualRecords.filter(record=>record.visual.kind==="reviewed_sequence")){
+ const invalid=structuredClone(record);invalid.visual.steps[1].id=invalid.visual.steps[0].id;
+ ctx.selected=invalid;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null,"Duplicate process step should fail closed");
+ invalid.visual.steps[1].id="fixed-id";invalid.visual.basis="measured_causal_path";
+ assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null,"A sequence cannot claim measured causation");
+}
+for(const record of visualRecords.filter(record=>record.visual.kind==="reviewed_model")){
+ const invalid=structuredClone(record);invalid.visual.edges[0].to="missing-node";
+ ctx.selected=invalid;assert.equal(vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx),null,"Unknown model target should fail closed");
 }
 assert(edited>=3,"The source-screened reading room should retain checked editorial research notes");
 assert(db.every(x=>["AI-specific","Adjacent digital-attention evidence","Earlier digital-attention foundation","Historical AI context"].includes(x.source_group)),"Source classification missing");
@@ -435,7 +552,8 @@ assert.equal(bars[0].parentNode.getAttribute("aria-hidden"),"true");
 assert(proseText(match(paperContainer,"reviewed-comparison-table")).includes("1.20"));
 ctx.selected.visual.chart.maximum=1;vm.runInContext('TEST.showPaper(selected)',ctx);
 assert.equal(matching(paperContainer,"evidence-bar-fill").length,0);
-assert(match(paperContainer,"reviewed-comparison-table"));
+assert(!match(paperContainer,"reviewed-evidence"),"An invalid chart scale must withdraw the whole factual display");
+chartFixture.visual.chart.maximum=7;
 const noteComparison=JSON.parse(JSON.stringify(chartFixture));
 noteComparison.reading.original_summary=false;
 noteComparison.visual.reading_id="verified-notes";

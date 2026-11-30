@@ -379,6 +379,7 @@ function goto(page,k){
  if(location.hash===value)route({type:"hashchange"});else location.hash=value;
 }
 function route(event){
+ disconnectEvidenceModels();
  if(event?.type==="hashchange")closeAllLayers(false);
  const raw=location.hash.slice(1)||"home";
  let page=raw.startsWith("paper/")?"paper":raw.split("?")[0];
@@ -1020,6 +1021,209 @@ function additionalArtwork(x){
  }
 }
 
+function reviewedEvidenceStructure(spec){
+ const text=(value,maximum)=>typeof value==="string"&&value.trim().length>0&&value.length<=maximum&&!/(?:…|\.\.\.)$/.test(value);
+ const nodeList=(nodes,min,max)=>Array.isArray(nodes)&&nodes.length>=min&&nodes.length<=max&&
+  nodes.every(node=>node&&typeof node.id==="string"&&/^[a-z][a-z0-9-]{0,49}$/.test(node.id)&&text(node.title,80)&&text(node.detail,220))&&
+  new Set(nodes.map(node=>node.id)).size===nodes.length;
+ if(!["reviewed_comparison","reviewed_sequence","reviewed_model"].includes(spec.kind)||
+    !["title","description","caption"].every(key=>text(spec[key],600)))return false;
+ if(spec.kind==="reviewed_sequence")return ["study_procedure","proposed_process"].includes(spec.basis)&&
+  nodeList(spec.steps,2,6)&&!["chart","rows","edges"].some(key=>key in spec);
+ if(spec.kind==="reviewed_model"){
+  if(spec.basis!=="proposed_model"||!nodeList(spec.nodes,3,5)||!Array.isArray(spec.edges)||spec.edges.length<2||spec.edges.length>6||
+     ["chart","rows","steps"].some(key=>key in spec))return false;
+  const ids=new Set(spec.nodes.map(node=>node.id)),pairs=new Set(),reached=new Set([spec.nodes[0].id]);
+  if(!spec.edges.every(edge=>edge&&ids.has(edge.from)&&ids.has(edge.to)&&edge.from!==edge.to&&text(edge.label,100)&&
+     !pairs.has(edge.from+":"+edge.to)&&pairs.add(edge.from+":"+edge.to)))return false;
+  for(let step=0;step<ids.size;step++)for(const edge of spec.edges)if(reached.has(edge.from)||reached.has(edge.to)){reached.add(edge.from);reached.add(edge.to);}
+  return reached.size===ids.size;
+ }
+ if(!Array.isArray(spec.headers)||spec.headers.length<2||spec.headers.length>4||!spec.headers.every(value=>text(value,100))||
+    !Array.isArray(spec.rows)||!spec.rows.length||spec.rows.length>6||
+    !spec.rows.every(row=>Array.isArray(row)&&row.length===spec.headers.length&&row.every(value=>text(value,180)))||
+    !["table","cards"].includes(spec.layout||"table"))return false;
+ if(spec.layout==="cards"&&(spec.rows.length<2||spec.rows.length>4||"chart" in spec))return false;
+ if("chart" in spec){
+  const chart=spec.chart,columns={bar:2,grouped_bar:3};
+  return chart&&columns[chart.kind]===spec.headers.length&&Number.isFinite(chart.maximum)&&chart.maximum>0&&
+   (chart.minimum===undefined||chart.minimum===0)&&text(chart.unit,60)&&spec.rows.length>=2&&
+   spec.rows.every(row=>row.slice(1).every(value=>/^\d+(?:\.\d+)?$/.test(value)&&Number(value)<=chart.maximum));
+ }
+ return true;
+}
+let evidenceViewCounter=0;
+const evidenceModelObservers=new Set();
+function disconnectEvidenceModels(){
+ for(const observer of evidenceModelObservers)observer.disconnect();
+ evidenceModelObservers.clear();
+}
+function evidenceTable(spec){
+ const table=make("table","matrix-table reviewed-comparison-table");
+ table.setAttribute("aria-label",spec.description);
+ const thead=make("thead",""),heading=make("tr","");
+ for(const label of spec.headers){const th=make("th","",label);th.setAttribute("scope","col");heading.append(th);}
+ thead.append(heading);table.append(thead);
+ const tbody=make("tbody","");
+ for(const row of spec.rows){
+  const tr=make("tr","");
+  row.forEach((value,index)=>{const cell=make(index?"td":"th","",value);if(!index)cell.setAttribute("scope","row");tr.append(cell);});
+  tbody.append(tr);
+ }
+ table.append(tbody);
+ const scroll=make("div","reviewed-table-scroll"+(spec.headers.length===2?" reviewed-table-compact":""));
+ scroll.setAttribute("role","region");scroll.setAttribute("aria-label",spec.title+" comparison table");scroll.setAttribute("tabindex","0");
+ scroll.append(table);return scroll;
+}
+function evidenceViewChoice(figure,graphic,table,label){
+ const id=++evidenceViewCounter,views=make("div","evidence-view-choice");
+ views.setAttribute("role","group");views.setAttribute("aria-label","Display this comparison");
+ graphic.id="evidence-graphic-"+id;table.id="evidence-table-"+id;table.hidden=true;
+ const buttons=[];
+ const select=index=>{graphic.hidden=index!==0;table.hidden=index!==1;buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));};
+ for(const [index,title] of [label,"Values and details"].entries()){
+  const button=btn(title,()=>select(index),"evidence-view-button");
+  button.setAttribute("aria-controls",index?table.id:graphic.id);buttons.push(button);views.append(button);
+ }
+ select(0);add(figure,views,graphic,table);
+}
+function evidenceBars(spec){
+ const chart=spec.chart,panel=make("div","evidence-bars");
+ const legend=make("div","evidence-bar-legend");
+ legend.setAttribute("aria-label","Chart series");
+ spec.headers.slice(1).forEach((label,index)=>{
+  const key=make("span","evidence-series-key evidence-series-"+index);
+  const swatch=make("i","evidence-series-swatch");swatch.setAttribute("aria-hidden","true");
+  add(key,swatch,make("span","",label));legend.append(key);
+ });
+ add(panel,legend,make("p","evidence-axis-unit",chart.unit));
+ const groups=make("div","evidence-bar-groups");
+ for(const row of spec.rows){
+  const group=make("section","evidence-bar-group");
+  group.append(make("h4","evidence-group-label",row[0]));
+  row.slice(1).forEach((value,index)=>{
+   const entry=make("div","evidence-bar-entry evidence-series-"+index);
+   const track=make("div","evidence-bar-track"),fill=make("span","evidence-bar-fill");
+   track.setAttribute("aria-hidden","true");fill.style.width=(100*Number(value)/chart.maximum)+"%";track.append(fill);
+   const amount=make("strong","evidence-bar-value",value);
+   amount.setAttribute("aria-label",spec.headers[index+1]+": "+value+" "+chart.unit);
+   add(entry,track,amount);group.append(entry);
+  });
+  groups.append(group);
+ }
+ const axis=make("div","evidence-bar-axis");axis.setAttribute("aria-hidden","true");
+ add(axis,make("span","","0"),make("span","",String(chart.maximum/2)),make("span","",String(chart.maximum)));
+ add(panel,groups,axis);return panel;
+}
+function evidenceComparisonCards(spec){
+ const cards=make("div","evidence-comparison-cards");
+ for(const row of spec.rows){
+  const card=make("section","evidence-compare-card");
+  card.append(make("h4","",row[0]));const detail=make("dl","");
+  row.slice(1).forEach((value,index)=>add(detail,make("dt","",spec.headers[index+1]),make("dd","",value)));
+  card.append(detail);cards.append(card);
+ }
+ return cards;
+}
+function evidenceSequence(spec){
+ const list=make("ol","evidence-sequence evidence-sequence-"+spec.steps.length);
+ list.setAttribute("aria-label",spec.basis==="study_procedure"?"Study procedure in order":"Proposed process in order");
+ spec.steps.forEach((step,index)=>{
+  const item=make("li","evidence-step"),number=make("span","evidence-step-number",String(index+1));
+  number.setAttribute("aria-hidden","true");
+  const content=make("div","evidence-step-content");add(content,make("h4","",step.title),make("p","",step.detail));
+  add(item,number,content);list.append(item);
+ });
+ return list;
+}
+function evidenceModel(spec){
+ const model=make("div","evidence-model"),map=make("div","evidence-model-map"),stage=make("div","evidence-model-stage");
+ const number=++evidenceViewCounter,ns="http://www.w3.org/2000/svg";
+ const vector=(tag,attributes)=>{const element=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attributes))element.setAttribute(key,String(value));return element;};
+ const svg=vector("svg",{viewBox:"0 0 1000 760",preserveAspectRatio:"none","aria-hidden":"true",focusable:"false",class:"evidence-model-connectors"});
+ const defs=vector("defs",{}),marker=vector("marker",{id:"model-arrow-"+number,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});
+ marker.append(vector("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:"#a1445e"}));defs.append(marker);svg.append(defs);stage.append(svg);
+ const positions=spec.nodes.length===3?[[50,16],[20,76],[80,76]]:
+  spec.nodes.map((node,index)=>{const angle=-Math.PI/2+index*2*Math.PI/spec.nodes.length;return [50+31*Math.cos(angle),50+33*Math.sin(angle)];});
+ const nodes=new Map(spec.nodes.map((node,index)=>[node.id,{...node,position:positions[index]}]));
+ const paths=[],edgeKeys=[],rows=[],buttons=[],panels=[];
+ const relations=make("ol","evidence-relations");relations.setAttribute("aria-label","Proposed relationships shown by the numbered arrows");
+ const companion=make("div","evidence-model-explanation");
+ companion.append(make("h4","evidence-model-key-title","How the ideas connect"));
+ for(const [index,edge] of spec.edges.entries()){
+  const from=nodes.get(edge.from),to=nodes.get(edge.to);
+  const path=vector("path",{class:"evidence-model-path","data-from":edge.from,"data-to":edge.to,"marker-end":`url(#model-arrow-${number})`});
+  svg.append(path);paths.push(path);
+  const key=make("span","evidence-edge-key",String(index+1));key.setAttribute("aria-hidden","true");
+  stage.append(key);edgeKeys.push(key);
+  const row=make("li","evidence-relation"),label=make("span","evidence-relation-text");
+  add(label,make("span","evidence-sr-only",from.title+" to "+to.title+": "),make("span","",edge.label));
+  const badge=make("span","evidence-relation-key",String(index+1));badge.setAttribute("aria-hidden","true");
+  add(row,badge,label);relations.append(row);rows.push(row);
+ }
+ const definitions=make("div","evidence-model-definitions");definitions.setAttribute("aria-live","polite");
+ const select=id=>{
+  buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(spec.nodes[index].id===id)));
+  panels.forEach((panel,index)=>panel.hidden=spec.nodes[index].id!==id);
+  paths.forEach((path,index)=>{const active=spec.edges[index].from===id||spec.edges[index].to===id;path.setAttribute("data-active",String(active));rows[index].setAttribute("data-active",String(active));});
+ };
+ for(const node of spec.nodes){
+  const button=btn(node.title,()=>select(node.id),"evidence-model-node");
+  const position=nodes.get(node.id).position;button.style.left=position[0]+"%";button.style.top=position[1]+"%";
+  button.setAttribute("aria-controls","model-"+number+"-"+node.id);button.setAttribute("aria-label",node.title+": show explanation and connections");
+  buttons.push(button);stage.append(button);
+  const panel=make("section","evidence-node-definition");panel.id="model-"+number+"-"+node.id;
+  add(panel,make("h4","",node.title),make("p","",node.detail));panels.push(panel);definitions.append(panel);
+ }
+ const updateGeometry=()=>{
+  let stageBox=typeof stage.getBoundingClientRect==="function"?stage.getBoundingClientRect():null;
+  const measured=Boolean(stageBox?.width>0&&stageBox?.height>0);
+  const sizes=measured?buttons.map(button=>button.getBoundingClientRect()):null;
+  if(measured){
+   // Font loading, zoom and narrow-screen wrapping change the real node boxes.
+   // Keep the graph tall enough for those boxes, then end every arrow outside
+   // the measured perimeter. Stage size alone cannot detect font-height changes.
+   const rootSize=typeof getComputedStyle==="function"?parseFloat(getComputedStyle(document.documentElement).fontSize)||16:16;
+   let height=20*rootSize;
+   sizes.forEach((box,index)=>{
+    const y=positions[index][1]/100;
+    height=Math.max(height,(box.height/2+8)/Math.min(y,1-y));
+    for(let other=0;other<index;other++){
+     const dx=Math.abs(positions[index][0]-positions[other][0])/100*stageBox.width;
+     const dy=Math.abs(positions[index][1]-positions[other][1])/100;
+     if(dy>.001&&dx<(box.width+sizes[other].width)/2+4)
+      height=Math.max(height,((box.height+sizes[other].height)/2+8)/dy);
+    }
+   });
+   height=Math.ceil(height);
+   if(Math.abs(stageBox.height-height)>1){stage.style.height=height+"px";stageBox=stage.getBoundingClientRect();}
+  }
+  const geometry=new Map(spec.nodes.map((node,index)=>[node.id,{x:positions[index][0],y:positions[index][1],
+   halfWidth:measured?(sizes[index].width/2+5)/stageBox.width*100:18,
+   halfHeight:measured?(sizes[index].height/2+5)/stageBox.height*100:15}]));
+  const boundary=(box,x,y)=>{
+   const dx=x-box.x,dy=y-box.y;
+   const scale=Math.min(box.halfWidth/Math.max(Math.abs(dx),.001),box.halfHeight/Math.max(Math.abs(dy),.001));
+   return [box.x+dx*scale,box.y+dy*scale];
+  };
+  spec.edges.forEach((edge,index)=>{
+   const from=geometry.get(edge.from),to=geometry.get(edge.to),dx=to.x-from.x,dy=to.y-from.y,distance=Math.hypot(dx,dy);
+   const reverse=spec.edges.some(other=>other.from===edge.to&&other.to===edge.from),bend=reverse?11:2;
+   const cx=(from.x+to.x)/2-dy/distance*bend,cy=(from.y+to.y)/2+dx/distance*bend;
+   const [sx,sy]=boundary(from,cx,cy),[ex,ey]=boundary(to,cx,cy);
+   paths[index].setAttribute("d",`M ${sx*10} ${sy*7.6} Q ${cx*10} ${cy*7.6} ${ex*10} ${ey*7.6}`);
+   edgeKeys[index].style.left=(.25*sx+.5*cx+.25*ex)+"%";
+   edgeKeys[index].style.top=(.25*sy+.5*cy+.25*ey)+"%";
+  });
+ };
+ add(map,make("p","evidence-model-hint","Choose an idea to explore its role."),stage,definitions);
+ companion.append(relations);add(model,map,companion);select(spec.nodes[0].id);updateGeometry();
+ if(typeof ResizeObserver==="function"){
+  const observer=new ResizeObserver(()=>{if(stage.isConnected)updateGeometry();});
+  evidenceModelObservers.add(observer);observer.observe(stage);for(const button of buttons)observer.observe(button);
+ }
+ return model;
+}
 function reviewedEvidenceArtwork(x){
  const spec=x.visual||{},reading=x.reading||{},source=spec.source||{};
  const notes=x.verified_article_review||{};
@@ -1036,46 +1240,21 @@ function reviewedEvidenceArtwork(x){
  const checkedReading=reading.original_summary&&spec.reading_id&&spec.reading_id===reading.original_summary_id&&
   source.url===reading.source_url&&source.version===reading.source_version&&
   /^[a-f0-9]{64}$/.test(source.sha256)&&source.sha256===reading.source_sha256;
- if(spec.kind!=="reviewed_comparison"||!sameArticle||!source.version||!httpsSourceUrl(source.url)||
-    !(checkedNotes||checkedReading||checkedMedia)||
-    !Array.isArray(spec.headers)||!Array.isArray(spec.rows)||
-    spec.headers.length<2||spec.headers.length>4||spec.rows.length>6||
-    !spec.rows.every(row=>Array.isArray(row)&&row.length===spec.headers.length))return null;
+ if(!sameArticle||!source.version||!httpsSourceUrl(source.url)||!(checkedNotes||checkedReading||checkedMedia)||
+    spec.rights!=="original_factual_display_no_source_image"||spec.review?.kind!=="ai_source_check"||spec.review?.status!=="checked"||
+    !/^[a-f0-9]{64}$/.test(spec.review?.payload_sha256||"")||!reviewedEvidenceStructure(spec))return null;
  const figure=make("figure","article-concept-art article-data-visual evidence-graphic reviewed-evidence");
- add(figure,make("h3","figure-insight-title",spec.title),make("p","figure-intro",spec.description));
- const table=make("table","matrix-table reviewed-comparison-table");
- table.setAttribute("aria-label",spec.description);
- const thead=make("thead",""),heading=make("tr","");
- for(const label of spec.headers){const th=make("th","",label);th.setAttribute("scope","col");heading.append(th);}
- thead.append(heading);table.append(thead);
- const tbody=make("tbody","");
- const chart=spec.chart;
- const bars=chart?.kind==="bar"&&spec.headers.length===2&&Number.isFinite(chart.maximum)&&chart.maximum>0&&
-  spec.rows.every(row=>typeof row[1]==="string"&&/^\d+(?:\.\d+)?$/.test(row[1])&&Number(row[1])<=chart.maximum);
- for(const row of spec.rows){
-  const tr=make("tr","");
-  row.forEach((value,index)=>{
-   const cell=make(index?"td":"th","",value);
-   if(!index)cell.setAttribute("scope","row");
-   else if(bars){
-    const track=make("span","evidence-bar-track"),fill=make("span","evidence-bar-fill");
-    track.setAttribute("aria-hidden","true");
-    fill.style.width=(100*Number(value)/chart.maximum)+"%";
-    track.append(fill);cell.append(track);
-   }
-   tr.append(cell);
-  });
-  tbody.append(tr);
- }
- table.append(tbody);
+ const kindLabel=spec.kind==="reviewed_sequence"?(spec.basis==="study_procedure"?"Study procedure":"Proposed process"):
+  spec.kind==="reviewed_model"?"Proposed relationships":spec.chart?"Reported values":"A closer comparison";
+ add(figure,make("p","evidence-kind-label",kindLabel),make("h3","figure-insight-title",spec.title),make("p","figure-intro",spec.description));
+ if(spec.kind==="reviewed_sequence")figure.append(evidenceSequence(spec));
+ else if(spec.kind==="reviewed_model")figure.append(evidenceModel(spec));
+ else if(spec.chart)evidenceViewChoice(figure,evidenceBars(spec),evidenceTable(spec),"Chart");
+ else if(spec.layout==="cards")evidenceViewChoice(figure,evidenceComparisonCards(spec),evidenceTable(spec),"Compare");
+ else figure.append(evidenceTable(spec));
  const caption=make("figcaption","concept-note",spec.caption);
  caption.append(link(source.attribution+" · "+source.locator,source.url,"rv-secondary-link"));
- const tableScroll=make("div","reviewed-table-scroll"+(spec.headers.length===2?" reviewed-table-compact":""));
- tableScroll.setAttribute("role","region");
- tableScroll.setAttribute("aria-label",spec.title+" comparison table");
- tableScroll.setAttribute("tabindex","0");
- tableScroll.append(table);
- add(figure,tableScroll,caption);return figure;
+ figure.append(caption);return figure;
 }
 function automaticEvidenceArtwork(x){
  const spec=x.visual||{};
@@ -1302,6 +1481,7 @@ function articleSections(main,layout,body,side,analysis,evidence,sections){
 }
 
 function showPaper(x){
+ disconnectEvidenceModels();
  const root=$("#paper-content");
  root.replaceChildren();
  if(!x){root.append(make("div","empty-state","We couldn’t find a reading for this link."));return;}
@@ -1402,8 +1582,11 @@ function showPaper(x){
   if(context.children.length)body.append(context);
  }
  const reviewedVisual=reviewedEvidenceArtwork(x);
+ if(reviewedVisual)body.append(add(make("div","rv-artwork"),reviewedVisual));
  if(research){
-  const graphic=reviewedVisual||(proposal||machine||original?null:conceptArtwork(x));
+  const staleVisual=x.visual?.reason==="reviewed_visual_requires_recheck"||
+   (["reviewed_comparison","reviewed_sequence","reviewed_model"].includes(x.visual?.kind)&&!reviewedVisual);
+  const graphic=reviewedVisual||(proposal||machine||original||staleVisual?null:conceptArtwork(x));
   const art=(conceptual||reviewedAccount||abstract||machine)&&graphic?.className.includes("automatic-evidence")?null:graphic;
   const auto=Boolean(art?.className.includes("automatic-evidence"));
   if(abstract){
@@ -1430,7 +1613,7 @@ function showPaper(x){
    const claim=fresh(result);
    if(claim)body.append(add(make("div","rv-claim"),readingBullets(claim)));
   }
-  if(art)body.append(add(make("div","rv-artwork"),art));
+  if(art&&!reviewedVisual)body.append(add(make("div","rv-artwork"),art));
   const context=make("div","rv-context-grid");
   if(!auto&&!reviewedAccount&&!abstract&&!machine){
    paragraph(context,proposal?"Proposed design":conceptual?"How the authors developed it":review?"What the authors reviewed":"How it was studied",d.approach,"rv-context");
@@ -1468,7 +1651,6 @@ function showPaper(x){
    }
   }
   if(article.children.length)body.append(article);
-  if(reviewedVisual)body.append(add(make("div","rv-artwork"),reviewedVisual));
   if(!article.children.length&&analysis.children.length){for(const part of Array.from(analysis.children))article.append(part);body.append(article);}
 
  }
@@ -1580,6 +1762,7 @@ async function ensureLibrary(){
  return libraryPromise;
 }
 async function openPaper(key,focusHeading=false){
+ disconnectEvidenceModels();
  const hash=location.hash,root=$("#paper-content");
  root.replaceChildren(make("p","empty-state","Loading the reading…"));
  try{
