@@ -235,7 +235,9 @@ class ArticleArtTests(unittest.TestCase):
                 a = r["editorial_art"]
                 self.assertEqual(a["kind"], "editorial_illustration")
                 self.assertIn("Not a depiction of study results", a["alt"])
-                self.assertIn(r["title"], a["concept"])
+                # Article metadata can contain non-breaking spaces while the
+                # renderer deliberately collapses display whitespace.
+                self.assertIn(" ".join(r["title"].split()), " ".join(a["concept"].split()))
                 if a["status"] == "needs_review":
                     self.assertTrue(a["review_reasons"])
                     self.assertNotIn("src", a)
