@@ -89,10 +89,13 @@ with the checked registry or retry-state changes. Read the input fingerprints
 from current main and recheck the original sources before saving any decision.
 The **Check reading evidence visuals** job rebuilds the public and reader
 data against the PR merge candidate. It tests the source bindings and all
-currently displayed evidence figures in Chromium at 390 and 1280 pixels,
+currently displayed evidence figures in Chromium at 320, 390 and 1280 pixels,
 compares displayed values with the registry, and checks keyboard controls
 and print tables. Inspect the affected screenshots and check results in the
 Actions run. The job also records the next four candidates in its log.
+If you cannot compute a new visual's display digest in the session, the check
+on the review branch reports the expected digest for that exact entry. Compare
+the entry with the source, then record the digest and rerun the check.
 
 When the job rebuilds tracked data that is missing from the branch, its
 one-day artifact includes those files under `projection/data/`. Save the

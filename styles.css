@@ -1765,6 +1765,19 @@ summary,.theme-browser button,.nav-toggle {
   #paper-content .evidence-model-stage { max-width:30rem; margin:auto; }
 }
 @media (max-width:600px) {
+  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) {
+    min-width:0;
+    width:100%;
+  }
+  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) :is(th, td) {
+    padding:.65rem .25rem;
+    font-size:.9375rem;
+    line-height:1.4;
+  }
+  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) thead th {
+    overflow-wrap:normal;
+    hyphens:auto;
+  }
   #paper-content .evidence-comparison-cards { grid-template-columns:minmax(0,1fr); }
   #paper-content .evidence-step { grid-template-columns:2.2rem minmax(0,1fr); gap:.6rem; }
   #paper-content .evidence-step-number { width:2.2rem; height:2.2rem; font-size:1rem; }

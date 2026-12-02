@@ -12,7 +12,7 @@ from validate_observatory_browser import ROOT, server
 
 sys.path.insert(0, str(ROOT / 'scripts'))
 from article_art import canonical_identity
-from build_visuals import REVIEWED_KINDS
+from build_visuals import REVIEWED_KINDS, visual_digest
 
 
 def data(name, ref=None):
@@ -33,6 +33,9 @@ def changed_decisions(base, public):
         if entry in previous['visuals']:
             continue
         key = canonical_identity({'doi': entry.get('doi'), 'url': entry.get('record_url')})
+        expected = visual_digest(entry)
+        assert entry.get('review', {}).get('payload_sha256') == expected, (
+            f'{key}: verify these exact labels, numbers, caption and source before recording {expected}')
         assert public[key].get('visual') == entry, f'New visual failed source or display validation: {key}'
         changed.add(key)
     for key, entry in registry['text_only'].items():
@@ -72,6 +75,10 @@ def check_figure(page, figure, visual):
             buttons.nth(1).press('Enter')
             expect(buttons.nth(1)).to_have_attribute('aria-pressed', 'true')
         expect(table).to_be_visible()
+        if len(visual['headers']) == 3 and page.viewport_size['width'] <= 600:
+            fits = figure.locator('.reviewed-table-scroll').evaluate(
+                '(region) => region.scrollWidth <= region.clientWidth + 1')
+            assert fits, f"Comparison columns require horizontal scrolling: {visual['id']}"
         expect(table.locator('thead th')).to_have_text(visual['headers'])
         expect(table.locator('tbody tr')).to_have_count(len(visual['rows']))
         for index, row in enumerate(visual['rows']):
@@ -110,7 +117,7 @@ def main():
                if (row.get('visual') or {}).get('kind') in REVIEWED_KINDS or key in changed}
     with server() as local_url, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.executable_path)
-        for width in (1280, 390):
+        for width in (1280, 390, 320):
             page = browser.new_page(viewport={'width': width, 'height': 900},
                                     reduced_motion='reduce', has_touch=width < 600)
             errors = []
