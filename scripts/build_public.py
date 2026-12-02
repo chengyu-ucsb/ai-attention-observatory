@@ -9,7 +9,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from condense_readings import annotate, machine_research_account
-from build_visuals import visual_spec, visual_assessment
+from build_visuals import extracted_reading_digest, visual_spec, visual_assessment
 from visual_work_queue import write_work_queue
 from article_art import canonical_identity
 from plain_reading import prepare_plain_reading
@@ -168,6 +168,15 @@ def build():
         # headline or cover. These presentation passes cannot admit a record.
         published["reader_genre"] = reader_genre(published)
         published["visual"] = visual_spec(published)
+        # Derive this receipt afresh, only after the registered adaptation
+        # passes source validation. The compact reader omits raw extraction metadata.
+        published.pop("visual_extraction_receipt", None)
+        if published["visual"].get("reading_id") == "checked-extraction":
+            published["visual_extraction_receipt"] = {
+                "sha256": extracted_reading_digest(published),
+                "indexed_url": published["analysis"]["fulltext_url"],
+                "source_url": published["visual"]["source"]["url"],
+            }
         plain = prepare_plain_reading(published, leads)
         published["plain_reading"] = plain
         reading_reviews[canonical_identity(published)] = {
