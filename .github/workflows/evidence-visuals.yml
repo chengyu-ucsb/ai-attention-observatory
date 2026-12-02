@@ -1,0 +1,66 @@
+name: Check reading evidence visuals
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'styles.css'
+      - 'assets/article-layers.css'
+      - 'data/reviewed-visuals.json'
+      - 'data/visual-work-state.json'
+      - 'scripts/build_visuals.py'
+      - 'scripts/visual_work_queue.py'
+      - 'tests/validate_evidence_visuals_browser.py'
+      - '.github/workflows/evidence-visuals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: evidence-visuals-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Rebuild the reviewed articles and queue
+        run: |
+          python scripts/build_public.py
+          python scripts/build_reader.py
+          python scripts/visual_work_queue.py --limit 4
+          python -m unittest discover -s tests -p test_reviewed_visuals.py
+          python -m unittest discover -s tests -p test_evidence_visual_types.py
+          python -m unittest discover -s tests -p test_visual_work_queue.py
+          node tests/validate_article_ui.cjs
+      - name: Install Chromium
+        run: |
+          python -m pip install 'playwright==1.64.1'
+          python -m playwright install --with-deps chromium
+      - name: Check the readings on desktop, mobile and in print
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
+          python tests/validate_evidence_visuals_browser.py "${args[@]}" --screenshots "$RUNNER_TEMP/visual-review/screenshots"
+      - name: Collect regenerated tracked files
+        run: |
+          mkdir -p "$RUNNER_TEMP/visual-review/projection"
+          git diff --name-only --diff-filter=M -z -- data |
+            while IFS= read -r -d '' changed; do
+              cp --parents "$changed" "$RUNNER_TEMP/visual-review/projection"
+            done
+      - name: Retain changed figures and projections
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: evidence-visual-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/visual-review/
+          retention-days: 1
+          if-no-files-found: ignore
