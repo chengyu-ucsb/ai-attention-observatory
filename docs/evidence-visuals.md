@@ -76,6 +76,33 @@ file. The `--defer` operation writes its checkpoint whether or not `--write` is
 also supplied. Queue suggestions include `grouped_bar_chart`; they identify
 supported options, not a verified choice of chart or permission to publish.
 
+### Run the same checks when the scheduled session lacks a checkout or browser
+
+Use the GitHub connection to read `main`, the bounded queue, and the source
+receipts. A fresh clone of the public GitHub URL only needs read access.
+A shell without GitHub credentials can still use the authenticated GitHub
+connection to save the reviewed changes. Keep each batch on one branch in
+this repository.
+
+If a local rebuild is unavailable, open a review branch and pull request
+with the checked registry or retry-state changes. Read the input fingerprints
+from current main and recheck the original sources before saving any decision.
+The **Check reading evidence visuals** job rebuilds the public and reader
+data against the PR merge candidate. It tests the source bindings and all
+currently displayed evidence figures in Chromium at 390 and 1280 pixels,
+compares displayed values with the registry, and checks keyboard controls
+and print tables. Inspect the affected screenshots and check results in the
+Actions run. The job also records the next four candidates in its log.
+
+When the job rebuilds tracked data that is missing from the branch, its
+one-day artifact includes those files under `projection/data/`. Save the
+regenerated files back to the same branch and check the resulting run before
+merging. A source-only submission must not leave the repository queue stale.
+After merging, verify the Pages deployment and the live articles. If an
+individual source is unavailable, save its retry and continue the batch. If
+the runner is temporarily unavailable, keep the PR and its review state for
+the next run. Leave the recurring schedule enabled.
+
 ### Resume blocked work without starving the queue
 
 `data/visual-work-state.json` records a deferred attempt against the candidate's
