@@ -98440,27 +98440,60 @@
       },
       "reader_genre": "research",
       "visual": {
-        "kind": "evidence_snapshot",
-        "basis": "full_text",
-        "status": "edited",
-        "finding_source": "editorial",
-        "blocks": [
-          {
-            "label": "Research approach",
-            "text": "A semester-long randomized trial assigned 1,024 first-year programming students; 431 completed every phase and the six-week paper-and-pencil follow-up.",
-            "source": "editorial"
-          },
-          {
-            "label": "Reported finding",
-            "text": "Prompting gains ranged from 8 to 51 points immediately and 6 to 24 points six weeks later. Final-exam scores did not differ significantly across the four conditions.",
-            "source": "editorial"
-          },
-          {
-            "label": "What remains uncertain",
-            "text": "The retained sample was 431 of 1,024 assigned students, everyday chat quality was not observed, and one course cannot establish transfer across subjects.",
-            "source": "editorial"
-          }
-        ]
+        "id": "prompting-gains-at-six-weeks",
+        "kind": "reviewed_comparison",
+        "title": "How did prompting scores compare just after practice and six weeks later?",
+        "description": "Students in an introductory programming course practiced asking AI for help. Each bar is the average gain over that group’s own starting score, measured in percentage points on the prompting rubric.",
+        "caption": "The analysis included the 431 of 1,024 assigned students with complete scores. The immediate test averaged three prompts. Six weeks later, students answered one new prompt on paper. The four groups showed no clear difference in final exam scores.",
+        "headers": [
+          "Instruction",
+          "Immediately afterward",
+          "Six weeks later"
+        ],
+        "rows": [
+          [
+            "Read a brief reminder (102 students)",
+            "8",
+            "6"
+          ],
+          [
+            "Read worked scenarios (112)",
+            "39",
+            "15"
+          ],
+          [
+            "Select prompt components (109)",
+            "45",
+            "17"
+          ],
+          [
+            "Select components, then write (108)",
+            "51",
+            "24"
+          ]
+        ],
+        "chart": {
+          "kind": "grouped_bar",
+          "unit": "percentage points",
+          "maximum": 100
+        },
+        "doi": "10.1038/s41598-026-81859-2",
+        "reading_id": "verified-notes",
+        "source": {
+          "url": "https://www.nature.com/articles/s41598-026-81859-2_reference.pdf",
+          "version": "publisher article in press",
+          "notes_sha256": "0c77c175cdb42557046de54e33d7464ee7338af18bbc70e24fee2d031cd79987",
+          "locator": "Table 1, Gain column; Results, learning-oriented prompting; final examination analysis",
+          "attribution": "Xiao et al. (2026)"
+        },
+        "rights": "original_factual_display_no_source_image",
+        "review": {
+          "kind": "ai_source_check",
+          "status": "checked",
+          "checked_on": "2026-12-01",
+          "scope": "Read the publisher’s article-in-press PDF. Checked every immediate and delayed gain in Table 1, its paired baseline, condition sizes, six-week interval and separate exam outcome.",
+          "payload_sha256": "e78accf39e26b0fd3b7ec6f529f243d3d1868d0920e6844b5dea5edc713b04d2"
+        }
       },
       "plain_reading": {
         "lead": "Four randomly assigned lessons changed students' ability to write prompts that ask AI to tutor rather than answer, yet the course outcome did not follow the same gradient.",

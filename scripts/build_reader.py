@@ -52,6 +52,9 @@ def article(record):
     if (record.get('visual') or {}).get('reading_id') == 'verified-notes':
         page['verified_article_review'] = pick(record.get('verified_article_review') or {},
             ('fulltext_url', 'source_version', 'note_sha256', 'source_checked', 'original_paraphrases_only'))
+    if (record.get('visual') or {}).get('reading_id') == 'checked-extraction' and record.get('visual_extraction_receipt'):
+        page['visual_extraction_receipt'] = pick(record['visual_extraction_receipt'],
+            ('sha256', 'indexed_url', 'source_url'))
     if record.get('source_review'):
         fields = ('source_url',)
         if (record.get('visual') or {}).get('reading_id') == 'editorial-notes':

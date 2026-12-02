@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_visuals import reviewed_visual, reviewed_visuals, visual_assessment, visual_digest, visual_spec
+from build_visuals import extracted_reading_digest, reviewed_visual, reviewed_visuals, visual_assessment, visual_digest, visual_spec
 from verified_full_article_notes import apply
 from editorial_source_reviews import apply as apply_editorial
 
@@ -26,6 +26,31 @@ class ReviewedVisualTests(unittest.TestCase):
         for key in ('url', 'version', 'sha256'):
             self.assertEqual(self.visual['source'][key], original['source']['source_sha256' if key == 'sha256' else key])
         self.assertEqual(reviewed_visual(self.record), self.visual)
+
+    def test_visual_bound_to_extracted_full_text_reopens_after_source_changes(self):
+        record = {"kind": "scholarly", "doi": self.visual["doi"],
+                  "reading": {"level": "full_text", "findings": "A checked comparison."},
+                  "analysis": {"fulltext_url": "https://example.org/study", "results": "Original result.",
+                               "extraction_date": "2026-11-30"}}
+        visual = deepcopy(self.visual)
+        visual["reading_id"] = "checked-extraction"
+        visual["source"].update(url="https://example.org/study.xml", version="checked_indexed_full_text",
+                                indexed_url=record["analysis"]["fulltext_url"],
+                                extraction_sha256=extracted_reading_digest(record))
+        visual["review"]["payload_sha256"] = visual_digest(visual)
+        record["analysis"]["extraction_date"] = "2026-12-01"
+        self.assertEqual(reviewed_visual(record, [visual]), visual)
+        for section, key, changed in (("analysis", "results", "Corrected result."),
+                                      ("analysis", "fulltext_url", "https://example.org/revision"),
+                                      ("reading", "findings", "Corrected reading."),
+                                      ("reading", "level", "abstract")):
+            with self.subTest(key=key):
+                revised = deepcopy(record)
+                revised[section][key] = changed
+                self.assertIsNone(reviewed_visual(revised, [visual]))
+        revised = deepcopy(record)
+        revised["verified_article_review"] = {"source_checked": True}
+        self.assertIsNone(reviewed_visual(revised, [visual]))
 
     def test_different_source_version_url_hash_or_reading_is_hidden(self):
         for key in ('source_url', 'source_version', 'source_sha256', 'original_summary_id'):

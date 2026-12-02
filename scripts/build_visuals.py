@@ -44,6 +44,21 @@ def reviewed_visuals() -> list:
     return reviewed_registry().get("visuals", [])
 
 
+def extracted_reading_digest(record: dict) -> str:
+    """Identify the indexed article text and current reading checked by the visual editor."""
+    analysis = record.get("analysis") or {}
+    reading = record.get("reading") or {}
+    if (record.get("kind") != "scholarly" or reading.get("level") != "full_text"
+            or not safe_source_url(analysis.get("fulltext_url"))
+            or not any(analysis.get(k) for k in ("methods", "results", "discussion"))):
+        return ""
+    # Re-fetching the same source on another day is not an editorial change.
+    evidence = {k: v for k, v in analysis.items() if k != "extraction_date"}
+    payload = [canonical_identity(record), evidence, reading]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
 def matches_reading(record: dict, visual: dict) -> bool:
     reading = record.get("reading") or {}
     source = visual["source"]
@@ -63,6 +78,14 @@ def matches_reading(record: dict, visual: dict) -> bool:
                 and editorial.get("source_checked") and source["url"] == editorial.get("source_url")
                 and source["version"] == "checked_editorial_notes"
                 and source.get("notes_sha256") == editorial.get("note_sha256") == editorial_note_digest(editorial))
+    if visual["reading_id"] == "checked-extraction":
+        analysis = record.get("analysis") or {}
+        digest = extracted_reading_digest(record)
+        return (bool(digest) and not record.get("verified_article_review")
+                and source["version"] == "checked_indexed_full_text"
+                and source.get("indexed_url") == analysis.get("fulltext_url")
+                and safe_source_url(source["url"])
+                and source.get("extraction_sha256") == digest)
     notes = record.get("verified_article_review") or {}
     return (visual["reading_id"] == "verified-notes" and notes.get("original_paraphrases_only")
             and notes.get("source_checked") and source["url"] == notes.get("fulltext_url")

@@ -138,6 +138,17 @@ and exact source receipt, rights declaration, and AI source-check record.
 detects later changes; it does not establish that an independent reviewer read
 the source. Keep the actual check scope in the editorial record.
 
+For a scholarly reading based on indexed full text, open the original article
+and check the passage or table. A `checked-extraction` entry links to the checked article in
+`source.url`. When another representation of the same article was examined,
+`source.checked_url` records it. The entry retains the indexed URL in
+`source.indexed_url` and binds the extracted sections and reading with
+`source.extraction_sha256`. Compute it
+with `extracted_reading_digest(record)`. A correction to the indexed text,
+a downgrade to abstract-only access, or new verified article notes sends the
+figure back for review. Record the section, source version and scope of the
+actual check. The extraction digest alone establishes no finding.
+
 The three supported kinds are:
 
 - **`reviewed_comparison`**: two to four headers and one to six rows. The default

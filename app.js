@@ -1060,18 +1060,25 @@ function disconnectEvidenceModels(){
 }
 function evidenceTable(spec){
  const table=make("table","matrix-table reviewed-comparison-table");
- table.setAttribute("aria-label",spec.description);
+ table.setAttribute("aria-label",spec.description);table.setAttribute("role","table");
  const thead=make("thead",""),heading=make("tr","");
- for(const label of spec.headers){const th=make("th","",label);th.setAttribute("scope","col");heading.append(th);}
+ thead.setAttribute("role","rowgroup");heading.setAttribute("role","row");
+ for(const label of spec.headers){const th=make("th","",label);th.setAttribute("scope","col");th.setAttribute("role","columnheader");heading.append(th);}
  thead.append(heading);table.append(thead);
- const tbody=make("tbody","");
+ const tbody=make("tbody","");tbody.setAttribute("role","rowgroup");
  for(const row of spec.rows){
-  const tr=make("tr","");
-  row.forEach((value,index)=>{const cell=make(index?"td":"th","",value);if(!index)cell.setAttribute("scope","row");tr.append(cell);});
+  const tr=make("tr","");tr.setAttribute("role","row");
+  row.forEach((value,index)=>{
+   const cell=make(index?"td":"th","",value);
+   cell.setAttribute("role",index?"cell":"rowheader");
+   cell.setAttribute("data-column-label",spec.headers[index]);
+   if(!index)cell.setAttribute("scope","row");
+   tr.append(cell);
+  });
   tbody.append(tr);
  }
  table.append(tbody);
- const scroll=make("div","reviewed-table-scroll"+(spec.headers.length===2?" reviewed-table-compact":""));
+ const scroll=make("div","reviewed-table-scroll"+(spec.headers.length===2?" reviewed-table-compact":spec.chart?" reviewed-table-values":" reviewed-table-details"));
  scroll.setAttribute("role","region");scroll.setAttribute("aria-label",spec.title+" comparison table");scroll.setAttribute("tabindex","0");
  scroll.append(table);return scroll;
 }
@@ -1237,10 +1244,17 @@ function reviewedEvidenceArtwork(x){
   spec.record_url===x.url&&source.version==="checked_editorial_notes"&&
   source.url===mediaNotes.source_url&&mediaNotes.source_checked&&
   /^[a-f0-9]{64}$/.test(source.notes_sha256)&&source.notes_sha256===mediaNotes.note_sha256;
+ const receipt=x.visual_extraction_receipt;
+ const checkedExtraction=spec.reading_id==="checked-extraction"&&x.kind==="scholarly"&&
+  reading.level==="full_text"&&!reading.original_summary&&!x.verified_article_review&&
+  source.version==="checked_indexed_full_text"&&receipt&&source.url===receipt.source_url&&
+  httpsSourceUrl(source.indexed_url)&&source.indexed_url===x.analysis?.fulltext_url&&
+  source.indexed_url===receipt.indexed_url&&/^[a-f0-9]{64}$/.test(source.extraction_sha256)&&
+  source.extraction_sha256===receipt.sha256;
  const checkedReading=reading.original_summary&&spec.reading_id&&spec.reading_id===reading.original_summary_id&&
   source.url===reading.source_url&&source.version===reading.source_version&&
   /^[a-f0-9]{64}$/.test(source.sha256)&&source.sha256===reading.source_sha256;
- if(!sameArticle||!source.version||!httpsSourceUrl(source.url)||!(checkedNotes||checkedReading||checkedMedia)||
+ if(!sameArticle||!source.version||!httpsSourceUrl(source.url)||!(checkedNotes||checkedReading||checkedMedia||checkedExtraction)||
     spec.rights!=="original_factual_display_no_source_image"||spec.review?.kind!=="ai_source_check"||spec.review?.status!=="checked"||
     !/^[a-f0-9]{64}$/.test(spec.review?.payload_sha256||"")||!reviewedEvidenceStructure(spec))return null;
  const figure=make("figure","article-concept-art article-data-visual evidence-graphic reviewed-evidence");
@@ -1566,6 +1580,9 @@ function showPaper(x){
  const sections=research?{label:"Discussion",overview:conceptual?"Proposal and boundaries":proposal?"Proposed design":review?"Review findings and scope":"Findings and study design",context:"The authors’ explanation"}:
   {label:"Context",overview:product?"Features and use":reporting?"Events and perspectives":"The argument and its examples",context:product?"Trade-offs and limits":"Background and points of tension"};
  const heading=abstract?"From the abstract":abstractPreview?"From the published abstract":proposal?"What the researchers propose":journalEditorial?"The editorial’s argument":conceptual?"What the paper proposes":review?"What the review found":research?(d.finding?"What the study found":"Inside the study"):product?"How it works":reporting?"What happened":"The argument";
+ const reviewedVisual=reviewedEvidenceArtwork(x);
+ // A full-text figure has its own source. Keep it outside the abstract section.
+ if(reviewedVisual&&(abstract||abstractPreview))body.append(add(make("div","rv-artwork"),reviewedVisual));
  body.append(add(make("div","rv-section-head"),make("h2","rv-section-title",heading)));
  function paragraph(parent,label,value,cls="rv-longform-part"){
   const text=fresh(value);if(!text)return;
@@ -1581,8 +1598,7 @@ function showPaper(x){
   }
   if(context.children.length)body.append(context);
  }
- const reviewedVisual=reviewedEvidenceArtwork(x);
- if(reviewedVisual)body.append(add(make("div","rv-artwork"),reviewedVisual));
+ if(reviewedVisual&&!abstract&&!abstractPreview)body.append(add(make("div","rv-artwork"),reviewedVisual));
  if(research){
   const staleVisual=x.visual?.reason==="reviewed_visual_requires_recheck"||
    (["reviewed_comparison","reviewed_sequence","reviewed_model"].includes(x.visual?.kind)&&!reviewedVisual);

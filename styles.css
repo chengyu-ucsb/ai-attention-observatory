@@ -1765,24 +1765,40 @@ summary,.theme-browser button,.nav-toggle {
   #paper-content .evidence-model-stage { max-width:30rem; margin:auto; }
 }
 @media (max-width:600px) {
-  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) {
+  #paper-content .reviewed-table-values .reviewed-comparison-table {
     min-width:0;
     width:100%;
+    table-layout:fixed;
   }
-  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) :is(th, td) {
+  #paper-content .reviewed-table-values :is(th, td) {
     padding:.65rem .25rem;
-    font-size:.9375rem;
+    overflow-wrap:anywhere;
     line-height:1.4;
-  }
-  #paper-content .reviewed-comparison-table:has(thead th:nth-child(3):last-child) thead th {
-    overflow-wrap:normal;
-    hyphens:auto;
   }
   #paper-content .evidence-comparison-cards { grid-template-columns:minmax(0,1fr); }
   #paper-content .evidence-step { grid-template-columns:2.2rem minmax(0,1fr); gap:.6rem; }
   #paper-content .evidence-step-number { width:2.2rem; height:2.2rem; font-size:1rem; }
   #paper-content .evidence-step:not(:last-child)::after { top:2.1rem; left:1.05rem; }
   #paper-content .evidence-step-content { padding:.85rem; }
+}
+@media screen and (max-width:600px) {
+  /* Keep the native header associations while displaying each comparison as a
+     labeled group when several columns of prose would be hard to read. */
+  #paper-content .reviewed-table-details .reviewed-comparison-table { display:block; min-width:0; width:100%; }
+  #paper-content .reviewed-table-details thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #paper-content .reviewed-table-details tbody,
+  #paper-content .reviewed-table-details tr,
+  #paper-content .reviewed-table-details tbody :is(th, td) { display:block; }
+  #paper-content .reviewed-table-details tbody tr { margin-block:.6rem 1rem; border:1px solid var(--line); }
+  #paper-content .reviewed-table-details tbody :is(th, td) { border:0; padding:.55rem .75rem; text-align:left; }
+  #paper-content .reviewed-table-details tbody th { background:#f8eef0; }
+  #paper-content .reviewed-table-details [data-column-label]::before {
+    content:attr(data-column-label) / "";
+    display:block;
+    margin-bottom:.15rem;
+    color:#674a51;
+    font:600 .875rem/1.4 var(--font-interface);
+  }
 }
 @media print {
   #paper-content .reviewed-evidence .evidence-view-choice { display:none; }

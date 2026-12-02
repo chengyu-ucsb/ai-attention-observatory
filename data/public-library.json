@@ -224,27 +224,60 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A semester-long randomized trial assigned 1,024 first-year programming students; 431 completed every phase and the six-week paper-and-pencil follow-up.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Prompting gains ranged from 8 to 51 points immediately and 6 to 24 points six weeks later. Final-exam scores did not differ significantly across the four conditions.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The retained sample was 431 of 1,024 assigned students, everyday chat quality was not observed, and one course cannot establish transfer across subjects.",
-          "source": "editorial"
-        }
-      ]
+      "id": "prompting-gains-at-six-weeks",
+      "kind": "reviewed_comparison",
+      "title": "How did prompting scores compare just after practice and six weeks later?",
+      "description": "Students in an introductory programming course practiced asking AI for help. Each bar is the average gain over that group’s own starting score, measured in percentage points on the prompting rubric.",
+      "caption": "The analysis included the 431 of 1,024 assigned students with complete scores. The immediate test averaged three prompts. Six weeks later, students answered one new prompt on paper. The four groups showed no clear difference in final exam scores.",
+      "headers": [
+        "Instruction",
+        "Immediately afterward",
+        "Six weeks later"
+      ],
+      "rows": [
+        [
+          "Read a brief reminder (102 students)",
+          "8",
+          "6"
+        ],
+        [
+          "Read worked scenarios (112)",
+          "39",
+          "15"
+        ],
+        [
+          "Select prompt components (109)",
+          "45",
+          "17"
+        ],
+        [
+          "Select components, then write (108)",
+          "51",
+          "24"
+        ]
+      ],
+      "chart": {
+        "kind": "grouped_bar",
+        "unit": "percentage points",
+        "maximum": 100
+      },
+      "doi": "10.1038/s41598-026-81859-2",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.nature.com/articles/s41598-026-81859-2_reference.pdf",
+        "version": "publisher article in press",
+        "notes_sha256": "0c77c175cdb42557046de54e33d7464ee7338af18bbc70e24fee2d031cd79987",
+        "locator": "Table 1, Gain column; Results, learning-oriented prompting; final examination analysis",
+        "attribution": "Xiao et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the publisher’s article-in-press PDF. Checked every immediate and delayed gain in Table 1, its paired baseline, condition sizes, six-week interval and separate exam outcome.",
+        "payload_sha256": "e78accf39e26b0fd3b7ec6f529f243d3d1868d0920e6844b5dea5edc713b04d2"
+      }
     },
     "plain_reading": {
       "lead": "Four randomly assigned lessons changed students' ability to write prompts that ask AI to tutor rather than answer, yet the course outcome did not follow the same gradient.",
@@ -7449,8 +7482,46 @@
     },
     "reader_genre": "reporting",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "which-studies-reached-schools",
+      "kind": "reviewed_comparison",
+      "title": "How much of the research involved U.S. K–12 schools?",
+      "description": "Education Week reported three nested counts from Stanford’s review of generative AI in education. Each row narrows the group in the row above it.",
+      "caption": "Only 10 of the 52 studies testing an intervention involved U.S. K–12 students or educators. These counts describe where the evidence comes from. They do not say which tools improved learning.",
+      "headers": [
+        "What was counted",
+        "Number"
+      ],
+      "rows": [
+        [
+          "Papers in the research repository",
+          "1,686"
+        ],
+        [
+          "Studies that tested a specific intervention",
+          "52"
+        ],
+        [
+          "Intervention studies with U.S. K–12 students or educators",
+          "10"
+        ]
+      ],
+      "record_url": "https://www.edweek.org/technology/is-ai-good-or-bad-for-learning-the-answer-isnt-so-simple/2026/11",
+      "reading_id": "week-nov16-explainer",
+      "source": {
+        "url": "https://www.edweek.org/technology/is-ai-good-or-bad-for-learning-the-answer-isnt-so-simple/2026/11",
+        "version": "publisher_article",
+        "sha256": "f5314f8c2edad1c9e531cc05cd9411206e6d0ed6e7c5f77206e28f1afa58ad3e",
+        "locator": "Opening discussion of U.S. K–12 research and section “Review features new findings on student- and teacher-facing AI”",
+        "attribution": "Sarah Schwartz, Education Week (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked all three counts and their nested denominators in the reporter’s account; the display attributes the inventory to the reporting.",
+        "payload_sha256": "8e83cb858f8bf915b8d819dfc795e67dfb0990bbddbedde483e19cd4d7dcd4df"
+      }
     },
     "plain_reading": {
       "lead": "Sarah Schwartz asks researchers what schools can learn from studies of AI in classrooms. Getting a chatbot to explain a problem leaves a student with a different task from getting it to complete the assignment.",
@@ -8558,22 +8629,58 @@
     "oa_grobid_checked": "2026-11-16",
     "reader_genre": "research",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Using purposive sampling, 40 undergraduate students (20 male; 20 female) were recruited via advertisement from a university in Shenzhen, China.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The mental effort measure captures self-reported perceived effort and should not be interpreted as a pure measure of extraneous cognitive load.",
-          "source": "full_text"
-        }
-      ]
+      "id": "adding-motion-mental-effort",
+      "kind": "reviewed_comparison",
+      "title": "How demanding did the moving images feel?",
+      "description": "Forty undergraduates watched a 140-second video about wooden joints. The images were AI-generated. An editor added motion to one version. Each group below contained ten students per version.",
+      "caption": "Students rated effort from 1 to 7. Men reported less effort with motion. The difference for women was inconclusive after adjustment. Motion had no clear effect on scores on the ten-question test.",
+      "headers": [
+        "Participants",
+        "Still images",
+        "Images with added motion"
+      ],
+      "rows": [
+        [
+          "Men",
+          "5.50",
+          "3.90"
+        ],
+        [
+          "Women",
+          "5.00",
+          "5.60"
+        ]
+      ],
+      "chart": {
+        "kind": "grouped_bar",
+        "maximum": 7,
+        "unit": "Mean reported effort (1–7)"
+      },
+      "doi": "10.3389/fpsyg.2026.1920791",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1920791/full",
+        "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1920791",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "637075ebfeb7dc3350594faf930ae9df1cd903f5961d456d94c995389070b4a4",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1920791/xml/nlm",
+        "checked_bytes_sha256": "3ebc049e460b96b08cbfcbfb8ee23da480d49149c7a8c00629520f5d6932f0ab",
+        "locator": "Sections 3–4; Tables 2–4 and 6, accuracy and mental effort",
+        "attribution": "Zhai (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked four cell means and denominators, the seven-point effort scale, the gender-by-motion interaction and adjusted within-group tests, and the separate accuracy test.",
+        "payload_sha256": "08265a04cee796c00a927c465c1192b3a42b319a9ae95bf5bba6c8169a1200df"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "637075ebfeb7dc3350594faf930ae9df1cd903f5961d456d94c995389070b4a4",
+      "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1920791",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1920791/full"
     },
     "plain_reading": {
       "lead": "Forty students watched a short video about how wooden joints fit together. Adding motion to the AI-generated images made no clear difference to scores on a ten-question test.",
@@ -9035,22 +9142,61 @@
     "abstract_completeness": "provider_text_preserved",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "abstract",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Volunteers were recruited from second-year students in the animation programme of a comprehensive university.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Structural equation modelling was consistent with a differentiated mechanism, in which lower extraneous load predicted fluency and flexibility, germane load related to originality and elaboration indirectly through a deep-processing strategy, and intrinsic load showed an inverted-U association with the creative-thinking composite.",
-          "source": "abstract"
-        }
-      ]
+      "id": "animation-course-activities",
+      "kind": "reviewed_comparison",
+      "title": "What did the two animation classes actually do?",
+      "description": "Both classes studied animation for 12 weeks. Each row shows how the same stage was taught in the two classes.",
+      "headers": [
+        "Stage",
+        "Class using generative AI",
+        "Comparison class"
+      ],
+      "rows": [
+        [
+          "Learn (weeks 1–3)",
+          "Used generated text to analyze scripts",
+          "Discussed scripts with the instructor"
+        ],
+        [
+          "Think (weeks 4–6)",
+          "Used AI mind maps to explore ideas",
+          "Explored ideas on paper storyboards"
+        ],
+        [
+          "Apply (weeks 7–9)",
+          "Modeled in Blender with generated assets",
+          "Modeled in Blender with handmade assets"
+        ],
+        [
+          "Create (weeks 10–12)",
+          "Developed visual concepts with Stable Diffusion for a short film",
+          "Drew visual concepts by hand for a short film"
+        ]
+      ],
+      "caption": "One existing class followed each approach. The comparison covers a whole teaching program, so it cannot isolate the effect of one tool or course stage.",
+      "doi": "10.1038/s41598-026-77337-4",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.nature.com/articles/s41598-026-77337-4_reference.pdf",
+        "indexed_url": "https://doi.org/10.1038/s41598-026-77337-4",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "f5078e8502f6226f22275f04fd4bd4ca682c6740693d710cf1eef2629d1cdffa",
+        "locator": "Table 3, stage-by-stage comparison; Methods, class allocation and teaching programs",
+        "attribution": "Zhan (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four stages, weeks, class activities, shared Blender software and class-level allocation against the publisher’s accepted-article PDF.",
+        "payload_sha256": "6402972ef22999226a42de53573af041228450157c3f4421da64d8983df7204b"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "f5078e8502f6226f22275f04fd4bd4ca682c6740693d710cf1eef2629d1cdffa",
+      "indexed_url": "https://doi.org/10.1038/s41598-026-77337-4",
+      "source_url": "https://www.nature.com/articles/s41598-026-77337-4_reference.pdf"
     },
     "plain_reading": {
       "lead": "Over twelve weeks, one animation class taught with AI tools made larger gains in the originality and detail of its ideas than a comparison class. The researchers scored a general thinking exercise rather than the animations students made.",
@@ -9267,22 +9413,61 @@
     "abstract_completeness": "unknown",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This mixed-methods study, which leaned towards a qualitative design (qualitative dominant), investigated these issues among adult learners at a university in Ghana.",
-          "source": "abstract"
-        },
-        {
-          "label": "Reported finding",
-          "text": "These results suggest that mobile interfaces are the primary gateway for AI-mediated learning, with most respondents possessing at least baseline proficiency.",
-          "source": "full_text"
-        }
-      ]
+      "id": "ghanaian-adult-learners-physical-strain",
+      "kind": "reviewed_comparison",
+      "title": "Which physical changes did adult learners report?",
+      "description": "A survey asked 212 adult learners at one Ghanaian university about their experience using generative AI. Each bar shows the share reporting one kind of physical strain.",
+      "caption": "Most respondents disagreed with each statement. A person could report several experiences. These answers say how learners felt and cannot establish what caused a change.",
+      "headers": [
+        "Experience reported",
+        "Respondents (%)"
+      ],
+      "rows": [
+        [
+          "Disturbed sleep",
+          "17.0"
+        ],
+        [
+          "Physical discomfort",
+          "16.5"
+        ],
+        [
+          "Less exercise",
+          "16.5"
+        ],
+        [
+          "Changed eating habits",
+          "10.9"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "unit": "%",
+        "maximum": 100
+      },
+      "doi": "10.1038/s41598-026-78289-5",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.nature.com/articles/s41598-026-78289-5",
+        "indexed_url": "https://doi.org/10.1038/s41598-026-78289-5",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "ac640d6ffe256fc1bea0f0cc6b1e3d4770f24ec5308f26ed17b418468c48d06b",
+        "locator": "Results, quantitative findings on physical well-being, immediately before Table 3",
+        "attribution": "Adarkwah et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four item-level percentages and the sample of 212 against the publisher’s results and survey methods. The signs of strain were reported by learners.",
+        "payload_sha256": "b66b3d1af62c11ed7a33e7cc5f684584c4e5c9b8d6e0ffdfaea2af35dfba02d5"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "ac640d6ffe256fc1bea0f0cc6b1e3d4770f24ec5308f26ed17b418468c48d06b",
+      "indexed_url": "https://doi.org/10.1038/s41598-026-78289-5",
+      "source_url": "https://www.nature.com/articles/s41598-026-78289-5"
     },
     "plain_reading": {
       "lead": "At a university in Ghana, researchers surveyed 212 adult learners and interviewed six about how AI fit into their lives. Nearly all survey respondents had access to a smartphone, and fewer had access to a laptop.",
@@ -9639,8 +9824,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "positive-response-transitions",
+      "kind": "reviewed_comparison",
+      "title": "After a student accepted or adapted an AI suggestion, what happened next?",
+      "description": "Researchers coded successive reactions while 21 students worked with AI on a data report. The bars show how often a positive response was followed by another positive response.",
+      "headers": [
+        "Report score group",
+        "Next response was also positive (%)"
+      ],
+      "rows": [
+        [
+          "Higher-scoring group",
+          "67.1"
+        ],
+        [
+          "Lower-scoring group",
+          "18.5"
+        ]
+      ],
+      "caption": "The percentages count transitions that started with a positive response. Students were grouped by their score on this particular report. Accepting a suggestion did not establish that the suggestion was correct.",
+      "chart": {
+        "kind": "bar",
+        "unit": "%",
+        "maximum": 100
+      },
+      "doi": "10.1002/jcal.70366",
+      "reading_id": "checked-luo-jcal-70366",
+      "source": {
+        "url": "https://www.patrickpang.net/pdfs/luo2026_jcal.pdf",
+        "version": "author_posted_manuscript",
+        "sha256": "13d74dd400b000f982b15edee22cbf019de6f3f1ccbef2728891df64f8055ebe",
+        "locator": "Results §§4.1–4.2, text accompanying Figure 6; compare conflict intensity in §4.3",
+        "attribution": "Luo et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the author-posted manuscript. Checked the response categories, conditional denominator, clustering by report score and both transition percentages in the Results.",
+        "payload_sha256": "3a8937955f7e292544af3e261a8e064e6b073209d5692d1f9f73a1e93cb2bfaf"
+      }
     },
     "plain_reading": {
       "lead": "While writing reports with AI, 21 students sometimes rejected suggestions after a disagreement. A rejection alone could mean the student had found a problem or was frustrated with the task.",
@@ -11020,27 +11244,61 @@
     "abstract_completeness": "provider_text_preserved",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "abstract",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The study was pilot-tested on a sample of 30 students, of whom 10 students were randomly selected from different lecture groups.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The results showed that performance expectancy and effort expectancy were positively associated with students’ intention to use GenAI.",
-          "source": "abstract"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "First, the cross-sectional design does not permit the establishment of long-term causal relationships.",
-          "source": "full_text"
-        }
-      ]
+      "id": "ghana-students-ai-intentions",
+      "kind": "reviewed_comparison",
+      "title": "What went with a stronger intention to use AI?",
+      "description": "At one public university in Ghana, 350 humanities undergraduates answered a questionnaire. Researchers estimated how four survey measures related to students’ stated intention to use generative AI.",
+      "caption": "Positive numbers indicate a stronger intention and negative numbers a weaker one in this model. The study measured intentions at one time. It did not track subsequent use.",
+      "headers": [
+        "What students reported",
+        "Standardized coefficient",
+        "Association with intention"
+      ],
+      "rows": [
+        [
+          "Expected academic benefits",
+          "0.377",
+          "Stronger"
+        ],
+        [
+          "Greater ease of use",
+          "0.281",
+          "Stronger"
+        ],
+        [
+          "More digital learning anxiety",
+          "−0.281",
+          "Weaker"
+        ],
+        [
+          "Social influence",
+          "−0.038",
+          "Statistically inconclusive"
+        ]
+      ],
+      "doi": "10.3389/feduc.2026.1929091",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1929091/full",
+        "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1929091/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "52ab38c5ce22464f2959f054c4d117c6de6520c0004c394c16fcb33b2f6f1d92",
+        "locator": "Methods, sample and data collection; Results, Table 8, direct paths to behavioral intention",
+        "attribution": "Davor et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four standardized direct coefficients for intended use, their signs and significance in Table 8. Distinguished convenience sample, intention and actual use.",
+        "payload_sha256": "6a9c550d440d7d1dd7bb3400d640050f073dbd3f1896f370c6289b7b44cb4f4e"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "52ab38c5ce22464f2959f054c4d117c6de6520c0004c394c16fcb33b2f6f1d92",
+      "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1929091/full",
+      "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1929091/full"
     },
     "plain_reading": {
       "lead": "Among 350 university students in Ghana, those who expected AI to be useful and easy to use were more likely to say they intended to use it. The survey asked about plans.",
@@ -11512,22 +11770,58 @@
     "abstract_completeness": "provider_text_preserved",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "In mixed-methods terms, the two phases were connected only at the sampling stage ( Creswell and Plano Clark, 2018 ).",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The analysis identified three recurring patterns.",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "lesson-planning-authority",
+      "title": "Who had the final say in the lesson plan?",
+      "description": "Researchers classified 34 planning decisions made by five preservice mathematics teachers. Each row gives one example.",
+      "caption": "A teacher could take different positions in different episodes. These counts describe decisions within five selected cases, so they cannot estimate how common each approach is among teachers.",
+      "headers": [
+        "Authority over the decision",
+        "Episodes",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Teacher retained it",
+          "16",
+          "One teacher replaced a demonstration with a chance for students to work out a proof."
+        ],
+        [
+          "Authority was shared",
+          "12",
+          "A teacher asked the same AI about grade placement, then separated core material from an extension."
+        ],
+        [
+          "Teacher ceded it",
+          "6",
+          "Pressed for time, a teacher adopted an AI activity and asked it for a script."
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.2015390",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015390/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015390/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "990abfcacaddb75814aa2a3333aad183377e4d4dc60393f5c0aab20ef6b05ec7",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015390/xml/nlm",
+        "checked_bytes_sha256": "37182d3ac4c92b544e017d03b54daea79712f9b49ee5c0aa0aa09a196d05bd44",
+        "locator": "Tables 3 and 4, total row and representative decision episodes; Methods, case selection.",
+        "attribution": "Pang et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked category totals and a named example of each in the primary case analysis. Counts refer to coded decisions from five selected cases.",
+        "payload_sha256": "3095673a0add5b636643b772ba1bd33e2bd06b2760be7362650de34da2fbd1b3"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "990abfcacaddb75814aa2a3333aad183377e4d4dc60393f5c0aab20ef6b05ec7",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015390/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015390/full"
     },
     "plain_reading": {
       "lead": "Five trainee math teachers in China used AI to plan lessons. In four decisions across two teachers, they spotted something uncertain and asked the same AI to check its own answer.",
@@ -11744,22 +12038,53 @@
     "abstract_completeness": "provider_text_preserved",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Twenty-seven responses met one or both criteria and were removed, yielding a final analytical sample of 982 participants (97.3% of the initially collected questionnaires).",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "GenAI dependency was negatively correlated with effort regulation ( r = −0.193, p < 0.001) and showed a small negative correlation with perceived learning outcomes ( r = −0.065, p = 0.041).",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "dependency-frequency-sensitivity",
+      "title": "What changed after accounting for how often students used AI?",
+      "description": "The authors compared two models of the same survey responses from 982 university students. Entries show standardized estimates and 95% bootstrap intervals.",
+      "caption": "After adjustment, the overall estimate stayed negative and its 95% interval included zero. The indirect estimate through reported effort stayed negative. Students rated their learning and effort at one point in time.",
+      "headers": [
+        "Association with perceived learning",
+        "Before frequency adjustment",
+        "After frequency adjustment"
+      ],
+      "rows": [
+        [
+          "Overall association with AI dependency",
+          "−0.065 (−0.129 to −0.005)",
+          "−0.053 (−0.120 to 0.012)"
+        ],
+        [
+          "Indirect association through effort regulation",
+          "−0.073 (−0.098 to −0.049)",
+          "−0.073 (−0.100 to −0.049)"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.2011342",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2011342/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2011342/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "effba0e9a05244cc2ccbec9331c60241dafc3b488b9ee5f50d58ae582d58aef2",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2011342/xml/nlm",
+        "checked_bytes_sha256": "effd0c368371de81ba7d0ffd970d1b590ced7be7ded8ed65a8315c93b325c2cc",
+        "locator": "Table 7, observed composite-score models, indirect association and total association rows.",
+        "attribution": "Li et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the unadjusted and frequency-adjusted standardized coefficients and bias-corrected intervals in Table 7. Kept the score-based analysis distinct from the latent-variable model.",
+        "payload_sha256": "0e6f4d89a461fd2be38111bc3afbb332caae54f1ad96c415967b084e5d733147"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "effba0e9a05244cc2ccbec9331c60241dafc3b488b9ee5f50d58ae582d58aef2",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2011342/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2011342/full"
     },
     "plain_reading": {
       "lead": "Among 982 university students in China, those who described themselves as more dependent on AI also reported more trouble keeping up their study effort. Students rated their own learning.",
@@ -12420,8 +12745,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "familiarity-critical-reflection",
+      "kind": "reviewed_comparison",
+      "title": "How did familiarity with AI relate to reported critical thinking?",
+      "description": "In a survey of 891 college students in the United States and Türkiye, students said whether they had evaluated their own use of AI or the quality of its output on an academic task. The researchers examined three links in their statistical model.",
+      "caption": "The direct link was inconclusive. The two indirect links were positive in the fitted model. A one-time survey cannot establish which came first, and the yes-or-no response is a report of behavior rather than a test of critical-thinking skill.",
+      "headers": [
+        "Link from AI familiarity to reported critical thinking",
+        "Model estimate",
+        "p-value"
+      ],
+      "rows": [
+        [
+          "Direct, after accounting for other factors",
+          "−0.068",
+          ".440"
+        ],
+        [
+          "Through reworking and reflecting on AI output",
+          "0.064",
+          ".009"
+        ],
+        [
+          "Through dividing and coordinating work with AI",
+          "0.147",
+          ".002"
+        ]
+      ],
+      "doi": "10.48550/arxiv.2610.38910",
+      "reading_id": "checked-arxiv-2610.38910-v1",
+      "source": {
+        "url": "https://arxiv.org/pdf/2610.38910v1",
+        "version": "arxiv_preprint_v1",
+        "sha256": "1dc36f36c9edeea8fb7d6914c9d4613f915e35001123ec2ec8f735584689514f",
+        "locator": "Section 4.4, pp. 6–7; pooled model, Table 1, p. 13 and Table 2, p. 14",
+        "attribution": "Akgün and Toker (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Matched the complete extracted text of the v1 PDF to its archived hash and checked the binary outcome, pooled direct estimate and both indirect estimates and p-values.",
+        "payload_sha256": "e98e19dfe5cf436013a981af5fffdcfa2422cec1155c20d50b375f2da28c4f82"
+      }
     },
     "plain_reading": {
       "lead": "College students in the US and Türkiye described how they worked with AI and whether they questioned its answers. The survey linked reworking AI-assisted tasks with reporting that they checked the output.",
@@ -12837,8 +13204,51 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "math-chat-change",
+      "kind": "reviewed_comparison",
+      "title": "Which chat patterns helped explain later math scores?",
+      "description": "The researchers compared three models using the same 89 students. Each bar shows the percentage of variation in scores on a later test without AI that the model accounted for in this sample.",
+      "caption": "Chat totals added little beyond the pretest. Including how requests changed during a chat explained a further 13.4 percentage points. These associations describe the study sample and do not establish that changing a chat habit would raise a score.",
+      "headers": [
+        "What the model included",
+        "Variation in later test scores explained"
+      ],
+      "rows": [
+        [
+          "Pretest score alone",
+          "16.1"
+        ],
+        [
+          "Pretest and whole-chat measures",
+          "18.4"
+        ],
+        [
+          "Pretest, whole-chat measures and changes within the chat",
+          "31.8"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "unit": "%",
+        "maximum": 100
+      },
+      "doi": "10.48550/arxiv.2610.38950",
+      "reading_id": "checked-arxiv-2610.38950-v1",
+      "source": {
+        "url": "https://arxiv.org/pdf/2610.38950v1",
+        "version": "arxiv_preprint_v1",
+        "sha256": "2a3925d26e018633d57fba7e98dd4eef71fa2e0b521f21ec0a6f9339dc2eaeeb",
+        "locator": "Section 5.4, pp. 11–12; Table 2, p. 12 (R², same 89 students)",
+        "attribution": "Abdelghani et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Matched the complete extracted v1 PDF text to its archived hash. Compared R² across nested models in Table 2, verified the matched denominator and independent post-test, and converted the three proportions to percentages.",
+        "payload_sha256": "9b071c813af51b7ed25c265d3e5db47aa34a853c34957c3defb2e1b2d95b7ffb"
+      }
     },
     "plain_reading": {
       "lead": "Ninth graders in three German schools practiced math with a chatbot before solving problems without it. The researchers traced when students asked how to do a problem, but conflicting statistics leave the link with test scores uncertain.",
@@ -13293,8 +13703,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "math-peer-design",
+      "kind": "reviewed_comparison",
+      "title": "What made an AI feel more like a math partner?",
+      "description": "Seven researchers took the role of students solving quadratic equations with an AI. From the interviews, the authors drew design lessons about when the AI helped sustain joint reasoning.",
+      "caption": "These are three of the authors’ six design dimensions. They reflect how adult researchers experienced a prototype. The study did not test students’ math achievement.",
+      "headers": [
+        "Design choice",
+        "What that could look like in a conversation"
+      ],
+      "rows": [
+        [
+          "Who leads",
+          "Leave room for the learner to try a step or change direction before offering the solution."
+        ],
+        [
+          "How to disagree",
+          "Admit uncertainty, but pause over an inconsistent claim instead of agreeing with everything."
+        ],
+        [
+          "What to remember",
+          "Carry the earlier reasoning forward accurately so both partners can refer to the same work."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.48550/arxiv.2610.38990",
+      "reading_id": "checked-arxiv-2610.38990-v1",
+      "source": {
+        "url": "https://arxiv.org/pdf/2610.38990v1",
+        "version": "arxiv_preprint_v1",
+        "sha256": "5116dff409162f5eb2a7ad5dd5540e4e1980a86afe98f513f3be8c0304bad9e4",
+        "locator": "Sections 4.2 and 5–6, pp. 6–10; Table 1, p. 10",
+        "attribution": "Lin et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Matched the complete extracted v1 PDF text to its archived hash. Checked the role-play sample, procedure, qualitative findings, and the shared-control, uncertainty and memory recommendations in Table 1.",
+        "payload_sha256": "39cbaebbe4f7e1d4ef76eafeb145756677a74eb5d04080927a6f8e0ee8db1d21"
+      }
     },
     "plain_reading": {
       "lead": "Seven researchers tried an AI math partner while playing the role of students. They said it helped to have room to try their own ideas, and described how getting the answer too soon could spoil that exchange.",
@@ -14181,8 +14630,47 @@
     },
     "reader_genre": "analysis",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "original_summary_has_separate_evidence_locators"
+      "id": "election-moderation-safeguards",
+      "kind": "reviewed_comparison",
+      "title": "Who should do what when an election post is flagged?",
+      "description": "EFF argues that platforms need safeguards around automated moderation, especially near an election. Its recommendations assign different responsibilities to software, people reviewing decisions and the platform itself.",
+      "caption": "These are proposed safeguards. The essay discusses election incidents and challenges in different languages but reports no test of whether the safeguards changed moderation outcomes.",
+      "headers": [
+        "Responsibility",
+        "What EFF recommends"
+      ],
+      "rows": [
+        [
+          "Automated screening",
+          "Use automated tools to bring posts to a reviewer’s attention and help decide which need urgent review."
+        ],
+        [
+          "Human review and appeals",
+          "Have people interpret sensitive cases and allow users to supply context when asking for prompt reconsideration."
+        ],
+        [
+          "Platform oversight",
+          "Disclose where automation is used and check for bias, including errors in languages with fewer resources."
+        ]
+      ],
+      "layout": "cards",
+      "record_url": "https://www.eff.org/deeplinks/2026/10/social-media-when-elections-are-close-doing-impossible-better",
+      "reading_id": "checked-eff-moderation-2026-10-27",
+      "source": {
+        "url": "https://www.eff.org/deeplinks/2026/10/social-media-when-elections-are-close-doing-impossible-better",
+        "version": "publisher_article",
+        "sha256": "4ffd2ce850767854d2474d61aec10fe48e28ec0fb49ab96169de9ea70bd80f07",
+        "locator": "Recommendations following the discussion of the Santa Clara Principles 2.0",
+        "attribution": "Corynne McSherry, EFF (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the named recommendations in EFF’s own published essay, including human oversight, appeals, disclosure and auditing.",
+        "payload_sha256": "1a977802d41fb1f0ea363ee8c62b57cd5c646e771ad1ffe010a3cf068eb8ef13"
+      }
     },
     "plain_reading": {
       "lead": "The Electronic Frontier Foundation argues that people whose posts are removed by an automated system should be able to appeal to a person. An appeal gives them a chance to explain context the system missed.",
@@ -14436,27 +14924,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Across six language and vision tasks, researchers collected answers from 636 people and 37 AI models, then tested human judges’ ability to tell the sources apart.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Judges identified 67% of human photo captions as human and 46% of AI captions as AI. A separate live test with GPT-3.5 Turbo and a human partner allowed judges to tell them apart every time.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The live test used one chatbot and a human partner presented side by side. Its success rate applies to that setup.",
-          "source": "editorial"
-        }
-      ]
+      "id": "photo-caption-identification",
+      "kind": "reviewed_comparison",
+      "title": "Could people tell who wrote a photo caption?",
+      "description": "Judges saw a photograph and a caption and decided whether a person or an AI model had written the text. The bars show how often they classified each kind correctly.",
+      "headers": [
+        "Who wrote the caption?",
+        "Correct identifications (%)"
+      ],
+      "rows": [
+        [
+          "Person",
+          "67"
+        ],
+        [
+          "AI model",
+          "46"
+        ]
+      ],
+      "caption": "Judges recognized human-written captions more often. The 46% figure is the share of AI captions they identified as AI. The paper’s separate live-chat test used a different setup.",
+      "chart": {
+        "kind": "bar",
+        "unit": "%",
+        "maximum": 100
+      },
+      "doi": "10.1038/s41562-026-02590-6",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.nature.com/articles/s41562-026-02590-6",
+        "version": "publisher article",
+        "notes_sha256": "525e1229263af7ab48ad6106fa11a3180dc3c76434656cdd7d7c70a38a9e2881",
+        "locator": "Results, “Human judges”, image captioning, Figure 4a; Methods, image captioning",
+        "attribution": "Zhang et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked both conditional percentages and the judge’s decision in the publisher article. The live-chat and caption tasks were kept separate.",
+        "payload_sha256": "0e527548afb9cd655c92c5cf0d150df9703dade1304b8a5b20050e739b56cbf9"
+      }
     },
     "plain_reading": {
       "lead": "Judges correctly identified 67% of human-written photo captions as human and 46% of AI captions as AI. How well they told the two apart depended on the task.",
@@ -14750,27 +15258,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Preregistered three-arm classroom experiment (144 students; 48 per condition) comparing ChatGPT, an SRL-supporting chatbot and an emotionally supportive SRL chatbot; 85 completed a four-week follow-up.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Tailored agents increased enjoyment and reduced boredom relative to ChatGPT; emotional scaffolding also strengthened observed task-level regulation. Immediate learning gains occurred in all groups, without a statistically significant advantage for the tailored agents.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "A single 25-minute intervention, attrition at follow-up, and weak reliability in some knowledge tests limit the learning and retention claims.",
-          "source": "editorial"
-        }
-      ]
+      "id": "chat-guidance-feelings-and-learning",
+      "kind": "reviewed_comparison",
+      "title": "Which changes differed across chatbot designs?",
+      "description": "In a classroom experiment, 144 students used standard ChatGPT, a bot that guided their learning, or a version that also checked in on emotions. Researchers compared each group before and immediately after the activity.",
+      "caption": "Each group had 48 students. Enjoyment, boredom and hopelessness were students’ own ratings. The knowledge and transfer measures tested what they could do.",
+      "headers": [
+        "Measure",
+        "What changed"
+      ],
+      "rows": [
+        [
+          "Enjoyment and boredom",
+          "Enjoyment rose and boredom fell in both guided groups. The standard chatbot group’s changes were inconclusive after adjustment for multiple comparisons."
+        ],
+        [
+          "Hopelessness",
+          "Ratings fell in all three groups. The size of the change showed no clear difference across groups."
+        ],
+        [
+          "Knowledge and transfer",
+          "Scores improved across groups. The study found no clear difference between chatbot designs in the size of those gains."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.1111/bjet.70094",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://bera-journals.onlinelibrary.wiley.com/doi/10.1111/bjet.70094",
+        "version": "publisher article",
+        "notes_sha256": "6794555450284373aff357e4653c448f4a1eae7f656eb00e5bc0af63a5b6a483",
+        "locator": "Methods, chatbot conditions; Results, RQ1 and RQ2, Tables 1 and 3",
+        "attribution": "Diordiev, Stenberdt & Makransky (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the corrected within-group emotion comparisons and the time-by-condition tests for emotions and tested learning. Each chatbot condition had 48 students at immediate posttest.",
+        "payload_sha256": "78e74bcb74ea20b0fc29bb7652e69832303d359b15ecca4dcc28d802ee689111"
+      }
     },
     "plain_reading": {
       "lead": "During a 25-minute classroom trial, students using two chatbots designed to guide their work reported more enjoyment and less boredom than students using standard ChatGPT. The groups showed no clear difference in immediate learning gains.",
@@ -15614,27 +16142,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Yang and colleagues compared 24 adults with insomnia and 24 controls using questionnaires and a task-switching experiment during functional MRI. Trials used general images and images related to sleep.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The insomnia group reported lower cognitive flexibility and responded faster overall. The groups did not differ significantly in the extra response time or loss of accuracy when a rule changed. Several patterns of brain activity or connectivity differed between groups.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "This small cross-sectional study cannot establish why the groups differed. A fixed block order may have affected results. The study did not involve AI.",
-          "source": "editorial"
-        }
-      ]
+      "id": "insomnia-flexibility-and-switching",
+      "kind": "reviewed_comparison",
+      "title": "Did feeling less flexible mean paying a larger cost to switch tasks?",
+      "description": "Researchers compared 24 adults with insomnia and 24 comparison participants. A questionnaire and a switching task tested different aspects of flexibility.",
+      "caption": "The tasks used sleep-related and general cues. The cue type did not clearly change the group difference in response speed. The measures describe this small sample.",
+      "headers": [
+        "What was measured",
+        "How the groups compared"
+      ],
+      "rows": [
+        [
+          "Self-rated flexibility",
+          "Participants with insomnia reported less flexibility."
+        ],
+        [
+          "Overall response speed",
+          "The insomnia group responded faster overall. Accuracy showed no clear group difference."
+        ],
+        [
+          "Extra cost of switching rules",
+          "The groups showed no clear difference in the extra time or loss of accuracy when a rule switched."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.1186/s12888-026-08635-4",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://link.springer.com/content/pdf/10.1186/s12888-026-08635-4_reference.pdf",
+        "version": "publisher_article_in_press",
+        "notes_sha256": "676ea31bf4286b220cff8769a3d7107e9b4e2a0cd7a128dffbf800661ab4166d",
+        "locator": "Results, questionnaire and behavioral performance; Tables 1–2; Discussion, switch costs",
+        "attribution": "Yang et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the publisher article-in-press PDF, including Table 2 and its results text. Distinguished the group speed difference, the group-by-cue interaction and the two switch costs.",
+        "payload_sha256": "2828461249fb57cd2eab51aebc58e4a96e2caf27e27d0daf8ee00339808c4197"
+      }
     },
     "plain_reading": {
       "lead": "Adults with insomnia said it was harder to switch their thinking and responded faster overall in a lab task. When the rule changed, the groups showed no clear difference in how much they slowed down or lost accuracy.",
@@ -15860,22 +16408,52 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "abstract",
-      "blocks": [
+      "id": "waiting-for-a-digit-to-disappear",
+      "kind": "reviewed_sequence",
+      "title": "What does the waiting task ask a participant to do?",
+      "description": "The researchers tested attention by making children and adolescents wait for a small change on a screen. This was one of two tasks in the study.",
+      "caption": "Of 96 trials, 72 called for a key press. Higher ADHD symptom scores were associated with more variable response times. This study assessed symptoms across participants.",
+      "basis": "study_procedure",
+      "steps": [
         {
-          "label": "Research approach",
-          "text": "Twenty-eight children aged between 9 and 12 years (M 10.95 years, SD 1.06; 9 females) were recruited from local primary schools.",
-          "source": "full_text"
+          "id": "watch",
+          "title": "Watch four digits",
+          "detail": "The digits 1, 2, 3 and 4 appeared in a different order across trials."
         },
         {
-          "label": "Reported finding",
-          "text": "The results indicate that RTV measures are more consistently associated with ADHD symptoms than other RT measures and that the DDT is a sensitive task of sustained attention and response inhibition performance, particularly in children, and in children with higher symptoms of ADHD.",
-          "source": "abstract"
+          "id": "wait",
+          "title": "Wait for a change",
+          "detail": "The same four digits stayed on screen for 4, 5 or 6 seconds before one disappeared."
+        },
+        {
+          "id": "respond",
+          "title": "Respond to the missing digit",
+          "detail": "If 1, 2 or 4 vanished, press the left arrow. If 3 vanished, withhold the response. The timer started when the digit disappeared."
         }
-      ]
+      ],
+      "doi": "10.1080/09297049.2026.2744732",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.tandfonline.com/doi/pdf/10.1080/09297049.2026.2744732",
+        "indexed_url": "https://doi.org/10.1080/09297049.2026.2744732",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "bac922fe63ca34dcb603f84b052d06deb9566edc246e3919a527e48ad3d609fe",
+        "locator": "Methods, Disappearance detection task and Figure 1; Results, DDT performance, Tables 2–3",
+        "attribution": "Machida & Johnson (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the trial timing, four digits, response rule, response-time origin, trial counts and the symptom findings against the publisher PDF.",
+        "payload_sha256": "83795b7705963116833310a8ddbe9e0b566f644af4d11f7a34498a4afbeb9890"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "bac922fe63ca34dcb603f84b052d06deb9566edc246e3919a527e48ad3d609fe",
+      "indexed_url": "https://doi.org/10.1080/09297049.2026.2744732",
+      "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/09297049.2026.2744732"
     },
     "plain_reading": {
       "lead": "Children and teenagers pressed a button in attention tasks. The timing of their responses varied more with higher ADHD symptom levels, and younger children with more symptoms also made more false alarms in one task.",
@@ -16135,27 +16713,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The researchers compared interviews and documentary accounts from 25 university teachers in China.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Teachers described using disciplinary knowledge to judge generated material and asking students to explain their decisions.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The interviews prompted teachers to discuss checking, and the researchers did not observe how often it happened.",
-          "source": "editorial"
-        }
-      ]
+      "id": "teacher-interview-prompts",
+      "kind": "reviewed_comparison",
+      "title": "Which topics did teachers raise on their own?",
+      "description": "The researchers coded 25 university teachers’ accounts in China. They also checked which topics their interview questions had introduced. Here are three examples.",
+      "caption": "A clear case contained an explicit statement. A partial case suggested the idea indirectly. The counts describe these accounts, which included interviews and written material. They do not measure how often teachers did these things in class.",
+      "headers": [
+        "Topic in the account",
+        "Evidence across 25 cases",
+        "How the topic arose"
+      ],
+      "rows": [
+        [
+          "Checking AI output",
+          "24 clear, 1 partial",
+          "The interview explicitly asked about checking."
+        ],
+        [
+          "Seeing AI as a partner",
+          "7 clear, 3 partial",
+          "The interview did not introduce this view."
+        ],
+        [
+          "Tension in thinking about AI",
+          "17 clear, 8 partial",
+          "The interview did not introduce this topic."
+        ]
+      ],
+      "doi": "10.3390/jintelligence14100254",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.mdpi.com/2079-3200/14/10/254",
+        "version": "publisher article",
+        "notes_sha256": "4ad192ece5d49f997a7244654084882a00ee8278e7a2e075f237f3f84a183218",
+        "locator": "Section 3.3; Table 3 and Appendix D, Table A1, codes C3, B2 and C6",
+        "attribution": "Qiang and Wang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked case counts, evidence categories and protocol classifications in the published article and verified Table A1 and the interview protocol audit.",
+        "payload_sha256": "7ac928931c4c65d7c10921f7c6fc38578dbb8b8f0ad7d43ee4b402ad25c55a6d"
+      }
     },
     "plain_reading": {
       "lead": "University teachers in China described how they used their subject knowledge to check AI answers and asked students to explain their choices. The interviews tell us how teachers described checking, rather than how often it happened.",
@@ -16376,27 +16977,59 @@
     },
     "reader_genre": "review",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "abstract",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This study employed a theory-building systematic review to synthesize empirical evidence on the psychological processes underlying generative-AI-supported foreign language learning.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The findings show that metacognition shapes learners’ planning, monitoring, regulation, and reflection; trust influences how learners accept, verify, modify, or reject AI-generated information and feedback; and human–AI co-regulation involves the dynamic distribution of cognitive and regulatory activity between learners and GenAI within teacher-mediated instructional contexts.",
-          "source": "abstract"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Future reviews should incorporate education and psychology-specific databases to broaden coverage and reduce potential database-related selection bias.",
-          "source": "full_text"
-        }
-      ]
+      "id": "language-learning-with-ai-decisions",
+      "kind": "reviewed_comparison",
+      "title": "What decisions did language learners keep?",
+      "description": "Across 51 studies, the review identified different ways that learners and teachers steered the use of generative AI.",
+      "caption": "These examples illustrate themes from the review. Individual studies addressed different activities and outcomes.",
+      "headers": [
+        "Theme",
+        "Example from the studies"
+      ],
+      "rows": [
+        [
+          "Managing one’s own learning",
+          "Set a goal for a prompt, check the reply against it, then revise the next request."
+        ],
+        [
+          "Deciding what to trust",
+          "Compare an answer with another source or consult a teacher before accepting it."
+        ],
+        [
+          "Sharing work with AI",
+          "Use AI for a first draft, then evaluate the wording and revise it with a learning goal in mind."
+        ],
+        [
+          "Keeping control",
+          "Decide which suggestions to use and when a teacher is the better source of feedback."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.3389/fpsyg.2026.1974520",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1974520/full",
+        "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1974520",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "bc66e95c21b01219c3b44056fed37cee3f0ffab536781bca614f9cb79018049f",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1974520/xml/nlm",
+        "checked_bytes_sha256": "ec4f4d57eb619fa080ed918fc17326d9fd4cf6123a84138bf4669fa106633ac0",
+        "locator": "Tables 1–2, principal processes, representative examples and review findings",
+        "attribution": "Shang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked four domains and examples against Tables 1 and 2, and the inclusion of 51 empirical language-learning studies.",
+        "payload_sha256": "53090021105207a15ed00057349c64457a4e395450cca66610eba92b51305575"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "bc66e95c21b01219c3b44056fed37cee3f0ffab536781bca614f9cb79018049f",
+      "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1974520",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1974520/full"
     },
     "plain_reading": {
       "lead": "A review of AI in language learning looks at what students do after a tool gives feedback. The authors trace how trust enters decisions to accept a suggestion, check it, change it or reject it.",
@@ -17340,27 +17973,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Cheng and Li analyzed questionnaires from 976 students at three colleges in China. They modeled how trust, perceived usefulness, confidence using AI and delegation related to students’ accounts of how they evaluate information.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Trust was positively associated with reported critical thinking. Perceived usefulness and confidence showed positive indirect associations, while greater reported delegation showed a negative indirect association.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The convenience sample completed all measures once. The model cannot show which came first or whether students performed better on a critical-thinking task.",
-          "source": "editorial"
-        }
-      ]
+      "id": "trust-and-critical-thinking-paths",
+      "kind": "reviewed_comparison",
+      "title": "Which responses went with higher self-rated critical thinking?",
+      "description": "Among 976 college students in China, the authors modeled three associations with self-rated critical thinking. A positive coefficient means higher scores tended to go together in this model.",
+      "caption": "Greater confidence using AI and greater perceived usefulness went with higher ratings. Delegating more thinking to AI went with lower ratings. A one-time questionnaire cannot establish the direction of influence.",
+      "headers": [
+        "Survey measure",
+        "Standardized coefficient",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "Confidence using AI",
+          "0.316",
+          "0.255 to 0.377"
+        ],
+        [
+          "Perceived usefulness",
+          "0.329",
+          "0.265 to 0.393"
+        ],
+        [
+          "Delegating thinking to AI",
+          "−0.326",
+          "−0.381 to −0.266"
+        ]
+      ],
+      "doi": "10.1177/21582440261497404",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://journals.sagepub.com/doi/full/10.1177/21582440261497404",
+        "version": "publisher_version_of_record",
+        "notes_sha256": "3abf81ba4efed2e116ccbb22cf22d2f3dc8345a458b60f1cda5b66b0cf18cb5f",
+        "locator": "Section 4.3, Table 8, paths from self-efficacy, usefulness and cognitive offloading to critical thinking",
+        "attribution": "Cheng & Li (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the three standardized coefficients and their bias-corrected 95% bootstrap intervals in Table 8. The survey measures, including critical thinking, were self-reported.",
+        "payload_sha256": "6ef0fefed0ec4100c28d884d447daf986f7155c1059e682cb82863704261cf8e"
+      }
     },
     "plain_reading": {
       "lead": "In a survey of 976 college students in China, those who trusted AI more also rated their own critical thinking higher. The scores came from students describing how they evaluate information.",
@@ -18213,27 +18869,57 @@
     "oa_pass_version": 3,
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The study used a cross-sectional survey design.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The interaction term Reflective Thinking × GenAI Feedback Literacy also significantly predicted critical thinking ( β = 0.069, t = 1.986, p = 0.047), indicating that reflective thinking moderates the relationship between GenAI feedback literacy and critical thinking.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "First, the cross-sectional design precludes causal inference.",
-          "source": "full_text"
-        }
-      ]
+      "id": "reflection-feedback-critical-thinking",
+      "kind": "reviewed_comparison",
+      "title": "How did the survey results vary with reflective thinking?",
+      "description": "In a one-time survey of 421 undergraduates, researchers estimated how AI use and self-rated ability to work with AI feedback each related to self-rated critical thinking at three levels of reflection.",
+      "caption": "Cells show standardized estimates and 95% intervals. An interval that crosses zero leaves the direction uncertain. The survey did not test whether changing anyone’s AI use improved their thinking.",
+      "headers": [
+        "Reflection score",
+        "AI use",
+        "Self-rated ability to work with AI feedback"
+      ],
+      "rows": [
+        [
+          "Lower (1 SD below average)",
+          "0.177 (0.037 to 0.300)",
+          "0.105 (−0.014 to 0.211)"
+        ],
+        [
+          "Average",
+          "0.052 (−0.051 to 0.153)",
+          "0.174 (0.068 to 0.275)"
+        ],
+        [
+          "Higher (1 SD above average)",
+          "−0.073 (−0.193 to 0.053)",
+          "0.243 (0.108 to 0.372)"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1939286",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1939286/full",
+        "indexed_url": "https://europepmc.org/articles/PMC13638641",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "72fae91b201e0c3c7ab06aef99f2361e50294dd42fe40b0674a288df72c423ac",
+        "checked_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13638641/fullTextXML",
+        "locator": "Table 7, conditional direct effects at three levels of reflective thinking; Methods, critical-thinking measure",
+        "attribution": "Yan et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the conditional coefficients and each confidence interval separately for GenAI use and feedback literacy against Table 7. The outcome was a self-rating.",
+        "payload_sha256": "83010391c4b7bdf7da5e3ad5a7ac2ac1e57e4e3e4d4563393c530ec865976e62"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "72fae91b201e0c3c7ab06aef99f2361e50294dd42fe40b0674a288df72c423ac",
+      "indexed_url": "https://europepmc.org/articles/PMC13638641",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1939286/full"
     },
     "plain_reading": {
       "lead": "University students rated how they used AI feedback, reflected on their work and judged information. The link between handling feedback and reported critical thinking varied with how much students said they reflected.",
@@ -18460,22 +19146,57 @@
     },
     "reader_genre": "conceptual",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A conceptual paper compares companionship with lasting changes in cognitive, emotional, social and digital skills.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "This distinction is a testable proposal. The paper reports no trial or new measurements in older adults.",
-          "source": "full_text"
-        }
-      ]
+      "id": "capabilities-beyond-the-chat",
+      "kind": "reviewed_comparison",
+      "title": "What might an older adult take away from a chat?",
+      "description": "The authors propose looking for skills that an older adult can use beyond a conversation with AI. Each row pairs a possible use with something a researcher could look for later.",
+      "caption": "These are proposed examples. Which ones matter depends on a person’s goals, access to the technology, available human support and opportunities to use the skill.",
+      "headers": [
+        "Kind of skill",
+        "During the chat",
+        "What could carry over"
+      ],
+      "rows": [
+        [
+          "Making decisions",
+          "Ask for clarification and compare options.",
+          "Explain a choice or solve a similar problem independently."
+        ],
+        [
+          "Managing emotions",
+          "Put a feeling into words and practice a coping strategy.",
+          "Use that strategy when the chatbot is absent."
+        ],
+        [
+          "Connecting with others",
+          "Rehearse what to say in a difficult conversation.",
+          "Initiate or navigate a conversation with another person."
+        ],
+        [
+          "Using digital services",
+          "Practice the steps for an unfamiliar online task.",
+          "Complete the task with greater independence."
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1915597",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1915597/full",
+        "version": "publisher article",
+        "notes_sha256": "18e9479d5082e4e5d92c175e2f85a9407113a0d5b35e51cf667413a9b03fc57b",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1915597/xml/nlm",
+        "checked_bytes_sha256": "c4fd8e619ff2b253eb3e4e1df08aca0b8006a68df172770eb45d0d439cb8bb98",
+        "locator": "Table 1 and section 3.6, From companionship to capability",
+        "attribution": "Zhou and colleagues (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four proposed domains, the examples and possible indicators in Table 1, and the authors’ discussion of differing goals and access conditions.",
+        "payload_sha256": "10ce0270d77dd486e8803979ba08f872ecbb792fee3ca35af090d668539ccbce"
+      }
     },
     "plain_reading": {
       "lead": "The authors suggest a test for chatbot support in later life. If someone practices a way to cope with a difficult situation during a chat, can they use it on their own later?",
@@ -18654,22 +19375,57 @@
     "source_group": "AI-specific",
     "reader_genre": "review",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The complex and heterogeneous nature of recent findings within this theme makes it suitable for a scoping review rather than a systematic review (Peters et al., 2015) .",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "A main limitation of this review is the possibility of misrepresenting the actual body of research about \"critical thinking and related concepts.\" Searching with keywords is inherently reductionist, and our search is likely to have missed some existing work.",
-          "source": "full_text"
-        }
-      ]
+      "id": "how-critical-thinking-was-assessed",
+      "kind": "reviewed_comparison",
+      "title": "What counted as evidence of critical thinking?",
+      "description": "In 80 studies of people interacting with AI, reviewers distinguished participants’ own assessments from judgments about their actions or the work they produced. These are selected measurement categories.",
+      "caption": "Studies could use more than one method. “Clear criteria” means a reader could follow how researchers decided that critical thinking occurred. The counts describe measurement choices across these studies.",
+      "headers": [
+        "Basis for an assessment",
+        "Studies"
+      ],
+      "rows": [
+        [
+          "Participants’ own reports",
+          "49"
+        ],
+        [
+          "Observed process or work, unclear criteria",
+          "29"
+        ],
+        [
+          "Observed process or work, clear criteria",
+          "10"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "unit": "studies",
+        "maximum": 80
+      },
+      "doi": "10.1080/10447318.2026.2722522",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.tandfonline.com/doi/pdf/10.1080/10447318.2026.2722522?needAccess=true",
+        "indexed_url": "https://doi.org/10.1080/10447318.2026.2722522",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "376e46e18a81d0645bea4561b6fe37834fadde8665315e4a5b3ffa802d1dd0e7",
+        "locator": "Section 4.3, assessment methods and Figure 6, pp. 18–19",
+        "attribution": "Inie et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the review’s 80-study denominator, assessment-method counts and note on overlapping categories against its publisher PDF. Clear and unclear counts aggregate process and product as reported in the surrounding text.",
+        "payload_sha256": "09ea93496c4a675e80b87c2fde92a8b2b3f88b5a011b49b07bcc8efef3f7e769"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "376e46e18a81d0645bea4561b6fe37834fadde8665315e4a5b3ffa802d1dd0e7",
+      "indexed_url": "https://doi.org/10.1080/10447318.2026.2722522",
+      "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/10447318.2026.2722522?needAccess=true"
     },
     "plain_reading": {
       "lead": "A team reviewed 80 papers about how people think critically when using AI. They found that researchers often used the term without defining it, making it hard to tell whether studies measured the same skill.",
@@ -19032,27 +19788,56 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "An online survey of 848 academic learners, analyzed using regression and learner profiles.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Three patterns emerged: engaged and literate, uncritical and reliant, and skeptical but minimally engaged.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Self-reported behavior at one point in time cannot establish cause and effect.",
-          "source": "editorial"
-        }
-      ]
+      "id": "ai-literacy-checking-and-thinking",
+      "kind": "reviewed_comparison",
+      "title": "Did the students who checked AI most also rate their independent thinking highest?",
+      "description": "Researchers grouped 823 students by their reported AI use and literacy. The table shows average ratings from two parts of the questionnaire.",
+      "caption": "The group that reported the most checking gave itself the lowest independent-thinking rating. These scores capture perceptions in one survey. They do not show who performed best on an independent task.",
+      "headers": [
+        "Student profile",
+        "Checking AI output",
+        "Independent thinking"
+      ],
+      "rows": [
+        [
+          "Frequent users with high AI literacy (355)",
+          "4.02",
+          "2.79"
+        ],
+        [
+          "Reliant users with lower critical literacy (244)",
+          "3.57",
+          "3.12"
+        ],
+        [
+          "Skeptical, infrequent users (224)",
+          "3.78",
+          "2.93"
+        ]
+      ],
+      "doi": "10.3389/feduc.2026.1861548",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1861548/full",
+        "indexed_url": "https://doi.org/10.3389/feduc.2026.1861548",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "de2c18f0d7db8e2b2d8bdcfb555801bcfbe155df1092ef10218a4eb503dd6761",
+        "locator": "Methods 2.2; Results, three-cluster solution and Table 4",
+        "attribution": "Amzalag, Zviel-Girshin & Beimel (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Compared three group sizes and all six means against Table 4. Profile labels describe the authors’ statistical groupings. The two outcome measures are participant reports.",
+        "payload_sha256": "f4fe95889c1bd05805a0c38dacbc37ade8b56d685eac233fa17f02711a4546ab"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "de2c18f0d7db8e2b2d8bdcfb555801bcfbe155df1092ef10218a4eb503dd6761",
+      "indexed_url": "https://doi.org/10.3389/feduc.2026.1861548",
+      "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1861548/full"
     },
     "plain_reading": {
       "lead": "A survey of 848 learners found several ways of working with AI. Some described evaluating its answers closely, while others relied on them with little checking or remained skeptical and used AI very little.",
@@ -19406,27 +20191,51 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Interviews with 17 educators in Dutch academic medical settings.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Three themes covered educational benefits, risks to independent thinking, and conditions for responsible use.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Educators' perceptions do not directly measure students' cognitive performance.",
-          "source": "editorial"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "medical-assessment-with-and-without-ai",
+      "title": "What would each kind of assessment let educators see?",
+      "description": "In interviews, 17 educators in Dutch academic medical settings proposed complementary ways to assess reasoning.",
+      "caption": "These are educators’ proposals. The interviews did not test whether either format improved learning, and educators differed on when students should begin using AI.",
+      "headers": [
+        "Assessment format",
+        "Example",
+        "What educators wanted to see"
+      ],
+      "rows": [
+        [
+          "AI available",
+          "Students compare their own report with an AI draft and explain where either contains errors.",
+          "Can the student judge the output and defend a revision?"
+        ],
+        [
+          "AI set aside",
+          "Students reason through a case with laptops closed or answer follow-up questions in an oral exam.",
+          "Can the student explain the reasoning independently?"
+        ]
+      ],
+      "doi": "10.3390/educsci16091470",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.mdpi.com/2227-7102/16/9/1470",
+        "indexed_url": "https://doi.org/10.3390/educsci16091470",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "ec69bb8df5000c58c161309b8a8f3710880fa3d7d2dd790c7cd8971029e339d6",
+        "locator": "Section 2.2, participants and recruitment; section 3.3.3, educator accounts of two assessment formats.",
+        "attribution": "Bruijn and Vlachopoulos (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the examples and purposes against the published interviews and retained proposal status.",
+        "payload_sha256": "0b18c6184fcb7a9c4cf0b7f1613102ac9e68d4c53f66d9704e0352cc622c8335"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "ec69bb8df5000c58c161309b8a8f3710880fa3d7d2dd790c7cd8971029e339d6",
+      "indexed_url": "https://doi.org/10.3390/educsci16091470",
+      "source_url": "https://www.mdpi.com/2227-7102/16/9/1470"
     },
     "plain_reading": {
       "lead": "Seventeen medical educators in the Netherlands discussed where AI might help students and when it could take over too much of their thinking. The interviews capture teachers’ concerns about what students can do independently.",
@@ -20590,27 +21399,47 @@
     },
     "reader_genre": "review",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The authors coded peer-reviewed higher-education research from 2018 to 2026 and considered how access and teaching conditions shaped students’ use of AI.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Across the literature, a tool could help learners notice gaps, take over planning and evaluation, or share those decisions with the learner. Teaching support shaped which pattern the authors identified.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Much of the literature came from well-resourced settings. The synthesis does not measure the size of a learning benefit.",
-          "source": "editorial"
-        }
-      ]
+      "id": "who-monitors-the-learning",
+      "kind": "reviewed_comparison",
+      "title": "Who decides what to do with AI feedback?",
+      "description": "The authors’ review distinguishes three ways a learner can use guidance from an AI system.",
+      "caption": "The same learner can move among these patterns. The authors propose that access, prior experience and the way a task is taught shape who retains control.",
+      "headers": [
+        "Role in learning",
+        "What the learner does"
+      ],
+      "rows": [
+        [
+          "Support",
+          "Uses feedback to notice a gap, then chooses a next step."
+        ],
+        [
+          "Shared regulation",
+          "Interprets suggestions and adjusts a strategy in repeated exchanges with the system."
+        ],
+        [
+          "Substitution",
+          "Relies on the system to organize the task or decide whether an answer is correct."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.3389/feduc.2026.1918374",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1918374/full",
+        "version": "publisher article",
+        "notes_sha256": "970806621888f1604c4be7444c87775c73189340b1daedb22303b30c154112f1",
+        "locator": "Sections 4.2–4.5 and 5.2, support, offloading and hybrid regulation",
+        "attribution": "Dhurumraj & Labuschagne (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the authors’ three interpretations and their account of unequal access, learner experience and teaching design. Descriptions illustrate the framework rather than observed frequencies.",
+        "payload_sha256": "3871496ee7292f870937f5dbc247b1387edf789491ddcf7f7ade7849aa4c5d0f"
+      }
     },
     "plain_reading": {
       "lead": "A review of higher education research found that AI sometimes helped students spot gaps and sometimes took over decisions about how to study. Much of the research came from settings with ample resources.",
@@ -21088,27 +21917,59 @@
     "oa_pass_version": 3,
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A grounded-theory study of AI-assisted doctoral research learning.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The analysis organized 19 initial categories into five broader stages of AI-assisted learning.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The study focuses on doctoral students at Chinese research universities; transfer to other settings is uncertain.",
-          "source": "editorial"
-        }
-      ]
+      "id": "four-ways-to-work-with-ai",
+      "kind": "reviewed_comparison",
+      "title": "Who could explain the reasoning behind the draft?",
+      "description": "Doctoral students described different ways of handling AI-generated research material. The authors developed four patterns from interviews, examples of AI use and follow-up discussions.",
+      "caption": "These are patterns across cases. A student could use AI differently across tasks. The study does not estimate how common each pattern is.",
+      "headers": [
+        "Pattern in the study",
+        "What the student did"
+      ],
+      "rows": [
+        [
+          "Using AI to get started",
+          "Asked for help with an unfamiliar topic, then returned to original texts to check their understanding."
+        ],
+        [
+          "Building a piece of a draft",
+          "Requested an outline or a method and examined the assumptions that held it together."
+        ],
+        [
+          "Handing over the task",
+          "Accepted a polished passage with little checking and struggled to explain the reasoning behind it."
+        ],
+        [
+          "Reworking the answer",
+          "Checked references, compared alternatives and recorded which suggestions to keep, change or reject."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.3389/fpsyg.2026.1920947",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1920947/full",
+        "indexed_url": "https://europepmc.org/articles/PMC13572693",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "f61141c29d1d0cac7f845b7ed14086cee650e66cca064d0ba0bea0716ca30aa4",
+        "checked_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13572693/fullTextXML",
+        "checked_bytes_sha256": "63c91dbba1d6a56d0b9e5869d18a4ac9e38647f1bb3d59bdefced38ba5177510",
+        "locator": "Section 3.8 and Table 3, cross-case patterns",
+        "attribution": "Gao and Zhang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four qualitative patterns against the cross-case results. The sample included 28 formal interviews, 42 AI-use artifacts and 12 stimulated-recall discussions.",
+        "payload_sha256": "c3a194b01e4d4fb7bff77724ecc2260d3ab25938fe75f5f15266f1b0e8a769d7"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "f61141c29d1d0cac7f845b7ed14086cee650e66cca064d0ba0bea0716ca30aa4",
+      "indexed_url": "https://europepmc.org/articles/PMC13572693",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1920947/full"
     },
     "plain_reading": {
       "lead": "The researchers studied how doctoral students in China checked AI-assisted work that they would have to defend themselves. They traced the steps between asking for help with a research task and taking responsibility for the finished argument.",
@@ -22062,27 +22923,51 @@
     "oa_pass_version": 3,
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A survey of 239 preservice teachers in eastern China.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "AI anxiety and impulsivity were associated with dependency; dependency was linked to concern about losing ownership of teaching-design work.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "A cross-sectional convenience sample cannot show which factor came first.",
-          "source": "editorial"
-        }
-      ]
+      "id": "teacher-ownership-concern",
+      "kind": "reviewed_comparison",
+      "title": "Who worried about losing ownership of their lesson designs?",
+      "description": "In a survey of 239 teachers in training, the researchers estimated how AI-related anxiety and impulsivity each related to concern about losing ownership of their work. The numbers are standardized associations with 95% confidence intervals.",
+      "caption": "Both traits were linked to concern through reported dependence on AI. For impulsivity, the overall interval included zero. All answers came from one survey, which measured worry about losing a skill rather than a decline in skill itself.",
+      "headers": [
+        "Trait",
+        "Overall association",
+        "Part linked through AI dependence"
+      ],
+      "rows": [
+        [
+          "AI anxiety or fear of missing out",
+          "0.39 (0.22 to 0.56)",
+          "0.13 (0.05 to 0.25)"
+        ],
+        [
+          "Impulsivity",
+          "0.06 (−0.17 to 0.28)",
+          "0.15 (0.04 to 0.28)"
+        ]
+      ],
+      "doi": "10.3390/jintelligence14080182",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.mdpi.com/2079-3200/14/8/182",
+        "indexed_url": "https://europepmc.org/articles/PMC13514115",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "31de315ee3046ab44b177de422595bc9a156c42dd83a8030948ebfebf1cea9a4",
+        "locator": "Table 3, total and indirect effects; sections 4.1, 5 and 6",
+        "attribution": "Su et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the survey population, outcome wording, main model, standardized estimates and bootstrap intervals against Table 3 in publisher HTML and Europe PMC full text.",
+        "payload_sha256": "a54c24321cb02eac0f73fba8523bcfacf51324272cb100d204ef8da30bb1e787"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "31de315ee3046ab44b177de422595bc9a156c42dd83a8030948ebfebf1cea9a4",
+      "indexed_url": "https://europepmc.org/articles/PMC13514115",
+      "source_url": "https://www.mdpi.com/2079-3200/14/8/182"
     },
     "plain_reading": {
       "lead": "Among 239 trainee teachers surveyed in eastern China, those who said they relied more on AI also worried more about whether their lesson designs were truly their own.",
@@ -22719,27 +23604,53 @@
     "oa_pass_version": 3,
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A three-wave survey of 589 students and early-career knowledge workers.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Dependent offloading was linked to lower intrinsic motivation; autonomous offloading showed more favorable associations.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The outcomes were self-reported perceptions, not measured gains or losses in cognitive ability. Causation is not established.",
-          "source": "editorial"
-        }
-      ]
+      "id": "offloading-and-motivation",
+      "kind": "reviewed_comparison",
+      "title": "Two AI habits shared a link with immediate benefit",
+      "description": "In a survey of 589 people, the researchers compared handing thinking over to AI with using it while staying in charge of decisions. They related both habits to ratings two weeks later.",
+      "caption": "The numbers are correlations, ranging from −1 to +1. Both correlations with perceived immediate benefit rounded to 0.22. Their links with motivation went in opposite directions. Participants rated their experiences at each wave.",
+      "headers": [
+        "Later self-rating",
+        "Handing thinking over to AI",
+        "Staying in charge while using AI"
+      ],
+      "rows": [
+        [
+          "Perceived immediate benefit",
+          "0.22",
+          "0.22"
+        ],
+        [
+          "Interest in the task itself",
+          "−0.19",
+          "0.29"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1878629",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1878629/full",
+        "indexed_url": "https://europepmc.org/articles/PMC13420724",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "dc36409509b313467f104cdb7a156e0c5fe8c0583e4cadf68ae00223d5eaea1c",
+        "checked_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13420724/fullTextXML",
+        "checked_bytes_sha256": "fb78a78c94e8e74326d148327a59c6c3357c6b0c01ca23cdeaa556ecff0e0a7f",
+        "locator": "Table 3 and Participants and procedure, three-wave design",
+        "attribution": "Zhu and colleagues (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked exact unadjusted correlations and the Table 3 sample size. Benefits and motivation were measured two weeks after the initial reports.",
+        "payload_sha256": "758970c2103098daa3418c6931ed1c61dc27aed95f7c3edc1997b288734c87fa"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "dc36409509b313467f104cdb7a156e0c5fe8c0583e4cadf68ae00223d5eaea1c",
+      "indexed_url": "https://europepmc.org/articles/PMC13420724",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1878629/full"
     },
     "plain_reading": {
       "lead": "People who said they handed the thinking over to AI also reported less interest in the work itself. Those who described using AI as a helper while making their own decisions reported more interest.",
@@ -23088,27 +23999,61 @@
     "oa_pass_version": 3,
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "A questionnaire survey was administered to 353 university students across multiple provinces in China.",
-          "source": "abstract"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Cognitive autonomy relinquishment had a mean of 3.23 (SD = 0.96), with 31.2% of students agreeing or strongly agreeing that they “worry about over-reliance on GAI weakening their own thinking ability” and 22.4% agreeing or strongly agreeing that they “sometimes accept GAI-generated content without critical verification.” As shown in Table 3 , offloading depth was moderately to strongly correlated with critical thinking gains (r = 0.52, p < 0.001) and positively correlated with cognitive autonomy relinquishment (r = 0.31, p < 0.001).",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "First, the cross-sectional design precludes causal inference.",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "four-student-ai-use-profiles",
+      "title": "What patterns of AI use did the survey identify?",
+      "description": "The researchers used patterns in 353 university students’ survey answers to group similar respondents. The bars count students in this sample.",
+      "caption": "The groups summarize reported habits. The study measured perceived changes in critical thinking rather than testing gains in critical-thinking performance.",
+      "headers": [
+        "Reported pattern",
+        "Students"
+      ],
+      "chart": {
+        "kind": "bar",
+        "maximum": 150,
+        "unit": "students"
+      },
+      "rows": [
+        [
+          "Quick answers or translation",
+          "89"
+        ],
+        [
+          "Follow-up questions to refine an answer",
+          "131"
+        ],
+        [
+          "Combining several tools",
+          "78"
+        ],
+        [
+          "Asking AI to challenge or extend an idea",
+          "55"
+        ]
+      ],
+      "doi": "10.3390/jintelligence14070116",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.mdpi.com/2079-3200/14/7/116",
+        "indexed_url": "https://europepmc.org/articles/PMC13413235",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "a06bea91adf985261a2190643dc066680369cb0b10a689e1dc3d2ac814d9ee2c",
+        "locator": "Section 4.2 and Table 4, four-cluster solution, n column.",
+        "attribution": "Si et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked group sizes (89, 131, 78, 55), their sum and the defining behaviors against the publisher’s table. The profiles were estimated from survey answers.",
+        "payload_sha256": "90e49850b32070c54bed8057e018cc94d50677e44ecb1a2374a2cbb295a0688a"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "a06bea91adf985261a2190643dc066680369cb0b10a689e1dc3d2ac814d9ee2c",
+      "indexed_url": "https://europepmc.org/articles/PMC13413235",
+      "source_url": "https://www.mdpi.com/2079-3200/14/7/116"
     },
     "plain_reading": {
       "lead": "Some Chinese university students who described using AI in more involved ways also said they relied on it more. The survey asked students to judge their own thinking skills.",
@@ -23528,27 +24473,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Four preregistered experiments, with 199 participants after exclusions, measured response-time costs and voluntary choices after a previous switch or repetition.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Voluntary switching rose from 18.29% to 29.33% after a prior switch in Experiment 1 and from 33.64% to 43.77% in Experiment 2. Transfer to a new task pair appeared in voluntary choices, but not clearly in response-time costs.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The tasks were brief classification trials, the transfer findings differed by outcome, and the experiment could not tell whether the effect reflected active preparation or passive carryover.",
-          "source": "editorial"
-        }
-      ]
+      "id": "recent-switch-and-voluntary-switching",
+      "kind": "reviewed_comparison",
+      "title": "Were people more likely to switch tasks again after a recent switch?",
+      "description": "Each block paired two tasks. When participants could choose, the researchers recorded how often they switched. The bars compare two kinds of preceding block.",
+      "headers": [
+        "Study",
+        "Previous tasks repeated",
+        "Previous tasks switched"
+      ],
+      "rows": [
+        [
+          "Experiment 1",
+          "18.29",
+          "29.33"
+        ],
+        [
+          "Experiment 2",
+          "33.64",
+          "43.77"
+        ]
+      ],
+      "caption": "These are mean voluntary switching rates, measured in percent. The first two experiments used the same pair of tasks throughout. Later experiments gave mixed results when the pair of tasks changed.",
+      "chart": {
+        "kind": "grouped_bar",
+        "unit": "%",
+        "maximum": 100
+      },
+      "doi": "10.1016/j.cognition.2026.106458",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://epub.uni-regensburg.de/78631/1/1-s2.0-S0010027726000247-main.pdf",
+        "version": "publisher version of record in the University of Regensburg repository",
+        "notes_sha256": "c36dc5c319916a691a55a890af8f066958e12fa2d39ff389b7e23fa0637bf6f0",
+        "locator": "Table 1, Experiment 1 and Experiment 2 rows; §§ on voluntary switch rate and transfer",
+        "attribution": "Mendl, Bratzke & Dreisbach (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the university-hosted version of record, including Table 1, its denominator, the two preceding transition types and the distinction from the later task-pair transfer tests.",
+        "payload_sha256": "832ad7e148825417e3feaab99736b0835d95422d949583c43746cb0506b80ff6"
+      }
     },
     "plain_reading": {
       "lead": "",
@@ -24061,22 +25029,53 @@
     "oa_grobid_checked": "2026-11-06",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "To meet the recommended guideline of at least 10 respondents per item (Boateng et al., 2018) , we recruited 270 adults from Prolific to complete the 27-item critical thinking in AI use scale.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Critical thinking in AI use significantly predicted veracity-judgement accuracy, (b = 6.91, SE = 1.92, t = 3.59, p < .001, R² = .06).",
-          "source": "full_text"
-        }
-      ]
+      "id": "critical-thinking-with-ai-scale",
+      "kind": "reviewed_comparison",
+      "title": "What does this questionnaire count as critical thinking with AI?",
+      "description": "The final 13-item questionnaire asks about three kinds of behavior. Respondents rated how much they agreed with each statement.",
+      "headers": [
+        "Part of the scale",
+        "What it asks about"
+      ],
+      "rows": [
+        [
+          "Checking sources and content",
+          "Checking whether an AI answer and the information behind it are sound."
+        ],
+        [
+          "Wanting to understand the AI",
+          "Trying to understand how the tool arrived at a suggestion."
+        ],
+        [
+          "Thinking about responsible use",
+          "Considering how an AI answer could affect other people."
+        ]
+      ],
+      "caption": "The scale measures people’s accounts of their own habits. Demonstrating those habits on a real verification task would require a separate measure.",
+      "layout": "cards",
+      "doi": "10.1016/j.chbr.2026.101103",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://arxiv.org/pdf/2512.12413",
+        "indexed_url": "https://arxiv.org/abs/2512.12413",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "64462b816fd55c434d9f699e2f80c213f705da41ecc26dc85d79c7a3f6ef890d",
+        "locator": "Study 3, Measures, “Critical Thinking in AI Use”; Study 2 13-item solution",
+        "attribution": "Lau et al."
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked all three dimensions, 13-item count and five-point agreement response in the linked arXiv manuscript. Examples are original paraphrases.",
+        "payload_sha256": "8075e91363472206f9e7f18d9a630475b25fbefdf031960d2b07fb866823aa4a"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "64462b816fd55c434d9f699e2f80c213f705da41ecc26dc85d79c7a3f6ef890d",
+      "indexed_url": "https://arxiv.org/abs/2512.12413",
+      "source_url": "https://arxiv.org/pdf/2512.12413"
     },
     "plain_reading": {
       "lead": "Researchers asked people how they checked AI answers, then gave them a chatbot fact-checking task. People who scored higher on the questionnaire also judged the answers more accurately.",
@@ -24435,8 +25434,50 @@
     "source_checked": "2026-11-23",
     "reader_genre": "analysis",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "nonempirical_or_commentary"
+      "id": "agent-consent-levels",
+      "kind": "reviewed_comparison",
+      "title": "Who authorizes the next step when an AI shops?",
+      "description": "Camillia Rida distinguishes four degrees of delegation in online shopping. The distinction turns on what a person has authorized before an agent acts.",
+      "caption": "These are categories proposed in a European policy essay. Its examples illustrate how the scope of permission can change; they do not establish that a particular transaction is legally binding.",
+      "headers": [
+        "Kind of delegation",
+        "What the agent may do"
+      ],
+      "rows": [
+        [
+          "Prepare an action",
+          "Fill a cart or draft a request, then wait for the person to confirm."
+        ],
+        [
+          "Handle a routine task",
+          "Renew an approved service within a spending limit the person has set."
+        ],
+        [
+          "Act under verifiable authority",
+          "Book or buy under authority the other party can verify. Rida also calls for strong customer authentication when money changes hands."
+        ],
+        [
+          "Coordinate several services",
+          "Connect steps such as booking, payment and invoice delivery within defined limits and stop controls."
+        ]
+      ],
+      "record_url": "https://www.techpolicy.press/when-an-ai-agent-says-i-agree-whos-consenting/",
+      "reading_id": "editorial-notes",
+      "source": {
+        "url": "https://www.techpolicy.press/when-an-ai-agent-says-i-agree-whos-consenting/",
+        "version": "checked_editorial_notes",
+        "notes_sha256": "0e8b6225c2b0519cc23a088a9194f591ab897317cfbd78925c61b802fa19ade1",
+        "locator": "“What is an agent?”, four levels of autonomy",
+        "attribution": "Camillia Rida, Tech Policy Press (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked each of the four categories and its examples in the author’s policy essay, preserving the distinction between a framework and a legal determination.",
+        "payload_sha256": "dc37819bbaa23dcdaf235863a41c685c165dab13b2016d47b5c9c14d61680550"
+      }
     },
     "plain_reading": {
       "lead": "When an AI shopping assistant clicks to buy, how does the seller know what the buyer agreed to? Camillia Rida argues that sellers need to know which decisions the buyer authorized.",
@@ -25163,22 +26204,65 @@
     },
     "reader_genre": "review",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "In this paper, we conduct a systematic literature review to examine the key characteristics, challenges, and opportunities in the existing research about AI-powered digital wellbeing tools.",
-          "source": "abstract"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Regarding the generalizability of our framework, while the reviewed studies demonstrated diversity in participant demographics, such as variations in age, nationality, and individual conditions, we acknowledge the potential for underrepresentation or exclusion of specific user groups.",
-          "source": "full_text"
-        }
-      ]
+      "id": "wellbeing-tool-design-recommendations",
+      "kind": "reviewed_comparison",
+      "title": "What did studies recommend for AI wellbeing tools?",
+      "description": "The reviewers grouped design recommendations from 27 articles into five categories. A study could contribute to several categories.",
+      "headers": [
+        "Design recommendation",
+        "Articles"
+      ],
+      "rows": [
+        [
+          "Adapt support to the person",
+          "16"
+        ],
+        [
+          "Ground support in professional practice",
+          "15"
+        ],
+        [
+          "Explain and safeguard data use",
+          "14"
+        ],
+        [
+          "Build an empathetic interaction",
+          "10"
+        ],
+        [
+          "Support reflection and personal goals",
+          "8"
+        ]
+      ],
+      "caption": "The bars count articles that made each recommendation. They show which ideas appeared in the literature; testing whether any of them improves wellbeing requires evidence about users’ outcomes.",
+      "chart": {
+        "kind": "bar",
+        "unit": "articles",
+        "maximum": 27
+      },
+      "doi": "10.1016/j.ijhcs.2025.103653",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://iris.polito.it/bitstream/11583/3003529/4/1-s2.0-S1071581925002101-main.pdf",
+        "indexed_url": "https://doi.org/10.1016/j.ijhcs.2025.103653",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "6c1b5364abe2718a9ae49341c67d95f10579f95f1b9e47c939ae59ccf9bf9b0b",
+        "locator": "§2, selection of the 27-article General Corpus; §3.4 and Table 5, design recommendations",
+        "attribution": "Scibetta et al. (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the publisher PDF in the university repository, the corpus size and the five nonexclusive counts and descriptions in Table 5.",
+        "payload_sha256": "baf2c206fb46253d2b21b7bb6fa6d029a98bdb3f54623f816eb0e13b1ce2a278"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "6c1b5364abe2718a9ae49341c67d95f10579f95f1b9e47c939ae59ccf9bf9b0b",
+      "indexed_url": "https://doi.org/10.1016/j.ijhcs.2025.103653",
+      "source_url": "https://iris.polito.it/bitstream/11583/3003529/4/1-s2.0-S1071581925002101-main.pdf"
     },
     "plain_reading": {
       "lead": "A review of AI wellbeing apps asks what information a tool collects about you and how it decides when to step in. The authors use those questions to help designers weigh privacy and personal advice.",
@@ -25349,22 +26433,62 @@
     "figure_verification_method": "pmc_aws_2026",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This study employed a sequential mixed-methods research design to develop and validate the Cognitive Load Scale for AI-assisted L2 Writing (CL-AI-L2W).",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Furthermore, the total score was moderately and positively correlated with writing anxiety (r = 0.45, p < 0.01) and moderately and negatively correlated with writing self-efficacy (r = −0.51, p < 0.01).",
-          "source": "full_text"
-        }
-      ]
+      "id": "four-kinds-of-writing-effort",
+      "kind": "reviewed_comparison",
+      "title": "Where does writing with AI take effort?",
+      "description": "An 18-item questionnaire asks second-language writers about four kinds of mental work. Each row gives an example of what the authors measured.",
+      "caption": "The authors explored the scale with 241 learners and checked it with 305 others. Item counts describe the questionnaire. They do not show which tasks were hardest.",
+      "headers": [
+        "Part of the questionnaire",
+        "Example task",
+        "Items"
+      ],
+      "rows": [
+        [
+          "Giving AI instructions",
+          "Reword a question when the first answer misses the point.",
+          "5"
+        ],
+        [
+          "Checking the answer",
+          "Decide whether a suggestion is accurate and relevant to the argument.",
+          "5"
+        ],
+        [
+          "Combining text",
+          "Fit an AI suggestion into a paragraph while keeping the writer’s own voice.",
+          "4"
+        ],
+        [
+          "Doing the writing itself",
+          "Choose an argument, structure the essay or revise its language.",
+          "4"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2025.1666974",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1666974/full",
+        "indexed_url": "https://europepmc.org/articles/PMC12611650",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "7da9c9b8801e1e5a19fbd70996acb18b9efbcd4521fbec81457c853f0dd2d86d",
+        "checked_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12611650/fullTextXML",
+        "locator": "Tables 2–3, retained items; Methods, pilot and main study",
+        "attribution": "Yao and Fan (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked item membership, final factor sizes, counts and independent validation sample. The examples are original paraphrases.",
+        "payload_sha256": "5ae3bb197ae25ae617a52b6b1daeb757a7d3f8f7d4081c69008a90fc6a879ff7"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "7da9c9b8801e1e5a19fbd70996acb18b9efbcd4521fbec81457c853f0dd2d86d",
+      "indexed_url": "https://europepmc.org/articles/PMC12611650",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1666974/full"
     },
     "plain_reading": {
       "lead": "What makes writing in a second language with AI feel demanding? Researchers developed an 18-question survey covering tasks such as giving instructions, checking suggestions and fitting them into a draft.",
@@ -25753,27 +26877,56 @@
     "oa_grobid_checked": "2026-11-05",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "We further analyzed data from 246 participants (identified as female 114; identified as male 130, identified as nonbinary 2; Age: 𝑀 = 39.85, 𝑆𝐷 = 14.53).",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Conducting a ROC analysis for each group, we found that most participants could distinguish between correct and incorrect answers.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "While our study provides valuable insights into metacognitive monitoring in HAI, several limitations may affect the generalizability and interpretation of our findings.",
-          "source": "full_text"
-        }
-      ]
+      "id": "reasoning-score-and-self-estimate",
+      "kind": "reviewed_comparison",
+      "title": "How many answers did people get right, and how many did they think they got right?",
+      "description": "In Study 2, participants answered 20 reasoning questions and estimated their own scores. Both groups thought they had answered more questions correctly than they actually had.",
+      "headers": [
+        "Group",
+        "Actual score",
+        "Estimated score"
+      ],
+      "rows": [
+        [
+          "With ChatGPT (245 people)",
+          "13.31",
+          "17.13"
+        ],
+        [
+          "Without AI (207 people)",
+          "9.71",
+          "13.62"
+        ]
+      ],
+      "caption": "Values are group means out of 20 after the study exclusions. AI users scored higher on the task, but their estimates still exceeded their scores.",
+      "chart": {
+        "kind": "grouped_bar",
+        "unit": "out of 20",
+        "maximum": 20
+      },
+      "doi": "10.1016/j.chb.2025.108779",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://thomaskosch.com/wp-content/papercite-data/pdf/fernandes2025ai.pdf",
+        "indexed_url": "https://doi.org/10.1016/j.chb.2025.108779",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "dee224daa19fe0bcb44a5985a80436d5be439e9e3ca7ffdf5c78c105374d6e6f",
+        "locator": "Study 2, §§5.1–5.2, p. 11, paragraphs on performance and metacognitive accuracy",
+        "attribution": "Fernandes et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked both actual means, both self-estimates, analyzed sample sizes and the 20-question denominator against the published article in the coauthor’s archive.",
+        "payload_sha256": "3e4febc9c55301db7886d521ba26c12654d28cd4edd63045fcd300f41624cb4a"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "dee224daa19fe0bcb44a5985a80436d5be439e9e3ca7ffdf5c78c105374d6e6f",
+      "indexed_url": "https://doi.org/10.1016/j.chb.2025.108779",
+      "source_url": "https://thomaskosch.com/wp-content/papercite-data/pdf/fernandes2025ai.pdf"
     },
     "plain_reading": {
       "lead": "People used AI to answer 20 logic questions from a law school admissions test. In one study, they scored higher than a reference group yet estimated their own scores about four points too high on average.",
@@ -26131,17 +27284,57 @@
     "oa_grobid_checked": "2026-11-09",
     "reader_genre": "research",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Participants were asked to read two sets of documents about two topics: (1) Artificial Intelligence and (2) Artificial Intelligence in Medicine.",
-          "source": "full_text"
-        }
-      ]
+      "id": "learning-prompt-conflicts",
+      "kind": "reviewed_comparison",
+      "title": "How often did AI-generated study tips conflict with the instructions?",
+      "description": "Expert readers checked 144 tips from each model. They flagged tips that contradicted requirements in the prompt, such as which part of the student’s learning process needed support.",
+      "headers": [
+        "Model that wrote the tips",
+        "Tips flagged (out of 144)"
+      ],
+      "rows": [
+        [
+          "GPT-3.5-Turbo",
+          "29"
+        ],
+        [
+          "Gemini-Pro",
+          "19"
+        ],
+        [
+          "GPT-4-Turbo",
+          "0"
+        ]
+      ],
+      "caption": "Each set covered three points in the work of 48 students. The count measures conflicts that experts identified in this sample. It does not show whether the tips improved learning.",
+      "chart": {
+        "kind": "bar",
+        "unit": "tips",
+        "maximum": 144
+      },
+      "doi": "10.1016/j.compedu.2025.105448",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf",
+        "indexed_url": "https://doi.org/10.1016/j.compedu.2025.105448",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "459649ddf57ba8d908352ceb0189b53632068d746c69dfe2f64eb1acedbbe850",
+        "locator": "§3.3.2, Human expert benchmark 2, pp. 8–9; §3.2, models and prompts",
+        "attribution": "Qian et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the published PDF archived by Monash: 144 items per model, 48 flagged across all 432, 29 from GPT-3.5-Turbo and 19 from Gemini-Pro, leaving zero from GPT-4-Turbo.",
+        "payload_sha256": "55056c011b7a27b11ef87793eecfb464d19c9bb778d0e93b08097b9335ebb954"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "459649ddf57ba8d908352ceb0189b53632068d746c69dfe2f64eb1acedbbe850",
+      "indexed_url": "https://doi.org/10.1016/j.compedu.2025.105448",
+      "source_url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf"
     },
     "plain_reading": {
       "lead": "Researchers checked AI-generated study tips for a school reading and writing task. They compared automated checks with expert judgments and found that changing the order of two tips could change which one an AI judge preferred.",
@@ -26371,27 +27564,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Researchers assigned 100 trainees to six weeks of singing instruction with or without the additional activities. Eighty were included in the analysis.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The additional-practice group improved more on self-rated learning regulation. Both groups improved on singing assessments, with no clear difference in their gains.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The chatbot, audio tool and journal were used together, so the study cannot isolate the chatbot’s contribution.",
-          "source": "editorial"
-        }
-      ]
+      "id": "singing-practice-two-outcomes",
+      "kind": "reviewed_comparison",
+      "title": "Practice habits and singing scores told different stories",
+      "description": "Over six weeks, 38 trainee teachers used recording comparisons, chatbot feedback and journals. Another 42 followed the comparison course.",
+      "caption": "The groups differed in how their self-ratings changed (p = .03). Both groups improved in singing, and the difference in their gains was inconclusive (p = .13). The intervention bundled several activities.",
+      "headers": [
+        "What was measured",
+        "Feedback and reflection group, before → after",
+        "Comparison group, before → after"
+      ],
+      "rows": [
+        [
+          "Students rated how they managed their practice",
+          "3.44 → 3.69",
+          "3.52 → 3.46"
+        ],
+        [
+          "Two independent evaluators scored the singing",
+          "3.25 → 3.62",
+          "3.07 → 3.31"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2025.1598867",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1598867/full",
+        "version": "publisher article",
+        "notes_sha256": "1a69a6ecebcc927feadd42abfb1dc1c3444110507cbf149b0af64a50635b90d3",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1598867/xml/nlm",
+        "checked_bytes_sha256": "f00adf4a421970b3349968b15332505b1553724947f763582bfbaa5e798e8000",
+        "locator": "Tables 2–4, group means and group-by-time tests",
+        "attribution": "Li and colleagues (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked values, outcome raters, six-week interval, group sizes and both interaction tests.",
+        "payload_sha256": "e5ae9110dcc9856daa7fc7be17b4494670ec513130528d9844bfdbf8c4460b81"
+      }
     },
     "plain_reading": {
       "lead": "Trainee teachers who compared recordings, used a chatbot and kept a journal reported larger gains in managing their singing practice. Both groups sang better after six weeks, with no clear difference in how much they improved.",
@@ -27383,27 +28596,56 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "At five universities in Wuhan, 465 trainee teachers rated their AI use, collaboration and progress in teacher education.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Use and expected usefulness of AI went with higher self-rated achievement. Ease of use and access to resources had no clear direct association with achievement.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The study used self-reports. It did not test teaching performance or compare grades before and after AI use.",
-          "source": "editorial"
-        }
-      ]
+      "id": "trainee-teachers-self-rated-achievement",
+      "kind": "reviewed_comparison",
+      "title": "Which AI experiences tracked with trainee teachers’ ratings of their achievement?",
+      "description": "In a survey of 465 trainee teachers, the authors estimated how four aspects of AI use each related to self-rated achievement in the same model.",
+      "headers": [
+        "What respondents rated",
+        "Path coefficient",
+        "Evidence of a direct association"
+      ],
+      "rows": [
+        [
+          "Expected benefit of AI",
+          "0.130",
+          "Positive"
+        ],
+        [
+          "Ease of use",
+          "0.031",
+          "Inconclusive"
+        ],
+        [
+          "Resources and support for using AI",
+          "−0.005",
+          "Inconclusive"
+        ],
+        [
+          "Their own use of AI",
+          "0.176",
+          "Positive"
+        ]
+      ],
+      "caption": "These are model coefficients, not grade changes. The outcome was an achievement questionnaire, so the estimates cannot establish whether using AI improved grades.",
+      "doi": "10.1038/s41598-025-01676-x",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.nature.com/articles/s41598-025-01676-x",
+        "version": "publisher article",
+        "notes_sha256": "82a5916f50b88e00e217e24bed23cf4e16a79dc025704bad29be1b47e86b5420",
+        "checked_url": "https://www.nature.com/articles/s41598-025-01676-x/tables/4",
+        "locator": "Table 4, rows H1.1–H1.4; Methods, participants and academic achievement measure",
+        "attribution": "Iqbal et al. (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked all four coefficients and significance decisions against the dedicated publisher Table 4 and verified the surveyed sample and outcome. Used the UB row’s 0.176 rather than repeated PE text in the narrative.",
+        "payload_sha256": "cef3a3def06fcc18f3695a147b7f91102d5e58763244bed5fbc04635ec6c7c9a"
+      }
     },
     "plain_reading": {
       "lead": "Among 465 trainee teachers in Wuhan, those who reported using AI more also rated their progress toward teaching goals more highly. The survey asked trainees to judge that progress themselves.",
@@ -28228,8 +29470,52 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "insufficient_indexed_evidence"
+      "kind": "reviewed_comparison",
+      "id": "python-learning-prompt-results",
+      "title": "Where did the Python tutoring example break down?",
+      "description": "The researchers tried three kinds of requests while posing as someone learning Python.",
+      "caption": "The examples come from an evaluation of model responses. The researchers did not test whether students who used them learned more programming.",
+      "headers": [
+        "Request",
+        "What the researchers received"
+      ],
+      "rows": [
+        [
+          "Find a way to test code",
+          "The model suggested an online interpreter and other environments a beginner could use."
+        ],
+        [
+          "Check a solution",
+          "The model said the code would run. It missed that the code omitted the required user input and conditional branch."
+        ],
+        [
+          "Plan exam preparation",
+          "The model set out a 12-week schedule with time for review and a practice exam."
+        ]
+      ],
+      "doi": "10.3390/educsci14020120",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.mdpi.com/2227-7102/14/2/120",
+        "indexed_url": "https://doi.org/10.3390/educsci14020120",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "309ef6e98a61a7274d544617823d9eea5472db5f00c031a952a28ef750dce4e5",
+        "locator": "Section 5.1 and Table 1, prompt categories; section 6, Content Area Tools, Assessment and Planning.",
+        "attribution": "Hartley et al. (2024)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the prompts and results for testing tools, evaluating the submitted example and planning a study schedule. The study analyzed model outputs.",
+        "payload_sha256": "faf3c822bfff599f0370169310a270d8db9a3bc922df40ae0735c8560babacb6"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "309ef6e98a61a7274d544617823d9eea5472db5f00c031a952a28ef750dce4e5",
+      "indexed_url": "https://doi.org/10.3390/educsci14020120",
+      "source_url": "https://www.mdpi.com/2227-7102/14/2/120"
     },
     "plain_reading": {
       "lead": "Researchers asked ChatGPT to help plan and explain programming lessons. It produced study schedules and examples, giving the authors a way to examine the advice a learner might receive.",
@@ -28511,27 +29797,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Essel and colleagues compared 60 ChatGPT users with 65 other students in a quantitative research course in Ghana. Students completed thinking questionnaires before and after three weeks of activities.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The ChatGPT group had higher adjusted post-course scores on the self-report scales for critical, creative and reflective thinking.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The methods describe random assignment, but the analysis text says the groups were not randomly formed. Participants came from one course, initial critical-thinking scores differed, and the study did not test lasting transfer.",
-          "source": "editorial"
-        }
-      ]
+      "id": "chatgpt-course-thinking-ratings",
+      "kind": "reviewed_comparison",
+      "title": "How did students rate their thinking after the course activities?",
+      "description": "Undergraduates in one research course completed three questionnaires. Each row gives the estimated end scores for 60 students in the ChatGPT group and 65 in the comparison group, adjusted for their starting scores.",
+      "headers": [
+        "Questionnaire",
+        "ChatGPT group",
+        "Comparison group"
+      ],
+      "rows": [
+        [
+          "Critical thinking",
+          "40.3",
+          "32.8"
+        ],
+        [
+          "Creative thinking",
+          "92.3",
+          "88.7"
+        ],
+        [
+          "Reflective thinking",
+          "58.1",
+          "53.1"
+        ]
+      ],
+      "caption": "Each questionnaire has its own scale, so compare the two groups within a row. These scores reflect students’ ratings of themselves. The article gives conflicting accounts of how it assigned groups.",
+      "doi": "10.1016/j.caeai.2023.100198",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://pure.eur.nl/ws/portalfiles/portal/137206799/ChatGPT_effects_on_cognitive_skills_of_undergraduate_students.pdf",
+        "version": "publisher_version_of_record",
+        "notes_sha256": "fc1d8a723fd4a33a1910bec5e5868649525cb9447b84fb910f76df3f148dc075",
+        "locator": "Results §§5.1–5.3, Tables 2–4, estimated marginal means; Methods §§4.1–4.4",
+        "attribution": "Essel et al. (2024)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read the university-hosted published PDF. Checked the six adjusted means against the EMM column of Tables 2–4, distinguished them from raw descriptive means and checked assignment and measurement limitations.",
+        "payload_sha256": "3c5a18dfc5ba2802d6dc3f75905300d1a6f5e93e1c1ae3ce5cea51c126a8d525"
+      }
     },
     "plain_reading": {
       "lead": "In a research methods course in Ghana, students who used ChatGPT rated their critical, creative and reflective thinking higher after three weeks than classmates who used search tools. Those scores came from questionnaires.",
@@ -29127,27 +30436,47 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Sixty university students took English tests and completed separate motivation and learning-strategy questionnaires.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "English scores rose in both groups, with a larger increase in the group using Duolingo.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "The study ended after ten weeks and did not isolate which part of the platform helped.",
-          "source": "editorial"
-        }
-      ]
+      "id": "english-test-before-and-after",
+      "kind": "reviewed_comparison",
+      "title": "How did English test scores change over ten weeks?",
+      "description": "At one Chinese university, 30 students used Duolingo during English instruction and 30 received textbook and teacher-led instruction.",
+      "caption": "Both groups improved on the course-aligned test. The increase was larger in the Duolingo group. These averages cover the beginning and end of the course only.",
+      "headers": [
+        "Instruction",
+        "Before the course, mean test score",
+        "After ten weeks, mean test score"
+      ],
+      "rows": [
+        [
+          "Duolingo-assisted lessons",
+          "43.21",
+          "73.86"
+        ],
+        [
+          "Textbook and teacher-led lessons",
+          "44.39",
+          "61.11"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2023.1261955",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1261955/full",
+        "version": "publisher article",
+        "notes_sha256": "850c3a95ce53d13cb0c4d64149e619fbaadac572d6658d74c2108d0ae47070f5",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1261955/xml/nlm",
+        "checked_bytes_sha256": "b2412162523340d9eb2ff6e58ea771952865512f5328b6a6a8b94303665e181d",
+        "locator": "Participants; Procedure; Tables 1 and 2, English achievement",
+        "attribution": "Wei (2023)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the raw group means, 30 learners per group, the ten-week interval and the reported group-by-time test.",
+        "payload_sha256": "70b6d827eede715da649a8a79dea592c64cf0070f07c857fd085a308d505cff0"
+      }
     },
     "plain_reading": {
       "lead": "Two university English classes in China took tests ten weeks apart. Scores rose in both classes, and the class using Duolingo gained more than the class using textbooks and teacher-led exercises.",
@@ -29800,22 +31129,63 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This study used a three-arm, four-wave quasi-experimental classroom design.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "In the T3 cognitive-flexibility equation, the direct condition coefficients were b = 0.04 (SE = 0.09, p = 0.657) for ordinary GenAI vs. non-AI and b = 0.40 (SE = 0.11, p < .001) for DT-GenAI vs. non-AI; T2 creative self-efficacy was positively associated with T3 flexibility ( b = 0.45, SE = 0.08, p < .001).",
-          "source": "full_text"
-        }
-      ]
+      "id": "design-thinking-prompt-uses",
+      "kind": "reviewed_comparison",
+      "title": "What did students ask the AI to do?",
+      "description": "Researchers coded how students used AI during a four-week design project. Each column gives the average number of prompts per student for three selected uses.",
+      "caption": "Each AI condition included 54 students in intact classes. Their average total prompt counts were 27.80 and 26.31, respectively, with no clear difference. Logs show requests students made during this project.",
+      "headers": [
+        "Use",
+        "Ordinary AI access",
+        "With design-thinking guidance"
+      ],
+      "rows": [
+        [
+          "Request finished work",
+          "10.42",
+          "5.37"
+        ],
+        [
+          "Compare alternatives",
+          "3.61",
+          "7.94"
+        ],
+        [
+          "Critique or reflect",
+          "2.78",
+          "8.26"
+        ]
+      ],
+      "chart": {
+        "kind": "grouped_bar",
+        "unit": "prompts per student",
+        "maximum": 12
+      },
+      "doi": "10.3389/fpsyg.2026.1948254",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1948254/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1948254/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "bf931dce5d90b37a254002f41a13ad2dfed74fcd21a66c46df35df3be64beef5",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1948254/xml/nlm",
+        "checked_bytes_sha256": "6915d0e1411151d410cfb0159c58d9c7ed8b91308b392d50ed503ea840bf64d0",
+        "locator": "Table 5, design-thinking process enactment and AI-use indicators; Methods, AI-use log and prompt coding",
+        "attribution": "Wang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the student-level counting unit, group sizes and the three functions against the methods and Table 5. Total prompts were compared separately.",
+        "payload_sha256": "20638a699b59fc6f34ce82cae56b6bacf05768ddf7395310edd6eee0d4ae1b77"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "bf931dce5d90b37a254002f41a13ad2dfed74fcd21a66c46df35df3be64beef5",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1948254/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1948254/full"
     },
     "plain_reading": {
       "lead": "In one classroom project, students given steps for using AI asked it to compare and critique ideas more often. They asked it to finish answers for them less often.",
@@ -30046,22 +31416,53 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "The two selected classes were then randomly assigned to the experimental group ( n = 60) and the control group ( n = 60), respectively.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The results showed no statistically significant between-group differences at pre-test across any of the five dimensions, with p -values ranging from 0.355 to 0.864.",
-          "source": "full_text"
-        }
-      ]
+      "id": "writing-anxiety-changes",
+      "kind": "reviewed_comparison",
+      "title": "Which kinds of writing anxiety changed?",
+      "description": "Students in two classes of 60 rated their writing anxiety before and after their courses on a five-point scale. Higher scores indicate greater anxiety or avoidance.",
+      "caption": "Both displayed declines were larger in the chatbot-supported class. Test anxiety, self-doubt and time pressure showed no clear difference in change. The classes also differed in practice and feedback opportunities.",
+      "headers": [
+        "Anxiety measure",
+        "Chatbot-supported class, before → after",
+        "Comparison class, before → after"
+      ],
+      "rows": [
+        [
+          "Physical symptoms of anxiety",
+          "3.59 → 3.04",
+          "3.47 → 3.42"
+        ],
+        [
+          "Avoiding writing",
+          "3.60 → 2.83",
+          "3.57 → 3.53"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1962253",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1962253/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1962253/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "44becea5dfe10928dc59c416598cfde43dd5beef34e02a95161704b9041d0893",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1962253/xml/nlm",
+        "checked_bytes_sha256": "f716061493c4c3a87da097f2c5897e62630007cb291d70c5b6d420cec7f9d8ba",
+        "locator": "Table 3, time-by-group comparisons; Results, change in somatic anxiety and avoidance; Limitations",
+        "attribution": "Bao & Zhang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked group means against the results paragraphs and all five time-by-group tests against Table 3. Class assignment and the bundled activities limit causal interpretation.",
+        "payload_sha256": "27e7b7dff48cbcc50332d37f79cd76bae53a6bb2efe505a1ffb28fd8740b7a02"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "44becea5dfe10928dc59c416598cfde43dd5beef34e02a95161704b9041d0893",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1962253/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1962253/full"
     },
     "plain_reading": {
       "lead": "Some students who used a chatbot in an English writing class said it made asking for help less stressful. The study measured worry about writing and did not score the writing itself.",
@@ -30304,22 +31705,50 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Because the data are cross-sectional, these associations may partly reflect which students use GenAI rather than the effects of its use.",
-          "source": "abstract"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Both mediators were positively associated with scientific literacy, supporting H3: help-seeking β = 0.077 (about 6.7 points) and metacognitive strategies β = 0.025 (about 2.2 points).",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "science-scores-by-purpose",
+      "title": "Did the purpose of AI use matter for science scores?",
+      "description": "Among 10,301 15-year-olds who used AI, the researchers compared students within the same schools in four Chinese regions.",
+      "caption": "Each value is the difference in PISA science points associated with moving up one response category while holding the other purpose measure constant. The comparisons cannot show whether AI use changed scores.",
+      "headers": [
+        "Reported purpose",
+        "Difference in science score"
+      ],
+      "rows": [
+        [
+          "Using AI to help with learning",
+          "+5.8 points"
+        ],
+        [
+          "Summarizing, researching new topics or drafting assignments (average frequency across the three)",
+          "−6.6 points"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.2013021",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2013021/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2013021/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "3ee013172d61f3b11560e1f888834fd3cdca9bb4ca0ef90535cacbc598f67853",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2013021/xml/nlm",
+        "checked_bytes_sha256": "042f030efba1e32f24518ff78349d385108b4d606ae51363c059e6292a002d75",
+        "locator": "Table 4, lower panel for users only; Results, Purposes of GenAI use and scientific literacy; Figure 4B.",
+        "attribution": "Wu et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the two jointly estimated PISA-point associations, the one-category unit and the analytic sample of 10,301 AI users. The second predictor is an average of three purposes.",
+        "payload_sha256": "11251493c6969001a4aa64819a8a606d1c5f88570b44b923cac422286dedc8b8"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "3ee013172d61f3b11560e1f888834fd3cdca9bb4ca0ef90535cacbc598f67853",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2013021/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2013021/full"
     },
     "plain_reading": {
       "lead": "Among 15-year-olds in four Chinese regions, science scores differed with the reason students gave for using AI. The study could not tell whether using it changed their scores.",
@@ -30555,27 +31984,68 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "All participants were undergraduates with no prior exposure to the structured AI feedback system used in this study.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The absolute standardized mean difference (SMD) for GPA decreased from 0.434 to 0.011, prior AI experience from 0.218 to 0.038, and baseline critical thinking from 0.042 to 0.038.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "Fourth, the study was conducted in a single course at a single institution, limiting the generalizability of the findings to other disciplines, institutional environments, and student groups.",
-          "source": "full_text"
-        }
-      ]
+      "id": "data-science-critical-thinking-domains",
+      "kind": "reviewed_comparison",
+      "title": "Which reasoning skills differed across the two classes?",
+      "description": "After the course, 69 matched pairs of students took a test with eight questions in each area. Positive values favor the class that used structured AI feedback.",
+      "caption": "Differences account for baseline scores. The estimate for deduction is compatible with either class scoring higher. Each approach was taught in a single class, so other class differences could contribute.",
+      "headers": [
+        "Reasoning skill",
+        "Adjusted gap (points)",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "Drawing inferences",
+          "0.82",
+          "0.18 to 1.45"
+        ],
+        [
+          "Recognizing assumptions",
+          "1.30",
+          "0.52 to 2.08"
+        ],
+        [
+          "Deduction",
+          "0.30",
+          "−0.37 to 0.96"
+        ],
+        [
+          "Interpretation",
+          "1.33",
+          "0.67 to 1.98"
+        ],
+        [
+          "Evaluating arguments",
+          "1.74",
+          "1.04 to 2.45"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1924393",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1924393/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1924393/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "b4a2c6342cd08213ef8bcaa12a9668aa5c1bb37eef753fb3e5edc1a3e5795965",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1924393/xml/nlm",
+        "checked_bytes_sha256": "017704fdc644068267769f69b3ff53df97a8f7fca8ad93d5d4940461e622aaed",
+        "locator": "Table 3, Critical thinking outcomes in the matched sample; Methods, critical thinking assessment",
+        "attribution": "Yin et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked all five adjusted differences and 95% intervals against Table 3, the eight-item domain scores and the use of one intact class per condition.",
+        "payload_sha256": "2d690bda229165616c8bbaafca918ed069fa279bfdcbf788621f60feee78b541"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "b4a2c6342cd08213ef8bcaa12a9668aa5c1bb37eef753fb3e5edc1a3e5795965",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1924393/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1924393/full"
     },
     "plain_reading": {
       "lead": "In one data science course, students who received structured AI feedback scored higher on a later thinking test than similar students who received instructor feedback. The classes also differed in how feedback was given.",
@@ -30811,22 +32281,55 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Grounded in Self-Determination Theory and self-regulated learning theory, this explanatory sequential mixed-methods study examined an AI-supported motivated self-regulated learning framework using a cross-sectional survey of 486 university EFL students and follow-up interviews with 20 students.",
-          "source": "abstract"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Autonomy was associated with self-regulated learning ( β = 0.52, p < 0.001), which was associated with deep cognitive engagement ( β = 0.47, p < 0.001).",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "writing-feedback-choices",
+      "title": "What did students do with an AI writing suggestion?",
+      "description": "Examples from follow-up interviews with 20 students learning English at university.",
+      "caption": "These accounts show why responses to feedback varied. The interviews do not establish how often each approach occurred across the survey sample.",
+      "headers": [
+        "Approach",
+        "What the student described"
+      ],
+      "layout": "cards",
+      "rows": [
+        [
+          "Check the meaning",
+          "S03 and S15 compared the suggestion with what they wanted to say, then changed or rejected wording that did not fit."
+        ],
+        [
+          "Polish quickly",
+          "S05 prioritized polishing the text when time was short."
+        ],
+        [
+          "Check a second source",
+          "S11 described limited familiarity with AI and checked suggestions against a teacher’s earlier comments."
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.2006519",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006519/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006519/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "ac8a6f68bf23121a1ba5652207f2ed2682ae6e617e57beac212209c7675459a9",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006519/xml/nlm",
+        "checked_bytes_sha256": "2b8f5fa2bb4aa9f04d605b171d0d2ed28c8de1790b51b4ee848fd0804b5361ea",
+        "locator": "Table 6, rows on self-regulated learning, AI literacy, and task pressure; Methods, interview sampling.",
+        "attribution": "He et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the interview examples and participant labels against the joint display. Kept distinctive accounts without claiming their prevalence.",
+        "payload_sha256": "ea04a55938d7f20d49b39197a6c32450d6002e64f99a42c364ce56a1e77a997a"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "ac8a6f68bf23121a1ba5652207f2ed2682ae6e617e57beac212209c7675459a9",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006519/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006519/full"
     },
     "plain_reading": {
       "lead": "Some university writers described using AI for a quick polish. Others described weighing its suggestions before deciding what to change in their English writing.",
@@ -31063,22 +32566,54 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
+      "kind": "reviewed_sequence",
+      "id": "writing-fatigue-three-waves",
+      "basis": "study_procedure",
+      "title": "What did the three surveys measure, and when?",
+      "description": "475 graduate students in China who used AI for English academic writing answered surveys two weeks apart.",
+      "caption": "Fatigue was measured again after two weeks. The final survey asked about intended AI use, so the study cannot say how often students actually used it afterward.",
+      "steps": [
         {
-          "label": "Research approach",
-          "text": "Loadings at Time 1 come from the four-factor model, and loadings at Time 2 (cognitive fatigue) and Time 3 (behavioral intention) from the longitudinal configural model.",
-          "source": "full_text"
+          "id": "initial-survey",
+          "title": "Week 1 · Starting point",
+          "detail": "Students described four weeks of information overload and tasks delegated to AI. They also rated recent fatigue and plans for the next three months."
         },
         {
-          "label": "Reported finding",
-          "text": "Table 8 reports both equations of the moderated mediation model, and Figure 2 summarizes the estimates.",
-          "source": "full_text"
+          "id": "fatigue",
+          "title": "Week 3 · Fatigue",
+          "detail": "Students rated how mentally tired they had felt during the previous week."
+        },
+        {
+          "id": "intention",
+          "title": "Week 5 · Plans",
+          "detail": "Students reported whether they intended to use AI for English academic writing over the next three months."
         }
-      ]
+      ],
+      "doi": "10.3389/fpsyg.2026.2024279",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024279/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024279/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "bd2a5164a4ff59486bdb5150a821ffdd6fbf529bc5c29b219a89121b92d10d5a",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024279/xml/nlm",
+        "checked_bytes_sha256": "f8b42cce7503dec1caa710d2773f5b245925aa65ea051637f231142e07e0bcc3",
+        "locator": "Table 1, measurement schedule, including the reference periods; Methods, participants and procedure.",
+        "attribution": "Xing and Wang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked each wave, interval and reference period in Table 1 against the three-wave observational design and analytic sample.",
+        "payload_sha256": "5bb305a087f65122aa7b18caaf31b9e5e00ed1d4f6d47e717e91a546fd314531"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "bd2a5164a4ff59486bdb5150a821ffdd6fbf529bc5c29b219a89121b92d10d5a",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024279/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024279/full"
     },
     "plain_reading": {
       "lead": "Graduate students who felt overwhelmed by AI suggestions for English writing reported more mental fatigue two weeks later. Four weeks later, they expressed less interest in using AI again.",
@@ -31270,17 +32805,53 @@
     "oa_grobid_checked": "2026-11-22",
     "reader_genre": "review",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Second, the relevant evidence is methodologically heterogeneous (EEG experiments, randomised trials, surveys, phenomenological studies, tool evaluations, and conceptual analyses), which precludes meta-analysis.",
-          "source": "full_text"
-        }
-      ]
+      "id": "fading-ai-and-visible-reasoning",
+      "kind": "reviewed_comparison",
+      "title": "What can a teacher see as AI help fades?",
+      "description": "The review proposes two classroom choices that work together. One concerns how long AI help lasts. The other concerns what the instructor assesses.",
+      "caption": "Each cell describes a possibility in Salameh’s framework. The review did not test whether changing assessment or reducing support leads to independent work.",
+      "headers": [
+        "Access to AI help",
+        "Only the final product is assessed",
+        "Students also show their reasoning"
+      ],
+      "rows": [
+        [
+          "Help stays available",
+          "An instructor may see polished work without seeing how much the student relied on AI.",
+          "The instructor can spot reliance and intervene while AI help is still available."
+        ],
+        [
+          "Help gradually decreases",
+          "Students may grow more independent, but the final product gives little evidence of that change.",
+          "The instructor can follow how students reason as the help is withdrawn."
+        ]
+      ],
+      "doi": "10.3389/feduc.2026.1981900",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981900/full",
+        "indexed_url": "https://doi.org/10.3389/feduc.2026.1981900",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "63b752e0f9b154ade356e6811b11d2ad302141b24e9a4ac117c32d99aab9cd92",
+        "checked_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981900/xml/nlm",
+        "checked_bytes_sha256": "fc647148a9c3f14143d1f96951e62f2b31c9126f14b4a08d8e7779c68a168e93",
+        "locator": "Section 6.2 and Figure 4, fade–visibility matrix",
+        "attribution": "Salameh (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the four combinations in the section defining the model and its unvalidated status in the Figure 4 caption.",
+        "payload_sha256": "e5eab43c9cb27a3cf06b217bb2ae166964c1a14076c7314f9242ceb00a53a25f"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "63b752e0f9b154ade356e6811b11d2ad302141b24e9a4ac117c32d99aab9cd92",
+      "indexed_url": "https://doi.org/10.3389/feduc.2026.1981900",
+      "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981900/full"
     },
     "plain_reading": {
       "lead": "Walid Salameh reviewed 45 sources to ask what universities should teach when students can quickly find or generate an answer. The sources used different ways to assess thinking.",
@@ -31687,22 +33258,58 @@
     "oa_grobid_checked": "2026-11-07",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Reported finding",
-          "text": "First, perceived cognitive load significantly and positively predicted cognitive offloading in both the low metacognitive monitoring group (β = 0.844, p < 0.001) and the high metacognitive monitoring group (β = 0.840, p < 0.001).",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "First, the cross-sectional design of this study limits the ability to establish causal relationships among the variables.",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "feedback-reliance-by-monitoring",
+      "title": "Which connections looked similar across the two groups?",
+      "description": "Standardized associations from separate survey models for students who reported less or more monitoring of their own thinking.",
+      "caption": "Students answered one question about monitoring their thinking. The two groups’ estimates describe associations in survey responses. Their numerical differences alone do not establish that the groups differ.",
+      "headers": [
+        "Connection in the model",
+        "Lower monitoring (291 students)",
+        "Higher monitoring (309 students)"
+      ],
+      "rows": [
+        [
+          "Mental workload and handing thinking tasks to AI",
+          "0.844",
+          "0.840"
+        ],
+        [
+          "Handing tasks to AI and overreliance on its feedback",
+          "0.396",
+          "0.506"
+        ],
+        [
+          "Mental workload and overreliance on AI feedback",
+          "0.560",
+          "0.419"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1998976",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1998976/full",
+        "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1998976",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "21f2af6f8a3ec6a6f13e11ab085f69f090833566c5751dcacbe85bc9a500299e",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1998976/xml/nlm",
+        "checked_bytes_sha256": "4cf8893ef46a8d04518e0af02c4d2b06418be8060c527fcca18b93ce32560adb",
+        "locator": "Structural model analysis, Tables 13–14, first three rows of the STD column; group definition preceding the tables.",
+        "attribution": "Guo and Dong (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked standardized path coefficients, the two sample sizes and the grouping rule in the publisher XML. These are subgroup estimates from a single survey.",
+        "payload_sha256": "f125f31ff4569e810dac2333b030876f131f308069f54e4d39e4a75423ee055d"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "21f2af6f8a3ec6a6f13e11ab085f69f090833566c5751dcacbe85bc9a500299e",
+      "indexed_url": "https://doi.org/10.3389/fpsyg.2026.1998976",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1998976/full"
     },
     "plain_reading": {
       "lead": "In a survey of 600 undergraduates, students who said learning took more mental effort also reported handing more of the thinking to AI. The survey cannot establish which came first.",
@@ -32325,17 +33932,55 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This study adopts a qualitative Critical Discourse Analysis (CDA) of international discourse addressing generative artificial intelligence in higher education.",
-          "source": "full_text"
-        }
-      ]
+      "id": "academic-integrity-policy-terms",
+      "kind": "reviewed_comparison",
+      "title": "What do trust, responsibility and agency mean in AI policy?",
+      "description": "Reem Hashem traced how familiar terms change meaning across four international publications on AI in education.",
+      "caption": "These examples summarize the author’s reading of the documents. The study did not observe how universities interpreted the guidance or how students behaved.",
+      "headers": [
+        "Policy term",
+        "Meanings Hashem found"
+      ],
+      "rows": [
+        [
+          "Trust",
+          "Can refer to confidence in an AI answer, a goal for those who oversee AI, or a learner’s ability to judge when an answer deserves trust."
+        ],
+        [
+          "Responsibility",
+          "One document assigns duties to AI providers and educators. Another says teachers answer for the quality of AI material they use."
+        ],
+        [
+          "Human agency",
+          "Can describe a value to protect, a feature designers should build in, or a skill students should develop."
+        ]
+      ],
+      "layout": "cards",
+      "doi": "10.3389/feduc.2026.1953305",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1953305/full",
+        "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1953305/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "de8e45603be2c129735fe94c63a5d370299980ec5e8f8dbcaccde19b0949c963",
+        "checked_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1953305/xml/nlm",
+        "checked_bytes_sha256": "e4913ba9f6f7fd5a375a3b2cdf9e594676efba6b0f359fd8c3144178d22265ca",
+        "locator": "Table 1 and sections 5.1–5.3",
+        "attribution": "Hashem (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked three entries against Table 1 and the accompanying interpretation across four UNESCO and OECD publications.",
+        "payload_sha256": "6069f961e8e6fc10142bda500b364ae7c170983377680e56acc20852f291b2a7"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "de8e45603be2c129735fe94c63a5d370299980ec5e8f8dbcaccde19b0949c963",
+      "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1953305/full",
+      "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1953305/full"
     },
     "plain_reading": {
       "lead": "The author examines how international policy documents define cheating with AI and who they hold responsible when someone uses it in academic work.",
@@ -32532,27 +34177,56 @@
     "oa_grobid_checked": "2026-11-22",
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Out of 244 initial registrations, 234 students participated in the study (116 control, 118 experimental).",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Overall, these findings suggest that actual engagement with the conversational AI-assisted feedback system was not systematically associated with students' demographic or baseline educational characteristics.",
-          "source": "full_text"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "While this design provides high ecological validity and captures authentic learning processes (e.g., De Witte et al., 2025), it necessarily limits the strength of causal conclusions.",
-          "source": "full_text"
-        }
-      ]
+      "id": "feedback-use-mental-effort",
+      "kind": "reviewed_comparison",
+      "title": "Who reported putting more effort into learning during the game?",
+      "description": "Over five weeks, students rated the mental effort they put into learning from a business simulation. The study compared each group with students who used the AI feedback regularly. A negative value means that group reported less learning-related effort.",
+      "headers": [
+        "Compared with regular users",
+        "Estimated difference",
+        "95% confidence interval"
+      ],
+      "rows": [
+        [
+          "No access to AI feedback",
+          "−0.253",
+          "−0.477 to −0.029"
+        ],
+        [
+          "Had access and never used it",
+          "−0.468",
+          "−0.725 to −0.212"
+        ],
+        [
+          "Used it occasionally",
+          "−0.219",
+          "−0.492 to 0.053"
+        ]
+      ],
+      "caption": "The occasional-use comparison was inconclusive. Simply giving students access produced no clear overall difference. Students chose how often to use the feedback, so the comparisons do not establish that it caused a change in effort.",
+      "doi": "10.1016/j.chb.2026.109217",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0747563226003146",
+        "indexed_url": "https://doi.org/10.1016/j.chb.2026.109217",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "4fd03ac33a9c805894b774a8c794dba7d42e5841b11bcd940277db346e73b15a",
+        "locator": "§3.2, data analysis; §3.3.2.1, main group comparisons for germane cognitive load",
+        "attribution": "Wenzel, Geiger & Liening"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the published Results text for all three estimates and confidence intervals, the comparison group and the assignment-based null result. Read the lead author’s open earlier manuscript, TU Dortmund dissertation ch. 8, to verify the weekly study design and self-selected use groups. Values come from the published article.",
+        "payload_sha256": "3f1daab6e1fa3ac45192ff96bb8774c1ccbf7f1e656275d9a062e985726d30d3"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "4fd03ac33a9c805894b774a8c794dba7d42e5841b11bcd940277db346e73b15a",
+      "indexed_url": "https://doi.org/10.1016/j.chb.2026.109217",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0747563226003146"
     },
     "plain_reading": {
       "lead": "Over five weeks, students played a business simulation. Researchers tracked who used its AI feedback and asked students how mentally demanding the game felt.",
@@ -32936,17 +34610,51 @@
     },
     "reader_genre": "conceptual",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This method describes a structured conceptual search rather than a systematic review.",
-          "source": "full_text"
-        }
-      ]
+      "id": "writing-challenge-and-teacher-support",
+      "kind": "reviewed_comparison",
+      "title": "How might challenge and teacher support shape writing with AI?",
+      "description": "Al Nafjan proposes four patterns in academic English writing. Here, challenge means the thinking and justification a task demands. Support includes teacher guidance and responsiveness.",
+      "caption": "These are predictions. Within any one setting, students may change how they engage as their confidence, readiness or assessment stakes change.",
+      "headers": [
+        "Writing task",
+        "More teacher support",
+        "Less teacher support"
+      ],
+      "rows": [
+        [
+          "More demanding",
+          "Writers may question AI suggestions and revise their own reasoning.",
+          "Writers may use AI to meet requirements or withdraw when the task feels out of reach."
+        ],
+        [
+          "Less demanding",
+          "Writers may participate willingly while investing little thought in the text.",
+          "Writers may disengage, complete the minimum or pass much of the writing to AI."
+        ]
+      ],
+      "doi": "10.3389/feduc.2026.1944529",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1944529/full",
+        "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1944529/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "bf9a4483d5b23853fdf63f34a1e78d28796c3a790ae39a91f7b17ce9f4d22925",
+        "locator": "Section 3.3, Table 3, propositions P2a–P2d; Section 3.4",
+        "attribution": "Al Nafjan (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Read all four proposed rigor-by-commitment combinations and their conditional alternatives. The author proposes a framework for academic English writing; these are not observed outcomes.",
+        "payload_sha256": "648ff036fe75bd1d43246b249ec928111a675239dce5522f259ef49fd96572ba"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "bf9a4483d5b23853fdf63f34a1e78d28796c3a790ae39a91f7b17ce9f4d22925",
+      "indexed_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1944529/full",
+      "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1944529/full"
     },
     "plain_reading": {
       "lead": "The authors propose a way for writing teachers to combine demanding assignments with support for students using AI. They describe four combinations of expectations and support.",
@@ -33130,17 +34838,63 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "research_design",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "none",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Study 1 tested the integrated model via structural equation modeling using cross-sectional survey data from 450 Chinese art students and developed a trust construct grounded in instrumental technology trust, supplemented by art-value-aligned items.",
-          "source": "abstract"
-        }
-      ]
+      "id": "art-prompts-expert-ratings",
+      "kind": "reviewed_comparison",
+      "title": "How did reviewers score the finished images?",
+      "description": "Eighty art students were randomly assigned to receive extra prompts to guide their creative decisions or standard instructions. Three reviewers scored the images without knowing the assignments.",
+      "caption": "Each group had 40 students. Everyone had 15 minutes to make one image featuring a balcony and a cat. The scores describe this task and use a seven-point scale.",
+      "headers": [
+        "Aspect of the image",
+        "With extra prompts",
+        "Standard instructions"
+      ],
+      "rows": [
+        [
+          "Meaning and subject matter",
+          "5.02",
+          "4.62"
+        ],
+        [
+          "Visual style",
+          "5.13",
+          "4.28"
+        ],
+        [
+          "Spatial composition",
+          "4.90",
+          "4.52"
+        ]
+      ],
+      "chart": {
+        "kind": "grouped_bar",
+        "unit": "points out of 7",
+        "maximum": 7
+      },
+      "doi": "10.3389/fpsyg.2026.1997631",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1997631/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1997631/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "cf30fdfe31494deb4331c7625e370aa63ffae6e78f9d49f3c7ddcd0d65bb2e81",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1997631/xml/nlm",
+        "checked_bytes_sha256": "0d54c205f8ce5304cd4e285bc2a7acc1ee8be673257f8b36db8fbe28e55ca25e",
+        "locator": "Study 2, experimental design and expert aesthetic evaluation; Table 10, group comparisons",
+        "attribution": "Zhu (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked random assignment, group sizes, the seven-point rating scale, all six means and blinded rating procedure. The two groups completed the same short art task.",
+        "payload_sha256": "686be322571478c7c48527a316323fe6abc0bcba2b388e11c7f611eb4b9f16f7"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "cf30fdfe31494deb4331c7625e370aa63ffae6e78f9d49f3c7ddcd0d65bb2e81",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1997631/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1997631/full"
     },
     "plain_reading": {
       "lead": "Among 450 Chinese art students, those who trusted AI more were more likely to say they planned to use it. The survey measured intentions.",
@@ -33330,22 +35084,54 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
+      "id": "vocational-ai-literacy-survey-waves",
+      "kind": "reviewed_sequence",
+      "basis": "study_procedure",
+      "title": "What did students report at each survey?",
+      "description": "Students from six vocational colleges in Guangdong answered different questions about four weeks apart.",
+      "caption": "The final analysis matched 784 students across all three waves. Students continued their regular coursework, and the final outcome was their own assessment of their skills.",
+      "steps": [
         {
-          "label": "Research approach",
-          "text": "This study recruited students from six higher vocational colleges located in different areas of Guangdong Province, China.",
-          "source": "full_text"
+          "id": "march",
+          "title": "March 2025",
+          "detail": "Students rated their AI literacy and the technology support their school provided. Of 920 initial records, 878 passed screening."
         },
         {
-          "label": "Reported finding",
-          "text": "In contrast, cognitive load was negatively correlated with AI Literacy ( r = −0.361, p < 0.01), self-reported Complex Problem-Solving Skills ( r = −0.368, p < 0.01), and Systematic Thinking Skills ( r = −0.271, p < 0.01).",
-          "source": "full_text"
+          "id": "april",
+          "title": "April 2025",
+          "detail": "827 students completed the next survey about systematic thinking and the mental effort their work required."
+        },
+        {
+          "id": "may",
+          "title": "May 2025",
+          "detail": "784 students provided linked responses through the final survey, where they rated their ability to solve complex problems."
         }
-      ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1971672",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1971672/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1971672/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "0dab1e6ec350a5687c7aedf7068d02f7d0c2035be2991974735841dc6dc41930",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1971672/xml/nlm",
+        "checked_bytes_sha256": "82bf6e4e2a47266755aef31ad8373abdde7a1300a3e9f83b58aa46995e330de3",
+        "locator": "Table 1, participant retention; Methods, three-wave recruitment and measures",
+        "attribution": "Huang et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked dates, retained responses at each wave, constructs and absence of an intervention against the methods and Table 1.",
+        "payload_sha256": "41ff68845e917c060c53a574379949a31513e12f0cc3a8dca5e998a59a609dcd"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "0dab1e6ec350a5687c7aedf7068d02f7d0c2035be2991974735841dc6dc41930",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1971672/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1971672/full"
     },
     "plain_reading": {
       "lead": "Researchers at six Chinese vocational colleges compared students’ ratings of their AI skills, mental workload and ability to solve difficult problems. Students rated their own problem-solving skills.",
@@ -33521,8 +35307,63 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "insufficient_indexed_evidence"
+      "id": "teacher-judgment-ai-tasks",
+      "kind": "reviewed_comparison",
+      "title": "What can AI help draft, and who decides?",
+      "description": "The authors illustrate how teachers could use AI for different tasks while retaining responsibility for consequential decisions.",
+      "caption": "These are examples from a proposed framework. The paper did not test their effects on decisions or students.",
+      "headers": [
+        "Task",
+        "Possible use of AI",
+        "Teacher’s judgment"
+      ],
+      "rows": [
+        [
+          "Assessment",
+          "Organize observations by rubric criterion.",
+          "Check the work and relevant accommodations before assigning a grade."
+        ],
+        [
+          "Feedback",
+          "Suggest another way to explain a point.",
+          "Check accuracy and choose language suited to this learner."
+        ],
+        [
+          "Referral",
+          "Organize verified observations for discussion.",
+          "Consult the qualified team and follow the school’s referral process."
+        ],
+        [
+          "Student support",
+          "Draft options for a support plan.",
+          "Weigh the learner’s preferences and previous responses, then review progress."
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1989652",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1989652/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1989652/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "e1db46f6288ca1f5c2ced45623a308f7e87e61ab4d274e9ce320e9111cd09a89",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1989652/xml/nlm",
+        "checked_bytes_sha256": "ba35fc124a0d530bdda6c072383c0894d0616385fda73780d0813b26b777ba6c",
+        "locator": "Table 2, illustrative task differences in GenAI decision support; Proposed model and propositions",
+        "attribution": "Li & Su (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked the suggested AI contribution and teacher responsibility in each of the four situations against Table 2. The paper proposes a framework without testing classroom outcomes.",
+        "payload_sha256": "cf50cf1206396068ecb6a7f97fdcb22e60176ba6b73b0a9eee2b224bd9d6b319"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "e1db46f6288ca1f5c2ced45623a308f7e87e61ab4d274e9ce320e9111cd09a89",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1989652/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1989652/full"
     },
     "plain_reading": {
       "lead": "The authors propose that clear rules and clear responsibilities can shape how teachers decide when to use AI. They lay out questions researchers could test.",
@@ -33885,22 +35726,58 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "indexed",
-      "finding_source": "full_text",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "This study employed a cross-sectional design.",
-          "source": "full_text"
-        },
-        {
-          "label": "Reported finding",
-          "text": "Perceived AI acceptance was positively associated with digital well-being ( r = 0.360, p < 0.001), innovative work behavior ( r = 0.291, p < 0.001), and occupational well-being ( r = 0.300, p < 0.001).",
-          "source": "full_text"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "teacher-wellbeing-indirect-associations",
+      "title": "How did AI acceptance relate to how teachers felt at work?",
+      "description": "A survey of 807 university physical education teachers in China examined three ways their answers about AI acceptance and occupational well-being were related.",
+      "caption": "Each estimate is an unstandardized indirect association. All measures came from the same survey, so the proposed order of the variables was not observed over time.",
+      "headers": [
+        "Intermediate measure in the model",
+        "Estimate",
+        "95% bootstrap interval"
+      ],
+      "rows": [
+        [
+          "Digital well-being",
+          "0.0421",
+          "0.0271 to 0.0586"
+        ],
+        [
+          "Trying new approaches at work",
+          "0.0397",
+          "0.0261 to 0.0561"
+        ],
+        [
+          "Digital well-being, then trying new approaches",
+          "0.0211",
+          "0.0149 to 0.0297"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1999813",
+      "reading_id": "checked-extraction",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/full",
+        "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/full",
+        "version": "checked_indexed_full_text",
+        "extraction_sha256": "f4136be569682ad62283916a727b6581824637cc0ff75af636ca2a765e942735",
+        "checked_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/xml/nlm",
+        "checked_bytes_sha256": "1eda60cd4e44b933165695f3e5f7124330925b9133238678ad94724557960e6c",
+        "locator": "Methods, participants and measures; Table 8, Ind1, Ind2 and Ind3, unstandardized estimates and bootstrap limits.",
+        "attribution": "Miao (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-01",
+        "scope": "Checked all three indirect association estimates and both confidence limits against Table 8. The survey sampled 807 university PE teachers once.",
+        "payload_sha256": "d4ea7d40bcbc4175b2f26a4c923bba6c071b33d002ac55e17241e627bec4a7c2"
+      }
+    },
+    "visual_extraction_receipt": {
+      "sha256": "f4136be569682ad62283916a727b6581824637cc0ff75af636ca2a765e942735",
+      "indexed_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/full",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/full"
     },
     "plain_reading": {
       "lead": "In a survey of 807 university physical education teachers, those more open to using AI also reported feeling better at work. The survey captured both at one point in time.",
