@@ -6,9 +6,9 @@
     "to": "2026-11-29",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-02T23:49:09.068234+00:00",
+  "observation_at": "2026-12-03T16:50:11.713770+00:00",
   "packet_sha256": "7ecc3774b7893c548a70f5362b1784d36fb09326698672cd92ecff32fade3948",
-  "acquisition_state_sha256": "c6946ea12a6a0860794e1849202c2335ef2ce5c15ea6187bfc6f384bae8f49f1",
+  "acquisition_state_sha256": "65f780d0257315bc1829efc4a65dcdbf2cda00c3154eae44b41e17a8ad5f2e84",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -2682,7 +2682,8 @@
         "historical_backfill": false,
         "metadata_observed_at": "2026-12-02T16:05:58.585068+00:00",
         "preparation_first_seen_at": "2026-11-30T13:33:08.215128+00:00"
-      }
+      },
+      "acquisition_receipt_sha256": "c770396f81528e7f1e8cb4c890f05bace19c0f7296db5d81b93f7f99475180c3"
     },
     "96f918f658070ed1b639c6b6b130677092c35d307ef5a2d7a16f948291c27846": {
       "input_fingerprint": "35b409919e3b588d90c08dacab210c99196b71d7c069995f40411f85d52e8b26",
@@ -5209,8 +5210,32 @@
         "discovery_query": "generative AI cognitive offloading critical thinking",
         "historical_backfill": false,
         "metadata_observed_at": "2026-12-02T16:05:58.585068+00:00",
-        "preparation_first_seen_at": "2026-11-30T13:09:14.292037+00:00"
-      }
+        "preparation_first_seen_at": "2026-11-30T13:09:14.292037+00:00",
+        "complete_reading_attempt": {
+          "status": "copied_source_passage",
+          "stage": "synthesis",
+          "last_at": "2026-12-03",
+          "next_at": "2026-12-05",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2009337/pdf",
+              "status": "full_document_retrieved",
+              "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2009337/pdf",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2009337/pdf"
+            }
+          ]
+        }
+      },
+      "acquisition_receipt_sha256": "4590cb37d90ef9cc81adbf7ebaafa20e60ae633d872aafeea9eddeab3d8a610e"
     },
     "92b1bf565031e31b71c3d2eb0cb557288757c2332291a63f67ec81633000428b": {
       "input_fingerprint": "cc3199e87709db4df5796c61422e9568205698b49b61969ffebd9a1c187d3cc8",
@@ -7934,10 +7959,10 @@
         "metadata_observed_at": "2026-11-24T23:28:24.842032+00:00",
         "preparation_first_seen_at": "2026-11-25T05:26:32.045218+00:00",
         "complete_reading_attempt": {
-          "status": "unsupported_numeric_claim",
+          "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-01",
-          "next_at": "2026-12-03",
+          "last_at": "2026-12-03",
+          "next_at": "2026-12-05",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -8259,5 +8284,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "f59577eb210f1e23cccaa7102c0fcf969d3dcc97e641ae27e8d94bcfb1d3b30c"
+  "metadata_sha256": "e1bc2295daef6f7cd091ef1ee892556a0731c4a3f4447c93ad897f0fcacbcfec"
 }
