@@ -6,9 +6,9 @@
     "to": "2026-11-29",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-03T20:44:13.871292+00:00",
+  "observation_at": "2026-12-03T21:13:41.552519+00:00",
   "packet_sha256": "59487cca18c4f740afc6bdf5f1da2621c224809cf4c6252a2c932cc32c3e3979",
-  "acquisition_state_sha256": "d2d6bfce3cd353f0c7e02808917112e87f334eea8b876e4dbd0ea609b68b8e29",
+  "acquisition_state_sha256": "66ce0c83655a760d136391901b37093f18e6b7d3706c5934ae7849809f86d7fa",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -5921,8 +5921,32 @@
         "discovery_query": "generative AI cognitive offloading critical thinking",
         "historical_backfill": false,
         "metadata_observed_at": "2026-12-02T16:05:58.585068+00:00",
-        "preparation_first_seen_at": "2026-11-30T13:09:14.292037+00:00"
-      }
+        "preparation_first_seen_at": "2026-11-30T13:09:14.292037+00:00",
+        "complete_reading_attempt": {
+          "status": "claim_verification_failed",
+          "stage": "synthesis",
+          "last_at": "2026-12-03",
+          "next_at": "2026-12-05",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981419/pdf",
+              "status": "full_document_retrieved",
+              "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981419/pdf",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1981419/pdf"
+            }
+          ]
+        }
+      },
+      "acquisition_receipt_sha256": "099d18309dcd0d01ce63d0115d0a9d78159490cd49f07f16e360ef956c5e43c2"
     },
     "c48f52bb5ac58a643e630e97824f11e3a9d1a66aac0b003e918becc8c5855f92": {
       "input_fingerprint": "5e50de10e759ca0221dcb6da414c4ec81ead22226c788c689e4287bbcc6d834e",
@@ -9838,5 +9862,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "8b8b7498adba172d8ec36a97841eecad5477c8b24d8f7caf41241e75810ff13b"
+  "metadata_sha256": "057195b66086ed23907c6d9f5d4399e2be203fb2d7bff29fed09178533ae3b27"
 }
