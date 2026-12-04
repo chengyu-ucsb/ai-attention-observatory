@@ -6,9 +6,9 @@
     "to": "2026-12-06",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-04T11:58:13.309363+00:00",
+  "observation_at": "2026-12-04T13:34:19.087612+00:00",
   "packet_sha256": "8f2eba43a3131120a14bdda7eece11d699b1eb16f1f91d0db285b96710906f3c",
-  "acquisition_state_sha256": "3e0c14166fc77d4b6238a8b4785461b450781103ff011d7ab209e855a720bb65",
+  "acquisition_state_sha256": "debd8d0d00d0ef19fd36da5ec1794f5c4157b443172d370a1ccb3034b8e81377",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -2946,7 +2946,30 @@
         "first_seen": "2026-12-04",
         "content_access": "headline_only",
         "metadata_observed_at": "2026-12-04T08:34:56.444911+00:00",
-        "preparation_first_seen_at": "2026-12-04T11:32:13.901172+00:00"
+        "preparation_first_seen_at": "2026-12-04T11:32:13.901172+00:00",
+        "complete_reading_attempt": {
+          "status": "claim_verification_failed",
+          "stage": "synthesis",
+          "last_at": "2026-12-04",
+          "next_at": "2026-12-06",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
+              "status": "partial_full_text",
+              "final_url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+            }
+          ]
+        }
       },
       "acquisition_receipt_sha256": "f7e36262ff053e5ba6967f47a05b4b485733f9c3d406e82f08bc4464afd1a90f"
     },
@@ -3394,17 +3417,16 @@
     }
   },
   "review_run": {
-    "attempted": 2,
-    "documents_retrieved": 2,
-    "partial_inputs": 2,
+    "attempted": 1,
+    "documents_retrieved": 1,
+    "partial_inputs": 1,
     "summaries_completed": 0,
-    "failed": 2,
+    "failed": 1,
     "failure_reasons": {
-      "claim_verification_failed": 1,
-      "copied_source_passage": 1
+      "claim_verification_failed": 1
     },
     "failure_stages": {
-      "synthesis": 2
+      "synthesis": 1
     },
     "article_accounts": 0,
     "evidence_only_readings": 0,
@@ -3412,13 +3434,13 @@
     "skipped_no_model": false,
     "selection": {
       "considered": 6,
-      "eligible": 3,
-      "deferred_by_limit": 1,
+      "eligible": 1,
+      "deferred_by_limit": 0,
       "skipped": {
         "unverified_venue": 1,
-        "retry_cooldown": 2
+        "retry_cooldown": 4
       }
     }
   },
-  "metadata_sha256": "c0865233b9452a24ae490a69614af1017942e6a92e62a14fdcc9dbc06ed1ff3a"
+  "metadata_sha256": "fbec074e21adaa8c97c324fc9647f81e21083120e4043a3f8bb66c9c92d7e8b3"
 }
