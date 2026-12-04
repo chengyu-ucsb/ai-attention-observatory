@@ -8,7 +8,7 @@
     "to": "2026-12-06",
     "timezone": "UTC"
   },
-  "snapshot_commit": "be268f688383bf808cdff7237468e573321403c0",
+  "snapshot_commit": "3da8cf257db9c67769cd256a2ce4920ac88ff561",
   "sessions": [
     {
       "date": "2026-12-02",
@@ -100,7 +100,16 @@
       "Monday 3:27 and 6:27 a.m. final source-reading passes",
       "Monday 4:17, 7:17 and 9:17 a.m. composition opportunities",
       "Monday 8:45 and 10:45 a.m. live checks, plus the 11:30 a.m. checked-live target before noon delivery"
-    ]
+    ],
+    "reader_rollover_repair": {
+      "observed": "A live archive route retained an older immutable index across a Pages deployment and requested a retired article payload, returning HTTP 404.",
+      "action": "app.js now falls back to the current safe data/public-library.json record when a versioned article payload cannot load. A regression test reproduces the stale-index/retired-payload sequence.",
+      "commits": [
+        "14a90732e2f07a6f04245c0def77b9f091df8fb9",
+        "168448164dfeb401eff06d46b5fe87219c48200f"
+      ],
+      "verification_status": "awaiting final serialized Pages deployment and live rollover retry"
+    }
   },
   "executed_searches": [
     {
@@ -358,15 +367,15 @@
     "archive_readers": [
       {
         "id": "doi:10.3389/fpsyg.2026.1884676",
-        "result": "full publisher account completed; self-report scale development and null need-for-cognition results retained"
+        "result": "full publisher account completed; self-report scale development and null need-for-cognition results retained The source-bound plain-language introduction was renewed against the current reading fingerprint."
       },
       {
         "id": "doi:10.3389/fpsyg.2026.1971672",
-        "result": "full publisher account completed; 920-to-784 sample flow, no intervention and self-report outcome retained"
+        "result": "full publisher account completed; 920-to-784 sample flow, no intervention and self-report outcome retained The source-bound plain-language introduction was renewed against the current reading fingerprint."
       },
       {
         "id": "doi:10.3389/fpsyg.2026.1975833",
-        "result": "full publisher account completed; four experiments, compound workflow contrast and high-literacy null retained"
+        "result": "full publisher account completed; four experiments, compound workflow contrast and high-literacy null retained The source-bound plain-language introduction was renewed against the current reading fingerprint."
       }
     ]
   }
