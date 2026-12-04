@@ -1167,7 +1167,7 @@ def check_reader_headings(page, url, width):
       const x = S.records.find(x => x.doi === '10.3389/fpsyg.2026.1971672');
       const full = x.article_payload ? await jsonPayload(readerPath(x.article_payload), true) : x;
       goto('paper', id(x));
-      return {title:readingHeadline(x), finding:x.reading.digest.finding};
+      return {title:readingHeadline(x), finding:'AI literacy was positively correlated with later self-rated problem-solving (r = .421)'};
     }""")
     expect(page.locator('.rv-headline')).to_have_text(sample['title'])
     assert page.locator('.rv-headline').evaluate('(el) => document.activeElement === el'), 'Navigation must focus the complete heading'
