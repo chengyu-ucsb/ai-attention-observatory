@@ -133,10 +133,11 @@ function setupPageLayers(){
 }
 function date(s){if(!s||!/^20\d\d/.test(s))return "Undated";let d=new Date(s.slice(0,10)+"T12:00:00Z");return isNaN(d.getTime())?"Undated":d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}
 function id(x){return String(x.doi||x.url||x.title)}
+function rowForKey(rows,key){
+ return rows.find(row=>id(row)===key)||rows.find(row=>row.legacy_urls?.includes(key));
+}
 function record(key){
- const published=[...S.records,...S.companions];
- return published.find(row=>id(row)===key)||S.pending.find(row=>id(row)===key)||
-  published.find(row=>row.legacy_urls?.includes(key));
+ return rowForKey([...S.records,...S.companions],key)||rowForKey(S.pending,key);
 }
 function readingPath(row){return "#paper/"+encodeURIComponent(id(row))}
 function depth(x){return x.reading?.level||"citation_only"}
@@ -1789,10 +1790,21 @@ async function openPaper(key,focusHeading=false){
   }
   if(found?.article_payload){
    const asset=readerPath(found.article_payload);
-   if(!articlePromises.has(asset))articlePromises.set(asset,jsonPayload(asset,true).catch(error=>{articlePromises.delete(asset);throw error}));
-   const full=await articlePromises.get(asset);
-   if(id(full)!==id(found))throw new Error("Reading identity mismatch");
-   found=full;
+   try{
+    if(!articlePromises.has(asset))articlePromises.set(asset,jsonPayload(asset,true).catch(error=>{articlePromises.delete(asset);throw error}));
+    const full=await articlePromises.get(asset);
+    if(id(full)!==id(found))throw new Error("Reading identity mismatch");
+    found=full;
+   }catch(primaryError){
+    // A tab can retain a versioned index across a Pages deployment after its
+    // matching immutable payload has been retired. Recover from the current
+    // safe compatibility library instead of leaving an open reader broken.
+    const rows=await jsonPayload("data/public-library.json");
+    if(!Array.isArray(rows))throw primaryError;
+    const compatible=rowForKey(rows,key);
+    if(!compatible)throw primaryError;
+    found=compatible;
+   }
   }
   if(location.hash===hash){
    showPaper(found);
