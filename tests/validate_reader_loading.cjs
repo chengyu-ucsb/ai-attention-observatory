@@ -72,5 +72,21 @@ function environment(fetch){
   assert.equal(env.context.state.companions.length,1);
   assert.deepEqual(calls,immutable?[index,cards[1].article_payload,cards[0].article_payload]:['data/public-library.json']);
  }
- console.log('Reader loading: edition survives failed archive; immutable assets and edition sources verified.');
+ // An open tab may hold an old index after a new Pages deployment removes its
+ // hashed article. The reader must recover from the current safe public file.
+ const staleAsset='data/reader/articles/'+'f'.repeat(64)+'.json',rolloverCalls=[];
+ const rollover=environment(async path=>{
+  rolloverCalls.push(path);
+  if(path===index)return {ok:true,json:async()=>[{...parent,article_payload:staleAsset}]};
+  if(path===staleAsset)return {ok:false,status:404,json:async()=>({})};
+  if(path==='data/public-library.json')return {ok:true,json:async()=>[parent]};
+  throw Error('Unexpected rollover request: '+path);
+ });
+ rollover.context.state.manifest=manifest;
+ vm.runInContext('extendTopicChoices=()=>{};showPaper=row=>{this.shown=row};',rollover.context);
+ rollover.context.key=oldPaper;
+ await vm.runInContext('openPaper(key)',rollover.context);
+ assert.equal(rollover.context.shown.title,parent.title);
+ assert.deepEqual(rolloverCalls,[index,staleAsset,'data/public-library.json']);
+ console.log('Reader loading: edition survives failed archive; immutable assets, rollover recovery and edition sources verified.');
 })().catch(error=>{console.error(error);process.exitCode=1});
