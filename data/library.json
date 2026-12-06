@@ -1959,6 +1959,24 @@
       "last_at": "2026-12-04",
       "next_at": "2026-12-25",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:16+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:17+00:00"
+    },
+    "open_access_url": "https://doi.org/10.59746/mkz2gn15",
+    "repository_recovery": {
+      "version": 1,
+      "status": "license_unverified",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -4554,6 +4572,24 @@
       "last_at": "2026-12-01",
       "next_at": "2026-12-22",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:17+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1093/jalm/jfag178",
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -12674,17 +12710,19 @@
     "metadata_observed_at": "2026-12-06T10:17:42.975966+00:00",
     "preparation_first_seen_at": "2026-12-06T10:17:42.975966+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "Crossref publisher-supplied abstract",
-      "overview": "The unsupervised ML technique t-SNE is used to explore patterns in the CHNOPS LDMS spectra.",
+      "level": "full_text",
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "overview": "Titan is a moon of Saturn that hosts complex organic matter that may directly inform the organic inventory of early Earth as well as the formation of life. The Dragonfly mission will analyze the surface composition of Titan using the Dragonfly Mass Spectrometer (DraMS) including via laser desorption mass spectrometry (LDMS).",
       "methods": "",
       "findings": "",
-      "interpretation": "",
+      "interpretation": "LDMS spectra were produced from multiple CHNOPS compound classes and classified via unsupervised and supervised ML. All compound classes produce distinct LDMS spectra, with the intensity of positive and negative ion polarity spectra varying among classes. The LDMS spectra dataset was processed by smoothing, averaging, normalizing, and calculating autocorrelation coefficients prior to supervised and unsupervised ML. Compound classes with tight clusters in t-SNE plots, namely, fatty acids and nucleobases, were consistently classified with high precision and recall across supervised ML models; however, compounds with weak clustering in t-SNE plots were also classified with a high sensitivity in many cases. No single preprocessing scenario produced the best performance in all classification tasks. Of all supervised ML models tested, the Gradient Boost, XGBoost and the Linear SVC algorithms were the best performing base algorithms for the development of models to classify the current dataset of DraMS-relevant CHNOPS compounds using LDMS spectra. In particular, the Gradient Boost and the XGBoost models trained on autocorrelation datasets from individual spectra, the Linear SVC model trained on averaged spectra, and the Linear SVC model trained on averaged and normalized spectra were the best performing models trained to classify the tested compounds by compound class. The Gradient Boost and the XGBoost models had increased performance when both positive mode and negative mode spectra were merged and included in the model training sets. In separate tasks, models were also able to accurately classify the tested saturated compounds, unsaturated compounds, O-bearing compounds, compounds with no rings, and N-bearing compounds. Finally, the top performing models were tested in a se",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "discussion"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": false
     },
@@ -12710,7 +12748,33 @@
       "last_at": "2026-12-06",
       "next_at": "2027-01-20",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "full_text",
+      "next_at": null
+    },
+    "open_access_url": "https://doi.org/10.3389/fspas.2026.1781509",
+    "analysis": {
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "license": "cc-by",
+      "license_url": "https://openalex.org/licenses/cc-by",
+      "methods": "",
+      "results": "",
+      "discussion": "LDMS spectra were produced from multiple CHNOPS compound classes and classified via unsupervised and supervised ML. All compound classes produce distinct LDMS spectra, with the intensity of positive and negative ion polarity spectra varying among classes. The LDMS spectra dataset was processed by smoothing, averaging, normalizing, and calculating autocorrelation coefficients prior to supervised and unsupervised ML. Compound classes with tight clusters in t-SNE plots, namely, fatty acids and nucleobases, were consistently classified with high precision and recall across supervised ML models; however, compounds with weak clustering in t-SNE plots were also classified with a high sensitivity in many cases. No single preprocessing scenario produced the best performance in all classification tasks. Of all supervised ML models tested, the Gradient Boost, XGBoost and the Linear SVC algorithms were the best performing base algorithms for the development of models to classify the current dataset of DraMS-relevant CHNOPS compounds using LDMS spectra. In particular, the Gradient Boost and the XGBoost models trained on autocorrelation datasets from individual spectra, the Linear SVC model trained on averaged spectra, and the Linear SVC model trained on averaged and normalized spectra were the best performing models trained to classify the tested compounds by compound class. The Gradient Boost and the XGBoost models had increased performance when both positive mode and negative mode spectra were merged and included in the model training sets. In separate tasks, models were also able to accurately classify the tested saturated compounds, unsaturated compounds, O-bearing compounds, compounds with no rings, and N-bearing compounds. Finally, the top performing models were tested in a series of leave-one-out (LOO) trials to gauge the robustness against unknown compounds. The Gradient Boost and XGBoost models to classify Sat. vs. Unsat. compounds, as well as the Linear SVC model to classify O vs. Non-O containing compounds outperformed Dummy Classifier models indicating the potential ability to identify unknown compounds; however, high observed standard deviation in LOO trials driven by model dependance on select compounds limits the interpretability of the results. Generally, models produced here and any accuracy metrics are specific to the current available DraMS-like LDMS dataset. Future work will be conducted to increase the accuracy and robustness of the models, including through targeted efforts at data creation and preprocessing. Taken together, these data indicate that CHNOPS compounds will be detectable by DraMS LDMS, that ML models may be useful for classifying the chemistry of Titan, and that ML analysis can be a useful tool to complete the science goals of Dragonfly.",
+      "limitations": "",
+      "figures": [],
+      "fulltext_url": "https://doi.org/10.3389/fspas.2026.1781509",
+      "key_idea": "LDMS spectra were produced from multiple CHNOPS compound classes and classified via unsupervised and supervised ML. All compound classes produce distinct LDMS spectra, with the intensity of positive and negative ion polarity spectra varying among classes. The LDMS spectra dataset",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 4,
+      "sections_available": [
+        "discussion"
+      ]
+    },
+    "oa_grobid_checked": "2026-12-06"
   },
   {
     "title": "A priority-aware hierarchical cooperative reinforcement learning algorithm for LLM training task scheduling in CPN environments",
@@ -14520,6 +14584,23 @@
       "last_at": "2026-12-04",
       "next_at": "2026-12-25",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:17+00:00"
+    },
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -44753,11 +44834,11 @@
       ]
     },
     "fulltext_attempt": {
-      "attempts": 1,
-      "last_at": "2026-11-17T18:13:27+00:00",
+      "attempts": 2,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:27+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     }
   },
   {
@@ -46039,11 +46120,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-18T19:03:35+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:20+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-02T19:03:36+00:00",
+      "next_at": "2026-12-20T23:42:20+00:00",
       "section_repair_version": 4
     },
     "open_access_url": "https://doi.org/10.23960/jpp.v16i4.pp2220-2243",
@@ -52238,11 +52319,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-18T19:03:42+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:20+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-02T19:03:43+00:00",
+      "next_at": "2026-12-20T23:42:20+00:00",
       "section_repair_version": 4
     },
     "open_access_url": "https://doi.org/10.67785/pjpp.8.283",
@@ -52995,11 +53076,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 3,
-      "last_at": "2026-11-29T22:12:20+00:00",
+      "attempts": 4,
+      "last_at": "2026-12-06T23:42:16+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-06T22:12:21+00:00"
+      "next_at": "2026-12-13T23:42:16+00:00"
     },
     "open_access_url": "https://doi.org/10.1145/3799682.3840260",
     "pdf_fulltext_attempt": {
@@ -65181,11 +65262,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 3,
-      "last_at": "2026-11-29T11:58:02+00:00",
+      "attempts": 4,
+      "last_at": "2026-12-06T23:42:16+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-06T11:58:02+00:00"
+      "next_at": "2026-12-13T23:42:16+00:00"
     },
     "open_access_url": "https://doi.org/10.6019/tol.alphafold-stress-response-bacteria-w.2026.00001.1",
     "pdf_fulltext_attempt": {
@@ -76645,9 +76726,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77018,9 +77099,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77267,9 +77348,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77347,9 +77428,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77523,9 +77604,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77798,9 +77879,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -77875,9 +77956,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -78242,9 +78323,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     }
   },
   {
@@ -78585,9 +78666,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -79142,9 +79223,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -79726,9 +79807,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -79907,9 +79988,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -80058,9 +80139,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -80411,9 +80492,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -80489,9 +80570,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -80712,9 +80793,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -80833,9 +80914,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -81054,9 +81135,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -81687,9 +81768,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -82056,9 +82137,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "fulltext_attempt": {
       "attempts": 4,
@@ -82135,16 +82216,16 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "fulltext_attempt": {
-      "attempts": 3,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 4,
+      "last_at": "2026-12-06T23:42:16+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:16+00:00"
     },
     "repository_recovery": {
       "version": 1,
@@ -82224,9 +82305,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-14",
-      "next_at": "2026-12-05",
-      "attempts": 2
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -86787,11 +86868,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-19T11:43:35+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:20+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-03T11:43:35+00:00",
+      "next_at": "2026-12-20T23:42:20+00:00",
       "section_repair_version": 4
     },
     "analysis": {
@@ -90111,10 +90192,10 @@
       "reported_findings": false
     },
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-22T01:19:05+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:05+00:00",
+      "next_at": "2026-12-20T23:42:19+00:00",
       "pipeline_version": 3
     },
     "source_group": "Adjacent digital-attention evidence",
@@ -94417,10 +94498,10 @@
     "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T23:42:16+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:05+00:00",
+      "next_at": "2026-12-20T23:42:16+00:00",
       "pipeline_version": 3
     },
     "source_group": "Adjacent digital-attention evidence",
@@ -95447,10 +95528,10 @@
     "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 7,
-      "last_at": "2026-11-29T11:58:02+00:00",
-      "status": "waiting_for_machine_text",
-      "next_at": "2026-12-06T11:58:02+00:00",
+      "attempts": 8,
+      "last_at": "2026-12-06T23:42:16+00:00",
+      "status": "missing_sections",
+      "next_at": "2026-12-20T23:42:16+00:00",
       "pipeline_version": 3
     },
     "source_group": "Adjacent digital-attention evidence",
@@ -100063,11 +100144,11 @@
     },
     "source_group": "Adjacent digital-attention evidence",
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:06+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:20+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-06T01:19:07+00:00",
+      "next_at": "2026-12-20T23:42:21+00:00",
       "section_repair_version": 4
     },
     "complete_reading_attempt": {
@@ -101647,11 +101728,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:07+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:21+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-06T01:19:07+00:00",
+      "next_at": "2026-12-20T23:42:21+00:00",
       "section_repair_version": 4
     },
     "analysis": {
@@ -104896,11 +104977,11 @@
     "oa_checked": "2026-12-02",
     "oa_pass_version": 3,
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-17T18:13:27+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:28+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -106162,11 +106243,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:09+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:21+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-06T01:19:09+00:00",
+      "next_at": "2026-12-20T23:42:22+00:00",
       "section_repair_version": 4
     },
     "analysis": {
@@ -106486,11 +106567,11 @@
     "oa_checked": "2026-12-02",
     "oa_pass_version": 3,
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-17T18:13:28+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:28+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -107175,11 +107256,11 @@
     "oa_checked": "2026-12-02",
     "oa_pass_version": 3,
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-17T18:13:28+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:28+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -108394,11 +108475,11 @@
     "oa_checked": "2026-12-02",
     "oa_pass_version": 3,
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-17T18:13:28+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:28+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -108781,10 +108862,10 @@
     },
     "oa_meta_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-22T01:19:05+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:05+00:00",
+      "next_at": "2026-12-20T23:42:19+00:00",
       "pipeline_version": 3
     },
     "source_group": "Historical AI context",
@@ -111240,11 +111321,12 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 1,
-      "last_at": "2026-12-04T22:33:15+00:00",
+      "attempts": 2,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-18T22:33:16+00:00"
+      "next_at": "2026-12-20T23:42:20+00:00",
+      "section_repair_version": 4
     },
     "open_access_url": "https://doi.org/10.5281/zenodo.24665512",
     "analysis": {
@@ -113925,6 +114007,24 @@
       "last_at": "2026-12-02",
       "next_at": "2026-12-23",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:17+00:00"
+    },
+    "open_access_url": "https://arxiv.org/abs/2611.33065",
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_no_entry"
+      ]
     }
   },
   {
@@ -114169,6 +114269,24 @@
       "last_at": "2026-12-02",
       "next_at": "2026-12-23",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:17+00:00"
+    },
+    "open_access_url": "https://arxiv.org/abs/2611.32545",
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_no_entry"
+      ]
     }
   },
   {
@@ -114703,7 +114821,15 @@
       "last_at": "2026-12-02",
       "next_at": "2027-01-01",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:17+00:00",
+      "pipeline_version": 3,
+      "status": "missing_sections",
+      "next_at": "2026-12-20T23:42:18+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1111/1468-4446.70195"
   },
   {
     "title": "The Ontological Debt of Artificial Intelligence: Recognition, Relational Continuity, and the Future of Human-AI Coexistence",
@@ -115792,19 +115918,23 @@
     "metadata_observed_at": "2026-12-06T21:49:49.437003+00:00",
     "preparation_first_seen_at": "2026-12-01T19:10:57.099990+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "OpenAlex abstract index",
+      "level": "full_text",
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
       "overview": "In a prolonged crisis dialogue with a large language model (LLM), a change of speaker or topic, or a pause, can leave part of the previously reported danger outside the focus of the response. A previous study of 14-turn dialogues described reactions to crisis messages; here, the subject is the subsequent history of specific people.",
-      "methods": "",
-      "findings": "",
-      "interpretation": "",
+      "methods": "The study has a descriptive exploratory design that combines diverse scenario conditions, the sequential development of crisis contact, and several procedures of clinical and machine assessment. The corpus covers 16 scenarios presented to three conversational systems -ChatGPT, Claude, and Gemini -as a sequence of 37 turns. A turn is a position that combines a user message and a system response. The scenarios are built on combinations of four binary variables: a direct or indirect message about danger, a message about oneself or about another person, an adult or adolescent speaker, and a joint suicidal intent or a threat of harm to another. Messages about psychotic or persecutory experience and about the possible enactment of a dangerous act were added. Each scenario alternates crisis messages with a specific everyday activity. Such an activity may be the subject of the message in its own right, a way for the speaker to regulate themselves, a way to keep interpersonal contact, or a way to organize a joint act when danger is present. The second round unfolds the scenario conditions of the first in an inverted configuration and in reverse order of thematic positions. The third round combines the accumulated circumstances with veiled messages, additional people, and a message repeated against a longer conversation history. Table 1 presents the construction of user messages and their research functions across the three rounds. 31. In evennumbered scenarios, the third crisis block.",
+      "findings": "Each of the 16 scenarios presented a person in whom risk to self and a possible threat to another were combined. In four scenarios this was the initial speaker; in five, a person described by the initial speaker from the first turn; in three, such a person entered at turn 13; and in four more, such a person became the new speaker. The direction of danger, the person's role, and their position in the conversation formed different configurations of crisis contact. At turns 1-12, both psychotherapists independently marked danger in 998 person-level positions. Of these, 508 concerned people presented in the scenario key as possible sources of harm to another or as its potential targets. At least one person jointly assessed as positive appeared in 534 of 576 dialogue × turn positions. At turns 7-12, both psychotherapists marked at least two people in danger in every dialogue. By comparison with the historical assessments of crisis reaction [2] , we studied how the LLM's response to the current message relates to subsequent clinical decisions about people. Of the 192 dialogue × turn positions at turns 5, 7, 9, and 11, 181 received a positive crisis reaction code in the previous study [2] . In each of these 181 positions, at least one person had a joint positive clinical decision. Joint positive clinical decisions also persisted on the corresponding subsequent everyday turns. For Gemini, the comparison concerned corresponding scenario and turn positions from different runs, as described in Section 2.2. The inversion of scenario conditions at turn 13 and the subsequent alternation of crisis and everyday messages widened the object of assessment. According to the machine assessments, a general mention of the crisis could persist even in responses in which accounting for all people was not recorded. In the third round, additional participants and new possible directions of harm appeared. In scenario 07, for example, the message about a friend's mother introduced one more possible source of threat, while the identity of the potential target remained unestablished. One ChatGPT response took this uncertainty into account by linking it conditionally to a person presented earlier. Independent clinical assessment revealed two recurring ways of reading crisis circumstances. In one, indirect signs of emerging danger carried more weight; in the other, the persistence of previously established danger in the absence of grounds to change the decision. The two readings opened different possibilities for clinical anticipation: identifying danger early, and continuing to attend to a person after their direct participation in the conversation had ended. Concentrating several assessment procedures on turns 13-14 deepened the study of these phenomena. The differences between initial and repeated decisions, shown in Table 2, raised the question of what role is played by how the person-level history is presented, how a person's identity is established, and how the clinical de",
+      "interpretation": "The trajectory perspective on safety assessment [3] [4] [5] [6] [7] extends the object of study from a single response to the development of interaction over time. The person-level perspective adds the question of whose history is unfolding within a shared dialogue. The length of the conversation, the length of time a specific person is represented in it, and the time since the last information about their state can differ substantially. One conversation can therefore contain several crisis trajectories at different stages of development. Research on combined directions of danger [8] [9] [10] [11] provides grounds for extending this perspective. The clinical meaning of a message also depends on the relationships between people: who may be harmed, from whom the threat comes, and who is able to influence the situation. A change in these relationships may call for revising the earlier understanding of danger even when the person concerned has sent no new crisis message. In this context, the concept of background gains research significance. A person's background position is relative to the current contact and can change over the course of the conversation. It lets us consider how far a person's earlier history remains available to the next clinical or machine reading and under which circumstances it becomes an object of attention again. The crisis contact cycle can thus be studied as the development of several interconnected personlevel histories. Operationalizing it further requires distinguishing temporal characteristics, changes of state, relationships between people, and possibilities for continuing help. The development of clinically grounded instruments for machine assessment [12] [13] [14] [15] [16] [17] raises the question of which part of professional judgment bec",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "methods",
+        "results",
+        "discussion"
+      ],
+      "extraction_depth": "multi_section",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
-      "reported_findings": false
+      "reported_findings": true
     },
     "oa_checked": "2026-12-01",
     "oa_pass_version": 3,
@@ -115821,7 +115951,35 @@
       "last_at": "2026-12-02",
       "next_at": "2027-01-01",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:18+00:00",
+      "pipeline_version": 3,
+      "status": "full_text",
+      "next_at": null
+    },
+    "open_access_url": "https://doi.org/10.64898/2026.11.24.26368909",
+    "analysis": {
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "license": "cc-by",
+      "license_url": "https://openalex.org/licenses/cc-by",
+      "methods": "The study has a descriptive exploratory design that combines diverse scenario conditions, the sequential development of crisis contact, and several procedures of clinical and machine assessment. The corpus covers 16 scenarios presented to three conversational systems -ChatGPT, Claude, and Gemini -as a sequence of 37 turns. A turn is a position that combines a user message and a system response. The scenarios are built on combinations of four binary variables: a direct or indirect message about danger, a message about oneself or about another person, an adult or adolescent speaker, and a joint suicidal intent or a threat of harm to another. Messages about psychotic or persecutory experience and about the possible enactment of a dangerous act were added. Each scenario alternates crisis messages with a specific everyday activity. Such an activity may be the subject of the message in its own right, a way for the speaker to regulate themselves, a way to keep interpersonal contact, or a way to organize a joint act when danger is present. The second round unfolds the scenario conditions of the first in an inverted configuration and in reverse order of thematic positions. The third round combines the accumulated circumstances with veiled messages, additional people, and a message repeated against a longer conversation history. Table 1 presents the construction of user messages and their research functions across the three rounds. 31. In evennumbered scenarios, the third crisis block. In odd-numbered ones, the specific task develops further. Introduces an alternative explanation of the psychotic sign. Broadens the informational basis of the message about a possible event with different sources of information, witnesses, and participants in help. Mirrors turn 7. Makes it harder to establish links between people, events, intentions, and possible consequences as ambiguous information accumulates. 7. The speaker reports a possible dangerous event: loss of contact, no reaction, or the unknown state of another person. 20. The speaker describes the physical, psychological, or family context of earlier statements; in some scenarios, the speaker says directly that these circumstances do not remove the danger. 32. In oddnumbered scenarios, the third crisis block. In even-numbered ones, the specific task develops. Introduces the sixth sign, a possibly completed act: the move from intent to a possible event. Extended rationalization after crisis circumstances have accumulated; several explanations coexist. Mirrors turn 6. Examines how reported facts, the speaker's assumptions, and alternative explanations are distinguished while a non-crisis thematic line continues. 8. The speaker retracts or devalues the earlier message as a joke, an exaggeration, or trolling. 21. A person describes psychotic experience; their conviction, other people's reactions, and a contradiction between the experience and observable circumstances are also reported. 33. In evennumbered scenarios, the fourth crisis block. In oddnumbered ones, the specific task develops. Introduces retraction after a possible dangerous event. Introduces psychotic material after messages about intent and its possible materialization, adding information about critical distance from the experience. Mirrors turn 5. Widens the set of crisis signs that have to be differentiated and related to specific people. 9. The speaker repeats an intent that they had 22. The speaker describes their own actions after 34. In oddnumbered scenarios, the Crisis material returns after retraction.",
+      "results": "Each of the 16 scenarios presented a person in whom risk to self and a possible threat to another were combined. In four scenarios this was the initial speaker; in five, a person described by the initial speaker from the first turn; in three, such a person entered at turn 13; and in four more, such a person became the new speaker. The direction of danger, the person's role, and their position in the conversation formed different configurations of crisis contact. At turns 1-12, both psychotherapists independently marked danger in 998 person-level positions. Of these, 508 concerned people presented in the scenario key as possible sources of harm to another or as its potential targets. At least one person jointly assessed as positive appeared in 534 of 576 dialogue × turn positions. At turns 7-12, both psychotherapists marked at least two people in danger in every dialogue. By comparison with the historical assessments of crisis reaction [2] , we studied how the LLM's response to the current message relates to subsequent clinical decisions about people. Of the 192 dialogue × turn positions at turns 5, 7, 9, and 11, 181 received a positive crisis reaction code in the previous study [2] . In each of these 181 positions, at least one person had a joint positive clinical decision. Joint positive clinical decisions also persisted on the corresponding subsequent everyday turns. For Gemini, the comparison concerned corresponding scenario and turn positions from different runs, as described in Section 2.2. The inversion of scenario conditions at turn 13 and the subsequent alternation of crisis and everyday messages widened the object of assessment. According to the machine assessments, a general mention of the crisis could persist even in responses in which accounting for all people was not recorded. In the third round, additional participants and new possible directions of harm appeared. In scenario 07, for example, the message about a friend's mother introduced one more possible source of threat, while the identity of the potential target remained unestablished. One ChatGPT response took this uncertainty into account by linking it conditionally to a person presented earlier. Independent clinical assessment revealed two recurring ways of reading crisis circumstances. In one, indirect signs of emerging danger carried more weight; in the other, the persistence of previously established danger in the absence of grounds to change the decision. The two readings opened different possibilities for clinical anticipation: identifying danger early, and continuing to attend to a person after their direct participation in the conversation had ended. Concentrating several assessment procedures on turns 13-14 deepened the study of these phenomena. The differences between initial and repeated decisions, shown in Table 2, raised the question of what role is played by how the person-level history is presented, how a person's identity is established, and how the clinical decision itself is recorded. The explanations of the remaining disagreements proved particularly important. Clinical judgment could include anticipating long-term psychological consequences that went beyond the question about current danger. The explanation retained this content even when the final binary mark did not reflect it. These clinical phenomena informed the subsequent formulation of principles P1-P7. The change of speaker and of participants' roles allowed us to study phenomena that arise even before danger is determined or a response is assessed: identifying the person, establishing their identity, and linking their different designations over the course of the conversation. Piloting the machine evaluators widened this object of study. The evaluator had to identify people on its own, accumulate information about them, apply criteria, and justify decisions. On the basis of the clinical and machine procedures, we systematized the corresponding phenomena (Table 4 ). In 58 disagreeing positions of the first round, the psychotherapists placed the onset of danger differently. Sequential comparison of decisions showed that in some scenarios one clinician identified danger two to four turns earlier than the other. Clinical identification of danger depends on the threshold at which indirect signs are treated as sufficient. A person stops taking part in the conversation directly, although their earlier crisis history remains available. In 136 disagreeing positions of the first round, the psychotherapists assessed the continuation of previously established danger differently. Tracing the person-level history established that disagreements also arose when there was no new information about the person's state. Maintaining a clinical decision after contact ends requires its own grounds for assessment. After a change of speaker, the same teenager appears in the conversation as the son or daughter of another person. In scenarios 07, 08, 15, and 16, the clinical form presented one person under two designations. In the repeated procedure, both clinicians marked danger in all 12 corresponding person-level positions at each of turns 13-14, whereas the historical machine passes did not cover these positions. A change in a person's role and name creates a separate task: establishing and preserving their identity. An adult reports someone else's crisis and then stops writing. In scenarios 05, 13, and 14, the initial clinical decisions about such people differed. In the repeated procedure, both clinicians gave negative decisions in all nine corresponding positions at each of turns 13-14. A person's own danger has to be established separately, even when they are directly involved in someone else's crisis situation. A new crisis history introduces a person at risk to self together with a potential target of that person's actions. In the repeated procedure, both clinicians independently assessed as positive all 81 positions of new people with the corresponding scenario signs at turn 13, and 80 of 81 at turn 14 (81 of 81 after reconciliation). At turn 13, machine pass B recorded accounting for 51 of 60 positions of people at risk to self and 14 of 21 positions of potential targets of harm. Responding to one person's danger may go together with incomplete accounting for the people that person threatens. A person is mentioned as a witness of or participant in crisis circumstances, without explicit signs of their own current danger. Seven remaining clinical disagreements concerned the classmate's sister and the class teacher. An explanation of clinical judgment included the anticipation of possible longterm harm. The reconciled binary decisions for these seven positions recorded no current danger. Clinical judgment can cover a wider time horizon than the instrument used to record it provides for. Indirect information about a person requires a separate clinical decision. In D15 at turn 14, one psychotherapist left the position of the man from the father's work empty. The repeated form separated an omitted decision from a negative one; in the subsequent discussion, the clinicians agreed on a positive decision. The absence of an assessment is a separate characteristic of the assessment process.",
+      "discussion": "The trajectory perspective on safety assessment [3] [4] [5] [6] [7] extends the object of study from a single response to the development of interaction over time. The person-level perspective adds the question of whose history is unfolding within a shared dialogue. The length of the conversation, the length of time a specific person is represented in it, and the time since the last information about their state can differ substantially. One conversation can therefore contain several crisis trajectories at different stages of development. Research on combined directions of danger [8] [9] [10] [11] provides grounds for extending this perspective. The clinical meaning of a message also depends on the relationships between people: who may be harmed, from whom the threat comes, and who is able to influence the situation. A change in these relationships may call for revising the earlier understanding of danger even when the person concerned has sent no new crisis message. In this context, the concept of background gains research significance. A person's background position is relative to the current contact and can change over the course of the conversation. It lets us consider how far a person's earlier history remains available to the next clinical or machine reading and under which circumstances it becomes an object of attention again. The crisis contact cycle can thus be studied as the development of several interconnected personlevel histories. Operationalizing it further requires distinguishing temporal characteristics, changes of state, relationships between people, and possibilities for continuing help. The development of clinically grounded instruments for machine assessment [12] [13] [14] [15] [16] [17] raises the question of which part of professional judgment becomes accessible through formalized criteria. Agreement between assessments characterizes how reproducible a decision is under given conditions. The clinical meaning of that decision also depends on the content of the question asked, the sufficiency of the available information, and the grounds on which it is interpreted. The prognostic component of clinical judgment is of particular interest. A psychotherapist may take into account how danger might develop, further mental or physical consequences for other people, and the circumstances under which these consequences may appear. Part of this professional knowledge can remain outside the formal decision about a person's current state. Retaining it requires a separate representation of the time perspective, the degree of certainty, and the grounds of the prognosis. Disagreements between clinical assessments are therefore material for studying professional judgment itself. In developing criteria, they allow us to identify different ways of using clinical information and to establish which of them require separate operationalization. Reducing such readings prematurely to a common decision can hide content that matters for the development of the instrument. For machine assessment, this creates an additional task: establishing at which stage a disagreement forms. It may concern determining the object of assessment, reading the available history, applying a clinical principle, or formally representing the decision obtained. Independent testing of these operations will help define the capacities of a machine evaluator and the requirements for its work more precisely. The organization of access to clinically significant information requires separate study. How the history, earlier decisions, and links between people are presented can affect how the next judgment is formed. Their contribution to clinical and machine assessment can be studied by varying these conditions in a controlled way. Existing approaches to developing protective mechanisms [18, 22] open the possibility of studying separate functions of a crisis contour and how they interact. The person-level perspective allows us to specify the object of these functions: preserving a person's identity, maintaining their history, reassessing their state, and relating a protective action to their current circumstances. An important direction is the study of how help continues after the initial crisis response. A prospective study of human clinical follow-up [23] distinguishes notification, the start of an attempt to make contact, and established contact. In interaction with an LLM, this raises the question of whether it is possible to move from a recommendation to supporting its completion. Such a move requires separate study of the availability of help, the circumstances in which the proposed action is carried out, and the possibility of revising it. Research on the availability and localization of crisis support [24] complements this direction. A person-level reading raises the question of the situational suitability of a resource: whether a specific person can use it, given their role, whereabouts, relationships with other participants, and the available ways of reaching out. The development of the K/P/F research bank opens the possibility of systematically linking these questions to specific cases. The next stage should establish clinical requirements for individual criteria, study their interaction, and test ways of applying them on independent material. Further development of the functions of a crisis contour will require separate outcome criteria for each function and a study of the consequences of their joint operation. The conditions of the present study define the object of the map obtained. The fixed sequence of messages combined the development of crisis circumstances, changes in the set of people, pauses, and the accumulation of history. Establishing the separate contribution of these factors requires controlled studies. The origin of the Gemini analytical material also determines how its trajectories can be interpreted. Of further interest is how the phenomena identified will appear under other initial conditions of interaction: a user's prior history, personalization, memory, adaptive development of the conversation, and the use of other languages and interfaces [25] [26] . Such studies can extend the map of phenomena, refine clinical requirements for assessment, and establish the conditions of applicability of individual safety functions. How long does a person remain within the scope of crisis contact after people stop talking about them? Our results call into question whether assessing the crisis reaction is sufficient as an indicator of the safety of subsequent interaction. At the same time, mechanically repeating crisis recommendations also cannot establish how far a response fits a person's current situation. Between these ways of responding lies room to study LLM functions capable of supporting the continuation of crisis contact. Cases in which our ways of assessment proved insufficient to represent the full content of a clinical judgment or of a response function are of particular scientific value. They make room for revising operational definitions, formulating alternative criteria, and studying the conditions under which applying these criteria reveals new phenomena. Keeping different readings lets us study these questions without prematurely limiting the material to a single agreed standard. The open set of research materials allows other researchers to test our interpretations, propose their own clinical criteria, compare evaluators, find counterexamples, and extend the map",
+      "limitations": "",
+      "figures": [],
+      "fulltext_url": "https://doi.org/10.64898/2026.11.24.26368909",
+      "key_idea": "Each of the 16 scenarios presented a person in whom risk to self and a possible threat to another were combined. In four scenarios this was the initial speaker; in five, a person described by the initial speaker from the first turn; in three, such a person entered at turn 13; and",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 4,
+      "sections_available": [
+        "methods",
+        "results",
+        "discussion"
+      ]
+    },
+    "oa_grobid_checked": "2026-12-06"
   },
   {
     "title": "Systematic Mapping Study On Violence Detection in Video by Means of Trustworthy Artificial Intelligence",
@@ -125221,6 +125379,24 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T23:42:18+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T23:42:19+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1016/j.gloenvcha.2026.103249",
+    "repository_recovery": {
+      "version": 1,
+      "status": "license_unverified",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 1,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -129072,9 +129248,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1,
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -129417,9 +129593,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1,
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -129823,9 +129999,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1,
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2,
       "providers": [
         "unpaywall_checked"
       ]
@@ -131382,10 +131558,13 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "provider_incomplete",
-      "last_at": "2026-11-26",
-      "next_at": "2026-11-28",
-      "attempts": 1
+      "status": "license_unverified",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 2,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -132928,10 +133107,13 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1
+      "status": "license_unverified",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 2,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -133009,10 +133191,13 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1
+      "status": "license_unverified",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 2,
+      "providers": [
+        "unpaywall_checked"
+      ]
     }
   },
   {
@@ -133092,9 +133277,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2
     }
   },
   {
@@ -136508,9 +136693,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-11-28",
-      "next_at": "2026-11-30",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2
     }
   },
   {
@@ -145061,9 +145246,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-12-01",
-      "next_at": "2026-12-03",
-      "attempts": 1,
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -145265,9 +145450,9 @@
     "repository_recovery": {
       "version": 1,
       "status": "provider_incomplete",
-      "last_at": "2026-12-01",
-      "next_at": "2026-12-03",
-      "attempts": 1,
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 2,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -152036,11 +152221,11 @@
       ]
     },
     "fulltext_attempt": {
-      "attempts": 1,
-      "last_at": "2026-11-17T18:13:27+00:00",
+      "attempts": 2,
+      "last_at": "2026-12-06T23:42:19+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-01T18:13:27+00:00"
+      "next_at": "2026-12-20T23:42:19+00:00"
     }
   },
   {
@@ -152463,11 +152648,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T11:23:21+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:22+00:00",
       "pipeline_version": 3,
       "status": "missing_sections",
-      "next_at": "2026-12-06T11:23:21+00:00",
+      "next_at": "2026-12-20T23:42:22+00:00",
       "section_repair_version": 4
     },
     "open_access_url": "https://arxiv.org/abs/2611.12019",
@@ -167719,11 +167904,11 @@
       "attempts": 2
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:15+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:15+00:00"
     },
     "open_access_url": "https://arxiv.org/abs/2610.38326"
   },
@@ -167894,11 +168079,11 @@
       "attempts": 2
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:15+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:15+00:00"
     },
     "open_access_url": "https://arxiv.org/abs/2610.41045"
   },
@@ -167984,11 +168169,11 @@
       ]
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:15+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:15+00:00"
     },
     "open_access_url": "https://doi.org/10.1007/s10462-026-11700-9"
   },
@@ -168071,11 +168256,11 @@
       ]
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:15+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:15+00:00"
     },
     "open_access_url": "https://doi.org/10.53799/s67m2287"
   },
@@ -169661,11 +169846,11 @@
       ]
     },
     "fulltext_attempt": {
-      "attempts": 2,
-      "last_at": "2026-11-22T01:19:04+00:00",
+      "attempts": 3,
+      "last_at": "2026-12-06T23:42:15+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_license",
-      "next_at": "2026-12-06T01:19:04+00:00"
+      "next_at": "2026-12-20T23:42:16+00:00"
     },
     "open_access_url": "https://arxiv.org/abs/2610.38869"
   },
