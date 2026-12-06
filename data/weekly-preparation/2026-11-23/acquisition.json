@@ -12,15 +12,17 @@
       "kind": "scholarly",
       "published": "2026-11-26",
       "source_url": "https://doi.org/10.1002/appl.70257",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "764f459397d3d703b08e109ef0db070935d537a7c0628a9ef7605cda7891032a"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -42,11 +44,37 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "host_access_denied_this_run",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/appl.70257"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "access_blocked",
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00",
+      "provider_attempted_at": "2026-12-04T22:37:56.072584+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "764f459397d3d703b08e109ef0db070935d537a7c0628a9ef7605cda7891032a"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      }
     },
     "0aaf13662b7c37f021d33b44758225f8b5589894aa58d59a0126af7752bc630d": {
       "fingerprint": "10645f9c904d7af4e336237d38d51486b62bb78a3e4eba8a654a62c6d59713e0",
@@ -344,7 +372,7 @@
         }
       },
       "provider_attempted_at": "2026-11-27T05:49:48.241933+00:00",
-      "next_retry_at": "2026-12-04T23:14:22.834072+00:00"
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00"
     },
     "c02ed642c6a4eeb1a77073ac656e621f7ad30fe3822e992f16c8cc1e5dcc8a1b": {
       "fingerprint": "54a21f8b91825465fe36a7af8a3f3b1cb716d4ff00ceb6e362878643cbe479e2",
@@ -1448,9 +1476,9 @@
       "kind": "scholarly",
       "published": "2026-11-23",
       "source_url": "https://doi.org/10.1088/1361-6560/aebfed",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -1478,11 +1506,28 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00",
+      "provider_attempted_at": "2026-12-04T22:37:56.072584+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      }
     },
     "42520a2debaa2c0132fbda9546f63a3e43a8651bfcfcb7eec596398710ec0b4a": {
       "fingerprint": "bcbe2a7e4b3b0d90350f36073e3fc8979e9ff5437e48b0da38644963e50fc596",
@@ -2869,12 +2914,12 @@
       "kind": "scholarly",
       "published": "2026-11-24",
       "source_url": "https://doi.org/10.1108/rpj-02-2026-0135",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -2885,8 +2930,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "source_unavailable"
     },
     "02f15dcfa45389c6692b29eab922f93ba6ab418372e46169edfc503d8a50b9d8": {
       "fingerprint": "b8851713562442c0665b95422b67b8e8fc5d27d1a3ef4537a8d7485741ff85fe",
@@ -4542,10 +4597,10 @@
       "source_url": "https://doi.org/10.1177/17456916261496285",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -4563,10 +4618,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
       "last_outcome": "source_unavailable"
     },
     "5d96de215fb40cb61a2004b77d0d16890a143f3f5f4057722532d90014000ff8": {
@@ -4734,16 +4796,17 @@
       "kind": "scholarly",
       "published": "2026-11-28",
       "source_url": "https://doi.org/10.1186/s12909-026-10938-9",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 4,
+      "status": "source_unavailable",
+      "complete": true,
+      "attempts": 5,
       "cursor": {
         "known": 0,
-        "provider": 4,
+        "provider": 5,
         "provider_tried": []
       },
       "tried_sources": [
-        "2d9b0384e601824f68013dc610e0b47cec5d8301aee891b391111cb4e7b41905"
+        "2d9b0384e601824f68013dc610e0b47cec5d8301aee891b391111cb4e7b41905",
+        "4d4694a98d330ad63f20772b1b2f7bc1a2d9104cf676321517522f95f52ab09e"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -4787,10 +4850,30 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://doi.org/10.1186/s12909-026-10938-9"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "document_identity_unverified",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://link.springer.com/article/10.1186/s12909-026-10938-9"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T23:13:48.021658+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
       "last_outcome": "source_unavailable"
     },
     "7e0e8a992f4ef89dae9b7770f5a45cfd2cf1e22fbf67e901876e7f44ff7c1ec0": {
@@ -5325,15 +5408,18 @@
       "kind": "scholarly",
       "published": "2026-11-27",
       "source_url": "https://doi.org/10.21203/rs.3.rs-10872518/v1",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 4,
+      "status": "source_unavailable",
+      "complete": true,
+      "attempts": 5,
       "cursor": {
         "known": 0,
-        "provider": 4,
+        "provider": 5,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "eaad1b5d1862de6d3df138c58d971737582b46966aa63bd1b277f7ceeb56339d",
+        "f5c9daf0e4aebb0c8c3048b926a99effd10d65f4b5bfa543075ea0d509d2d125"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -5370,10 +5456,31 @@
           "provider": "Semantic Scholar",
           "failure_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.21203/rs.3.rs-10872518/v1",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.researchsquare.com/article/rs-10872518/v1"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.researchsquare.com/article/rs-10872518/v1.html"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T23:13:48.021658+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
       "last_outcome": "source_unavailable"
     },
     "a065cafe47676cb7c110179bb77de163b6958c2a7c4ed46a4e3e8af99ba5766f": {
@@ -5591,6 +5698,30 @@
       "source_text_saved": false,
       "last_attempt_at": "2026-12-06T10:44:42.854956+00:00",
       "last_outcome": "source_unavailable"
+    },
+    "b99f14207e7a9da039fe03ed955395c8ef49b52196b9fd479f7b5240632d3c60": {
+      "fingerprint": "bd2f858751f67af0ae4aa263f6339d4b852195c0d437488a5f46f5f25c94a2bc",
+      "kind": "scholarly",
+      "published": "2026-11-23",
+      "source_url": "https://doi.org/10.21203/rs.3.rs-11685592/v1",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
     },
     "bc59b14cc62022d274f31c27c76265aef283746df17346498abbe282df14c50b": {
       "fingerprint": "6e4f5eadaafad13026efafc4b71605097a6b18bd89e7fd49b861179138707031",
@@ -6148,6 +6279,30 @@
           "attempted_at": "2026-12-06T10:44:42.854956+00:00"
         }
       }
+    },
+    "fc11b68a79bec53da5d5e255e4fc46b46c4354dee653a4519746337043aa1be0": {
+      "fingerprint": "f5ba43567af565700feefae8f8b4bce845ba5a287043b1961798aadd45e7a46b",
+      "kind": "scholarly",
+      "published": "2026-11-23",
+      "source_url": "https://doi.org/10.2196/96196",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
     },
     "09245ade3e33aac3c7376b504e40155e519400a85b848a97e4bc3024ae596486": {
       "fingerprint": "4f6f208fed20cec3b7e21ffd8700676ecc2ec344ba078200aa82b0c11cf71743",
@@ -8194,15 +8349,17 @@
       "kind": "scholarly",
       "published": "2026-11-24",
       "source_url": "https://doi.org/10.3389/feduc.2026.1948156",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 2,
+      "status": "full_document_retrieved_not_reviewed",
+      "complete": true,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "c8bd8f0fa928a05944827dd3eda42ccb069f05ddcd28eb79b58eb22aa97f69fa"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -8224,11 +8381,814 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "full_document_retrieved",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1948156/pdf",
+          "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1948156/pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "full_document_retrieved",
+      "provider_attempted_at": "2026-12-04T22:37:56.072584+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "c8bd8f0fa928a05944827dd3eda42ccb069f05ddcd28eb79b58eb22aa97f69fa"
+          ],
+          "status": "full_document_retrieved",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      },
+      "document": {
+        "source_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1948156/pdf",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 26,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 4265,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 7205,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 6956,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 745,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 7209,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 2628,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 2382,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 3004,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 5477,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 5574,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 4490,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 4765,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 5101,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 5008,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 4253,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 7081,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 7135,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 7122,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 6858,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 7231,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 6936,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 6847,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 6365,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 11100,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 6318,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 4265
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 1196
+              },
+              {
+                "unit": 2,
+                "start": 1196,
+                "end": 1233
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 1233,
+                "end": 6722
+              },
+              {
+                "unit": 2,
+                "start": 6722,
+                "end": 6732
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 6732,
+                "end": 7205
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 602
+              },
+              {
+                "unit": 3,
+                "start": 602,
+                "end": 612
+              },
+              {
+                "unit": 3,
+                "start": 612,
+                "end": 4978
+              },
+              {
+                "unit": 3,
+                "start": 4978,
+                "end": 5023
+              }
+            ]
+          },
+          {
+            "chunk": "C0004",
+            "ranges": [
+              {
+                "unit": 3,
+                "start": 5023,
+                "end": 6956
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 745
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 2763
+              },
+              {
+                "unit": 5,
+                "start": 2763,
+                "end": 2819
+              }
+            ]
+          },
+          {
+            "chunk": "C0005",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 2819,
+                "end": 7209
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 1084
+              },
+              {
+                "unit": 6,
+                "start": 1084,
+                "end": 1108
+              }
+            ]
+          },
+          {
+            "chunk": "C0006",
+            "ranges": [
+              {
+                "unit": 6,
+                "start": 1108,
+                "end": 2628
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 2382
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 1548
+              },
+              {
+                "unit": 8,
+                "start": 1548,
+                "end": 1595
+              }
+            ]
+          },
+          {
+            "chunk": "C0007",
+            "ranges": [
+              {
+                "unit": 8,
+                "start": 1595,
+                "end": 3004
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 3053
+              },
+              {
+                "unit": 9,
+                "start": 3053,
+                "end": 3078
+              },
+              {
+                "unit": 9,
+                "start": 3078,
+                "end": 4067
+              },
+              {
+                "unit": 9,
+                "start": 4067,
+                "end": 4087
+              }
+            ]
+          },
+          {
+            "chunk": "C0008",
+            "ranges": [
+              {
+                "unit": 9,
+                "start": 4087,
+                "end": 5477
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 4068
+              },
+              {
+                "unit": 10,
+                "start": 4068,
+                "end": 4108
+              }
+            ]
+          },
+          {
+            "chunk": "C0009",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 4108,
+                "end": 5574
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 3998
+              },
+              {
+                "unit": 11,
+                "start": 3998,
+                "end": 4032
+              }
+            ]
+          },
+          {
+            "chunk": "C0010",
+            "ranges": [
+              {
+                "unit": 11,
+                "start": 4032,
+                "end": 4490
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 4765
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 275
+              }
+            ]
+          },
+          {
+            "chunk": "C0011",
+            "ranges": [
+              {
+                "unit": 13,
+                "start": 275,
+                "end": 5101
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 630
+              },
+              {
+                "unit": 14,
+                "start": 630,
+                "end": 672
+              }
+            ]
+          },
+          {
+            "chunk": "C0012",
+            "ranges": [
+              {
+                "unit": 14,
+                "start": 672,
+                "end": 5008
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 1149
+              },
+              {
+                "unit": 15,
+                "start": 1149,
+                "end": 1162
+              }
+            ]
+          },
+          {
+            "chunk": "C0013",
+            "ranges": [
+              {
+                "unit": 15,
+                "start": 1162,
+                "end": 1864
+              },
+              {
+                "unit": 15,
+                "start": 1864,
+                "end": 1872
+              },
+              {
+                "unit": 15,
+                "start": 1872,
+                "end": 4253
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 2356
+              },
+              {
+                "unit": 16,
+                "start": 2356,
+                "end": 2405
+              }
+            ]
+          },
+          {
+            "chunk": "C0014",
+            "ranges": [
+              {
+                "unit": 16,
+                "start": 2405,
+                "end": 7081
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 801
+              },
+              {
+                "unit": 17,
+                "start": 801,
+                "end": 822
+              }
+            ]
+          },
+          {
+            "chunk": "C0015",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 822,
+                "end": 6274
+              },
+              {
+                "unit": 17,
+                "start": 6274,
+                "end": 6321
+              }
+            ]
+          },
+          {
+            "chunk": "C0016",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 6321,
+                "end": 7135
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 4676
+              },
+              {
+                "unit": 18,
+                "start": 4676,
+                "end": 4684
+              }
+            ]
+          },
+          {
+            "chunk": "C0017",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 4684,
+                "end": 7122
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 3033
+              },
+              {
+                "unit": 19,
+                "start": 3033,
+                "end": 3060
+              }
+            ]
+          },
+          {
+            "chunk": "C0018",
+            "ranges": [
+              {
+                "unit": 19,
+                "start": 3060,
+                "end": 6858
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 1652
+              },
+              {
+                "unit": 20,
+                "start": 1652,
+                "end": 1700
+              }
+            ]
+          },
+          {
+            "chunk": "C0019",
+            "ranges": [
+              {
+                "unit": 20,
+                "start": 1700,
+                "end": 7190
+              },
+              {
+                "unit": 20,
+                "start": 7190,
+                "end": 7199
+              }
+            ]
+          },
+          {
+            "chunk": "C0020",
+            "ranges": [
+              {
+                "unit": 20,
+                "start": 7199,
+                "end": 7231
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 5426
+              },
+              {
+                "unit": 21,
+                "start": 5426,
+                "end": 5466
+              }
+            ]
+          },
+          {
+            "chunk": "C0021",
+            "ranges": [
+              {
+                "unit": 21,
+                "start": 5466,
+                "end": 6936
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 1121
+              },
+              {
+                "unit": 22,
+                "start": 1121,
+                "end": 1135
+              },
+              {
+                "unit": 22,
+                "start": 1135,
+                "end": 3750
+              },
+              {
+                "unit": 22,
+                "start": 3750,
+                "end": 3763
+              },
+              {
+                "unit": 22,
+                "start": 3763,
+                "end": 3959
+              },
+              {
+                "unit": 22,
+                "start": 3959,
+                "end": 4024
+              }
+            ]
+          },
+          {
+            "chunk": "C0022",
+            "ranges": [
+              {
+                "unit": 22,
+                "start": 4024,
+                "end": 6416
+              },
+              {
+                "unit": 22,
+                "start": 6416,
+                "end": 6444
+              },
+              {
+                "unit": 22,
+                "start": 6444,
+                "end": 6847
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 21
+              },
+              {
+                "unit": 23,
+                "start": 21,
+                "end": 309
+              },
+              {
+                "unit": 23,
+                "start": 309,
+                "end": 317
+              },
+              {
+                "unit": 23,
+                "start": 317,
+                "end": 922
+              },
+              {
+                "unit": 23,
+                "start": 922,
+                "end": 931
+              },
+              {
+                "unit": 23,
+                "start": 931,
+                "end": 952
+              },
+              {
+                "unit": 23,
+                "start": 952,
+                "end": 1127
+              },
+              {
+                "unit": 23,
+                "start": 1127,
+                "end": 1151
+              },
+              {
+                "unit": 23,
+                "start": 1151,
+                "end": 1838
+              },
+              {
+                "unit": 23,
+                "start": 1838,
+                "end": 1855
+              },
+              {
+                "unit": 23,
+                "start": 1855,
+                "end": 2653
+              },
+              {
+                "unit": 23,
+                "start": 2653,
+                "end": 2663
+              }
+            ]
+          },
+          {
+            "chunk": "C0023",
+            "ranges": [
+              {
+                "unit": 23,
+                "start": 2663,
+                "end": 2825
+              },
+              {
+                "unit": 23,
+                "start": 2825,
+                "end": 2836
+              },
+              {
+                "unit": 23,
+                "start": 2836,
+                "end": 6365
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 1778
+              },
+              {
+                "unit": 24,
+                "start": 1778,
+                "end": 1794
+              }
+            ]
+          },
+          {
+            "chunk": "C0024",
+            "ranges": [
+              {
+                "unit": 24,
+                "start": 1794,
+                "end": 7284
+              },
+              {
+                "unit": 24,
+                "start": 7284,
+                "end": 7293
+              }
+            ]
+          },
+          {
+            "chunk": "C0025",
+            "ranges": [
+              {
+                "unit": 24,
+                "start": 7293,
+                "end": 11100
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 1689
+              },
+              {
+                "unit": 25,
+                "start": 1689,
+                "end": 1691
+              }
+            ]
+          },
+          {
+            "chunk": "C0026",
+            "ranges": [
+              {
+                "unit": 25,
+                "start": 1691,
+                "end": 6318
+              }
+            ]
+          }
+        ],
+        "evidence_status": "full_document_retrieved",
+        "layout_fidelity": "not_verified",
+        "characters_retrieved": 142079,
+        "units_retrieved": 25,
+        "source_byte_count": 1400982,
+        "pages_total": 25,
+        "pages_processed": 25,
+        "pages_with_text": 25,
+        "source_sha256": "ab36eff1602df7bbfce0939d7be4ea132f6d297116e2d44674e1fe247565868e",
+        "source_bytes_sha256": "7286e342b49915e41184054716ab09777e45c3b05447b2002a3a374b5acad71f"
+      },
+      "document_evidence": {
+        "status": "full_document_retrieved",
+        "retryable": false,
+        "stage": "article",
+        "provider": "Semantic Scholar",
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1948156/pdf",
+        "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1948156/pdf"
+      }
     },
     "afd227f9cc4f874c2bafa17664148f14ac182e9f9ba3fc153fdb8699f1fa0987": {
       "fingerprint": "757fb75a2b27b3476a9a3c3661b635906206e3508f262791b25d335b459a0164",
@@ -13758,6 +14718,779 @@
       "last_attempt_at": "2026-12-06T10:37:24.762949+00:00",
       "last_outcome": "source_unavailable"
     },
+    "d002f6179ca78987944d89939d87ebacf9c13255eea2c67f370369c317a8c030": {
+      "fingerprint": "ad1b84c92894733a2b634fe0e9e7a76574e2198ed0deb981227790dbef8becd5",
+      "kind": "scholarly",
+      "published": "2026-11-26",
+      "source_url": "https://doi.org/10.3389/fpsyg.2026.1999067",
+      "status": "full_document_retrieved_not_reviewed",
+      "complete": true,
+      "attempts": 3,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [
+        "948e1541011eed81067a06039b7a241d84e4e0c62f245efe35782640897f35bb"
+      ],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "full_document_retrieved",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999067/pdf",
+          "final_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999067/pdf"
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-11-27T05:49:48.241933+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "full_document_retrieved",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-11-28T19:53:18.877180+00:00"
+        },
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "948e1541011eed81067a06039b7a241d84e4e0c62f245efe35782640897f35bb"
+          ],
+          "status": "full_document_retrieved",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      },
+      "document": {
+        "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999067/pdf",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 23,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 4458,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 6994,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 7245,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 7755,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 7255,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 6102,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 5539,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 7129,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 7367,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 6369,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 7055,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 1712,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 6908,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 7985,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 7323,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 7507,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 5814,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 11298,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 4458
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 984
+              },
+              {
+                "unit": 2,
+                "start": 984,
+                "end": 1040
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 1040,
+                "end": 6493
+              },
+              {
+                "unit": 2,
+                "start": 6493,
+                "end": 6539
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 6539,
+                "end": 6994
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 3220
+              },
+              {
+                "unit": 3,
+                "start": 3220,
+                "end": 3243
+              },
+              {
+                "unit": 3,
+                "start": 3243,
+                "end": 5027
+              },
+              {
+                "unit": 3,
+                "start": 5027,
+                "end": 5041
+              }
+            ]
+          },
+          {
+            "chunk": "C0004",
+            "ranges": [
+              {
+                "unit": 3,
+                "start": 5041,
+                "end": 7245
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 3246
+              },
+              {
+                "unit": 4,
+                "start": 3246,
+                "end": 3294
+              }
+            ]
+          },
+          {
+            "chunk": "C0005",
+            "ranges": [
+              {
+                "unit": 4,
+                "start": 3294,
+                "end": 4259
+              },
+              {
+                "unit": 4,
+                "start": 4259,
+                "end": 4286
+              },
+              {
+                "unit": 4,
+                "start": 4286,
+                "end": 7755
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 969
+              },
+              {
+                "unit": 5,
+                "start": 969,
+                "end": 1035
+              }
+            ]
+          },
+          {
+            "chunk": "C0006",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 1035,
+                "end": 6514
+              },
+              {
+                "unit": 5,
+                "start": 6514,
+                "end": 6534
+              }
+            ]
+          },
+          {
+            "chunk": "C0007",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 6534,
+                "end": 7255
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 4775
+              },
+              {
+                "unit": 6,
+                "start": 4775,
+                "end": 4777
+              }
+            ]
+          },
+          {
+            "chunk": "C0008",
+            "ranges": [
+              {
+                "unit": 6,
+                "start": 4777,
+                "end": 6102
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 4126
+              },
+              {
+                "unit": 7,
+                "start": 4126,
+                "end": 4173
+              }
+            ]
+          },
+          {
+            "chunk": "C0009",
+            "ranges": [
+              {
+                "unit": 7,
+                "start": 4173,
+                "end": 5539
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 4109
+              },
+              {
+                "unit": 8,
+                "start": 4109,
+                "end": 4132
+              }
+            ]
+          },
+          {
+            "chunk": "C0010",
+            "ranges": [
+              {
+                "unit": 8,
+                "start": 4132,
+                "end": 7129
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 2491
+              },
+              {
+                "unit": 9,
+                "start": 2491,
+                "end": 2501
+              }
+            ]
+          },
+          {
+            "chunk": "C0011",
+            "ranges": [
+              {
+                "unit": 9,
+                "start": 2501,
+                "end": 6292
+              },
+              {
+                "unit": 9,
+                "start": 6292,
+                "end": 6302
+              },
+              {
+                "unit": 9,
+                "start": 6302,
+                "end": 7367
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 576
+              },
+              {
+                "unit": 10,
+                "start": 576,
+                "end": 630
+              }
+            ]
+          },
+          {
+            "chunk": "C0012",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 630,
+                "end": 6126
+              },
+              {
+                "unit": 10,
+                "start": 6126,
+                "end": 6129
+              }
+            ]
+          },
+          {
+            "chunk": "C0013",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 6129,
+                "end": 6369
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 5248
+              },
+              {
+                "unit": 11,
+                "start": 5248,
+                "end": 5258
+              }
+            ]
+          },
+          {
+            "chunk": "C0014",
+            "ranges": [
+              {
+                "unit": 11,
+                "start": 5258,
+                "end": 7055
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 1712
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 1803
+              },
+              {
+                "unit": 13,
+                "start": 1803,
+                "end": 1816
+              },
+              {
+                "unit": 13,
+                "start": 1816,
+                "end": 1952
+              },
+              {
+                "unit": 13,
+                "start": 1952,
+                "end": 1986
+              }
+            ]
+          },
+          {
+            "chunk": "C0015",
+            "ranges": [
+              {
+                "unit": 13,
+                "start": 1986,
+                "end": 6223
+              },
+              {
+                "unit": 13,
+                "start": 6223,
+                "end": 6230
+              },
+              {
+                "unit": 13,
+                "start": 6230,
+                "end": 6908
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 506
+              },
+              {
+                "unit": 14,
+                "start": 506,
+                "end": 574
+              }
+            ]
+          },
+          {
+            "chunk": "C0016",
+            "ranges": [
+              {
+                "unit": 14,
+                "start": 574,
+                "end": 6046
+              },
+              {
+                "unit": 14,
+                "start": 6046,
+                "end": 6073
+              }
+            ]
+          },
+          {
+            "chunk": "C0017",
+            "ranges": [
+              {
+                "unit": 14,
+                "start": 6073,
+                "end": 7985
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 3555
+              },
+              {
+                "unit": 15,
+                "start": 3555,
+                "end": 3586
+              }
+            ]
+          },
+          {
+            "chunk": "C0018",
+            "ranges": [
+              {
+                "unit": 15,
+                "start": 3586,
+                "end": 5974
+              },
+              {
+                "unit": 15,
+                "start": 5974,
+                "end": 6011
+              },
+              {
+                "unit": 15,
+                "start": 6011,
+                "end": 7323
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 1734
+              },
+              {
+                "unit": 16,
+                "start": 1734,
+                "end": 1759
+              }
+            ]
+          },
+          {
+            "chunk": "C0019",
+            "ranges": [
+              {
+                "unit": 16,
+                "start": 1759,
+                "end": 4756
+              },
+              {
+                "unit": 16,
+                "start": 4756,
+                "end": 4769
+              },
+              {
+                "unit": 16,
+                "start": 4769,
+                "end": 7232
+              },
+              {
+                "unit": 16,
+                "start": 7232,
+                "end": 7256
+              }
+            ]
+          },
+          {
+            "chunk": "C0020",
+            "ranges": [
+              {
+                "unit": 16,
+                "start": 7256,
+                "end": 7507
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 183
+              },
+              {
+                "unit": 17,
+                "start": 183,
+                "end": 211
+              },
+              {
+                "unit": 17,
+                "start": 211,
+                "end": 334
+              },
+              {
+                "unit": 17,
+                "start": 334,
+                "end": 351
+              },
+              {
+                "unit": 17,
+                "start": 351,
+                "end": 743
+              },
+              {
+                "unit": 17,
+                "start": 743,
+                "end": 764
+              },
+              {
+                "unit": 17,
+                "start": 764,
+                "end": 1010
+              },
+              {
+                "unit": 17,
+                "start": 1010,
+                "end": 1018
+              },
+              {
+                "unit": 17,
+                "start": 1018,
+                "end": 1120
+              },
+              {
+                "unit": 17,
+                "start": 1120,
+                "end": 1141
+              },
+              {
+                "unit": 17,
+                "start": 1141,
+                "end": 1316
+              },
+              {
+                "unit": 17,
+                "start": 1316,
+                "end": 1340
+              },
+              {
+                "unit": 17,
+                "start": 1340,
+                "end": 1743
+              },
+              {
+                "unit": 17,
+                "start": 1743,
+                "end": 1760
+              },
+              {
+                "unit": 17,
+                "start": 1760,
+                "end": 2297
+              },
+              {
+                "unit": 17,
+                "start": 2297,
+                "end": 2308
+              },
+              {
+                "unit": 17,
+                "start": 2308,
+                "end": 5192
+              },
+              {
+                "unit": 17,
+                "start": 5192,
+                "end": 5231
+              }
+            ]
+          },
+          {
+            "chunk": "C0021",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 5231,
+                "end": 5814
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 4890
+              },
+              {
+                "unit": 18,
+                "start": 4890,
+                "end": 4915
+              }
+            ]
+          },
+          {
+            "chunk": "C0022",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 4915,
+                "end": 10402
+              },
+              {
+                "unit": 18,
+                "start": 10402,
+                "end": 10414
+              }
+            ]
+          },
+          {
+            "chunk": "C0023",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 10414,
+                "end": 11298
+              }
+            ]
+          }
+        ],
+        "evidence_status": "full_document_retrieved",
+        "layout_fidelity": "not_verified",
+        "characters_retrieved": 121832,
+        "units_retrieved": 18,
+        "source_byte_count": 754310,
+        "pages_total": 18,
+        "pages_processed": 18,
+        "pages_with_text": 18,
+        "source_sha256": "a146e35b2bf1884a93692fe9b1dcad92bec520a69e523da923114c04fa64cd4f",
+        "source_bytes_sha256": "6a403cdba07aaa32b12b401d748c0859d1f925c8532cb0212db7ffad4fc75f33"
+      },
+      "document_evidence": {
+        "status": "full_document_retrieved",
+        "retryable": false,
+        "stage": "article",
+        "provider": "Semantic Scholar",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999067/pdf",
+        "final_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999067/pdf"
+      }
+    },
     "21050f5eb341278938368ed5b3abc1678f7c168373e1aee8b4e42ae776dbe63a": {
       "fingerprint": "4c47401a3203f0ce0b859169ae1fd52727bf7102221453ef3054d8c1a2f0f855",
       "kind": "scholarly",
@@ -14451,6 +16184,30 @@
         "url": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1965873/pdf",
         "final_url": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1965873/pdf"
       }
+    },
+    "8b1f8d19d3976a42fc5a17d02dd187ea31390071e61384e5305496262a66caeb": {
+      "fingerprint": "d6e4bdcdb6aec35d81028cb57c9384206ade427ef2cc54fb5800f82e3c6523a3",
+      "kind": "scholarly",
+      "published": "2026-11-23",
+      "source_url": "https://doi.org/10.3390/ai7120500",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
     },
     "74f3638e95a2e2bf038c9d1746cbc4817f093a8a07ed8c604fbd85140e8e7ff4": {
       "fingerprint": "8a340d64d3aab83c5ba8bc40ecb9f287fb0b73c115730965734861c8a10e4d92",
@@ -15645,15 +17402,17 @@
       "kind": "scholarly",
       "published": "2026-11-24",
       "source_url": "https://doi.org/10.54254/2753-8818/2027.39309",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "4f3f686abbf2d00c3a26ef4031ecf19421ff9ab16aed98eeef9c02dd56ae0ac4"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -15675,11 +17434,37 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://tns.ewapub.com/article/view/39309.pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00",
+      "provider_attempted_at": "2026-12-04T22:37:56.072584+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "4f3f686abbf2d00c3a26ef4031ecf19421ff9ab16aed98eeef9c02dd56ae0ac4"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      }
     },
     "f1db6f23fb57a54ce57d0234f5fe85e0b177044b6991a42edc5b000696a4fb9f": {
       "fingerprint": "b25bade09c0d481b710af6f4c02b2946a758f4516d2f9dbeb13431c755948173",
@@ -16216,10 +18001,10 @@
       "source_url": "https://doi.org/10.59746/mkz2gn15",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -16237,10 +18022,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
       "last_outcome": "source_unavailable"
     },
     "d9ad9970e4ff8dbbf730bc316a126eec5ffedf433ae0e850f5b547c3e9fadcc3": {
@@ -16360,7 +18152,7 @@
       "source_url": "https://doi.org/10.61132/jupiter.v4i6.1862",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 4,
+      "attempts": 5,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -16419,13 +18211,21 @@
           "stage": "article",
           "provider": "source_route",
           "url": "https://journal.aritekin.or.id/index.php/Jupiter/article/view/1862"
+        },
+        {
+          "status": "http_429",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "CORE",
+          "failure_url": "https://api.core.ac.uk/v3/search/works/",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-02T23:28:21.756090+00:00",
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
       "last_outcome": "rate_limited",
-      "next_retry_at": "2026-12-04T23:14:22.834072+00:00",
-      "provider_attempted_at": "2026-11-28T19:53:18.877180+00:00",
+      "provider_attempted_at": "2026-12-06T22:00:55.158388+00:00",
       "provider_fallbacks": {
         "3": {
           "complete": true,
@@ -16443,7 +18243,8 @@
           "status": "exhausted",
           "attempted_at": "2026-12-02T23:28:21.756090+00:00"
         }
-      }
+      },
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00"
     },
     "7798e86de1cca153b6b01a584556cb6dcb835349b9d93f9e1108142024d60ed6": {
       "fingerprint": "da65b39e60013e5f9a37b8e2be4536cc809e3864689c858e45263e58477fb3c7",
@@ -17178,15 +18979,17 @@
       "kind": "scholarly",
       "published": "2026-11-27",
       "source_url": "https://doi.org/10.64388/ire1725854",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "de6ee8c300195db02cff9202dca3784d78db0724f8aff6dfb8633f4a94a8fdba"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -17208,11 +19011,37 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://www.irejournals.com/formatedpaper/1725854.pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-04T22:37:56.072584+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-06T22:00:55.158388+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-06T23:00:57.144521+00:00",
+      "provider_attempted_at": "2026-12-04T22:37:56.072584+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "de6ee8c300195db02cff9202dca3784d78db0724f8aff6dfb8633f4a94a8fdba"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-06T22:00:55.158388+00:00"
+        }
+      }
     },
     "65af4e97f0213aa88fc5bda2531173fd80f961c4390b3c0899530e946cd466ee": {
       "fingerprint": "e2e7055ceaac0720301bcbad80464a36b385f445c637edd27748cf7c03f8b9c0",
@@ -19048,9 +20877,9 @@
       "last_outcome": "access_blocked"
     }
   },
-  "cursor": 135,
+  "cursor": 152,
   "provider_pauses": {
-    "provider:CORE": "2026-12-06T13:02:30.872523+00:00",
+    "provider:CORE": "2026-12-06T23:00:57.144521+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -19081,6 +20910,7 @@
       "https://onlinelibrary.wiley.com/doi/pdf/10.1111/ejed.70926",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1111/inr.70270",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/appl.70251",
+      "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/appl.70257",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/hcs2.70116",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcal.70366",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcal.70371",
@@ -19143,6 +20973,7 @@
       "https://www.theguardian.com/music/2026/nov/18/elton-john-ai-campaign-australia-artists-aria-awards-copyright",
       "https://www.theguardian.com/stage/2026/nov/23/dylan-moran-looking-for-trouble-review",
       "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
+      "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
       "https://www.theguardian.com/technology/2026/nov/10/australia-manadatory-reporting-openai-medicare-hack",
       "https://www.theguardian.com/technology/2026/nov/12/jensen-huang-built-an-ai-kingdom-now-hes-gone-will-nvidias-ramparts-be-breached",
       "https://www.theguardian.com/technology/2026/nov/13/how-it-feels-to-battle-with-a-flood-of-ai-generated-complaints",
@@ -19153,7 +20984,7 @@
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-06T13:02:30.872523+00:00",
+      "provider:CORE": "2026-12-06T23:00:57.144521+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
@@ -19576,24 +21407,24 @@
       "observed_at": "2026-12-01T07:59:12.944091+00:00"
     }
   ],
-  "input_fingerprint": "82e8d86f879a65028a508e817e674700b770e1903090486b8381ceeb8effca69",
-  "state_sha256": "318310fe02b277b95771306139fd8d8b384146d64bd052fc2728b65f964c7feb",
+  "input_fingerprint": "98c2e95898e290a09c2aa8555cd65bf06512b0f50252e131703c63a3e7747ebe",
+  "state_sha256": "020faf30db21de60eeef00a186a37dd1d36cb92a441ceaed9728014e324f5ba0",
   "run": {
-    "checked_at": "2026-12-06T12:02:29.947909+00:00",
-    "selected_records": 182,
+    "checked_at": "2026-12-06T22:00:55.158388+00:00",
+    "selected_records": 186,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 40,
+    "completed_records": 44,
     "pending_records": 142,
-    "deferred_retry_records": 57,
+    "deferred_retry_records": 61,
     "statuses": {
       "access_blocked": 6,
-      "full_document_retrieved_not_reviewed": 11,
+      "full_document_retrieved_not_reviewed": 13,
       "partial_full_text_not_reviewed": 3,
-      "pending": 5,
-      "pending_routes": 80,
-      "rate_limited": 35,
-      "source_unavailable": 20,
+      "pending": 7,
+      "pending_routes": 74,
+      "rate_limited": 39,
+      "source_unavailable": 22,
       "temporarily_unavailable": 22
     },
     "excluded": {},
@@ -19605,7 +21436,7 @@
     "item_time_budget_seconds": 60,
     "max_candidates_per_provider_stage": 8,
     "active_provider_pauses": {
-      "provider:CORE": "2026-12-06T13:02:30.872523+00:00"
+      "provider:CORE": "2026-12-06T23:00:57.144521+00:00"
     },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
