@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "edition_date": "2026-12-07",
-  "checked_on": "2026-12-04",
-  "status": "friday_discovery_and_source_check_complete_window_open",
+  "checked_on": "2026-12-06",
+  "status": "sunday_prepublication_audit_complete_window_open",
   "publication_window": {
     "from": "2026-11-30",
     "to": "2026-12-06",
     "timezone": "UTC"
   },
-  "snapshot_commit": "3da8cf257db9c67769cd256a2ce4920ac88ff561",
+  "snapshot_commit": "a4f1e3026f89e916cfcb095304a47b294433d622",
   "sessions": [
     {
       "date": "2026-12-02",
@@ -19,85 +19,92 @@
       "date": "2026-12-04",
       "focus": "Friday cloud checkpoint, date-bounded discovery, original-source reading and archive depth work",
       "outcome": "The existing packet was preserved and expanded by the bounded pipeline from 20 to 53 records. Independent Friday search source-checked a new academic intervention and a teacher-planning commentary, completed the three remaining planned archive accounts, and left the open week unpublished."
+    },
+    {
+      "date": "2026-12-06",
+      "focus": "Sunday prepublication audit, independent publisher discovery, original-source comparison, held-draft review and release-margin verification",
+      "outcome": "The bounded packet reached 71 records without losing earlier checkpoints. Direct publisher searches found four relevant open academic sources absent from the packet; all four were source checked and entered through the manual scholarly intake. The Inside Higher Ed student-experience report was completed through the source-checked editorial path. Eight machine accounts remain held, no held draft was promoted, and the still-open week remains unpublished."
     }
   ],
   "counts": {
-    "rolling_candidate_records": 53,
-    "rolling_scholarly_records": 42,
-    "rolling_nonacademic_records": 11,
+    "rolling_candidate_records": 71,
+    "rolling_scholarly_records": 56,
+    "rolling_nonacademic_records": 15,
     "source_text_saved_by_machine": 0,
-    "acquisition_pending_or_held": 53,
-    "machine_reading_attempts": 1,
+    "acquisition_pending_or_held": 71,
+    "machine_reading_attempts_held": 8,
     "machine_accounts_completed": 0,
-    "source_checked_new_academic_candidates": 3,
-    "source_checked_new_commentary_candidates": 3,
-    "archive_source_checks_completed_this_session": 3,
+    "source_checked_new_academic_candidates": 7,
+    "source_checked_new_commentary_candidates": 4,
+    "archive_source_checks_completed_this_session": 0,
     "approved_for_current_issue": 0
   },
-  "count_limit": "Friday checkpoint only. The UTC source window remains open through December 6. The 53 acquisition records include retrieval and editorial states, not 53 eligible readings. Independent discoveries remain staged and cannot become public until date, source, genre, comparison and artwork gates pass.",
+  "count_limit": "Sunday 6 p.m. checkpoint before the Monday–Sunday UTC window closes. The 71 packet records are acquisition candidates, not 71 eligible readings. Seven academic and four nonacademic candidates now have independent source-checked accounts, but none is approved for publication until closeout, exact-input reading, comparison and artwork gates pass.",
   "collection_evidence": {
-    "source": "data/weekly-preparation/2026-11-30/{status,packet,acquisition,readings}.json at snapshot commit 5c719913cfa37225b01c1d6513e94fb47bf02ed9",
-    "status": "partial_window_open",
-    "candidate_records": 53,
+    "source": "data/weekly-preparation/2026-11-30/{status,packet,acquisition,readings}.json observed 2026-12-06T19:22:28Z and 2026-12-06T20:12:55Z on cloud main",
+    "status": "partial_window_open_prepublication_audit_complete",
+    "candidate_records": 71,
     "genre_mix": {
-      "scholarly": 42,
-      "nonacademic": 11
+      "scholarly": 56,
+      "nonacademic": 15
     },
     "acquisition_statuses": {
-      "pending": 21,
+      "pending_routes": 31,
       "temporarily_unavailable": 15,
-      "pending_routes": 9,
+      "pending": 10,
       "full_document_retrieved_not_reviewed": 1,
-      "partial_full_text_not_reviewed": 5,
-      "source_unavailable": 1,
-      "access_blocked": 1
+      "partial_full_text_not_reviewed": 8,
+      "access_blocked": 5,
+      "source_unavailable": 1
     },
-    "reading_receipt": "One openly licensed IBL trial PDF was retrieved but not machine-approved. The sole machine synthesis attempt failed claim verification, produced no completed account and remains held.",
-    "source_text_policy": "The staging receipt records no retained source text. New editorial notes were written from legally accessible publisher HTML or full articles; no paywall, provider restriction or hold was bypassed.",
-    "held_checkpoint": "Successful collection and acquisition checkpoints were preserved. No unchanged failed input was rerun, no active job was cancelled, and no held draft was promoted."
+    "reading_receipt": "The latest bounded pass retrieved one partial source and completed no account. Across retained checkpoints, eight complete-reading attempts are held: four claim-verification failures, three unsupported-numeric-claim failures and one copied-source-passage failure. Each remains outside synthesis with its retry state preserved.",
+    "source_text_policy": "The machine staging receipt records no retained source text. Manual accounts were written only from legally accessible publisher HTML, open publisher PDFs or complete public reporting; no paywall, provider restriction or model hold was bypassed.",
+    "held_checkpoint": "Collection expanded from 53 to 71 records while earlier acquisitions, manual notes and retry cooldowns were retained. No unchanged failed input was rerun and no active workflow was cancelled."
   },
   "release_readiness": {
-    "assessment": "on_schedule_friday_window_open",
-    "edition_publication_status": "not_published_and_not_approved_while_window_open",
-    "coverage_assessment": "The packet expanded to 53 records and independent search found additional relevant academic and commentary material. Retrieval failures are being treated as processing states, not scarcity. Sunday still owns the final date-bounded coverage reconciliation.",
-    "genre_assessment": "The strongest checked material now includes an inquiry-based classroom trial, theory about epistemic delegation, a quasi-experimental adult-ESL feedback intervention, survey-based student and teacher accounts, and reporting or commentary about who retains judgment in planning and learning.",
+    "assessment": "on_schedule_sunday_audit_complete_window_open",
+    "edition_publication_status": "not_published_and_not_approved_before_sunday_utc_close",
+    "coverage_assessment": "The bounded packet now contains 56 scholarly and 15 nonacademic records, but direct publisher search found four highly relevant open academic publications missing from it. Those omissions were repaired through source-checked scholarly intake. Retrieval states and feed gaps are not being treated as scarcity.",
+    "genre_assessment": "The checked set now spans a classroom intervention, a secondary analysis of assigned classroom conditions, a quasi-experiment, a four-wave observational survey, a cross-sectional survey, theory and governance analysis, education reporting and attributed commentary. Themes arise around independent evidence, feedback uptake, dependence, help-seeking and the right to disengage.",
     "workflow_health": {
       "latest_successes": [
         {
-          "id": 47441057194,
+          "id": 47710737805,
           "workflow": "Meet weekly publication deadline",
           "conclusion": "success",
-          "note": "Current-week validation passed; release and deploy steps correctly skipped because the week is open."
+          "note": "Validation passed on the current main input; release correctly remained closed before the source window ended."
         },
         {
-          "id": 47440607825,
+          "id": 47710526502,
           "workflow": "Publish weekly edition",
           "conclusion": "success",
-          "note": "Offline validation and current-week existence check passed; composition and deployment correctly skipped."
+          "note": "Composition correctly skipped while the week remained open."
         },
         {
-          "id": 47439653175,
-          "workflow": "Pages build and deployment",
-          "conclusion": "success"
-        },
-        {
-          "id": 47439653314,
+          "id": 47710399461,
           "workflow": "Finalize weekly source readings",
-          "conclusion": "success"
+          "conclusion": "success",
+          "note": "The bounded reading checkpoint completed without promoting held drafts."
         },
         {
-          "id": 47436153242,
-          "workflow": "Retrieve weekly article sources",
-          "conclusion": "success"
+          "id": 47710399438,
+          "workflow": "Publish observatory website",
+          "conclusion": "success",
+          "note": "The latest site deployment completed successfully."
+        },
+        {
+          "id": 47709696369,
+          "workflow": "Catch up full-text research backlog",
+          "conclusion": "success",
+          "note": "The backlog pass preserved licensed-source and current-input gates."
         }
       ],
-      "recent_failed_or_warning_jobs": "No failed or warning job appeared in the inspected recent workflow set. Skipped composition is expected while the November 30–December 6 UTC window remains open. The only substantive hold is the failed claim-verification receipt, which remains out of synthesis."
+      "recent_failed_or_warning_jobs": "The most recent failures were two December 4 Experimental Lab runs whose Observatory-browsing step failed, followed by successful Experimental Lab run 47446197476 after the repair. A December 2 Pages validation failure and November 30 backlog citation-only failure were also followed by repeated successful Pages and backlog runs. No current failed or warning job is blocking closeout. The eight editorial model holds remain substantive evidence holds, not workflow failures."
     },
     "scheduled_margin_eastern": [
-      "Sunday 4:17 p.m. collection checkpoint and 6:00 p.m. independent coverage/prepublication audit",
-      "Sunday 9:07 p.m. closeout after the UTC source window ends",
+      "Sunday 9:07 p.m. closeout after the midnight-UTC source boundary",
       "Monday 2:07 and 6:07 a.m. late-index and recovery passes",
-      "Monday 3:27 and 6:27 a.m. final source-reading passes",
+      "Monday 3:27 and 6:27 a.m. exact-input final-reading passes plus upstream completion triggers",
       "Monday 4:17, 7:17 and 9:17 a.m. composition opportunities",
       "Monday 8:45 and 10:45 a.m. live checks, plus the 11:30 a.m. checked-live target before noon delivery"
     ],
@@ -201,6 +208,41 @@
       "lane": "policy",
       "query": "Tech Policy Press and EFF December 3–4, 2026 AI attention agency education",
       "outcome": "No checked same-window piece surpassed the direct relevance of the retained education sources. No access failure was treated as a negative publication finding."
+    },
+    {
+      "lane": "academic_open",
+      "query": "November 30–December 6, 2026 generative AI human attention cognition learning study",
+      "outcome": "Found the December 2 open Discover Computing survey of 1,428 preservice teachers and followed it through the full methods, complete-case denominator, mixed paths and causal limits."
+    },
+    {
+      "lane": "academic_publishers",
+      "query": "Frontiers in Psychology articles published December 3, 2026 on generative AI, learning, engagement and unaided performance",
+      "outcome": "The publisher date index exposed two directly relevant papers missing from the rolling packet: a four-wave engagement study and a matched-response analysis of AI-assisted practice versus unaided mathematics performance. Both were read in full and entered through scholarly intake."
+    },
+    {
+      "lane": "attention_governance",
+      "query": "AI attention salience capture governance published December 4, 2026",
+      "outcome": "Found and source checked the open AI and Ethics article proposing operating-state sovereignty. Its feed-ranking evidence, hypothetical audit comparisons and no-new-data boundary were preserved."
+    },
+    {
+      "lane": "education_press",
+      "query": "Education Week AI November 30–December 6, 2026 teachers students policy",
+      "outcome": "Rechecked the November 30 teacher-response report and screened the December 3 repeal of federal AI-bias guidance. The teacher report remains the more direct human-attention and judgment source."
+    },
+    {
+      "lane": "education_press",
+      "query": "Inside Higher Ed AI December 1–6, 2026 students learning help seeking",
+      "outcome": "Completed the December 3 report on more than 5,000 undergraduates, retaining the 34%, 33%, 30% and 25% self-report results and the absence of behavioral or learning measures."
+    },
+    {
+      "lane": "policy",
+      "query": "Tech Policy Press AI December 1–6, 2026 attention agency governance",
+      "outcome": "Screened current privacy, regulation, propaganda and open-internet pieces. They supplied policy context but did not replace the more directly source-grounded attention-governance article."
+    },
+    {
+      "lane": "general_press",
+      "query": "Guardian AI attention cognition December 1–6, 2026",
+      "outcome": "Screened reporting and commentary on safeguards, cognitive warfare, AI slop and superintelligence. These concern AI politics or information quality; none supplied a stronger direct human-attention comparison than the retained sources."
     }
   ],
   "candidates": [
@@ -208,10 +250,10 @@
       "id": "doi:10.26803/ijlter.25.11.25",
       "published": "2026-11-30",
       "genre": "cluster-randomized classroom study",
-      "status": "source_checked_staged",
+      "status": "source_checked_staged_for_intake_and_art",
       "shelf_line": "A combined inquiry-and-verification package improved a short digital-information-literacy test.",
       "central_comparison": "The package that combined ChatGPT with explicit verification was compared with equivalent inquiry learning without AI.",
-      "limit": "The retrieved publisher PDF still awaits final editorial reading; the study tests a bundled package, not ChatGPT alone."
+      "limit": "The study tests ChatGPT plus explicit verification as one package in eight classes; it does not isolate ChatGPT, use an observed verification task or test delayed transfer."
     },
     {
       "id": "doi:10.3389/fpsyg.2026.1961265",
@@ -262,10 +304,10 @@
       "id": "url:https://www.insidehighered.com/news/student-success/academic-life/2026/12/03/state-college-student-experience",
       "published": "2026-12-03",
       "genre": "education reporting on student survey",
-      "status": "screened_pending_full_source_account",
+      "status": "source_checked_staged",
       "shelf_line": "Students report efficiency alongside less help-seeking and detector anxiety.",
-      "central_comparison": "A report on more than 5,000 undergraduates presents multiple self-reported consequences of AI use.",
-      "limit": "The percentages are self-report; no observed behavior, baseline or learning outcome is supplied in the report summary."
+      "central_comparison": "The report on more than 5,000 undergraduates places 34% efficiency, 33% confidence, 30% reduced reliance on professors or tutors and 25% detector-driven writing changes side by side.",
+      "limit": "The outcomes are overlapping self-reports; exact item denominators, observed behavior and learning outcomes are not supplied."
     },
     {
       "id": "doi:10.3389/fpsyg.2026.1945994",
@@ -284,6 +326,42 @@
       "shelf_line": "Cognitive debt is proposed as a cumulative hypothesis, not an established effect.",
       "central_comparison": "A narrative synthesis distinguishes cumulative deskilling from momentary offloading and offers testable predictions.",
       "limit": "The publisher page says the final formatted version is forthcoming and the review search was iterative rather than systematic."
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.2024512",
+      "published": "2026-12-03",
+      "genre": "secondary analysis of assigned classroom conditions",
+      "status": "source_checked_staged_for_intake_and_art",
+      "shelf_line": "An AI-assisted correct answer was a weaker signal of later unaided performance.",
+      "central_comparison": "Across 11,596 matched responses from 839 students in 44 classes, practice correctness and matched no-AI test performance were compared for textbook-and-notes, general-purpose AI and tutoring-oriented AI conditions.",
+      "limit": "Classes were assigned, but the correct-practice subgroup was selected after assignment; conditional comparisons are not causal, the test was immediate and item difficulty was not equated."
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1999386",
+      "published": "2026-12-03",
+      "genre": "four-wave observational survey",
+      "status": "source_checked_staged_for_intake_and_art",
+      "shelf_line": "Reported feedback uptake carried a clearer link to later engagement than responsibility alone.",
+      "central_comparison": "Among 492 four-wave completers, feedback-only and sequential responsibility-to-feedback indirect paths were detectable, while the responsibility-only indirect path was not.",
+      "limit": "All focal measures were self-report at one predominantly male university sample; learning and independent performance were not measured and the paths are not causal."
+    },
+    {
+      "id": "doi:10.1007/s10791-026-10865-9",
+      "published": "2026-12-02",
+      "genre": "cross-sectional survey",
+      "status": "source_checked_staged_for_intake_and_art",
+      "shelf_line": "More AI use tracked both purposeful engagement and dependence.",
+      "central_comparison": "Among 1,003 complete learner cases from 1,428 respondents, use frequency was positively associated with both quality of use and dependence; the two in turn had opposite associations with self-reported outcomes.",
+      "limit": "Same-time self-reports cannot establish gains, decline or direction; about 30% were outside the complete-case model and instructor comparisons used only three colleges."
+    },
+    {
+      "id": "doi:10.1007/s43681-026-01574-6",
+      "published": "2026-12-04",
+      "genre": "conceptual governance framework",
+      "status": "source_checked_staged_for_intake_and_art",
+      "shelf_line": "Attention governance should test whether a system frustrates a user's decision to stop.",
+      "central_comparison": "The author proposes comparing ranked, chronological or shuffled versions of the same inventory and separating chosen continuous use from repeated prompt-linked returns.",
+      "limit": "The article reports no new data and does not establish biological harm, addiction or a legal right."
     }
   ],
   "exclusions": [
@@ -305,35 +383,38 @@
     }
   ],
   "emerging_questions": [
-    "What must a learner still do before an AI-generated answer is allowed to end inquiry?",
-    "Does comparing peer and AI feedback help learners keep authorship and judgment visible?",
-    "When teachers ask AI to plan, does the output create meaningful student decisions or merely digitize presentation?",
-    "Why do students report efficiency while also reporting less help-seeking and anxiety about false detector flags?",
-    "When does reported AI confidence reflect professional adaptation, and when is frequent use only correlated with reduced cognitive crafting?"
+    "When AI raises practice correctness, what independent evidence shows that the learner can still perform the underlying task?",
+    "Do responsibility beliefs matter mainly when they lead to observable evaluation and use of feedback?",
+    "How can the same increase in AI use coincide with both reflective engagement and cognitive dependence?",
+    "Which designs respect a person's decision to stop, recover or redirect attention?",
+    "When students seek less human help, are they filling an access gap or losing feedback that AI does not replace?",
+    "When teachers ask AI to plan, does the activity create meaningful student decisions or merely digitize presentation?"
   ],
   "draft_structure": {
     "status": "staged_not_an_edition",
-    "working_thesis": "This week’s evidence suggests that preserving attention is less about banning assistance than designing the moments when people must still compare, question, verify and decide.",
+    "working_thesis": "This week’s evidence separates smooth assisted performance from evidence of independent thinking: AI can make a correct answer, revision or plan easier to produce while leaving open who compared, verified, used feedback and decided to stop.",
     "sections": [
-      "Verify before closure: inquiry support helped when verification remained explicit.",
-      "Compare before revising: adult ESL learners judged peer and AI feedback rather than applying one source automatically.",
-      "Design the activity, not the display: generated lesson plans rarely gave students meaningful technology-mediated decisions.",
-      "Keep help-seeking safe: student reports connect AI efficiency with reduced use of professors or tutors and detector anxiety."
+      "Correct is not independent: assigned classroom data show why AI-assisted practice scores need a comparable unaided check.",
+      "Use and dependence can rise together: frequency alone cannot distinguish reflective work from substituted reasoning.",
+      "Responsibility must become action: feedback uptake, verification and revision choices make judgment visible.",
+      "Attention includes the exit: governance proposals ask whether adaptive systems honor stopping and recovery.",
+      "Human support is part of the evidence: student reports pair efficiency with less help-seeking and detector anxiety."
     ]
   },
   "artwork": {
     "checked_active_work_before_commission": true,
     "active_work_found_for_new_ids": false,
-    "commissioning_queue_pending_count": 0,
-    "action": "No public card was created during the open week. The PAIRR and lesson-plan records now have source-checked editorial notes but are not yet canonically admitted; the hourly monitor should receive them only when intake marks them otherwise eligible. The three completed archive IDs already retain accepted original cover and thumbnail pairs."
+    "current_state": "No article-art-state record or active commission existed for the four Sunday academic discoveries when checked on cloud main.",
+    "action": "The four new DOI accounts and the completed Inside Higher Ed account are staged, not public. The hourly monitor may commission only after canonical intake marks an item otherwise eligible. Each admitted reading still requires a separately approved 1200×800 original cover and 320×213 thumbnail; pending cards remain out.",
+    "no_early_publication": true
   },
   "remaining_work": [
-    "Continue Sunday discovery through the December 6 UTC boundary and reconcile missing dates, duplicate reporting and unread relevant packet records.",
-    "Complete the full source comparison for the December 3 teacher survey and student-experience report before either can support synthesis.",
-    "Run final editorial reading of the retrieved IBL trial PDF and record the central comparison in the edition evidence trail.",
-    "After canonical admission, require and inspect a distinct approved 1200×800 cover and 320×213 thumbnail for every new reading; pending cards stay out.",
-    "Run the Sunday prepublication audit and preserve all successful acquisition and reading checkpoints.",
-    "After closeout, allow the scheduled overnight final-reading, synthesis and Monday live-verification passes; do not publish before Monday Eastern."
+    "At Sunday 9:07 p.m. Eastern, close the completed Monday–Sunday UTC window without discarding the 71-record packet or the seven source-checked scholarly accounts.",
+    "Let the scheduled late-index passes reconcile anything published near the boundary; add only source-checked discoveries and keep duplicate reporting collapsed to the original source.",
+    "Run the Monday 3:27 and 6:27 a.m. exact-input reading passes. The eight machine holds remain excluded unless a source-checked replacement satisfies the recorded evidence comparison.",
+    "Route any otherwise eligible new canonical reading through the hourly art monitor and inspect both its distinct cover and thumbnail before publication.",
+    "Compose only from source comparisons marked pass; preserve null, opposite and self-report results. If the full set is not ready, use a substantive checked compact synthesis rather than a coverage placeholder.",
+    "Verify the permanent issue, RSS, JSON and sample readers at 8:45, 10:45 and 11:30 a.m. Eastern. No current unresolved blocker threatens those margins."
   ],
   "integration_status": {
     "rolling_packet": [
@@ -348,6 +429,22 @@
       {
         "id": "doi:10.1515/dsll-2026-0065",
         "result": "complete publisher account saved and DOI added to data/brief-leads.json for bounded intake after date and art gates"
+      },
+      {
+        "id": "doi:10.3389/fpsyg.2026.2024512",
+        "result": "full publisher account saved and DOI added to data/brief-leads.json; absent from rolling discovery packet"
+      },
+      {
+        "id": "doi:10.3389/fpsyg.2026.1999386",
+        "result": "full publisher account saved and DOI added to data/brief-leads.json; absent from rolling discovery packet"
+      },
+      {
+        "id": "doi:10.1007/s10791-026-10865-9",
+        "result": "full publisher account saved and DOI added to data/brief-leads.json; absent from rolling discovery packet"
+      },
+      {
+        "id": "doi:10.1007/s43681-026-01574-6",
+        "result": "full publisher account saved and DOI added to data/brief-leads.json; absent from rolling discovery packet"
       }
     ],
     "manual_editorial": [
@@ -362,6 +459,10 @@
       {
         "id": "url:theconversation:2026-12-03:ai-lesson-plans",
         "result": "source-checked account saved with underlying-study relation and no double counting"
+      },
+      {
+        "id": "url:insidehighered:2026-12-03:student-experience",
+        "result": "complete source-checked reporting account saved with all four AI percentages and self-report limits"
       }
     ],
     "archive_readers": [
@@ -377,6 +478,67 @@
         "id": "doi:10.3389/fpsyg.2026.1975833",
         "result": "full publisher account completed; four experiments, compound workflow contrast and high-literacy null retained The source-bound plain-language introduction was renewed against the current reading fingerprint."
       }
+    ],
+    "machine_holds": [
+      {
+        "reason": "claim_verification_failed",
+        "count": 4
+      },
+      {
+        "reason": "unsupported_numeric_claim",
+        "count": 3
+      },
+      {
+        "reason": "copied_source_passage",
+        "count": 1
+      }
     ]
-  }
+  },
+  "source_comparisons": [
+    {
+      "id": "doi:10.3389/fpsyg.2026.2024512",
+      "result": "pass",
+      "check": "Assigned-condition averages were kept separate from post-assignment selection among correct practice responses; all three conditions, immediate no-AI test, null tutoring contrast and unequal item difficulty are retained."
+    },
+    {
+      "id": "doi:10.26803/ijlter.25.11.25",
+      "result": "pass",
+      "check": "Eight assigned classes, both groups, pre/post test, both-group improvement, bundled AI-plus-verification treatment and no delayed transfer are retained."
+    },
+    {
+      "id": "doi:10.1515/dsll-2026-0065",
+      "result": "pass",
+      "check": "Nonrandom section assignment, 116/191 groups, appreciation increase, null AI-knowledge change and no writing-performance outcome are retained."
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1999386",
+      "result": "pass",
+      "check": "577 eligible versus 492 analyzed, four time points, significant feedback paths, null responsibility-only indirect path and self-report-only outcome are retained."
+    },
+    {
+      "id": "doi:10.1007/s10791-026-10865-9",
+      "result": "pass",
+      "check": "1,428 respondents versus 1,003 complete cases, simultaneous positive use-quality and use-dependence paths, descriptive three-college instructor comparison and reverse causation are retained."
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1961265",
+      "result": "pass",
+      "check": "Classified as untested Hypothesis and Theory; the warrant-evaluation and stopping-rule proposal is not presented as an observed effect."
+    },
+    {
+      "id": "doi:10.1007/s43681-026-01574-6",
+      "result": "pass",
+      "check": "Classified as conceptual; feed-ranking evidence is distinguished from physiological burden and the audit examples are proposals rather than evaluated rules."
+    },
+    {
+      "id": "url:https://www.edweek.org/technology/teachers-debate-ai-in-classrooms-timesaver-or-shortcut-around-learning/2026/11",
+      "result": "pass",
+      "check": "Selected quotations are attributed and not treated as prevalence estimates; no classroom outcome is inferred."
+    },
+    {
+      "id": "url:https://www.insidehighered.com/news/student-success/academic-life/2026/12/03/state-college-student-experience",
+      "result": "pass",
+      "check": "More-than-5,000 sample wording and all four percentages are retained as self-report without inferring observed help-seeking or learning."
+    }
+  ]
 }
