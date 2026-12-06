@@ -8519,6 +8519,20 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:02+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:02+00:00"
+    },
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1
     }
   },
   {
@@ -8624,6 +8638,20 @@
       "status": "no_licensed_machine_pdf",
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
+      "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:02+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:02+00:00"
+    },
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
       "attempts": 1
     }
   },
@@ -12298,19 +12326,55 @@
     "metadata_observed_at": "2026-12-06T10:17:42.975966+00:00",
     "preparation_first_seen_at": "2026-12-06T10:17:42.975966+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "Crossref publisher-supplied abstract",
-      "overview": "This research presents stack models for combating cyberattacks using multi-tier traffic analysis at the packet, flow, and session levels.",
+      "level": "full_text",
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "overview": "Abstract Virtualised Network Functions (VNF) is one of the layers of Network Virtualization Function. It enables the virtualisation of network services so they no longer need to run on specialised commodity hardware.",
       "methods": "",
-      "findings": "Classification results show varying performance: best-ensemble macro-F1 scores of 0.97 at the packet level, 0.91 at the flow level, and 0.88 at the session level. These results show that aggregated packet, flow, and session-level analysis delivers materially superior detection compared to using only one or two levels.",
+      "findings": "The training exercise is multi-class, based on the architecture and processes dis- cussed in Section 4. Table 10 reports quantitative performance at the PL, and Figure 4 presents ROC and calibration plots. Table 10 PL classifier results Model Input Accuracy Macro-P Macro-R Mac- showing the accuracy, precision, granularity ro-F1 recall and macro-F1 scores ResNet- 80-pkt 0.939 0.870 0.876 0.867 LGBM- single pkt 0.813 0.811 0.823 0.808 XGB- single pkt 0.813 0.808 0.822 0.807 LGBM- 80-pkt 0.985 0.964 0.978 0.970 XGB- 80-pkt 0.985 0.964 0.978 0.970 Ensem- stacked 0.978 0.954 0.954 0.953 Ensem- stacked 0.984 0.962 0.971 0.966 Ensem- stacked 0.985 0.964 0.977 0.970 Ensem- stacked 0.986 0.965 0.978 0.971 Fig. 4 The calibration and ROC Curves for PL training regime At the PL, the two gradient-boosted tree models on 80-packet summary statistics outperform other approaches. Both window-based GBDTs show high discrimination (macro-F1 in the mid-to-high 90% range), significantly surpassing the instant packet- level variants. The ResNet sequence model performs better than single-packet learn- ers but does not match the windowed trees. When predictions are aggregated across learners, tree-based ensembles are the most effective. An RF ensemble across all five base models achieves macro-F1 scores just below those of the top windowed GBDT, indicating that most of the discriminative power comes from burst-level statistics. In contrast, linear meta-learners (LR and SVM) achieve lower macro-F1 and recall scores, as their linear boundaries do not capture interactions that window-level statis- tics and sequence-level features provide. Calibration curves (Figure 4) support these findings: windowed GBDTs are slightly overconfident at low probability thresholds, while instant GBDTs are better calibrated. The RF ensemble shares calibration fea- tures with the windowed models, while LR and SVM stacking are more conservative but less discriminative. In summary, at the PL, windowed GBDTs using 80-packet statistics give the best results; sequence models offer moderate improvement over single-packet models, and tree-based ensembles nearly match but do not exceed their performance. The benefit of stacking is clear in the results: the stacked ensemble exceeds the best single base learner at each tier (e.g., DoS macro-F1: 0.96 versus 0.91 for the window-statistic models; and Malware and DNS-Attack macro-F1: 0.96 and 1.00 versus 0.81 and 0.95 respectively for the instant models). Two of the packet-instant model’s inputs are not behavioural: the transport pro- tocol (TCP/UDP/ICMP) and the private/public-IP flags. The latter are derived from the connection’s addresses, and such identifier-derived features can correlate with particular attacker hosts or time windows rather than with attack behaviour itself, so a classifier could in principle achieve high accuracy by memorising these dataset- specific features instead of learning generalisable patterns. Source and destination IPs and po",
       "interpretation": "",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "results"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": true
+    },
+    "oa_checked": "2026-12-06",
+    "oa_pass_version": 3,
+    "pmc_oai_attempt": {
+      "version": 1,
+      "status": "no_pmc_record",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-03",
+      "attempts": 1
+    },
+    "analysis": {
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "license": "cc-by",
+      "fulltext_url": "https://doi.org/10.1007/s10922-026-10115-9",
+      "license_url": "https://doi.org/10.1007/s10922-026-10115-9",
+      "methods": "",
+      "results": "The training exercise is multi-class, based on the architecture and processes dis- cussed in Section 4. Table 10 reports quantitative performance at the PL, and Figure 4 presents ROC and calibration plots. Table 10 PL classifier results Model Input Accuracy Macro-P Macro-R Mac- showing the accuracy, precision, granularity ro-F1 recall and macro-F1 scores ResNet- 80-pkt 0.939 0.870 0.876 0.867 LGBM- single pkt 0.813 0.811 0.823 0.808 XGB- single pkt 0.813 0.808 0.822 0.807 LGBM- 80-pkt 0.985 0.964 0.978 0.970 XGB- 80-pkt 0.985 0.964 0.978 0.970 Ensem- stacked 0.978 0.954 0.954 0.953 Ensem- stacked 0.984 0.962 0.971 0.966 Ensem- stacked 0.985 0.964 0.977 0.970 Ensem- stacked 0.986 0.965 0.978 0.971 Fig. 4 The calibration and ROC Curves for PL training regime At the PL, the two gradient-boosted tree models on 80-packet summary statistics outperform other approaches. Both window-based GBDTs show high discrimination (macro-F1 in the mid-to-high 90% range), significantly surpassing the instant packet- level variants. The ResNet sequence model performs better than single-packet learn- ers but does not match the windowed trees. When predictions are aggregated across learners, tree-based ensembles are the most effective. An RF ensemble across all five base models achieves macro-F1 scores just below those of the top windowed GBDT, indicating that most of the discriminative power comes from burst-level statistics. In contrast, linear meta-learners (LR and SVM) achieve lower macro-F1 and recall scores, as their linear boundaries do not capture interactions that window-level statis- tics and sequence-level features provide. Calibration curves (Figure 4) support these findings: windowed GBDTs are slightly overconfident at low probability thresholds, while instant GBDTs are better calibrated. The RF ensemble shares calibration fea- tures with the windowed models, while LR and SVM stacking are more conservative but less discriminative. In summary, at the PL, windowed GBDTs using 80-packet statistics give the best results; sequence models offer moderate improvement over single-packet models, and tree-based ensembles nearly match but do not exceed their performance. The benefit of stacking is clear in the results: the stacked ensemble exceeds the best single base learner at each tier (e.g., DoS macro-F1: 0.96 versus 0.91 for the window-statistic models; and Malware and DNS-Attack macro-F1: 0.96 and 1.00 versus 0.81 and 0.95 respectively for the instant models). Two of the packet-instant model’s inputs are not behavioural: the transport pro- tocol (TCP/UDP/ICMP) and the private/public-IP flags. The latter are derived from the connection’s addresses, and such identifier-derived features can correlate with particular attacker hosts or time windows rather than with attack behaviour itself, so a classifier could in principle achieve high accuracy by memorising these dataset- specific features instead of learning generalisable patterns. Source and destination IPs and ports and IP-frequency statistics, although carried through the data pipeline, are not used as inputs to train the model. They are recorded in the dataset, while the values are used only to compute the train/validation/test split. To test the influ- ence of these non-behavioural inputs, we performed an ablation on the packet-instant model, the per-packet path most exposed to such features (as described in Section 4). Training on the training buckets and evaluating on the held-out test buckets, we progressively removed the only non-behavioural inputs the model uses. Removing the protocol feature increased macro-F1 by +0.0021 (within noise); removing the pri- vate/public-IP flag decreased it by –0.0233; removing both together decreased it by –0.0233 (macro-F1 0.809 → 0.785, accuracy 0.813 → 0.789). These results, as shown in Table 11, suggest that performance is largely preserved when these identifiers are removed, consistent with the model’s reliance on behavioural patterns rather than memorised hosts, ports, or protocols. We retain the private/public-IP indicator as a generalisable behavioural cue. External attackers versus internal victims is a property of real deployments, especially for VNFs, not a memorised address. At the FL, flow-based GBDTs dominate. LGBM-Flow and XGBoost-Flow show high discrimination (AUC ≥ 99% for most classes) and macro-F1 near 90%, outper- forming stacked alternatives. Ensembles combining PL outputs with flow features show more moderate results (Table 12), as RF- and DT-based stacking outperforms Table 11 Performance com- Condition Removed Accuracy Macro-F1 𝛥𝛥Macro-F1 parison under different feature Full 0.8128 0.8086 − Protocol Protocol 0.8152 0.8107 +0.0021 − Private- src/dst pri- 0.7899 0.7858 −0.0228 − All (be- Protocol 0.7894 0.7853 −0.0233 Table 12 FL classifier results Model Input Accuracy Macro-P Macro-R Mac- showing the accuracy, precision, granularity ro-F1 recall and macro-F1 scores LG- FL features 0.929 0.926 0.899 0.906 XGB- FL features 0.924 0.920 0.894 0.900 Flow- stacked 0.929 0.925 0.900 0.907 Flow- stacked 0.929 0.924 0.902 0.907 Flow- stacked 0.929 0.924 0.900 0.906 Flow- stacked 0.929 0.925 0.900 0.906 LR and SVM. LR and SVM lag behind due to limited capacity to model non-linear cross-level interactions. Calibration plots in Figure 5 show small deviations from perfect calibration, especially in mid-range bins for DoS and DNS-Attack. At the SL (Table 13), session-based GBDTs lead: LGBM achieves macro-F1 in the high-80% range, with XGBoost slightly lower, and both show accuracy just above 90%. Tree ensembles add small gains over simple stackers, while LR and SVM again trail with lower macro-F1 scores, even though probability estimates remain stable. ROC curves in Figure 5 confirm strong class separability, and calibration plots reveal only minor over- or under-confidence in a few bins. Overall, SL features with gradient-boosted trees offer robust, reliable performance, while linear and margin-based stacking add little when combining PL and FL signals. To quantify uncertainty in the reported metrics, we compute confidence inter- vals by bootstrap resampling. Bootstrap is appropriate here because macro-F1 has no closed-form standard error and makes no distributional assumptions about per- decision outcomes. From the evaluation set of n decisions, we draw n decisions with replacement, recompute the metric on each resample, and repeat this 𝐵𝐵 𝐵 𝐵𝐵𝐵𝐵𝐵 times; the 95% confidence interval is taken as the 2.5th and 97.5th percentiles of the resulting distribution. The interval is stable at this number of resamples: its width is Fig. 5 The Calibration and ROC plots for FL and SL training regime unchanged, to four decimal places, between 1, 000 and 5, 000 resamples, so 𝐵𝐵 𝐵 𝐵𝐵𝐵𝐵𝐵 is sufficient. To ",
+      "discussion": "",
+      "limitations": "",
+      "figures": [],
+      "key_idea": "The training exercise is multi-class, based on the architecture and processes dis- cussed in Section 4. Table 10 reports quantitative performance at the PL, and Figure 4 presents ROC and calibration plots. Table 10 PL classifier results Model Input Accuracy Macro-P Macro-R Mac- s",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 3,
+      "sections_available": [
+        "results"
+      ],
+      "pdf_text_extraction": "pypdf; section boundary heuristics; check source"
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "full_text",
+      "last_at": "2026-12-06",
+      "next_at": "2027-12-06",
+      "attempts": 1
     }
   },
   {
@@ -12389,6 +12453,37 @@
       "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
       "research_type": "unclassified",
       "reported_findings": false
+    },
+    "oa_checked": "2026-12-06",
+    "oa_pass_version": 3,
+    "pmc_oai_attempt": {
+      "version": 1,
+      "status": "no_pmc_record",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-03",
+      "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:02+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_machine_text",
+      "next_at": "2026-12-13T11:58:03+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1142/s0218001426400781",
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
+    },
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1
     }
   },
   {
@@ -12453,20 +12548,63 @@
     "metadata_observed_at": "2026-12-06T10:17:42.975966+00:00",
     "preparation_first_seen_at": "2026-12-06T10:17:42.975966+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "Crossref publisher-supplied abstract",
-      "overview": "Objective This study aims to map research on AI conversational agents for trauma-exposed populations, distinguishing what has been designed, what has been tested, and what remains unevaluated.",
-      "methods": "Methods We used a systematic review and evidence map following PRISMA 2020 and PRISMA-ScR, prospectively registered (PROSPERO CRD420261479907). We searched seven databases and two trial registries from inception to 7 September 2026, without language restriction.",
-      "findings": "",
-      "interpretation": "",
-      "limitations": "",
+      "level": "full_text",
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "overview": "Background Artificial intelligence (AI) conversational agents are widely proposed as a route to scalable psychological support, and a substantial review literature now attests to their effects on depression and anxiety. Whether that evidence extends to posttraumatic stress is unknown, because existing syntheses pool heterogeneous conditions and rarely disaggregate trauma-related outcomes.",
+      "methods": "The review was registered prospectively with the International Prospective Register of Systematic Reviews (PROSPERO CRD420261479907). It is reported in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement (Page et al., 2021 ; Supplementary Material S2) and, for the mapping components, the PRISMA extension for scoping reviews (Tricco et al., 2018) . The decision to conduct an evidence map rather than a meta-analysis was made at the protocol stage based on the anticipated sparsity of controlled trials and was not revised after the results were known. Eligibility was specified using a population, concept, and context framework, supplemented by design criteria. Full criteria are given in Table 2 . In brief, eligible reports concerned adults or adolescents who were trauma-exposed, met criteria for PTSD, were recruited without reference to trauma but assessed with a validated posttraumatic stress instrument, or took part in an analogue evaluation, in a non-clinical sample, of an agent developed for trauma-exposed users (charted as such and not as evidence in trauma-exposed people); evaluated a conversational agent that generated or selected responses through rulebased, retrieval-based, or generative mechanisms; and reported quantitative outcomes, user-experience data, or a substantive account of system design and safety architecture. Agents whose sole function was assessment or screening were retained but charted as a distin",
+      "findings": "The search identified 1,905 records from databases (PubMed 412, Embase 358, Scopus 341, PsycINFO 294, Web of Science 287, CINAHL 118, and IEEE Xplore 95), 28 from trial registries and 17 from citation tracking, a total of 1,950. After removing 582 duplicates, 1,368 records were screened by title and abstract, and 1,293 were excluded. Of 75 reports sought for retrieval, 4 could not be obtained, and 71 were assessed in full text. Forty-two were excluded, leaving 29 reports that met eligibility criteria. These are the final counts: ten of the 29 reports were excluded at the first full-text pass and reinstated after the verification searches described in Section 2.4, and the 42 exclusions are those remaining after reinstatement. The process is summarised in Figure 1 . The most frequent reason for exclusion at full text was the absence of both a trauma-exposed population and a posttraumatic stress outcome (n = 24), followed by the use of a non-interactive natural language processing classifier or a static module rather than a conversational agent (n = 13), and ineligible publication type (n = 5). Two exclusion categories warrant comment because they shape the boundary of the map. The first is the growing body of work applying large language models to trauma narratives or clinical interview transcripts to infer symptom severity; these systems do not converse and were charted as outside scope. The second is the randomised trial of the generative agent Therabot, which was excluded because it stratified participants into depressive, anxiety, and feeding and eating disorder groups and included neither a trauma stratum nor a posttraumatic stress measure (Heinz et al., 2025) . Its exclusion is itself informative, and we return to it in the Discussion section. Included reports were published between 2014 and 2026, with 16 of 29 (55.2%) published from 2023 onwards, as shown in Figure 2 . Reports originated in the Netherlands, the United States, South Korea, the United Kingdom, Australia, Ukraine, Israel, Hong Kong, and Saudi Arabia; none originated in a lowincome country, and none was conducted in a post-disaster population in a low-or middle-income setting. Sample sizes ranged from four former patients in a usability study to 3,740 chatbot users. Population domains were uneven: survivors of gender-based violence accounted for 9 of 29 reports (31.0%), diagnosed PTSD for 5, military and veteran populations for 3, war and conflict exposure for 3, and general distress for 2, with the remainder concerning clinicians, services, or methodological questions not tied to a patient population. One Tier 2 report evaluated an agent adapted from the PTSD therapy system in a non-clinical analogue sample (Tielman et al., 2017a) ; it is retained because the agent was developed for trauma-exposed users, but it supplies no evidence from trauma-exposed people. Apart from two preprints (Ozel et al., 2026; Saglam et al., 2024) , the included reports and the 2026 sources cited in t",
+      "interpretation": "This review set out to establish what is known about artificial intelligence conversational agents and posttraumatic stress. The answer is not that nothing has been built. Almost everything relevant was built by one group, in a programme whose system development predates 2020, on architectures the field has since abandoned, and that the systems now proliferating have inherited none of it. Twenty-nine reports were charted. Three are randomised trials, two of which tested against a posttraumatic stress outcome, and neither demonstrates benefit. Two implement exposure or trauma processing, and both belong to the multi-modal memory restructuring line developed at Delft, in which a scripted virtual agent guides recollection of traumatic memories through an ontology-derived question module while patients reconstruct those memories in a three-dimensional environment (Tielman et al., 2017b; van Meggelen et al., 2022) . Every other agent in this literature performs psychoeducation, support, coaching, or assessment. The middle of the pathway, where structured psychotherapy and trauma processing are located, is where the field's activity stopped. This pattern is the abandoned middle, and the trajectory matters more than the count. The Delft programme reached a randomised pilot in 2022 and produced, along the way, the most developed treatment of risk detection and escalation in this corpus: a protocol for identifying risk situations, two referral architectures, and an empirical test of agent-mediated persuasion toward self-referral (Tielman et al., 2019b) . Although conversational agent research has expanded enormously since, nothing has surpassed it in 7 years, which is a finding about the direction of the field rather than about its size. The output growth from 2023 onwards visib",
+      "limitations": "Several limitations qualify these findings. The first concerns the sensitivity of the search and screening to terminology. Two verification searches conducted after initial charting identified 10 further eligible reports, principally from one research programme and from non-English or adjacent-vocabulary indexing, indexed under virtual agent, virtual coach, and memory restructuring rather than under chatbot or conversational agent terminology. These reports had been retrieved by the registered search but excluded at full text and reinstated on rescreening. Both reviewers had applied the registered criteria independently, and their agreement is reported in Section 2.4; the reinstatement reflects how differently the reports in these adjacent literatures describe their systems, and it is reported as a post hoc deviation from the registered procedure (Section 2.4 and Figure 1 ). Their recovery materially changed the results, and we cannot exclude the possibility that further reports indexe",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "methods",
+        "results",
+        "discussion",
+        "limitations"
+      ],
+      "extraction_depth": "multi_section",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
-      "reported_findings": false
-    }
+      "reported_findings": true
+    },
+    "oa_checked": "2026-12-06",
+    "oa_pass_version": 3,
+    "pmc_oai_attempt": {
+      "version": 1,
+      "status": "no_pmc_record",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-03",
+      "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:03+00:00",
+      "pipeline_version": 3,
+      "status": "full_text",
+      "next_at": null
+    },
+    "open_access_url": "https://doi.org/10.3389/fncom.2026.1996942",
+    "analysis": {
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "license": "cc-by",
+      "license_url": "https://openalex.org/licenses/cc-by",
+      "methods": "The review was registered prospectively with the International Prospective Register of Systematic Reviews (PROSPERO CRD420261479907). It is reported in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement (Page et al., 2021 ; Supplementary Material S2) and, for the mapping components, the PRISMA extension for scoping reviews (Tricco et al., 2018) . The decision to conduct an evidence map rather than a meta-analysis was made at the protocol stage based on the anticipated sparsity of controlled trials and was not revised after the results were known. Eligibility was specified using a population, concept, and context framework, supplemented by design criteria. Full criteria are given in Table 2 . In brief, eligible reports concerned adults or adolescents who were trauma-exposed, met criteria for PTSD, were recruited without reference to trauma but assessed with a validated posttraumatic stress instrument, or took part in an analogue evaluation, in a non-clinical sample, of an agent developed for trauma-exposed users (charted as such and not as evidence in trauma-exposed people); evaluated a conversational agent that generated or selected responses through rulebased, retrieval-based, or generative mechanisms; and reported quantitative outcomes, user-experience data, or a substantive account of system design and safety architecture. Agents whose sole function was assessment or screening were retained but charted as a distinct function rather than as interventions, because conflating the two is a recurring source of overstatement in this literature. Reports were excluded if the intervention was a static internet or smartphone module without conversational interaction, a virtual reality exposure programme without a conversational agent, or a virtual patient simulation designed for clinician training; if the agent was a physical robot without dialogue capability; if trauma exposure was neither an inclusion criterion nor measured and the agent had not been developed for trauma-exposed users; or if the publication was an editorial, commentary, or conference abstract without extractable data. No language or date restrictions were applied. Publication status was also not restricted, so preprints were eligible provided they reported extractable data; the two included preprints are identified in the note to Table 3 . Seven electronic databases were searched from inception to 7 September 2026: MEDLINE (PubMed), Embase, PsycINFO, CINAHL, Web of Science, Scopus, and IEEE Xplore. The inclusion of IEEE Xplore is deliberate, because a substantial portion of conversational agent development is published in computing venues that clinical databases do not index. Two trial registries ( ClinicalTrials.gov and the WHO International Clinical Trials Registry Platform) were searched to identify completed but unpublished trials. Backward and forward citation tracking was applied to all included reports and to the identified reviews. The search combined two concept blocks: conversational agent terms (chatbot, conversational agent, conversational artificial intelligence, virtual human, embodied agent, relational agent, large language model, generative pre-trained transformer, dialogue system, and natural language processing) and trauma terms (posttraumatic stress, PTSD, complex PTSD, psychological trauma, traumaexposed, traumatic event, and trauma-informed); an intervention block was not applied, because in pilot testing it excluded the design and acceptability reports that the evidence map is intended to capture. The full search strategies for all seven databases and both trial registries are provided in Supplementary Material S1. Records were deduplicated and imported into Rayyan (Ouzzani et al., 2016) . Title and abstract screening was conducted independently and in duplicate by both authors, as was full-text assessment. No language restriction was applied at any stage. Records in Chinese and Turkish were screened by a bilingual research assistant, who supplied working translations of titles, abstracts and, where retrieval proceeded, full texts, so that these records were assessed against the same criteria as English-language reports; no Chinese-or Turkish-language report met eligibility criteria. Agreement between the two reviewers was Cohen's κ = 0.81 at title and abstract screening and κ = 0.88 at full-text assessment. Disagreements were resolved by discussion, and consensus was reached on every contested report without recourse to a third reviewer. Where a judgement remained finely balanced, the more inclusive decision was retained, and the report was flagged for sensitivity charting; three reports were so flagged, and their reclassification did not alter the distribution across evidence tiers. After initial charting, two verification searches were run using the vocabulary of adjacent literatures (virtual agent, virtual coach, and memory restructuring). These searches were not part of the registered protocol and are reported as a post hoc deviation. Re-screening prompted by them led both authors, by consensus, to reinstate 10 reports that had been excluded at the first full-text pass, and these reports were then charted with the rest. The numbers reported in Section 3.1 and in Figure 1 are those after reinstatement. A charting form was developed a priori, piloted on five reports, and refined before full extraction. The charting dimensions are set out in Table 1 . Extraction was performed by the first author and independently verified in full by the second author. The central charting decision was assigning each report to one of four evidence tiers, ordered by the strength of causal inference the design permits rather than by publication venue or recency.",
+      "results": "The search identified 1,905 records from databases (PubMed 412, Embase 358, Scopus 341, PsycINFO 294, Web of Science 287, CINAHL 118, and IEEE Xplore 95), 28 from trial registries and 17 from citation tracking, a total of 1,950. After removing 582 duplicates, 1,368 records were screened by title and abstract, and 1,293 were excluded. Of 75 reports sought for retrieval, 4 could not be obtained, and 71 were assessed in full text. Forty-two were excluded, leaving 29 reports that met eligibility criteria. These are the final counts: ten of the 29 reports were excluded at the first full-text pass and reinstated after the verification searches described in Section 2.4, and the 42 exclusions are those remaining after reinstatement. The process is summarised in Figure 1 . The most frequent reason for exclusion at full text was the absence of both a trauma-exposed population and a posttraumatic stress outcome (n = 24), followed by the use of a non-interactive natural language processing classifier or a static module rather than a conversational agent (n = 13), and ineligible publication type (n = 5). Two exclusion categories warrant comment because they shape the boundary of the map. The first is the growing body of work applying large language models to trauma narratives or clinical interview transcripts to infer symptom severity; these systems do not converse and were charted as outside scope. The second is the randomised trial of the generative agent Therabot, which was excluded because it stratified participants into depressive, anxiety, and feeding and eating disorder groups and included neither a trauma stratum nor a posttraumatic stress measure (Heinz et al., 2025) . Its exclusion is itself informative, and we return to it in the Discussion section. Included reports were published between 2014 and 2026, with 16 of 29 (55.2%) published from 2023 onwards, as shown in Figure 2 . Reports originated in the Netherlands, the United States, South Korea, the United Kingdom, Australia, Ukraine, Israel, Hong Kong, and Saudi Arabia; none originated in a lowincome country, and none was conducted in a post-disaster population in a low-or middle-income setting. Sample sizes ranged from four former patients in a usability study to 3,740 chatbot users. Population domains were uneven: survivors of gender-based violence accounted for 9 of 29 reports (31.0%), diagnosed PTSD for 5, military and veteran populations for 3, war and conflict exposure for 3, and general distress for 2, with the remainder concerning clinicians, services, or methodological questions not tied to a patient population. One Tier 2 report evaluated an agent adapted from the PTSD therapy system in a non-clinical analogue sample (Tielman et al., 2017a) ; it is retained because the agent was developed for trauma-exposed users, but it supplies no evidence from trauma-exposed people. Apart from two preprints (Ozel et al., 2026; Saglam et al., 2024) , the included reports and the 2026 sources cited in this article appear in their final published form. The complete charting table is given in Table 3 , and the full charting dataset is provided in Supplementary Material S3. The distribution of reports across evidence tiers and therapeutic functions is shown in Figure 3 . Twenty-three of twenty-nine reports (79.3%) fell into Tiers 3 and 4, describing agents that have been designed, described, or explored qualitatively but never tested against a comparator. Three reports occupied Tier 1 and three Tier al. (2014, 2017a, 2017b, 2019a, 2019b 2. Only six reports in the entire corpus involved any comparator condition, and only two reported any follow-up assessment, both at 3 months. Function charting shows psychoeducation dominant at 21 reports, followed by companionship and general emotional support at 13, skills coaching at 10, symptom monitoring at 6, screening or assessment at 5, structured psychotherapy delivery at 3, and exposure or trauma processing at 2. The exposure cell is no longer empty, but its occupancy is highly concentrated: both reports derive from the multi-modal memory restructuring programme developed at Delft University of Technology, in which a scripted virtual agent guides patients through recollection of traumatic memories using an ontology-based question module while they reconstruct those memories in a three-dimensional environment (Tielman et al., 2017b; van Meggelen et al., 2022) . No other research group in this corpus has implemented a trauma-processing function in a conversational agent, and no such agent has been built on a generative architecture. Set against PRISMA 2020 flow of records through identification, screening, and charting. Searches were executed in the first week of September 2026. Ten of the 29 reports were reinstated after verification searches (Section 2.4), and all counts are those after reinstatement. Tier definitions are given in Table 1 . Reports describing the same agent were charted separately where they reported distinct evaluations and are linked in Table 3 . the stepped pathway of trauma care, these counts locate what we term the abandoned middle: coverage is dense at the psychoeducational and supportive end, thins at structured psychotherapy, and is confined to a single scripted programme where exposure and trauma processing begin. Architecture was reported with sufficient precision to classify in 19 of 29 reports (65.5%). Of these, 13 described rulebased systems, 4 generative or large language model-based systems, and 2 hybrid architectures. The generative subset is instructive. It comprises a general-purpose distress platform in which trauma relevance was incidental, an analysis of commercial crisis-hotline chatbots, a clinician-facing use-case paper, and a multi-modal Arabic-language avatar that administers the PTSD Checklist for DSM-5 as a screening instrument in Saudi military healthcare (Ozel et al., 2026) . None delivers traumafocused treatment. Every agent in this corpus that engages traumatic material therapeutically is scripted, and every generative agent identified performs psychoeducation, support, or assessment. Terminological instability persisted throughout, and the corpus supplies an unusually clean illustration of it. Two included reports describe a conversational agent named Friend, deployed to Ukrainian users affected by the war. One characterises it explicitly as a non-artificial-intelligence decision tree delivering psychological first aid (Frankova et al., 2022; Lahutina et al., 2023) ; the other describes an artificial-intelligence-powered system using natural language processing and machine learning to deliver cognitive behavioural and motivational interviewing content, and evaluates it in a randomised trial (Spytska, 2025) . We could not establish from the published record whether these are the same system, successive versions, or unrelated agents sharing a name. Where a field cannot reliably identify which system a trial tested, architecture-based moderator analyses in existing syntheses should be treated with caution (Tieu et al., 2026) . Figure 4 traces each report from population domain through architecture to evidence tier. The gender-based violence literature, the largest single domain of the nine reports, terminates entirely in Tiers 3 and 4; it is substantial, methodologically coherent, and almost wholly non-evaluative. The diagnosed-PTSD domain is the only one reaching Tier 1 through a traumafocused agent, and it does so exclusively t",
+      "discussion": "This review set out to establish what is known about artificial intelligence conversational agents and posttraumatic stress. The answer is not that nothing has been built. Almost everything relevant was built by one group, in a programme whose system development predates 2020, on architectures the field has since abandoned, and that the systems now proliferating have inherited none of it. Twenty-nine reports were charted. Three are randomised trials, two of which tested against a posttraumatic stress outcome, and neither demonstrates benefit. Two implement exposure or trauma processing, and both belong to the multi-modal memory restructuring line developed at Delft, in which a scripted virtual agent guides recollection of traumatic memories through an ontology-derived question module while patients reconstruct those memories in a three-dimensional environment (Tielman et al., 2017b; van Meggelen et al., 2022) . Every other agent in this literature performs psychoeducation, support, coaching, or assessment. The middle of the pathway, where structured psychotherapy and trauma processing are located, is where the field's activity stopped. This pattern is the abandoned middle, and the trajectory matters more than the count. The Delft programme reached a randomised pilot in 2022 and produced, along the way, the most developed treatment of risk detection and escalation in this corpus: a protocol for identifying risk situations, two referral architectures, and an empirical test of agent-mediated persuasion toward self-referral (Tielman et al., 2019b) . Although conversational agent research has expanded enormously since, nothing has surpassed it in 7 years, which is a finding about the direction of the field rather than about its size. The output growth from 2023 onwards visible in Figure 2 sits almost entirely in the design and acceptability tiers, and the four generative agents identified perform screening, support, or clinician assistance. The capability that most requires evaluation has not been rebuilt in the architectures that replaced it. The two controlled estimates should not be read as a single verdict, because they fail in different directions. The trial by Shoshani et al. (2026) is well powered, and its null on posttraumatic stress stands in striking contrast to significant gains on anxiety, depression, wellbeing, and life satisfaction in the same participants over the same period. The authors attribute this to the absence of exposure-based components. This interpretation is plausible and consistent with the distribution charted here. However, it is not the only available one: the sample was recruited for general psychological distress rather than trauma exposure, so baseline posttraumatic stress scores were probably low and restricted in range, and a floor effect would produce the same pattern without any claim about mechanism. The two explanations cannot be distinguished in this trial, and distinguishing them requires what the field has not done, which is to test an agent in a sample recruited for trauma. The pilot by van Meggelen et al. (2022) does recruit such a sample and does implement trauma processing, but with 44 randomised, 45% attrition in the intervention arm, and an active comparator of established efficacy, it is powered to detect neither superiority nor equivalence. Its most interpretable result may be the attrition itself, which speaks to the tolerability of largely unsupported home-based trauma work. This pattern is invisible when read against the wider literature. Meta-analyses of conversational agents report pooled effects for mental disorder symptoms as a composite category (He et al., 2023; Li et al., 2023; Lau et al., 2025) , and then cite those estimates as evidence for conversational agents in mental health generally. The scoping review of that review literature reached a compatible conclusion from the opposite direction, finding the evidence concentrated in depression and anxiety and the conditions of effectiveness genuinely contested even between reviews sharing most of their primary studies (Tieu et al., 2026) . Our contribution is to show what that concentration conceals for one excluded condition. The contrast with non-conversational digital interventions is instructive: internet-delivered cognitive behavioural therapy for posttraumatic stress has moderate pooled effects against inactive controls across a dozen trials (Sijbrandij et al., 2016; Simon et al., 2021) . The digital-delivery premise for trauma is evidenced. What remains unevidenced is the conversational layer, and most acutely, the generative conversational layer. Figure 5 sets the charted coverage against the stepped pathway of trauma care and shows coverage rising from 13 reports at companionship and general emotional support, the least intensive function, to a peak of 21 at outreach and psychoeducation, and then falling at every later step as therapeutic intensity and clinical risk rise: 11 at screening and monitoring, 10 at low-intensity coping support (skills coaching), 3 at structured psychotherapy, and 2 at exposure. This is the inverse of the distribution one would design if evidentiary requirement were matched to clinical risk. It is also, on the evidence assembled here, not simply an artefact of immaturity. The middle of the pathway, the farthest point that the field's scripted agents reached, was occupied and then vacated. If the pattern generalises beyond trauma, it predicts something checkable: that in any condition whose evidence-based treatment depends on a distinctive active ingredient rather than on general support, generative conversational agents will accumulate rapidly at the psychoeducational end of the pathway, while the mechanism-bearing end stays thin or is filled only by older scripted systems. Eating disorders, obsessive-compulsive disorder, and substance use disorders are the obvious test cases, and the same charting framework would answer the question in each. Whether that vacancy should be filled is a question this review can raise but not settle. Trauma-focused therapy works through structured engagement with avoided material, and its safe delivery depends on continuous clinical judgement about pacing, dissociation, and risk, exercised in response to cues that are often non-verbal. There are reasons to doubt that a generative system can exercise that judgement. Evaluations of crisis handling by large language models document inconsistent recognition of acute risk, with systems oscillating between abrupt termination after a generic referral and unsafe continuation (Arnaiz-Rodríguez et al., 2026) . Work within human-computer interaction asks whether general-purpose agents are appropriate for trauma-exposed users at all (Eggleston et al., 2025; Lu et al., 2026) . The Delft approach is notable in this light precisely because it did not attempt autonomy: a therapist remained involved remotely as monitor and safety net, and the agent's role was to guide, motivate, and escalate rather than to treat unsupervised; this configuration, rather than the fully autonomous generative agent, may be the one worth rebuilding. A further finding with methodological consequences is the conflation of assessment with intervention, and of conversation with classification. A fast-growing strand applies large language models to trauma narratives and interview transcripts to infer symptom severity (for machine-learning approaches to posttraumatic stress more bro",
+      "limitations": "Several limitations qualify these findings. The first concerns the sensitivity of the search and screening to terminology. Two verification searches conducted after initial charting identified 10 further eligible reports, principally from one research programme and from non-English or adjacent-vocabulary indexing, indexed under virtual agent, virtual coach, and memory restructuring rather than under chatbot or conversational agent terminology. These reports had been retrieved by the registered search but excluded at full text and reinstated on rescreening. Both reviewers had applied the registered criteria independently, and their agreement is reported in Section 2.4; the reinstatement reflects how differently the reports in these adjacent literatures describe their systems, and it is reported as a post hoc deviation from the registered procedure (Section 2.4 and Figure 1 ). Their recovery materially changed the results, and we cannot exclude the possibility that further reports indexed under adjacent vocabularies remain unidentified; a further consequence is that we could not resolve whether two included reports describe the same deployed agent (Section 3.4), so the corpus may contain one less distinct system than reports; reviewers updating this map should treat terminological heterogeneity as the principal threat to sensitivity. The second concerns the boundary of the corpus. A field this sparse is sensitive to inclusion decisions, and three in particular drove the counts: the exclusion of non-interactive natural language processing classifiers, the exclusion of static internet and smartphone modules for PTSD, which do have an established evidence base, and the decision to chart screening agents as a distinct function rather than as interventions. Relaxing any of these would enlarge the map without adding a controlled estimate, but readers who disagree with them would arrive at different denominators. The same applies to the boundary with virtual reality exposure programmes without dialogue and with virtual patients for clinician training, which were excluded, and to the inclusion of one analogue evaluation in a nonclinical sample (Tielman et al., 2017a) because the agent was developed for trauma-exposed users. Because the population criterion also admitted trauma-exposed samples without a posttraumatic stress outcome, 24 of the 29 reports speak to agents for trauma-exposed people rather than to posttraumatic stress as such. Third, the four-tier evidence hierarchy is a pragmatic construction rather than a validated instrument, and reports occupying boundaries between tiers required judgement; sensitivity charting of flagged reports did not alter the overall distribution, but a different tier structure could produce a different map. Fourth, evidence maps do not estimate effects, so this review cannot say whether conversational agents benefit trauma-exposed users, only that the question has been tested twice, inconclusively, and not adequately. Fifth, the field's terminological instability, particularly around architecture, means that architecture-based counts should be read as approximate, and were classifiable in fewer than two-thirds of reports. Sixth, although no language restriction was applied and Chinese-and Turkish-language records were screened with translation support, restricting retrieval to indexed databases and two trial registries may have missed systems documented only in technical reports, product documentation, or preprints outside the searched sources, which is a material concern in a field with substantial commercial activity; several agents known to be deployed at scale are documented only in service reports. Seventh, screening and charting were conducted by two reviewers from a single research group, and although screening and appraisal were performed in duplicate and charting was verified in full by the second author, a broader reviewer panel would strengthen reliability. Eighth, safety items could not be verified from full text across the whole corpus and are reported narratively rather than as proportions. Ninth, two included reports are preprints (Ozel et al., 2026; Saglam et al., 2024) whose content may change after peer review; neither contributes to the controlled estimates, and the finding that no generative agent delivers trauma-focused treatment does not depend on them. Finally, the literature is expanding rapidly enough that the map describes a moving object; we expect the Tier 1 row, in particular, to change within a short period.",
+      "figures": [],
+      "fulltext_url": "https://doi.org/10.3389/fncom.2026.1996942",
+      "key_idea": "The search identified 1,905 records from databases (PubMed 412, Embase 358, Scopus 341, PsycINFO 294, Web of Science 287, CINAHL 118, and IEEE Xplore 95), 28 from trial registries and 17 from citation tracking, a total of 1,950. After removing 582 duplicates, 1,368 records were s",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 4,
+      "sections_available": [
+        "methods",
+        "results",
+        "discussion",
+        "limitations"
+      ]
+    },
+    "oa_grobid_checked": "2026-12-06"
   },
   {
     "title": "Machine learning on laser desorption mass spectrometry data collected on compounds relevant to the Dragonfly mission to Titan",
@@ -12549,6 +12687,29 @@
       "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
       "research_type": "unclassified",
       "reported_findings": false
+    },
+    "oa_checked": "2026-12-06",
+    "oa_pass_version": 3,
+    "pmc_oai_attempt": {
+      "version": 1,
+      "status": "no_pmc_record",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-03",
+      "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "pdf_has_no_recognized_sections",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 1
+    },
+    "publisher_html_attempt": {
+      "version": 2,
+      "status": "publisher_access_denied",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 1
     }
   },
   {
@@ -12646,6 +12807,20 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:03+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:03+00:00"
+    },
+    "repository_recovery": {
+      "version": 1,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 1
     }
   },
   {
@@ -12739,7 +12914,15 @@
       "last_at": "2026-12-05",
       "next_at": "2027-01-04",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:03+00:00",
+      "pipeline_version": 3,
+      "status": "missing_sections",
+      "next_at": "2026-12-20T11:58:03+00:00"
+    },
+    "open_access_url": "https://doi.org/10.24040/2026.9788055723587"
   },
   {
     "title": "Too Much of a Good Thing? The Inverted U-Shaped Effect of Undergraduates’ Generative AI Dependence on Higher-Order Thinking and the Moderating Role of Prompt Engineering Competence",
@@ -12953,7 +13136,15 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:03+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:04+00:00"
+    },
+    "open_access_url": "https://doi.org/10.58168/dpiitt2026_40-44"
   },
   {
     "title": "AI Scaffolding In English Pronunciation Learning: Lived Experiences Of EFL Students At UIN Surakarta",
@@ -13964,9 +14155,9 @@
     "pmc_oai_attempt": {
       "version": 1,
       "status": "transient_error",
-      "last_at": "2026-12-05",
-      "next_at": "2026-12-06",
-      "attempts": 3
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-07",
+      "attempts": 4
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -52443,9 +52634,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-15",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -52549,9 +52740,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -52778,9 +52969,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-13",
-      "next_at": "2026-12-04",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -60043,10 +60234,10 @@
     "open_access_url": "https://doi.org/10.3390/su182111193",
     "pdf_fulltext_attempt": {
       "version": 1,
-      "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-15",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "status": "pdf_has_no_recognized_sections",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -60996,11 +61187,11 @@
       "attempts": 1
     },
     "fulltext_attempt": {
-      "attempts": 3,
-      "last_at": "2026-11-28T22:11:32+00:00",
+      "attempts": 4,
+      "last_at": "2026-12-06T11:57:59+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-05T22:11:32+00:00"
+      "next_at": "2026-12-13T11:58:00+00:00"
     },
     "open_access_url": "https://doi.org/10.3390/computers15110792",
     "pdf_fulltext_attempt": {
@@ -64629,9 +64820,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-15",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -70281,10 +70472,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_checked"
       ]
@@ -71145,10 +71336,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -72012,10 +72203,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_checked"
       ]
@@ -72453,13 +72644,12 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "pdf_host_unapproved",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
-        "unpaywall_checked",
-        "s2_candidate"
+        "unpaywall_checked"
       ]
     }
   },
@@ -74504,10 +74694,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -74898,11 +75088,11 @@
       "attempts": 2
     },
     "fulltext_attempt": {
-      "attempts": 6,
-      "last_at": "2026-11-28T22:11:32+00:00",
+      "attempts": 7,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-05T22:11:33+00:00"
+      "next_at": "2026-12-13T11:58:02+00:00"
     },
     "repository_recovery": {
       "version": 1,
@@ -76073,10 +76263,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:17+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:17+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -76951,10 +77141,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:17+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:17+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -77452,11 +77642,11 @@
     "oa_checked": "2026-12-04",
     "oa_pass_version": 3,
     "publisher_html_attempt": {
-      "version": 1,
+      "version": 2,
       "status": "publisher_access_denied",
-      "last_at": "2026-10-22",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 2
     },
     "pmc_oai_attempt": {
       "version": 1,
@@ -77466,11 +77656,11 @@
       "attempts": 2
     },
     "fulltext_attempt": {
-      "attempts": 6,
-      "last_at": "2026-11-28T22:11:33+00:00",
+      "attempts": 7,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-05T22:11:33+00:00"
+      "next_at": "2026-12-13T11:58:02+00:00"
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -77953,10 +78143,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_checked"
       ]
@@ -78563,10 +78753,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:17+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:17+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -80823,11 +81013,11 @@
       "attempts": 3
     },
     "publisher_html_attempt": {
-      "version": 1,
+      "version": 2,
       "status": "publisher_access_denied",
-      "last_at": "2026-10-22",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 2
     },
     "fulltext_attempt": {
       "attempts": 7,
@@ -81980,11 +82170,11 @@
       "attempts": 3
     },
     "publisher_html_attempt": {
-      "version": 1,
+      "version": 2,
       "status": "publisher_access_denied",
-      "last_at": "2026-10-22",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 2
     },
     "fulltext_attempt": {
       "attempts": 7,
@@ -82614,10 +82804,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:17+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:17+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -82713,11 +82903,11 @@
       "attempts": 2
     },
     "publisher_html_attempt": {
-      "version": 1,
+      "version": 2,
       "status": "publisher_access_denied",
-      "last_at": "2026-10-22",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -83565,11 +83755,11 @@
       "attempts": 2
     },
     "publisher_html_attempt": {
-      "version": 1,
+      "version": 2,
       "status": "publisher_access_denied",
-      "last_at": "2026-10-22",
-      "next_at": "2026-12-06",
-      "attempts": 1
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-20",
+      "attempts": 2
     },
     "repository_recovery": {
       "version": 1,
@@ -85898,10 +86088,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -86550,10 +86740,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -86627,10 +86817,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -87025,11 +87215,11 @@
       "attempts": 3
     },
     "fulltext_attempt": {
-      "attempts": 6,
-      "last_at": "2026-11-28T22:11:33+00:00",
+      "attempts": 7,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "pipeline_version": 3,
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-05T22:11:33+00:00"
+      "next_at": "2026-12-13T11:58:02+00:00"
     },
     "repository_recovery": {
       "version": 1,
@@ -87495,10 +87685,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 7,
-      "last_at": "2026-11-28T22:11:33+00:00",
+      "attempts": 8,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "status": "waiting_for_machine_text",
-      "next_at": "2026-12-05T22:11:34+00:00",
+      "next_at": "2026-12-13T11:58:02+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -87806,10 +87996,10 @@
     "open_access_version": "publishedVersion",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -88037,9 +88227,9 @@
     "pmc_oai_attempt": {
       "version": 1,
       "status": "transient_error",
-      "last_at": "2026-12-05",
-      "next_at": "2026-12-06",
-      "attempts": 18
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-07",
+      "attempts": 19
     },
     "pdf_fulltext_attempt": {
       "version": 1,
@@ -90977,10 +91167,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:00+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -91052,10 +91242,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:00+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:01+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -92004,7 +92194,7 @@
     "open_access_url": "https://doi.org/10.33306/mjssh/425",
     "open_access_license": "unknown",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "Crossref abstract",
@@ -92076,7 +92266,7 @@
     "first_seen": "2026-10-18",
     "abstract_updated": "2026-10-18",
     "oa_meta_checked": "2026-10-18",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92150,7 +92340,7 @@
     "open_access_url": "https://nagoya.repo.nii.ac.jp/records/2015123",
     "open_access_license": "cc-by-nc-nd",
     "open_access_version": "submittedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92226,7 +92416,7 @@
     "open_access_url": "https://doi.org/10.53486/ser2026.32",
     "open_access_license": "unknown",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92244,10 +92434,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:01+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:01+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -92298,7 +92488,7 @@
     "first_seen": "2026-10-18",
     "abstract_updated": "2026-10-18",
     "oa_meta_checked": "2026-10-18",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92376,7 +92566,7 @@
     "open_access_url": "https://doi.org/10.56557/ajocr/2026/v11i310781",
     "open_access_license": "cc-by",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92452,7 +92642,7 @@
     "open_access_url": "https://www.shs-conferences.org/10.1051/shsconf/202623504013/pdf",
     "open_access_license": "unknown",
     "open_access_version": "submittedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92487,10 +92677,10 @@
     "oa_pass_version": 3,
     "pdf_fulltext_attempt": {
       "version": 1,
-      "status": "no_licensed_machine_pdf",
-      "last_at": "2026-11-15",
-      "next_at": "2026-12-06",
-      "attempts": 2
+      "status": "pdf_temporary_error",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 3
     },
     "repository_recovery": {
       "version": 1,
@@ -92528,7 +92718,7 @@
     "first_seen": "2026-10-18",
     "abstract_updated": "2026-10-18",
     "oa_meta_checked": "2026-10-18",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "Europe PMC bibliographic abstract",
@@ -92682,7 +92872,7 @@
     "open_access_url": "https://doi.org/10.1080/10410236.2026.2694693",
     "open_access_license": "cc-by-nc-nd",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92700,10 +92890,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:01+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:18+00:00",
+      "next_at": "2026-12-20T11:58:01+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -92944,7 +93134,7 @@
     "open_access_url": "https://doi.org/10.68653/0qqf6733",
     "open_access_license": "unknown",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -92962,10 +93152,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:18+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:01+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:19+00:00",
+      "next_at": "2026-12-20T11:58:01+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -93100,7 +93290,7 @@
     "open_access_url": "https://doi.org/10.1186/s12912-026-04904-5",
     "open_access_license": "cc-by-nc-nd",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -93251,7 +93441,7 @@
     "open_access_url": "https://doi.org/10.22214/ijraset.2026.81662",
     "open_access_license": "unknown",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -93269,10 +93459,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:19+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:01+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:19+00:00",
+      "next_at": "2026-12-20T11:58:01+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -93328,7 +93518,7 @@
     "open_access_url": "https://doi.org/10.31234/osf.io/8n9vt_v1",
     "open_access_license": "cc-by",
     "open_access_version": "acceptedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "Crossref abstract",
@@ -93404,7 +93594,7 @@
     "open_access_url": "https://doi.org/10.52244/ep.2026.31.02",
     "open_access_license": "cc-by",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -93422,10 +93612,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:19+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:01+00:00",
       "status": "missing_sections",
-      "next_at": "2026-12-05T20:56:19+00:00",
+      "next_at": "2026-12-20T11:58:02+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -93538,7 +93728,7 @@
     "curated": false,
     "first_seen": "2026-10-18",
     "oa_meta_checked": "2026-10-18",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "citation_only",
       "provenance": "Citation only",
@@ -93686,7 +93876,7 @@
     "open_access_url": "https://doi.org/10.52058/2786-6165-2026-4(46)-2581-2592",
     "open_access_license": "unknown",
     "open_access_version": "publishedVersion",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "OpenAlex abstract index",
@@ -93704,10 +93894,10 @@
     },
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:19+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:19+00:00",
+      "next_at": "2026-12-20T11:58:02+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -93777,7 +93967,7 @@
       "research_type": "unclassified",
       "reported_findings": true
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 5,
@@ -93853,7 +94043,7 @@
       "research_type": "unclassified",
       "reported_findings": true
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 4,
@@ -94077,7 +94267,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 5,
@@ -94128,7 +94318,7 @@
     "first_seen": "2026-10-12",
     "curated": true,
     "source": "Initial curated reading list",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "reading": {
       "level": "abstract",
       "provenance": "Initial curated reading list",
@@ -94322,7 +94512,7 @@
       "research_type": "unclassified",
       "reported_findings": true
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 8,
@@ -94474,13 +94664,13 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
-      "attempts": 4,
-      "last_at": "2026-11-21T20:56:19+00:00",
+      "attempts": 5,
+      "last_at": "2026-12-06T11:58:02+00:00",
       "status": "waiting_for_license",
-      "next_at": "2026-12-05T20:56:20+00:00",
+      "next_at": "2026-12-20T11:58:02+00:00",
       "pipeline_version": 3
     },
     "source_group": "AI-specific",
@@ -94550,7 +94740,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 5,
@@ -94729,7 +94919,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 8,
@@ -94806,7 +94996,7 @@
       "sample": "",
       "notice": "No accessible abstract or licensed text has been indexed for this record."
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 6,
@@ -94883,7 +95073,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 7,
@@ -94958,7 +95148,7 @@
       "research_type": "unclassified",
       "reported_findings": true
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_grobid_checked": "2026-10-18",
     "fulltext_attempt": {
       "attempts": 5,
@@ -95347,7 +95537,7 @@
       "status": "waiting_for_license",
       "next_at": "2026-12-17T21:07:05+00:00"
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -95450,10 +95640,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -95527,10 +95717,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -95610,10 +95800,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -95785,10 +95975,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_no_entry"
       ]
@@ -95962,10 +96152,10 @@
     },
     "repository_recovery": {
       "version": 1,
-      "status": "no_oa_pdf_reported",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "status": "provider_incomplete",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 4,
       "providers": [
         "unpaywall_checked"
       ]
@@ -96119,11 +96309,11 @@
     "repository_recovery": {
       "version": 1,
       "status": "license_unverified",
-      "last_at": "2026-11-06",
-      "next_at": "2026-12-06",
-      "attempts": 3,
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 4,
       "providers": [
-        "s2_candidate"
+        "unpaywall_checked"
       ]
     },
     "pdf_fulltext_attempt": {
@@ -96266,7 +96456,7 @@
       "status": "waiting_for_license",
       "next_at": "2026-12-17T21:07:06+00:00"
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -96439,7 +96629,7 @@
       "status": "waiting_for_license",
       "next_at": "2026-12-17T21:07:06+00:00"
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmcid": "PMC13131016",
     "pmc_oai_attempt": {
@@ -96815,7 +97005,7 @@
       "status": "waiting_for_license",
       "next_at": "2026-12-17T21:07:06+00:00"
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -97427,7 +97617,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -97818,7 +98008,7 @@
       "status": "waiting_for_license",
       "next_at": "2026-12-10T23:55:06+00:00"
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -97890,7 +98080,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -98304,7 +98494,7 @@
     "figure_checked": "2026-11-29",
     "figure_verification_method": "pmc_aws_2026",
     "source_group": "AI-specific",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3
   },
   {
@@ -98817,7 +99007,7 @@
     "source_group": "AI-specific",
     "abstract_updated": "2026-10-22",
     "oa_meta_checked": "2026-10-22",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -99071,7 +99261,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -99235,7 +99425,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -100105,7 +100295,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -100270,7 +100460,7 @@
     "source_group": "AI-specific",
     "abstract_text": " Abstract \n                   The integration of generative artificial intelligence tools in education has emerged as a transformative approach to enhancing learning outcomes, particularly in the context of sustainable development goals (SDG4). Therefore, the present study investigates the connection between generative artificial intelligence tool usage (GenAITU) and academic achievement (AA) in the context of SDG4. We assessed the mediating role of shared metacognition (SMC) and cognitive offloading (COL) in this relationship among preservice teachers (PSTs). The indicators, including performance expectancy (PE), effort expectancy (EE), facilitating conditions (FC), and use behavior (UB), are derived from adapting the Unified Theory of Acceptance and Use of Technology 2 (UTAUT2) for GenAITU. The authors surveyed 465 students from five universities in Wuhan, China, using a 7-point Likert scale through a time-lag design. Statistical analysis was performed through partial least squares structural equation modeling (PLS-SEM), to determine the relationship between variables. Findings indicated that two components of GenAITU, namely PE and UB, showed significant positive associations with AA, while the other two, EE and FC, did not show significant and positive relationships with AA. Results also showed that three dimensions of GenAITU, namely EE, FC, and UB have a positive and significant association with SMC while PE has a positive and significant connection with SMC. All four components of GenAITU like PE, EE, FC, and UB have positive and significant links with COL. SMC and COL have a positive and significant relationship with AA. Results also indicated that SMC mediated the connections between GenAITU (EE, FC, and UB) and AA. Outcomes also indicated that COL mediated the connections between GenAITU (PE, EE, FC, and UB) and AA. The current study shows that SMC and COL were strong mediators of the association between GenAITU and AA. The results of our study provide guidance to teachers, curriculum planners, and university management to successfully integrate GenAITU into the education for PSTs. ",
     "abstract_source": "Crossref abstract",
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "complete_reading_attempt": {
       "status": "claim_length_invalid",
@@ -100519,7 +100709,7 @@
       "research_type": "unclassified",
       "reported_findings": false
     },
-    "oa_checked": "2026-11-28",
+    "oa_checked": "2026-12-06",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
       "version": 1,
@@ -106476,9 +106666,9 @@
     "pmc_oai_attempt": {
       "version": 1,
       "status": "transient_error",
-      "last_at": "2026-12-05",
-      "next_at": "2026-12-06",
-      "attempts": 41
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-07",
+      "attempts": 42
     },
     "fulltext_attempt": {
       "attempts": 3,
@@ -108323,20 +108513,57 @@
     "metadata_observed_at": "2026-12-06T10:17:42.975966+00:00",
     "preparation_first_seen_at": "2026-12-06T10:17:42.975966+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "OpenAlex abstract index",
-      "overview": "Within this landscape, the performing arts represent a distinct subset, characterised by embodied and relational forms of creative expression which, in this paper, we refer to as live-body arts. This study aimed to identify the key ingredients practitioners perceive as most influential for health and wellbeing and to organise these insights within a complexity-informed systems…",
-      "methods": "METHODS: A participatory qualitative design grounded in arts-based paradigms was used.",
+      "level": "full_text",
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "overview": "BACKGROUND: Participation in the arts is widely recognised as contributing to health and wellbeing. Within this landscape, the performing arts represent a distinct subset, characterised by embodied and relational forms of creative expression which, in this paper, we refer to as live-body arts.",
+      "methods": "",
       "findings": "",
-      "interpretation": "",
+      "interpretation": "The study aimed to (a) identify the active ingredients specific to live-body arts that contribute to health and wellbeing, and (b) situate these within a complex-systems framework. While previous Arts in Health frameworks have mapped broad determinants of arts engagement (e.g. Fancourt & Warran, 2024; Warran et al., 2022) , this study offers a distinct contribution by examining live-body arts specifically. Rather than deriving ingredients from existing theory, the framework was co-created with community-based performing arts experts, grounding it in experiential practice and enhancing ecological validity. Participants identified 107 inter-active ingredients, which were synthesised into 12 thematic clusters, providing a structured account of the multifaceted ways live-body arts can influence health and wellbeing. Just as the flavour of a soup cannot be attributed to a single spice, the impact of live-body arts on health and wellbeing cannot be reduced to a single ingredient. It arises through the interplay of multiple elements that interact and evolve over time. In this metaphor, the cooking process reflects the shifting material, social, and cultural contexts of participation; the seasoning evokes personal meaning, shaped by each individual's history and emotions; and the shared meal symbolises the community dimension, where collective engagement nurtures belonging and expression. Together, these layers highlight that the power of the live-body arts lies not in isolated mechanisms but in the fluid, interdependent relationships that support human flourishing.",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "discussion"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": false
-    }
+    },
+    "oa_checked": "2026-12-06",
+    "oa_pass_version": 3,
+    "pmc_oai_attempt": {
+      "version": 1,
+      "status": "no_pmc_record",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-03",
+      "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:04+00:00",
+      "pipeline_version": 3,
+      "status": "full_text",
+      "next_at": null
+    },
+    "open_access_url": "https://doi.org/10.1080/17533015.2026.2766404",
+    "analysis": {
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "license": "cc-by",
+      "license_url": "https://openalex.org/licenses/cc-by",
+      "methods": "",
+      "results": "",
+      "discussion": "The study aimed to (a) identify the active ingredients specific to live-body arts that contribute to health and wellbeing, and (b) situate these within a complex-systems framework. While previous Arts in Health frameworks have mapped broad determinants of arts engagement (e.g. Fancourt & Warran, 2024; Warran et al., 2022) , this study offers a distinct contribution by examining live-body arts specifically. Rather than deriving ingredients from existing theory, the framework was co-created with community-based performing arts experts, grounding it in experiential practice and enhancing ecological validity. Participants identified 107 inter-active ingredients, which were synthesised into 12 thematic clusters, providing a structured account of the multifaceted ways live-body arts can influence health and wellbeing. Just as the flavour of a soup cannot be attributed to a single spice, the impact of live-body arts on health and wellbeing cannot be reduced to a single ingredient. It arises through the interplay of multiple elements that interact and evolve over time. In this metaphor, the cooking process reflects the shifting material, social, and cultural contexts of participation; the seasoning evokes personal meaning, shaped by each individual's history and emotions; and the shared meal symbolises the community dimension, where collective engagement nurtures belonging and expression. Together, these layers highlight that the power of the live-body arts lies not in isolated mechanisms but in the fluid, interdependent relationships that support human flourishing.",
+      "limitations": "",
+      "figures": [],
+      "fulltext_url": "https://doi.org/10.1080/17533015.2026.2766404",
+      "key_idea": "The study aimed to (a) identify the active ingredients specific to live-body arts that contribute to health and wellbeing, and (b) situate these within a complex-systems framework. While previous Arts in Health frameworks have mapped broad determinants of arts engagement (e.g. Fa",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 4,
+      "sections_available": [
+        "discussion"
+      ]
+    },
+    "oa_grobid_checked": "2026-12-06"
   },
   {
     "title": "Algorithmic Ambivalence: Expectations of New Technologies in Public Health",
@@ -108411,7 +108638,15 @@
       "next_at": "2027-01-04",
       "attempts": 1,
       "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1111/1467-9566.70301"
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:04+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:04+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1111/1467-9566.70301"
   },
   {
     "title": "GenAI ‐Enabled K‐12 Classroom Assessment: A Critical Synthesis and Future Research Agenda",
@@ -108490,7 +108725,15 @@
       "next_at": "2027-01-04",
       "attempts": 1,
       "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1111/ejed.70963"
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:04+00:00",
+      "pipeline_version": 3,
+      "status": "missing_sections",
+      "next_at": "2026-12-20T11:58:04+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1111/ejed.70963"
   },
   {
     "title": "OpenViVE: New Benchmark and Dual-Stream Co-Attention Framework for Vietnamese Visual Entailment",
@@ -109088,7 +109331,15 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:04+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_machine_text",
+      "next_at": "2026-12-13T11:58:05+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1051/shsconf/202624601045"
   },
   {
     "title": "An AI-based chatbot framework for construction quality inspection integrating natural language understanding, computer vision, and human-in-the-loop review",
@@ -109156,6 +109407,13 @@
       "last_at": "2026-12-05",
       "next_at": "2026-12-26",
       "attempts": 1
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:05+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:05+00:00"
     }
   },
   {
@@ -109194,17 +109452,19 @@
     "metadata_observed_at": "2026-12-05T21:52:49.683238+00:00",
     "preparation_first_seen_at": "2026-12-05T21:52:49.683238+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "OpenAlex abstract index",
-      "overview": "Rather than focusing exclusively on the intellectual capabilities of individual AI systems or their superiority over human researchers, this paper emphasizes the collective strength of decentralized human–AI research. Researchers around the world can independently formulate hypotheses, investigate unconventional approaches, and explore multiple solution pathways simultaneously…",
+      "level": "full_text",
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "overview": "This perspective article introduces the concept of AI-Amplified Distributed Intelligence (ADI), an emerging architecture for scientific discovery in which independent human researchers amplify their diverse intellectual perspectives through artificial intelligence. Rather than focusing exclusively on the intellectual capabilities of individual AI systems or their superiority over human researchers, this…",
       "methods": "",
       "findings": "",
-      "interpretation": "",
-      "limitations": "A conceptual mathematical model illustrates how parallel exploration and diversity of research directions can increase the probability of discovery while reducing the limitations of redundant exploration.",
+      "interpretation": "The progress of artificial intelligence should not be interpreted only as the growth of an isolated artificial intellect relative to an isolated human one. A second transformation is taking place: independent human investigators are gaining access to powerful tools that allow their different ideas to be explored more extensively than before. Their combined activity can form a decentralized scientific search system, with no requirement for a universal director, agreement on one method, or simultaneous collaboration. The important dimensions of this system are not intelligence alone, but independent direction, accessible execution, complementary exploration, reliable verification, and cumulative sharing. Mathematical research is an especially clear example because a valid result can make a lasting contribution even if it began from an unexpected idea pursued in isolation.",
+      "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "discussion"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": false
     },
@@ -109230,7 +109490,33 @@
       "last_at": "2026-12-05",
       "next_at": "2027-01-04",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:05+00:00",
+      "pipeline_version": 3,
+      "status": "full_text",
+      "next_at": null
+    },
+    "open_access_url": "https://doi.org/10.5281/zenodo.24628265",
+    "analysis": {
+      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
+      "license": "cc-by",
+      "license_url": "https://openalex.org/licenses/cc-by",
+      "methods": "",
+      "results": "",
+      "discussion": "The progress of artificial intelligence should not be interpreted only as the growth of an isolated artificial intellect relative to an isolated human one. A second transformation is taking place: independent human investigators are gaining access to powerful tools that allow their different ideas to be explored more extensively than before. Their combined activity can form a decentralized scientific search system, with no requirement for a universal director, agreement on one method, or simultaneous collaboration. The important dimensions of this system are not intelligence alone, but independent direction, accessible execution, complementary exploration, reliable verification, and cumulative sharing. Mathematical research is an especially clear example because a valid result can make a lasting contribution even if it began from an unexpected idea pursued in isolation.",
+      "limitations": "",
+      "figures": [],
+      "fulltext_url": "https://doi.org/10.5281/zenodo.24628265",
+      "key_idea": "The progress of artificial intelligence should not be interpreted only as the growth of an isolated artificial intellect relative to an isolated human one. A second transformation is taking place: independent human investigators are gaining access to powerful tools that allow the",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 4,
+      "sections_available": [
+        "discussion"
+      ]
+    },
+    "oa_grobid_checked": "2026-12-06"
   },
   {
     "title": "The Interruption of Human–AI Scholarly Inquiry by Interpretive Distortion: A Case Study of Immediate Error Recognition, Premature Disengagement, and the Failure of Corrective Reliability",
@@ -110741,7 +111027,15 @@
       "last_at": "2026-12-04",
       "next_at": "2026-12-25",
       "attempts": 1
-    }
+    },
+    "fulltext_attempt": {
+      "attempts": 1,
+      "last_at": "2026-12-06T11:58:05+00:00",
+      "pipeline_version": 3,
+      "status": "waiting_for_license",
+      "next_at": "2026-12-20T11:58:05+00:00"
+    },
+    "open_access_url": "https://doi.org/10.1177/20539517261509268"
   },
   {
     "title": "Artificial intelligence and the changing work of healthcare professionals: a scoping review of work- and health-related outcomes",
@@ -125127,6 +125421,13 @@
       "last_at": "2026-12-01",
       "next_at": "2026-12-31",
       "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
     }
   },
   {
@@ -125194,6 +125495,13 @@
       "last_at": "2026-12-01",
       "next_at": "2026-12-31",
       "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
     }
   },
   {
@@ -125255,7 +125563,14 @@
       "attempts": 1
     },
     "oa_checked": "2026-12-01",
-    "oa_pass_version": 3
+    "oa_pass_version": 3,
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
+    }
   },
   {
     "title": "Scenic spot tourism flow prediction based on the analysis of tourist behavior states in the context of artificial intelligence",
@@ -125315,7 +125630,14 @@
       "attempts": 1
     },
     "oa_checked": "2026-12-01",
-    "oa_pass_version": 3
+    "oa_pass_version": 3,
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
+    }
   },
   {
     "title": "Artificial Intelligence: Innovative Tools for Idea Registration and Evaluation",
@@ -125374,7 +125696,14 @@
       "attempts": 1
     },
     "oa_checked": "2026-12-01",
-    "oa_pass_version": 3
+    "oa_pass_version": 3,
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
+    }
   },
   {
     "title": "From Forecast Accuracy to Resilience: The Impact of Artificial Intelligence on Supply Chain Management",
@@ -125411,17 +125740,19 @@
     "metadata_observed_at": "2026-12-05T21:52:49.683238+00:00",
     "preparation_first_seen_at": "2026-11-30T20:05:13.003256+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "OpenAlex abstract index",
-      "overview": "This paper develops an integrative account of how AI changes supply chain decisions and outcomes.",
-      "methods": "Reported performance effects are positive but conditional: survey evidence associates AI-enabled analytics with operational and environmental performance, whereas benchmarking evidence shows that machine learning does not automatically outperform established statistical methods.",
+      "level": "full_text",
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "overview": "Artificial intelligence (AI) is increasingly presented as a general-purpose technology for supply chain management, yet the literature remains fragmented across technology families, functional areas and research designs. This paper develops an integrative account of how AI changes supply chain decisions and outcomes.",
+      "methods": "",
       "findings": "",
-      "interpretation": "",
+      "interpretation": "The impact of AI on supply chain management is best understood as a set of mechanisms rather than a general effect. AI improves the extraction of demand signals, the evaluation of suppliers and contracts, the optimisation of inventory, production and logistics, and the speed of disruption response, and how far these mechanisms deliver depends on data integration, organisational capability and governance rather than on model performance alone. The evidence supports a qualified conclusion: surveys associate AI-enabled analytics with operational and environmental performance and conceptual work establishes the feasibility of digital resilience, yet benchmarking shows that learned models are not automatically superior and the causal record is thin. The most defensible claim is that AI compresses decision latency and reallocates managerial attention from data assembly to exception handling, and that gains materialise only when the decision",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "discussion"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": false
     },
@@ -125432,6 +125763,31 @@
       "status": "no_pmc_record",
       "last_at": "2026-12-01",
       "next_at": "2026-12-29",
+      "attempts": 1
+    },
+    "analysis": {
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "license": "cc-by-sa",
+      "fulltext_url": "https://doi.org/10.63313/epp.9062",
+      "license_url": "https://doi.org/10.63313/epp.9062",
+      "methods": "",
+      "results": "",
+      "discussion": "The impact of AI on supply chain management is best understood as a set of mechanisms rather than a general effect. AI improves the extraction of demand signals, the evaluation of suppliers and contracts, the optimisation of inventory, production and logistics, and the speed of disruption response, and how far these mechanisms deliver depends on data integration, organisational capability and governance rather than on model performance alone. The evidence supports a qualified conclusion: surveys associate AI-enabled analytics with operational and environmental performance and conceptual work establishes the feasibility of digital resilience, yet benchmarking shows that learned models are not automatically superior and the causal record is thin. The most defensible claim is that AI compresses decision latency and reallocates managerial attention from data assembly to exception handling, and that gains materialise only when the decision",
+      "limitations": "",
+      "figures": [],
+      "key_idea": "The impact of AI on supply chain management is best understood as a set of mechanisms rather than a general effect. AI improves the extraction of demand signals, the evaluation of suppliers and contracts, the optimisation of inventory, production and logistics, and the speed of d",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 3,
+      "sections_available": [
+        "discussion"
+      ],
+      "pdf_text_extraction": "pypdf; section boundary heuristics; check source"
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "full_text",
+      "last_at": "2026-12-06",
+      "next_at": "2027-12-06",
       "attempts": 1
     }
   },
@@ -125506,6 +125862,13 @@
       "last_at": "2026-12-01",
       "next_at": "2026-12-29",
       "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "pdf_has_no_recognized_sections",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 1
     }
   },
   {
@@ -125568,6 +125931,13 @@
       "status": "no_pmc_record",
       "last_at": "2026-12-01",
       "next_at": "2026-12-29",
+      "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "pdf_has_no_recognized_sections",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
       "attempts": 1
     }
   },
@@ -125645,6 +126015,13 @@
       "providers": [
         "unpaywall_checked"
       ]
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
+      "attempts": 1
     }
   },
   {
@@ -125704,6 +126081,13 @@
       "status": "no_pmc_record",
       "last_at": "2026-12-01",
       "next_at": "2026-12-29",
+      "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "no_licensed_machine_pdf",
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-27",
       "attempts": 1
     }
   },
@@ -126015,6 +126399,13 @@
       "last_at": "2026-12-01",
       "next_at": "2026-12-29",
       "attempts": 1
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "pdf_has_no_recognized_sections",
+      "last_at": "2026-12-06",
+      "next_at": "2027-01-05",
+      "attempts": 1
     }
   },
   {
@@ -126053,17 +126444,19 @@
     "metadata_observed_at": "2026-12-05T21:52:49.683238+00:00",
     "preparation_first_seen_at": "2026-11-30T20:05:13.003256+00:00",
     "reading": {
-      "level": "abstract",
-      "provenance": "OpenAlex abstract index",
-      "overview": "This study focuses on the impact of advancing Artificial Intelligence system on management during the next decade.",
+      "level": "full_text",
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "overview": "Artificial Intelligence also known as AI refers to the creation of computer system and machine that can carry out tasks that normally need thinking. Artificial Intelligence task includes learning, reasoning, problem solving, decision making and innovating ideas.",
       "methods": "",
       "findings": "",
-      "interpretation": "",
+      "interpretation": "These are some ideas on how we can face these new ethical challenges from AI. Raise consciousness among users of the system (in the case of an AI system). Automation processes. Maintain human control over decisions. Data protection and biases, do not propagate and include false or prejudiced data into the system. Develop new skills. Train managers in response to these",
       "limitations": "",
       "sample": "",
-      "section_coverage": [],
-      "extraction_depth": "abstract_only",
-      "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+      "section_coverage": [
+        "discussion"
+      ],
+      "extraction_depth": "limited",
+      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
       "research_type": "unclassified",
       "reported_findings": false
     },
@@ -126081,6 +126474,31 @@
       "status": "record_unavailable",
       "last_at": "2026-12-01",
       "next_at": "2026-12-31",
+      "attempts": 1
+    },
+    "analysis": {
+      "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+      "license": "cc-by",
+      "fulltext_url": "https://doi.org/10.5281/zenodo.24492440",
+      "license_url": "https://doi.org/10.5281/zenodo.24492440",
+      "methods": "",
+      "results": "",
+      "discussion": "These are some ideas on how we can face these new ethical challenges from AI. Raise consciousness among users of the system (in the case of an AI system). Automation processes. Maintain human control over decisions. Data protection and biases, do not propagate and include false or prejudiced data into the system. Develop new skills. Train managers in response to these",
+      "limitations": "",
+      "figures": [],
+      "key_idea": "These are some ideas on how we can face these new ethical challenges from AI. Raise consciousness among users of the system (in the case of an AI system). Automation processes. Maintain human control over decisions. Data protection and biases, do not propagate and include false o",
+      "extraction_date": "2026-12-06",
+      "extraction_version": 3,
+      "sections_available": [
+        "discussion"
+      ],
+      "pdf_text_extraction": "pypdf; section boundary heuristics; check source"
+    },
+    "pdf_fulltext_attempt": {
+      "version": 1,
+      "status": "full_text",
+      "last_at": "2026-12-06",
+      "next_at": "2027-12-06",
       "attempts": 1
     }
   },
@@ -154448,9 +154866,9 @@
     "pdf_fulltext_attempt": {
       "version": 1,
       "status": "pdf_temporary_error",
-      "last_at": "2026-12-04",
-      "next_at": "2026-12-06",
-      "attempts": 4
+      "last_at": "2026-12-06",
+      "next_at": "2026-12-08",
+      "attempts": 5
     },
     "repository_recovery": {
       "version": 1,
