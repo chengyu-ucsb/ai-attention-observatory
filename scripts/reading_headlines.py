@@ -142,7 +142,8 @@ def reader_genre(record: dict) -> str:
             return "review"
         if re.search(r"\b(?:systematic (?:literature )?review|scoping review|narrative review|meta-analysis)\b", title, re.I):
             return "review"
-        if types & {"conceptual", "conceptual_analysis", "conceptual_framework", "theoretical"}:
+        if types & {"conceptual", "conceptual_analysis", "conceptual_framework",
+                    "conceptual_governance_framework", "theoretical"}:
             return "conceptual"
         return "research"
     if record.get("source") == "Official product documentation":

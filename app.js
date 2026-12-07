@@ -286,7 +286,7 @@ function sourceGenre(x){
  if(/analysis/.test(genre)||/analysis/i.test(format))return "analysis";
  if(x.source==="Official product documentation"||x.reading?.digest?.longform?.source_depth==="product_documentation")return "guide";
  if(type==="attributed_commentary"||x.kind==="nonacademic")return "commentary";
- if(["conceptual","conceptual_framework","theoretical"].includes(type))return "conceptual";
+ if(["conceptual","conceptual_framework","conceptual_governance_framework","theoretical"].includes(type))return "conceptual";
  if(["research_synthesis","systematic_review","meta_analysis","review"].includes(type))return "review";
  if(x.kind==="scholarly"&&/\b(?:systematic (?:literature )?review|scoping review|narrative review|meta-analysis)\b/i.test(x.title||""))return "review";
  if(["proposal","protocol","research_proposal"].includes(type))return "proposal";
@@ -1626,7 +1626,7 @@ function showPaper(x){
    paragraph(account,conceptual?"What still needs testing":review?"Limits of the evidence":"What the design leaves open",r.limitations);
    body.append(account);
   }else if(!auto){
-   const result=proposal?"":conceptual?(d.interpretation||d.explain||d.idea):d.finding;
+   const result=proposal?"":conceptual?(d.finding||d.interpretation||d.explain||d.idea):d.finding;
    const claim=fresh(result);
    if(claim)body.append(add(make("div","rv-claim"),readingBullets(claim)));
   }
