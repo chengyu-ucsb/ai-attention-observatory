@@ -8,7 +8,7 @@
   const button=(label,fn,cls="")=>{const n=E("button",cls,label);n.type="button";n.addEventListener("click",fn);return n};
   const round=n=>Math.round(n);
   const med=xs=>{if(!xs.length)return 0;const a=xs.slice().sort((x,y)=>x-y);return a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2};
-  const practice={switch:{active:false,trial:0,results:[],current:null,locked:false,shownAt:null,interrupted:false,timer:null,generation:0,kind:"snapshot",timed:true,length:20},recovery:{mode:"cue",stage:"ready",interrupt:0,correct:0,start:0,history:[],round:0,interrupted:false,comparison:null,comparisonCount:0},assist:{mode:"reflect",scenario:0,chosen:false}};
+  const practice={switch:{active:false,trial:0,results:[],current:null,locked:false,shownAt:null,interrupted:false,timer:null,generation:0,kind:"snapshot",timed:true,length:20},recovery:{mode:"cue",stage:"ready",interrupt:0,correct:0,start:0,history:[],round:0,interrupted:false,comparison:null,comparisonCount:0},assist:{mode:"reflect",scenario:0,chosen:false,humanEditor:false}};
   function activate(name){
     $$("[data-play-tab]").forEach(b=>{let on=b.dataset.playTab===name;b.classList.toggle("is-active",on);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
     ["switch","recovery","assist"].forEach(k=>$("#play-"+k).hidden=k!==name);
@@ -371,12 +371,19 @@
     $("#assist-prompt").textContent=data.prompt;
     const comparison=$("#assist-comparison");comparison.replaceChildren();comparison.hidden=!data.comparison;
     if(data.comparison){
-      let labelIndex=0;
       const excerpt=E("blockquote","",data.comparison.excerpt);
-      const disclosure=E("p","",data.comparison.labels[labelIndex]);disclosure.setAttribute("aria-live","polite");
-      const swap=button("Switch editing disclosure",()=>{
-        labelIndex=1-labelIndex;disclosure.textContent=data.comparison.labels[labelIndex];
+      const disclosure=E("p","","");
+      disclosure.setAttribute("role","status");
+      disclosure.setAttribute("aria-atomic","true");
+      const swap=button("Show human-editor disclosure",()=>{
+        r.humanEditor=!r.humanEditor;
+        updateDisclosure();
       },"play-secondary");
+      function updateDisclosure(){
+        swap.setAttribute("aria-pressed",String(r.humanEditor));
+        disclosure.textContent=data.comparison.labels[Number(r.humanEditor)];
+      }
+      updateDisclosure();
       add(comparison,E("strong","","Fictional manuscript excerpt"),excerpt,disclosure,swap);
     }
     const reply=$("#assist-reply");reply.replaceChildren();
@@ -413,9 +420,14 @@
   $("#assist-scenario").addEventListener("change",()=>{
     const index=Number($("#assist-scenario").value);
     if(!Number.isInteger(index)||index<0||index>=scenarios.length)return;
-    practice.assist.scenario=index;assistDraw();
+    selectAssistScenario(index);
   });
-  $("#assist-next").addEventListener("click",()=>{practice.assist.scenario=(practice.assist.scenario+1)%scenarios.length;assistDraw();$("#assist-prompt").focus()});
+  function selectAssistScenario(index){
+    const r=practice.assist;
+    if(index!==r.scenario)r.humanEditor=false;
+    r.scenario=index;assistDraw();
+  }
+  $("#assist-next").addEventListener("click",()=>{selectAssistScenario((practice.assist.scenario+1)%scenarios.length);$("#assist-prompt").focus()});
   $("#play-reset").addEventListener("click",()=>{
     cancelSwitch();
     const g=practice.switch;g.trial=0;g.results=[];g.current=null;g.locked=false;g.interrupted=false;
@@ -429,7 +441,7 @@
     const r=practice.recovery;r.history=[];r.round=0;r.comparison=null;r.comparisonCount=0;
     $("#recovery-comparison-results").replaceChildren();$("#recovery-comparison-results").hidden=true;
     recoveryComparisonControls();recoveryPreview();$("#recovery-history").replaceChildren();
-    practice.assist.scenario=0;assistDraw();
+    practice.assist.humanEditor=false;selectAssistScenario(0);
     $("#play-session-status").textContent="Lab stopped and reset. This visit’s results are cleared. Your selected modes are unchanged.";
     $("#play-reset").focus();
   });
@@ -449,7 +461,7 @@
     {id:"notification-studio",title:"Notification Studio",status:"new",version:"1.1.0",released:"2026-11-13",updated:"2026-11-16",duration:"2 minutes",topic:"Designing interruptions",evidenceBasis:"Explicit arithmetic simulation",description:"Remix a stream of messages. See the trade-off between alerts and waiting.",glyph:"▥"},
     {id:"switch",title:"Switch Lab",status:"classic",version:"2026.11",released:"2026-11-05",updated:"2026-11-06",duration:"2 minutes",topic:"Task switching",evidenceBasis:"Exploratory task demonstration",description:"Try a stable rule, then a changing rule. Timed and untimed play.",glyph:"⇄"},
     {id:"recovery",title:"Return Point",status:"classic",version:"2026.11",released:"2026-11-05",updated:"2026-11-06",duration:"3 minutes",topic:"Returning to a task",evidenceBasis:"Fictional task comparison",description:"Leave a task and find your way back, with or without a checkpoint.",glyph:"↩"},
-    {id:"assist",title:"Assistance Dial",status:"classic",version:"2026.11.2",released:"2026-11-05",updated:"2026-11-23",duration:"3 minutes",topic:"Choosing AI help",evidenceBasis:"Scripted reasoning scenarios",description:"Choose reflection, a hint, or an answer. Keep the judgment yours.",glyph:"◐"}
+    {id:"assist",title:"Assistance Dial",status:"classic",version:"2026.12.1",released:"2026-11-05",updated:"2026-12-07",duration:"3 minutes",topic:"Choosing AI help",evidenceBasis:"Scripted reasoning scenarios",description:"Choose reflection, a hint, or an answer. Keep the judgment yours.",glyph:"◐"}
   ];
   const CASES = [
     {title:"The confident headline",claim:"An AI coach improves concentration at work.",cards:[
