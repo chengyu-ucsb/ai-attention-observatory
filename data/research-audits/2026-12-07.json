@@ -492,6 +492,14 @@
       }
     ]
   },
+  "deployment_repairs": [
+    {
+      "observed": "The first successful Pages rebuild retained the four-source issue but omitted the newly accepted Conversation reading from the public article library because its publisher-verified date existed only in the in-memory source-checked build.",
+      "action": "The existing seed_editorial path now reapplies the source-checked datePublished evidence before every public build. A detached clean build reproduced the accepted record digest, admitted all 139 public readers and passed the article UI and weekly issue validators.",
+      "commit": "f6663e42cd9f00f8fbdd87c0c5c91767979fc510",
+      "status": "committed_awaiting_live_reader_rebuild"
+    }
+  ],
   "source_comparisons": [
     {
       "id": "doi:10.3389/fpsyg.2026.2024512",
