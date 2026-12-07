@@ -426,6 +426,7 @@ def check(page, url, width, screenshots, zoom=1, browser_name="chromium"):
     picker.select_option("5")
     expect(disclosure_button).to_have_attribute("aria-pressed", "false")
     # Jump directly to the new question, then leave an answered question safely.
+    picker.focus()
     picker.select_option("4")
     assert page.locator("#assist-counter").inner_text() == "SCENARIO 5 / 6"
     assert page.evaluate("document.activeElement.id") == "assist-scenario"
