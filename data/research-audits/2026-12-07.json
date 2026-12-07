@@ -2,7 +2,7 @@
   "schema_version": 1,
   "edition_date": "2026-12-07",
   "checked_on": "2026-12-07",
-  "status": "monday_source_checked_full_edition_built_pending_live_verification",
+  "status": "monday_source_checked_full_edition_verified_live",
   "publication_window": {
     "from": "2026-11-30",
     "to": "2026-12-06",
@@ -62,8 +62,8 @@
     "held_checkpoint": "Collection expanded from 53 to 71 records while earlier acquisitions, manual notes and retry cooldowns were retained. No unchanged failed input was rerun and no active workflow was cancelled."
   },
   "release_readiness": {
-    "assessment": "source_checked_full_edition_built_for_december_7",
-    "edition_publication_status": "four-source full synthesis built under the canonical December 7 identity; remote commit and live Pages verification still required",
+    "assessment": "source_checked_full_edition_verified_live_for_december_7",
+    "edition_publication_status": "four-source full synthesis verified live under the canonical December 7 identity",
     "coverage_assessment": "The bounded packet now contains 56 scholarly and 15 nonacademic records, but direct publisher search found four highly relevant open academic publications missing from it. Those omissions were repaired through source-checked scholarly intake. Retrieval states and feed gaps are not being treated as scarcity.",
     "genre_assessment": "The checked set now spans a classroom intervention, a secondary analysis of assigned classroom conditions, a quasi-experiment, a four-wave observational survey, a cross-sectional survey, theory and governance analysis, education reporting and attributed commentary. Themes arise around independent evidence, feedback uptake, dependence, help-seeking and the right to disengage.",
     "workflow_health": {
@@ -115,7 +115,7 @@
         "14a90732e2f07a6f04245c0def77b9f091df8fb9",
         "168448164dfeb401eff06d46b5fe87219c48200f"
       ],
-      "verification_status": "awaiting final serialized Pages deployment and live rollover retry"
+      "verification_status": "verified through the serialized Pages deployment and live research/commentary reader checks"
     }
   },
   "executed_searches": [
@@ -409,9 +409,6 @@
     "no_early_publication": true
   },
   "remaining_work": [
-    "Commit and deploy the checked December 7 full edition without changing its Monday URL or feed identity.",
-    "Verify the permanent issue, RSS and JSON agree on date, headline and four-source shelf.",
-    "Open one research reader and the Conversation reader in production; check the concrete task or example, exact outcome or attributed argument, mixed or null result, denominator and interpretation-changing limit.",
     "Keep the eight machine holds excluded. The manual source-checked replacements are independently registered and do not clear those machine holds."
   ],
   "integration_status": {
@@ -491,6 +488,24 @@
         "count": 1
       }
     ]
+  },
+  "deployment_repairs": [
+    {
+      "observed": "The first successful Pages rebuild retained the four-source issue but omitted the newly accepted Conversation reading from the public article library because its publisher-verified date existed only in the in-memory source-checked build.",
+      "action": "The existing seed_editorial path now reapplies the source-checked datePublished evidence before every public build. A detached clean build reproduced the accepted record digest, admitted all 139 public readers and passed the article UI and weekly issue validators.",
+      "commit": "f6663e42cd9f00f8fbdd87c0c5c91767979fc510",
+      "status": "verified_live"
+    }
+  ],
+  "release_verification": {
+    "verified_at": "2026-12-07T14:17:32Z",
+    "repository_commit": "2ad801b15ebcb86d1788f075fdf6bd89074bd8a9",
+    "reader_admission_commit": "f6663e42cd9f00f8fbdd87c0c5c91767979fc510",
+    "deployment_run": "https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/47839016575",
+    "permanent_issue": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-07.html",
+    "rss": "https://chengyu-ucsb.github.io/ai-attention-observatory/issue-feed.xml",
+    "json": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/issue-feed.json",
+    "result": "The permanent issue, RSS and JSON agree on the December 7 URL, headline and four-source shelf. Production signoff opened the issue, the matched practice-test research reader and the Conversation reader. Both readers retain the checked concrete example, counts or denominator, mixed or null result where applicable, and interpretation-changing limit. Their approved editorial illustrations render on the live reader; separate 320-pixel thumbnails remain registered."
   },
   "source_comparisons": [
     {
