@@ -428,7 +428,7 @@
       "source_url": "https://doi.org/10.1108/apjml-03-2026-0697",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 5,
+      "attempts": 6,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -495,13 +495,20 @@
           "stage": "article",
           "provider": "source_route",
           "url": "https://www.emerald.com/apjml/article/doi/10.1108/APJML-03-2026-0697/1411829/AI-powered-fashion-trend-forecasting-enterprise"
+        },
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "provider_attempted_at": "2026-12-01T09:10:07.711602+00:00",
-      "last_attempt_at": "2026-12-07T14:26:35.734278+00:00",
-      "last_outcome": "source_unavailable",
-      "next_retry_at": "2026-12-01T10:12:08.026699+00:00",
+      "provider_attempted_at": "2026-12-08T14:35:19.162277+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
+      "last_outcome": "temporarily_unavailable",
       "provider_fallbacks": {
         "1": {
           "complete": true,
@@ -530,7 +537,8 @@
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:26:35.734278+00:00"
         }
-      }
+      },
+      "next_retry_at": "2026-12-08T15:35:48.675104+00:00"
     },
     "c12eb733434bc2696beb6f91605b3908f81131285696ca9008ff11e45988f99f": {
       "fingerprint": "defea26ab76e2e650eb71dd0ab8b4ed61174d47ab970d9956f3e093d44d6fe29",
@@ -618,7 +626,7 @@
       "source_url": "https://doi.org/10.1108/ec-07-2025-0825",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 1,
@@ -647,13 +655,28 @@
           "provider": "OpenAIRE",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
-      "last_outcome": "temporarily_unavailable",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
+      "last_outcome": "source_unavailable",
       "provider_attempted_at": "2026-12-07T14:05:21.443839+00:00",
-      "next_retry_at": "2026-12-07T15:06:32.645102+00:00"
+      "next_retry_at": "2026-12-07T15:06:32.645102+00:00",
+      "provider_fallbacks": {
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
+        }
+      }
     },
     "1c08e4a2e7e5e88e8b6a4c832fbd25e0d54c6b0675844714dc5975a7b706c632": {
       "fingerprint": "f8949fe4094923cbbf9db65d7c24157e1ede989abce4f298b6174ae4a3356772",
@@ -720,14 +743,16 @@
       "source_url": "https://doi.org/10.1108/ftmkt-07-2026-0002",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 4,
+      "attempts": 5,
       "cursor": {
         "known": 0,
         "provider": 0,
         "provider_tried": []
       },
       "tried_sources": [
-        "51d4e4a073eccafd4b27cb39cb7bfb65e9dbebb35cdf55f2a9fca6f5bacb1c2b"
+        "51d4e4a073eccafd4b27cb39cb7bfb65e9dbebb35cdf55f2a9fca6f5bacb1c2b",
+        "71da1a78cfc965dd65db89bf43db3a529a9e8783f70f5c841e9cb4369c18f25f",
+        "7c13d9c0d1883475f1d9f1ac15718d90b453f48a1961bba8d2dd1a2fcddaed9e"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -774,11 +799,32 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://doi.org/10.1108/ftmkt-07-2026-0002"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/ftmkt/article-pdf/20/2-3/73/12012508/ftmkt-07-2026-0002en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/ftmkt/article/20/2-3/73/1412487/AI-agents-in-marketing"
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-02T09:22:17.092566+00:00",
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-02T10:24:56.408340+00:00",
       "provider_fallbacks": {
@@ -802,6 +848,15 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "71da1a78cfc965dd65db89bf43db3a529a9e8783f70f5c841e9cb4369c18f25f",
+            "7c13d9c0d1883475f1d9f1ac15718d90b453f48a1961bba8d2dd1a2fcddaed9e"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -870,13 +925,16 @@
       "source_url": "https://doi.org/10.1108/jhtt-05-2026-0663",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "44bd3a7ce0d7b730d848544d329b37dcb3303be8c9f200c745a690afdd0d5a15",
+        "90a5d2c8640ffad01bcdc58f7b60bc0bba93d719e45c3000068dad09073fd78b"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -905,10 +963,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jhtt/article-pdf/doi/10.1108/JHTT-05-2026-0663/12013787/jhtt-05-2026-0663en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jhtt/article/doi/10.1108/JHTT-05-2026-0663/1412658/From-perceived-traits-to-emotional-dependence"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:26:35.734278+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T12:22:00.123618+00:00",
@@ -918,6 +997,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:26:35.734278+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "44bd3a7ce0d7b730d848544d329b37dcb3303be8c9f200c745a690afdd0d5a15",
+            "90a5d2c8640ffad01bcdc58f7b60bc0bba93d719e45c3000068dad09073fd78b"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -928,13 +1016,16 @@
       "source_url": "https://doi.org/10.1108/jkm-04-2026-0831",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "0ea29cd760a2eb68908a3d77a7b3544b1c80ff76b2a5036cae52d2aa42fb576c",
+        "201121785a5ffb5908a79f3f1fdd29c0fd2c0f0bd195387bbe4aee4840e6afd3"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -963,10 +1054,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jkm/article-pdf/doi/10.1108/JKM-04-2026-0831/12016107/jkm-04-2026-0831en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jkm/article/doi/10.1108/JKM-04-2026-0831/1412937/Putting-the-pieces-together-when-generative-AI"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T12:22:00.123618+00:00",
@@ -976,6 +1088,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "0ea29cd760a2eb68908a3d77a7b3544b1c80ff76b2a5036cae52d2aa42fb576c",
+            "201121785a5ffb5908a79f3f1fdd29c0fd2c0f0bd195387bbe4aee4840e6afd3"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -986,13 +1107,16 @@
       "source_url": "https://doi.org/10.1108/jstpm-08-2026-0510",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "04007729b1e90572ee542b504e188c8e6701cab4cfbfacd4220fde6024597a2b",
+        "8c8159eebf4992f48983e95989363d45c7d7c149d3ef417a8bd27730a0fadef0"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -1021,10 +1145,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jstpm/article-pdf/doi/10.1108/JSTPM-08-2026-0510/12014610/jstpm-08-2026-0510en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jstpm/article/doi/10.1108/JSTPM-08-2026-0510/1412774/From-policy-direction-to-technological-entry"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T11:57:54.787517+00:00",
@@ -1034,6 +1179,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "04007729b1e90572ee542b504e188c8e6701cab4cfbfacd4220fde6024597a2b",
+            "8c8159eebf4992f48983e95989363d45c7d7c149d3ef417a8bd27730a0fadef0"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -1543,13 +1697,16 @@
       "source_url": "https://doi.org/10.12681/morf.10342",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "1fe094bdda73ba5e0b0847b3dcc259d1705bd0f9eebc3863cd43e08fe833bc0a",
+        "f0128ee2d11907325e182dd980a9c56271b472bb86c5fdc738634221a0925f1f"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -1578,10 +1735,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://eproceedings.epublishing.ekt.gr/index.php/changingcities/article/download/10342/9466"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://eproceedings.epublishing.ekt.gr/index.php/changingcities/article/view/10342"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T11:57:54.787517+00:00",
@@ -1591,6 +1769,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "1fe094bdda73ba5e0b0847b3dcc259d1705bd0f9eebc3863cd43e08fe833bc0a",
+            "f0128ee2d11907325e182dd980a9c56271b472bb86c5fdc738634221a0925f1f"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -1694,7 +1881,7 @@
       "source_url": "https://doi.org/10.17576/islamiyyat-2026-4802-05",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 4,
+      "attempts": 5,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -1747,11 +1934,18 @@
           "stage": "article",
           "provider": "source_route",
           "url": "https://ejournal.ukm.my/islamiyyat/article/view/110906"
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-02T09:22:17.092566+00:00",
-      "last_attempt_at": "2026-12-07T14:26:35.734278+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-02T10:25:02.412123+00:00",
       "provider_fallbacks": {
@@ -1774,6 +1968,12 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:26:35.734278+00:00"
+        },
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -3282,13 +3482,14 @@
       "source_url": "https://doi.org/10.36948/ijfmr.2026.v08i06.93323",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "84e60708e4ae31b5344dad8c3f9e0fe046f3eb6967de281a3b79990adb025573",
         "f0ab47e60a23de0c43ade121a5582fd5cc7684233da484a2c3dc018e4a65d430"
       ],
       "plan": {
@@ -3326,10 +3527,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://www.ijfmr.com/papers/2026/6/93323.pdf"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.ijfmr.com/research-paper.php"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:26:35.734278+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T12:22:00.123618+00:00",
@@ -3341,6 +3556,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:26:35.734278+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "84e60708e4ae31b5344dad8c3f9e0fe046f3eb6967de281a3b79990adb025573"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -3385,13 +3608,14 @@
       "source_url": "https://doi.org/10.47392/irjaem.2026.0419",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "2c6e8e9d0ae395d3a897d7f793848d93935b851a08b8fcca6a114efa0c3b810f",
         "47d120224e5cbd7f60e16074819170094f2aff42347bb2b5b0ad4106ced3e091"
       ],
       "plan": {
@@ -3429,10 +3653,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://goldncloudpublications.com/index.php/irjaem/article/download/1889/1672"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://goldncloudpublications.com/index.php/irjaem/article/view/1889"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T12:22:00.123618+00:00",
@@ -3444,6 +3682,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "2c6e8e9d0ae395d3a897d7f793848d93935b851a08b8fcca6a114efa0c3b810f"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -3570,13 +3816,15 @@
       "source_url": "https://doi.org/10.5585/2026.31652",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "b66a36747907a75f1996b5e33fbe42ba30ceb22bac9b8e902be9f80a81906b60",
+        "dce2fca9c1739fce9439fbb4a2f3f5e23b4011412e96e4e03f776f4be582c751",
         "f720544525e9dba9d42afd09b362010d6450cb441952c12e5c8df13a8c86008d"
       ],
       "plan": {
@@ -3614,10 +3862,31 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://periodicos.uninove.br/gep/article/download/31652/12460"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://periodicos.uninove.br/gep/article/download/31652/12461"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://periodicos.uninove.br/gep/article/view/31652"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:05:22.213372+00:00",
       "provider_attempted_at": "2026-12-07T11:57:54.787517+00:00",
@@ -3629,6 +3898,15 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-07T14:05:21.443839+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "b66a36747907a75f1996b5e33fbe42ba30ceb22bac9b8e902be9f80a81906b60",
+            "dce2fca9c1739fce9439fbb4a2f3f5e23b4011412e96e4e03f776f4be582c751"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-08T14:35:19.162277+00:00"
         }
       }
     },
@@ -3637,12 +3915,12 @@
       "kind": "scholarly",
       "published": "2026-11-30",
       "source_url": "https://doi.org/10.6026/973206300228029",
-      "status": "temporarily_unavailable",
-      "complete": false,
-      "attempts": 5,
+      "status": "source_unavailable",
+      "complete": true,
+      "attempts": 6,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 5,
         "provider_tried": []
       },
       "tried_sources": [
@@ -3706,37 +3984,18 @@
           "stage": "article",
           "provider": "source_route",
           "url": "https://www.bioinformation.net/022/973206300228029.htm"
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:05:21.443839+00:00",
-      "last_outcome": "source_unavailable",
-      "provider_attempted_at": "2026-12-02T09:22:17.092566+00:00",
-      "next_retry_at": "2026-12-02T10:24:33.532204+00:00",
-      "provider_fallbacks": {
-        "2": {
-          "complete": true,
-          "tried_sources": [],
-          "status": "exhausted",
-          "attempted_at": "2026-12-05T04:55:26.544913+00:00"
-        },
-        "3": {
-          "complete": true,
-          "tried_sources": [
-            "9b2e448676e2ceb36918ba26717c02a6819fa38925161a60a293dcb33996ea1f"
-          ],
-          "status": "exhausted",
-          "attempted_at": "2026-12-07T11:57:54.787517+00:00"
-        },
-        "4": {
-          "complete": true,
-          "tried_sources": [
-            "cd91aaa12aeb8797398735c8fc0e68ae8c53ee27ea4e5347bca35c3cbc84eb2b"
-          ],
-          "status": "exhausted",
-          "attempted_at": "2026-12-07T14:05:21.443839+00:00"
-        }
-      }
+      "last_attempt_at": "2026-12-08T14:35:19.162277+00:00",
+      "last_outcome": "source_unavailable"
     },
     "64af9d706579b83177389cf9aec4c4f5ae9848b318be38cb2b4905370f669031": {
       "fingerprint": "c1bc4a4e1954da6cd9a216c537ceca0fa08698f72dd6dbf81e992a2991121f2d",
@@ -7487,7 +7746,7 @@
       "last_outcome": "access_blocked"
     }
   },
-  "cursor": 27,
+  "cursor": 44,
   "provider_pauses": {
     "provider:CORE": "2026-12-08T07:20:11.692236+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
@@ -8358,15 +8617,15 @@
     }
   ],
   "input_fingerprint": "aaae2f2ca055f53d6962128852f941c678363c4cc44e360cd335174b37e2d644",
-  "state_sha256": "b42d691cb6ebcea2669d6ce651fd3f149b62632e74d9196c9aa89ec1bd378888",
+  "state_sha256": "bd2fb1631ef063b203f99a45f055d1ea76367f22bd626532f0044cb929973e4a",
   "run": {
-    "checked_at": "2026-12-08T06:26:05.035169+00:00",
+    "checked_at": "2026-12-08T14:35:19.162277+00:00",
     "selected_records": 60,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 20,
-    "pending_records": 40,
-    "deferred_retry_records": 36,
+    "completed_records": 21,
+    "pending_records": 39,
+    "deferred_retry_records": 35,
     "statuses": {
       "access_blocked": 6,
       "full_document_retrieved_not_reviewed": 1,
@@ -8374,8 +8633,8 @@
       "pending": 1,
       "pending_routes": 3,
       "rate_limited": 24,
-      "source_unavailable": 5,
-      "temporarily_unavailable": 12
+      "source_unavailable": 6,
+      "temporarily_unavailable": 11
     },
     "excluded": {},
     "duplicate_records": 0,
@@ -8385,9 +8644,7 @@
     "time_budget_seconds": 480,
     "item_time_budget_seconds": 60,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {
-      "provider:CORE": "2026-12-08T07:20:11.692236+00:00"
-    },
+    "active_provider_pauses": {},
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
