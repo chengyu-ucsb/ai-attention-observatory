@@ -153,6 +153,8 @@ jobs:
           python scripts/pipeline_status.py
       - name: Produce research RSS
         run: python scripts/feed.py
+      - name: Compact verbose discovery history
+        run: python scripts/run_history.py data/runs.json
       - name: Validate data and browser code
         run: |
           node --check app.js
