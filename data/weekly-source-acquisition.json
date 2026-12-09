@@ -48,10 +48,10 @@
       "source_url": "https://doi.org/10.1088/2631-7990/aec2b4",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -69,10 +69,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "ec83546560d2d4e5ed00ff06deeed974ede6ec3dd5df6c071ab940d6ef9e391a": {
@@ -562,10 +569,10 @@
       "source_url": "https://doi.org/10.1108/ec-07-2025-0825",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -583,10 +590,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:02:39.571018+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "3c066c27dd424ea557f2e9e3598babae7c447a71cf4f1c7d6a93460aeb7ba995": {
@@ -1582,10 +1596,10 @@
       "source_url": "https://doi.org/10.1007/s42786-026-00072-x",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1603,10 +1617,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "64af9d706579b83177389cf9aec4c4f5ae9848b318be38cb2b4905370f669031": {
@@ -3434,7 +3455,7 @@
       "source_url": "https://doi.org/10.22373/englisia.289",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -3456,28 +3477,45 @@
           "provider": "Europe PMC XML",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-07T15:32:20.130750+00:00"
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-07T15:32:20.130750+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-09T01:02:56.916900+00:00"
+        }
+      }
     },
     "bb85c4df7092fef3825acf978ccbfe86fd1e693360d93230a726a20b094eb2ca": {
       "fingerprint": "961fabf922d52678d1189ff620f6dcfc44384d4f05e56149d470ad9859fdd09d",
       "kind": "nonacademic",
       "published": "2026-12-03",
       "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "33ae26101e62868c3d437319f8a9d30595f25b49b4fd46bd6b8b6f4262324b5c"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -3487,8 +3525,308 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+          "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
+      "document": {
+        "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 1,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 243,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 292,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 45,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 286,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 111,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 15,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 137,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 152,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 399,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 191,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 262,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 98,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 95,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 191,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 155,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 478,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 126,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 224,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 179,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 258,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 16,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 172,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 148,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 115,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 171,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 243
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 292
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 45
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 286
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 111
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 15
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 137
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 152
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 399
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 191
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 262
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 98
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 95
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 191
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 155
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 478
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 126
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 224
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 179
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 258
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 16
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 172
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 148
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 115
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 171
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 4583,
+        "units_retrieved": 25,
+        "source_sha256": "220bd1a777041bafa559b27ea0ebec14e258a19fa9803e2d9edd250d96bb8bae",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+      },
+      "last_outcome": "partial_full_text"
     },
     "295c0c414b4c05bcf3c6d6afcce64fcf12b458545237e684500f8816fdc58b01": {
       "fingerprint": "0e0c1602c0a27fb31016ee58c2280dad421d42d6bcf1bb65db262293b3c222e8",
@@ -4482,10 +4820,10 @@
       "source_url": "https://doi.org/10.36948/ijfmr.2026.v08i06.93323",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -4503,10 +4841,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:02:39.571018+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "a96344b4202bbffa9dd344ae6abd8da94b50b6da6b83d07768b6157cc1da1881": {
@@ -4813,10 +5158,10 @@
       "source_url": "https://doi.org/10.1108/jhtt-05-2026-0663",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -4834,10 +5179,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:02:39.571018+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "ae76863fa7326612ee6a7623c91767f85a95c880680564455c503e03c7622bc6": {
@@ -4847,10 +5199,10 @@
       "source_url": "https://doi.org/10.1108/jkm-04-2026-0831",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -4868,10 +5220,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:02:39.571018+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "93ce3d6086530e36fc878a62fb820154076eecd9d15dee666f8105335ddb7f23": {
@@ -5335,7 +5694,7 @@
       "source_url": "https://doi.org/10.17576/islamiyyat-2026-4802-05",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -5357,13 +5716,28 @@
           "provider": "Europe PMC XML",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-07T15:31:57.348599+00:00"
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-07T15:31:57.348599+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-09T01:02:56.916900+00:00"
+        }
+      }
     },
     "cd1eb717e65332262f9392ffecadf2e41e19c71a9aba9d10e0f6bbf5332a0a6a": {
       "fingerprint": "1531c999be20ad762207bb8083d675e1c26cde611e9f9882fdccc1e9a2080f0c",
@@ -5372,7 +5746,7 @@
       "source_url": "https://doi.org/10.30574/wjaets.2026.21.3.0521",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -5394,13 +5768,28 @@
           "provider": "Europe PMC XML",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-07T15:32:49.358830+00:00"
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-07T15:32:49.358830+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-09T01:02:56.916900+00:00"
+        }
+      }
     },
     "9a6512e75b2c8f1fe0fbc2e41015c417563964fa5bc958d884753b887a161d9f": {
       "fingerprint": "2ac4080336c41ce51a1499880d8ca4e4bf0ea5f203ef4cc08487da330796c9cf",
@@ -6837,10 +7226,10 @@
       "source_url": "https://doi.org/10.1108/apjml-03-2026-0697",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -6858,10 +7247,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-07T14:02:39.571018+00:00",
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
       "last_outcome": "source_unavailable"
     },
     "c12eb733434bc2696beb6f91605b3908f81131285696ca9008ff11e45988f99f": {
@@ -6871,7 +7267,7 @@
       "source_url": "https://doi.org/10.1108/dlo-08-2026-0511",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -6893,13 +7289,28 @@
           "provider": "Europe PMC XML",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-07T15:31:34.590468+00:00"
+      "last_attempt_at": "2026-12-09T01:02:56.916900+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-07T15:31:34.590468+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-09T01:02:56.916900+00:00"
+        }
+      }
     },
     "70d958b457ea2c1c8a746320c2c0e8c81465db40ee9223ea30ca737694d2f252": {
       "fingerprint": "e7512154e2c2cfaae7398a9d6864f9a5f28b0ccc3d5b951e2e24ca067e704f8f",
@@ -6991,9 +7402,9 @@
       "last_outcome": "source_unavailable"
     }
   },
-  "cursor": 39,
+  "cursor": 54,
   "provider_pauses": {
-    "provider:CORE": "2026-12-08T07:20:11.692236+00:00",
+    "provider:CORE": "2026-12-09T01:56:00.816246+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -7092,6 +7503,7 @@
       "https://www.theguardian.com/stage/2026/nov/23/dylan-moran-looking-for-trouble-review",
       "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
       "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
+      "https://www.theguardian.com/technology/2026/dec/08/nick-clegg-muse-children-ministers-urgent-ai-chatbots-dupe-users",
       "https://www.theguardian.com/technology/2026/nov/10/australia-manadatory-reporting-openai-medicare-hack",
       "https://www.theguardian.com/technology/2026/nov/12/jensen-huang-built-an-ai-kingdom-now-hes-gone-will-nvidias-ramparts-be-breached",
       "https://www.theguardian.com/technology/2026/nov/13/how-it-feels-to-battle-with-a-flood-of-ai-generated-complaints",
@@ -7102,7 +7514,7 @@
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-08T07:20:11.692236+00:00",
+      "provider:CORE": "2026-12-09T01:56:00.816246+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
@@ -67411,20 +67823,20 @@
     }
   ],
   "input_fingerprint": "a26dde554c0631d81a85094508c841a5fb6339147628c3b292c8e57c776b9cbf",
-  "state_sha256": "33e4398e128f708f0c56e84e58c1ee5f953fcb3dac20cc00768ec6e358c0c2b2",
+  "state_sha256": "4cad3904b705a8954f5aa257488f3b239746c4586505f19b5ab390c7ca73ce9e",
   "run": {
-    "checked_at": "2026-12-08T13:41:33.491254+00:00",
+    "checked_at": "2026-12-09T01:02:56.916900+00:00",
     "selected_records": 67,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 17,
-    "pending_records": 50,
+    "completed_records": 18,
+    "pending_records": 49,
     "deferred_retry_records": 20,
     "statuses": {
       "access_blocked": 6,
       "full_document_retrieved_not_reviewed": 3,
-      "partial_full_text_not_reviewed": 7,
-      "pending": 2,
+      "partial_full_text_not_reviewed": 8,
+      "pending": 1,
       "pending_routes": 28,
       "source_unavailable": 1,
       "temporarily_unavailable": 20
@@ -67437,7 +67849,9 @@
     "time_budget_seconds": 540.0,
     "item_time_budget_seconds": 60.0,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {},
+    "active_provider_pauses": {
+      "provider:CORE": "2026-12-09T01:56:00.816246+00:00"
+    },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
