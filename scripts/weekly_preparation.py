@@ -22,6 +22,7 @@ import time
 
 from academic_state import DiscoveryState, ProviderDeferred, prefetch_searches
 from academic_state_schema import strict_json_loads
+from run_history import bounded_run_history
 from abstract_metadata import COMPLETENESS, MAX_ABSTRACT_CHARS
 from collection_window import (previous_week, publication_date, weekly_eligible,
                                reconcile_publication_evidence, window_metadata)
@@ -777,7 +778,7 @@ def adopt_to_canonical(root, packet, now=None):
     runs_path = data / "runs.json"
     runs = strict_json_loads(runs_path.read_text()) if runs_path.exists() else []
     run = result["weekly"]["run"]
-    atomic_save(runs_path, [r for r in runs if r.get("date") != run["date"]][-51:] + [run])
+    atomic_save(runs_path, bounded_run_history(runs, run))
     result["checkpoint_adoption"] = adopt_closeout_checkpoint(data / "academic-discovery-state.json", now,
         closeout_pass=packet["coverage"].get("closeout_pass") or "initial")
     return result
