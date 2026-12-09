@@ -6,7 +6,7 @@
     "timezone": "UTC",
     "status": "open"
   },
-  "checked_at": "2026-12-09T18:35:00-05:00",
+  "checked_at": "2026-12-09T18:38:00-05:00",
   "status": "wednesday_discovery_in_progress",
   "guardrails": {
     "no_early_publication": true,
@@ -183,7 +183,13 @@
       "workflow": "Resume weekly source discovery",
       "run_id": 48327744917,
       "cause": "A data/runs.json update reached 101.64 MiB and GitHub rejected the push.",
-      "repair": "Bounded retention at 64 MiB added; the next scheduled writer can compact the existing near-limit file."
+      "repair": "Resolved: bounded retention at 64 MiB now runs in both discovery writers and the standard refresh path; validated compaction reduced data/runs.json from 103,670,248 to 62,441,169 bytes while preserving newest complete receipts.",
+      "repair_commit": "d244b0b73eaf41526f2a8d629eb0c15470ef7e48",
+      "repair_workflow": {
+        "name": "Update research library",
+        "run_id": 48429517543,
+        "conclusion": "success"
+      }
     },
     "later_successful_checkpoints": [
       48356041394,
@@ -225,5 +231,22 @@
     "Run Friday date-bounded searches.",
     "Classify genres and verify original dates.",
     "Complete Sunday's prepublication audit after the UTC week closes."
-  ]
+  ],
+  "verification": {
+    "audit_commit": "999030f7be0d70f9866dcec96c76b54562911775",
+    "workflow_repair_commit": "33d934d4e54e773230d946686dbd56581dfc6532",
+    "validated_refresh_commit": "d244b0b73eaf41526f2a8d629eb0c15470ef7e48",
+    "repository_validation": "success",
+    "pages_deployment": {
+      "run_id": 48431714807,
+      "conclusion": "success",
+      "checks": [
+        "Validate published application",
+        "Deploy Pages",
+        "Verify live edition and RSS against deployed artifact"
+      ]
+    },
+    "live_site": "https://chengyu-ucsb.github.io/ai-attention-observatory/",
+    "current_main_at_record": "752c661423048fcbd5a60f7adea4f67876d0f9d7"
+  }
 }
