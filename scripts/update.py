@@ -3,6 +3,7 @@ import json, re, os, time, urllib.request, urllib.parse, urllib.error, datetime,
 from academic_state import DiscoveryState, ProviderDeferred, cursor_search
 from source_quality import emerging_human_topic
 from abstract_metadata import openalex_abstract, merge_abstract
+from run_history import bounded_run_history
 from search_plan import plan,source_class,discovery_window
 from arxiv_publication import ArxivPublicationVerifier, identifier_for as arxiv_identifier, fetch_atom
 from priority_research import discover as discover_priority, crossref_article, crossref_search, doi_id, load_manifest as priority_manifest
@@ -370,7 +371,7 @@ def main():
  # A manual historical backfill must not replace the current weekly edition.
  if mode=="weekly":
   (DIR/"weekly.json").write_text(json.dumps({"run":run,"items":diverse_week(week_items)},ensure_ascii=False,indent=2)+"\n")
- (DIR/"runs.json").write_text(json.dumps([r for r in prior if r.get("date")!=TODAY][-51:]+[run],indent=2)+"\n")
+ (DIR/"runs.json").write_text(json.dumps(bounded_run_history(prior,run),indent=2)+"\n")
  print(json.dumps(run,indent=2))
  if not candidates and errors:raise SystemExit("Discovery did not return records: "+"; ".join(errors[:3]))
 if __name__=="__main__":main()
