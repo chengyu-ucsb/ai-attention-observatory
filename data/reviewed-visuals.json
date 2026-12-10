@@ -3680,6 +3680,65 @@
         "scope": "Canonical publisher URL unavailable in this session; checked the same attributed article in SeattlePI, which explicitly states Creative Commons republication and links the original. Verified the four examples; no plan frequency estimates or learning effects asserted.",
         "payload_sha256": "538c1bb3d598cdeab01bb26ddedfc953d37bc48e41444ecaa28e742b749bc7e1"
       }
+    },
+    {
+      "id": "attention-engagement-feedback-loop",
+      "doi": "10.1007/s00146-025-02400-z",
+      "reading_id": "verified-notes",
+      "kind": "reviewed_model",
+      "basis": "proposed_model",
+      "title": "How can a feed reinforce a scrolling habit?",
+      "description": "The authors explain habitual engagement as a feedback loop linking what people do, what platforms learn from those actions and how interfaces adapt.",
+      "caption": "This diagram represents the authors’ theoretical account, not a tested causal model. The short-video example illustrates how repeated interaction and design could sustain engagement; the paper does not estimate effects on attention or establish that a particular feed causes addiction.",
+      "nodes": [
+        {
+          "id": "use",
+          "title": "Keep scrolling",
+          "detail": "Immediate videos, simple swipes and automatic replay make it easy to keep scrolling."
+        },
+        {
+          "id": "data",
+          "title": "Log activity",
+          "detail": "Platforms collect interaction signals, including viewing time, likes, comments and shares."
+        },
+        {
+          "id": "adapt",
+          "title": "Adjust feed",
+          "detail": "Recommendation systems and interface tests use interaction data to tune content and design for engagement."
+        }
+      ],
+      "edges": [
+        {
+          "from": "use",
+          "to": "data",
+          "label": "Interaction generates data"
+        },
+        {
+          "from": "data",
+          "to": "adapt",
+          "label": "Data informs recommendations and design"
+        },
+        {
+          "from": "adapt",
+          "to": "use",
+          "label": "The adapted environment invites repetition"
+        }
+      ],
+      "source": {
+        "url": "https://link.springer.com/article/10.1007/s00146-025-02400-z",
+        "version": "publisher version of record",
+        "notes_sha256": "da4972896aa56614a625e80abea5e5805327bb2bc495e1e29be35d605648e711",
+        "locator": "Introduction; sections 3.2 and 4.1",
+        "attribution": "González de la Torre, Pérez-Verdugo & Barandiaran (2025)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-09",
+        "scope": "Checked publisher HTML introduction and sections 3.2 and 4.1, including the explicit feedback loop, scrolling example, recommendation metrics and theoretical qualification. Original paraphrases; no new empirical effects asserted.",
+        "payload_sha256": "16cd5e175d07f3fb80ea7263711a351c71c52b2c8eb66f1e484c157da6edce98"
+      }
     }
   ],
   "text_only": {
