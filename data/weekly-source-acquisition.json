@@ -4332,14 +4332,15 @@
       "source_url": "https://doi.org/10.69709/caic.2026.162361",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
-        "5b57f47c808ef8b0b10774120e9cb3e48209600c31a35f1877a53551e1cec073"
+        "5b57f47c808ef8b0b10774120e9cb3e48209600c31a35f1877a53551e1cec073",
+        "9a593010a1dce0ff023d15404d29d16e8d401ac88210657120fbbe0fb78e1986"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -4376,10 +4377,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://scifiniti.com/articles/303/manuscript-download"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://scifiniti.com/3104-4719/3/2026.0044"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T00:19:41.010445+00:00",
       "provider_attempted_at": "2026-12-08T13:41:33.491254+00:00",
@@ -4391,6 +4406,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "9a593010a1dce0ff023d15404d29d16e8d401ac88210657120fbbe0fb78e1986"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -4549,9 +4572,9 @@
       "kind": "scholarly",
       "published": "2026-12-04",
       "source_url": "https://doi.org/10.59075/jssd.v5i10.514",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -4565,8 +4588,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-12T00:27:44.217192+00:00"
     },
     "0373a5ddb87abe2727f039491e1588f72209e50dc50a94b363d6f0514c6d7b7f": {
       "fingerprint": "b5dcffbcc9d37ac06aa7099dcdc80f9c8ed904cd48bce1424cfb9e7d9ddc3325",
@@ -7482,21 +7518,19 @@
       }
     },
     "bb85c4df7092fef3825acf978ccbfe86fd1e693360d93230a726a20b094eb2ca": {
-      "fingerprint": "893e08400a8dc7496382c08bc14b7c09eaf4a2c05a0115751b2515ab27bbee1d",
+      "fingerprint": "961fabf922d52678d1189ff620f6dcfc44384d4f05e56149d470ad9859fdd09d",
       "kind": "nonacademic",
       "published": "2026-12-03",
       "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-      "status": "partial_full_text_not_reviewed",
-      "complete": true,
-      "attempts": 1,
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
       "cursor": {
-        "known": 1,
+        "known": 0,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [
-        "33ae26101e62868c3d437319f8a9d30595f25b49b4fd46bd6b8b6f4262324b5c"
-      ],
+      "tried_sources": [],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -7506,308 +7540,8 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "partial_full_text",
-          "retryable": false,
-          "stage": "article",
-          "provider": "original_article",
-          "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-          "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
-        },
-        {
-          "status": "candidate_budget_exhausted",
-          "retryable": false,
-          "stage": "retrieval",
-          "candidates_attempted": 1
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
-      "document": {
-        "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-        "document_version": "unspecified",
-        "semantic_completeness": "not_verified",
-        "review_status": "not_reviewed",
-        "source_text_saved": false,
-        "redistribution_granted": false,
-        "all_retrieved_text_chunked": true,
-        "chunks_total": 1,
-        "units": [
-          {
-            "unit": 1,
-            "characters": 243,
-            "has_text": true
-          },
-          {
-            "unit": 2,
-            "characters": 292,
-            "has_text": true
-          },
-          {
-            "unit": 3,
-            "characters": 45,
-            "has_text": true
-          },
-          {
-            "unit": 4,
-            "characters": 286,
-            "has_text": true
-          },
-          {
-            "unit": 5,
-            "characters": 111,
-            "has_text": true
-          },
-          {
-            "unit": 6,
-            "characters": 15,
-            "has_text": true
-          },
-          {
-            "unit": 7,
-            "characters": 137,
-            "has_text": true
-          },
-          {
-            "unit": 8,
-            "characters": 152,
-            "has_text": true
-          },
-          {
-            "unit": 9,
-            "characters": 399,
-            "has_text": true
-          },
-          {
-            "unit": 10,
-            "characters": 191,
-            "has_text": true
-          },
-          {
-            "unit": 11,
-            "characters": 262,
-            "has_text": true
-          },
-          {
-            "unit": 12,
-            "characters": 98,
-            "has_text": true
-          },
-          {
-            "unit": 13,
-            "characters": 95,
-            "has_text": true
-          },
-          {
-            "unit": 14,
-            "characters": 191,
-            "has_text": true
-          },
-          {
-            "unit": 15,
-            "characters": 155,
-            "has_text": true
-          },
-          {
-            "unit": 16,
-            "characters": 478,
-            "has_text": true
-          },
-          {
-            "unit": 17,
-            "characters": 126,
-            "has_text": true
-          },
-          {
-            "unit": 18,
-            "characters": 224,
-            "has_text": true
-          },
-          {
-            "unit": 19,
-            "characters": 179,
-            "has_text": true
-          },
-          {
-            "unit": 20,
-            "characters": 258,
-            "has_text": true
-          },
-          {
-            "unit": 21,
-            "characters": 16,
-            "has_text": true
-          },
-          {
-            "unit": 22,
-            "characters": 172,
-            "has_text": true
-          },
-          {
-            "unit": 23,
-            "characters": 148,
-            "has_text": true
-          },
-          {
-            "unit": 24,
-            "characters": 115,
-            "has_text": true
-          },
-          {
-            "unit": 25,
-            "characters": 171,
-            "has_text": true
-          }
-        ],
-        "chunk_intervals": [
-          {
-            "chunk": "C0001",
-            "ranges": [
-              {
-                "unit": 1,
-                "start": 0,
-                "end": 243
-              },
-              {
-                "unit": 2,
-                "start": 0,
-                "end": 292
-              },
-              {
-                "unit": 3,
-                "start": 0,
-                "end": 45
-              },
-              {
-                "unit": 4,
-                "start": 0,
-                "end": 286
-              },
-              {
-                "unit": 5,
-                "start": 0,
-                "end": 111
-              },
-              {
-                "unit": 6,
-                "start": 0,
-                "end": 15
-              },
-              {
-                "unit": 7,
-                "start": 0,
-                "end": 137
-              },
-              {
-                "unit": 8,
-                "start": 0,
-                "end": 152
-              },
-              {
-                "unit": 9,
-                "start": 0,
-                "end": 399
-              },
-              {
-                "unit": 10,
-                "start": 0,
-                "end": 191
-              },
-              {
-                "unit": 11,
-                "start": 0,
-                "end": 262
-              },
-              {
-                "unit": 12,
-                "start": 0,
-                "end": 98
-              },
-              {
-                "unit": 13,
-                "start": 0,
-                "end": 95
-              },
-              {
-                "unit": 14,
-                "start": 0,
-                "end": 191
-              },
-              {
-                "unit": 15,
-                "start": 0,
-                "end": 155
-              },
-              {
-                "unit": 16,
-                "start": 0,
-                "end": 478
-              },
-              {
-                "unit": 17,
-                "start": 0,
-                "end": 126
-              },
-              {
-                "unit": 18,
-                "start": 0,
-                "end": 224
-              },
-              {
-                "unit": 19,
-                "start": 0,
-                "end": 179
-              },
-              {
-                "unit": 20,
-                "start": 0,
-                "end": 258
-              },
-              {
-                "unit": 21,
-                "start": 0,
-                "end": 16
-              },
-              {
-                "unit": 22,
-                "start": 0,
-                "end": 172
-              },
-              {
-                "unit": 23,
-                "start": 0,
-                "end": 148
-              },
-              {
-                "unit": 24,
-                "start": 0,
-                "end": 115
-              },
-              {
-                "unit": 25,
-                "start": 0,
-                "end": 171
-              }
-            ]
-          }
-        ],
-        "evidence_status": "partial_full_text",
-        "html_completeness": "not_verified",
-        "characters_retrieved": 4583,
-        "units_retrieved": 25,
-        "source_sha256": "220bd1a777041bafa559b27ea0ebec14e258a19fa9803e2d9edd250d96bb8bae",
-        "html_extraction_version": "article-body-v3"
-      },
-      "document_evidence": {
-        "status": "partial_full_text",
-        "retryable": false,
-        "stage": "article",
-        "provider": "original_article",
-        "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-        "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
-      },
-      "last_outcome": "partial_full_text"
+      "diagnostics": [],
+      "source_text_saved": false
     },
     "81130d6adcdccbeca31cf0e770060729e884ec2617350651cac2d91eed3840dd": {
       "fingerprint": "a638997dd2e56553723327b3e6338191d09de0f45edd3c6f6b3caf4bbd95bef6",
@@ -7816,13 +7550,16 @@
       "source_url": "https://doi.org/10.12681/morf.10342",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "1fe094bdda73ba5e0b0847b3dcc259d1705bd0f9eebc3863cd43e08fe833bc0a",
+        "f0128ee2d11907325e182dd980a9c56271b472bb86c5fdc738634221a0925f1f"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -7852,11 +7589,32 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://eproceedings.epublishing.ekt.gr/index.php/changingcities/article/download/10342/9466"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://eproceedings.epublishing.ekt.gr/index.php/changingcities/article/view/10342"
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T12:38:30.554778+00:00",
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T13:39:23.081616+00:00",
       "provider_fallbacks": {
@@ -7871,6 +7629,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "1fe094bdda73ba5e0b0847b3dcc259d1705bd0f9eebc3863cd43e08fe833bc0a",
+            "f0128ee2d11907325e182dd980a9c56271b472bb86c5fdc738634221a0925f1f"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -9187,13 +8954,16 @@
       "source_url": "https://doi.org/10.1108/jstpm-08-2026-0510",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "04007729b1e90572ee542b504e188c8e6701cab4cfbfacd4220fde6024597a2b",
+        "8c8159eebf4992f48983e95989363d45c7d7c149d3ef417a8bd27730a0fadef0"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -9222,10 +8992,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jstpm/article-pdf/doi/10.1108/JSTPM-08-2026-0510/12014610/jstpm-08-2026-0510en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jstpm/article/doi/10.1108/JSTPM-08-2026-0510/1412774/From-policy-direction-to-technological-entry"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T00:19:41.010445+00:00",
       "provider_attempted_at": "2026-12-08T13:41:33.491254+00:00",
@@ -9235,6 +9026,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "04007729b1e90572ee542b504e188c8e6701cab4cfbfacd4220fde6024597a2b",
+            "8c8159eebf4992f48983e95989363d45c7d7c149d3ef417a8bd27730a0fadef0"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -9243,12 +9043,12 @@
       "kind": "scholarly",
       "published": "2026-11-30",
       "source_url": "https://doi.org/10.54658/esscssh.2026.1.2.07",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -9259,8 +9059,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_outcome": "source_unavailable"
     },
     "60c2a9f0b8409570a9cf8e21665370a44e46d95a0dac48f4f0ba08d2d4071cf2": {
       "fingerprint": "616d62a2e5c21ce490d616e6c3fb4660083a5b20ce7d677c404cabd25bf1a3ad",
@@ -9269,14 +9079,15 @@
       "source_url": "https://doi.org/10.1145/3856815",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
         "provider_tried": []
       },
       "tried_sources": [
-        "b09f515fc6aa70ea04633fbdc63a93ab408b14436f62125c4fc1c2015b3517f4"
+        "b09f515fc6aa70ea04633fbdc63a93ab408b14436f62125c4fc1c2015b3517f4",
+        "b1b2dc01d9517daa1758abcc12839a7d55a65a21e2e4b625c8c3f493d2ae4e26"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -9314,11 +9125,25 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://dl.acm.org/doi/pdf/10.1145/3856815"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://dl.acm.org/doi/10.1145/3856815"
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T12:38:30.554778+00:00",
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T13:38:55.167101+00:00",
       "provider_fallbacks": {
@@ -9335,6 +9160,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "b1b2dc01d9517daa1758abcc12839a7d55a65a21e2e4b625c8c3f493d2ae4e26"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -9563,13 +9396,17 @@
       "source_url": "https://doi.org/10.1177/03064190261513719",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "49312907733e30813ff15b1a2919fbf9f78fabf8a7c8312f10f598f7a7c06f1b",
+        "a902af29491f5f4d0ec1ad377c1d2327e2e53512eb37f079d960e3974ec62e52",
+        "bd91f3031e488ed8b0bb6033e45434f3434e10dddec7e3e7d1117fe23f35efc7"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -9599,11 +9436,39 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 3
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://journals.sagepub.com/doi/pdf/10.1177/03064190261513719"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://journals.sagepub.com/doi/10.1177/03064190261513719"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://journals.sagepub.com/doi/full-xml/10.1177/03064190261513719"
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T12:30:53.697671+00:00",
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T13:33:08.018891+00:00",
       "provider_fallbacks": {
@@ -9618,6 +9483,16 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "49312907733e30813ff15b1a2919fbf9f78fabf8a7c8312f10f598f7a7c06f1b",
+            "a902af29491f5f4d0ec1ad377c1d2327e2e53512eb37f079d960e3974ec62e52",
+            "bd91f3031e488ed8b0bb6033e45434f3434e10dddec7e3e7d1117fe23f35efc7"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -9787,13 +9662,15 @@
       "source_url": "https://doi.org/10.5585/2026.31652",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
         "provider_tried": []
       },
       "tried_sources": [
+        "b66a36747907a75f1996b5e33fbe42ba30ceb22bac9b8e902be9f80a81906b60",
+        "dce2fca9c1739fce9439fbb4a2f3f5e23b4011412e96e4e03f776f4be582c751",
         "f720544525e9dba9d42afd09b362010d6450cb441952c12e5c8df13a8c86008d"
       ],
       "plan": {
@@ -9832,11 +9709,32 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://periodicos.uninove.br/gep/article/download/31652/12460"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://periodicos.uninove.br/gep/article/download/31652/12461"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://periodicos.uninove.br/gep/article/view/31652"
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T12:38:30.554778+00:00",
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T13:39:46.534170+00:00",
       "provider_fallbacks": {
@@ -9853,6 +9751,15 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "b66a36747907a75f1996b5e33fbe42ba30ceb22bac9b8e902be9f80a81906b60",
+            "dce2fca9c1739fce9439fbb4a2f3f5e23b4011412e96e4e03f776f4be582c751"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -9861,15 +9768,16 @@
       "kind": "scholarly",
       "published": "2026-12-02",
       "source_url": "https://doi.org/10.1007/s10791-026-10865-9",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 1,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "321bc7b1bf9b61371c1dba3e5683d053d50e45486958786d5cd0ea58cd9e84e8",
         "ebd04c233352e1a74e9d64dda7e7b109a630f572a193059f5fe94f84139384a8"
       ],
       "plan": {
@@ -9908,11 +9816,43 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "document_identity_unverified",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://link.springer.com/content/pdf/10.1007/s10791-026-10865-9.pdf"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-12T00:09:19.993036+00:00",
+      "provider_attempted_at": "2026-12-09T23:38:09.002024+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "321bc7b1bf9b61371c1dba3e5683d053d50e45486958786d5cd0ea58cd9e84e8"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
+        }
+      }
     },
     "0e02318dcfc84bdecb1a03370c0300410c7ff063f4775a54252fa18cab1766be": {
       "fingerprint": "b058095ec9dd9da235302cf4c706967fde86d395b3666dcc57535ab97db1bc04",
@@ -9988,13 +9928,15 @@
       "source_url": "https://doi.org/10.1108/ftmkt-07-2026-0002",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "51d4e4a073eccafd4b27cb39cb7bfb65e9dbebb35cdf55f2a9fca6f5bacb1c2b"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -10025,13 +9967,37 @@
           "failure_url": "https://api.core.ac.uk/v3/search/works",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://doi.org/10.1108/ftmkt-07-2026-0002"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
-      "last_outcome": "rate_limited",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_outcome": "source_unavailable",
       "provider_attempted_at": "2026-12-10T09:03:48.174499+00:00",
-      "next_retry_at": "2026-12-10T10:03:48.978440+00:00"
+      "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "51d4e4a073eccafd4b27cb39cb7bfb65e9dbebb35cdf55f2a9fca6f5bacb1c2b"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
+        }
+      }
     },
     "1698063db0d853928c76f3f7124fe7f548e525a53c7421c37d20a9db6237b644": {
       "fingerprint": "8679d4f5b881f559e4afcad93db61596939ad8b666ab6c14e5bf87c63d15017f",
@@ -12106,14 +12072,15 @@
       "source_url": "https://doi.org/10.6026/973206300228029",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
-        "9b2e448676e2ceb36918ba26717c02a6819fa38925161a60a293dcb33996ea1f"
+        "9b2e448676e2ceb36918ba26717c02a6819fa38925161a60a293dcb33996ea1f",
+        "cd91aaa12aeb8797398735c8fc0e68ae8c53ee27ea4e5347bca35c3cbc84eb2b"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -12150,10 +12117,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://www.bioinformation.net/022/973206300228029.pdf"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.bioinformation.net/022/973206300228029.htm"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T00:19:41.010445+00:00",
       "provider_attempted_at": "2026-12-08T13:41:33.491254+00:00",
@@ -12165,6 +12146,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "cd91aaa12aeb8797398735c8fc0e68ae8c53ee27ea4e5347bca35c3cbc84eb2b"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
       }
     },
@@ -12173,16 +12162,17 @@
       "kind": "scholarly",
       "published": "2026-11-30",
       "source_url": "https://doi.org/10.26803/ijlter.25.11.25",
-      "status": "temporarily_unavailable",
-      "complete": false,
-      "attempts": 3,
+      "status": "full_document_retrieved_not_reviewed",
+      "complete": true,
+      "attempts": 4,
       "cursor": {
         "known": 1,
         "provider": 0,
         "provider_tried": []
       },
       "tried_sources": [
-        "c852e7aebe0b068c7acb62c276f144166b9155580b6f781304d9401fdc2e3d81"
+        "c852e7aebe0b068c7acb62c276f144166b9155580b6f781304d9401fdc2e3d81",
+        "def7a16301dbbdaadb1dc80e1894c4e2d57e2487139fe1d380f266bc3602868f"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -12215,26 +12205,640 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "full_document_retrieved",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://ijlter.org/index.php/ijlter/article/download/19119/pdf",
+          "final_url": "https://ijlter.org/index.php/ijlter/article/download/19119/pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-09T23:38:09.002024+00:00",
-      "last_outcome": "source_unavailable",
+      "last_attempt_at": "2026-12-11T23:26:56.783599+00:00",
+      "last_outcome": "full_document_retrieved",
       "provider_attempted_at": "2026-12-08T13:41:33.491254+00:00",
-      "next_retry_at": "2026-12-08T14:42:22.312216+00:00",
       "provider_fallbacks": {
         "1": {
           "complete": true,
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-09T23:38:09.002024+00:00"
+        },
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "def7a16301dbbdaadb1dc80e1894c4e2d57e2487139fe1d380f266bc3602868f"
+          ],
+          "status": "full_document_retrieved",
+          "attempted_at": "2026-12-11T23:26:56.783599+00:00"
         }
+      },
+      "document": {
+        "source_url": "https://ijlter.org/index.php/ijlter/article/download/19119/pdf",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 15,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 2415,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 3310,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 3323,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 3239,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 3408,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 3204,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 3360,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 3285,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 1692,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 2926,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 3043,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 3020,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 2402,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 1979,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 2798,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 3519,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 3341,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 3297,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 3263,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 2609,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 3637,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 3628,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 3741,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 3736,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 3762,
+            "has_text": true
+          },
+          {
+            "unit": 26,
+            "characters": 859,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 2415
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 3068
+              },
+              {
+                "unit": 2,
+                "start": 3068,
+                "end": 3083
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 3083,
+                "end": 3310
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 3323
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 1702
+              },
+              {
+                "unit": 4,
+                "start": 1702,
+                "end": 1715
+              },
+              {
+                "unit": 4,
+                "start": 1715,
+                "end": 1942
+              },
+              {
+                "unit": 4,
+                "start": 1942,
+                "end": 1945
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 4,
+                "start": 1945,
+                "end": 2864
+              },
+              {
+                "unit": 4,
+                "start": 2864,
+                "end": 2887
+              },
+              {
+                "unit": 4,
+                "start": 2887,
+                "end": 3239
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 3408
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 744
+              },
+              {
+                "unit": 6,
+                "start": 744,
+                "end": 793
+              }
+            ]
+          },
+          {
+            "chunk": "C0004",
+            "ranges": [
+              {
+                "unit": 6,
+                "start": 793,
+                "end": 3204
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 3038
+              },
+              {
+                "unit": 7,
+                "start": 3038,
+                "end": 3087
+              }
+            ]
+          },
+          {
+            "chunk": "C0005",
+            "ranges": [
+              {
+                "unit": 7,
+                "start": 3087,
+                "end": 3360
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 3285
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 43
+              },
+              {
+                "unit": 9,
+                "start": 43,
+                "end": 59
+              },
+              {
+                "unit": 9,
+                "start": 59,
+                "end": 1692
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 218
+              },
+              {
+                "unit": 10,
+                "start": 218,
+                "end": 244
+              }
+            ]
+          },
+          {
+            "chunk": "C0006",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 244,
+                "end": 2926
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 2816
+              }
+            ]
+          },
+          {
+            "chunk": "C0007",
+            "ranges": [
+              {
+                "unit": 11,
+                "start": 2816,
+                "end": 3043
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 3020
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 2222
+              },
+              {
+                "unit": 13,
+                "start": 2222,
+                "end": 2250
+              }
+            ]
+          },
+          {
+            "chunk": "C0008",
+            "ranges": [
+              {
+                "unit": 13,
+                "start": 2250,
+                "end": 2402
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 1979
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 2070
+              },
+              {
+                "unit": 15,
+                "start": 2070,
+                "end": 2085
+              },
+              {
+                "unit": 15,
+                "start": 2085,
+                "end": 2798
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 503
+              },
+              {
+                "unit": 16,
+                "start": 503,
+                "end": 565
+              }
+            ]
+          },
+          {
+            "chunk": "C0009",
+            "ranges": [
+              {
+                "unit": 16,
+                "start": 565,
+                "end": 3519
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 2507
+              },
+              {
+                "unit": 17,
+                "start": 2507,
+                "end": 2544
+              }
+            ]
+          },
+          {
+            "chunk": "C0010",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 2544,
+                "end": 3341
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 2930
+              },
+              {
+                "unit": 18,
+                "start": 2930,
+                "end": 2967
+              },
+              {
+                "unit": 18,
+                "start": 2967,
+                "end": 3297
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 1381
+              },
+              {
+                "unit": 19,
+                "start": 1381,
+                "end": 1401
+              }
+            ]
+          },
+          {
+            "chunk": "C0011",
+            "ranges": [
+              {
+                "unit": 19,
+                "start": 1401,
+                "end": 2390
+              },
+              {
+                "unit": 19,
+                "start": 2390,
+                "end": 2406
+              },
+              {
+                "unit": 19,
+                "start": 2406,
+                "end": 3263
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 1318
+              },
+              {
+                "unit": 20,
+                "start": 1318,
+                "end": 1343
+              },
+              {
+                "unit": 20,
+                "start": 1343,
+                "end": 1723
+              },
+              {
+                "unit": 20,
+                "start": 1723,
+                "end": 1743
+              },
+              {
+                "unit": 20,
+                "start": 1743,
+                "end": 2609
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 43
+              },
+              {
+                "unit": 21,
+                "start": 43,
+                "end": 60
+              },
+              {
+                "unit": 21,
+                "start": 60,
+                "end": 999
+              },
+              {
+                "unit": 21,
+                "start": 999,
+                "end": 1018
+              }
+            ]
+          },
+          {
+            "chunk": "C0012",
+            "ranges": [
+              {
+                "unit": 21,
+                "start": 1018,
+                "end": 3637
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 2813
+              },
+              {
+                "unit": 22,
+                "start": 2813,
+                "end": 2879
+              }
+            ]
+          },
+          {
+            "chunk": "C0013",
+            "ranges": [
+              {
+                "unit": 22,
+                "start": 2879,
+                "end": 3628
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 3741
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 969
+              },
+              {
+                "unit": 24,
+                "start": 969,
+                "end": 1007
+              }
+            ]
+          },
+          {
+            "chunk": "C0014",
+            "ranges": [
+              {
+                "unit": 24,
+                "start": 1007,
+                "end": 3736
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 2766
+              },
+              {
+                "unit": 25,
+                "start": 2766,
+                "end": 2769
+              }
+            ]
+          },
+          {
+            "chunk": "C0015",
+            "ranges": [
+              {
+                "unit": 25,
+                "start": 2769,
+                "end": 3762
+              },
+              {
+                "unit": 26,
+                "start": 0,
+                "end": 859
+              }
+            ]
+          }
+        ],
+        "evidence_status": "full_document_retrieved",
+        "layout_fidelity": "not_verified",
+        "characters_retrieved": 78821,
+        "units_retrieved": 26,
+        "source_byte_count": 502452,
+        "pages_total": 26,
+        "pages_processed": 26,
+        "pages_with_text": 26,
+        "source_sha256": "fb1e515d80515f584e12aba0180e60e24c025d80cd9b9cad2482cd2e5571d0ab",
+        "source_bytes_sha256": "18307381dbabad5efd05c9613ad34e485a9275722986f314b66a0803a8491442"
+      },
+      "document_evidence": {
+        "status": "full_document_retrieved",
+        "retryable": false,
+        "stage": "article",
+        "provider": "Semantic Scholar",
+        "url": "https://ijlter.org/index.php/ijlter/article/download/19119/pdf",
+        "final_url": "https://ijlter.org/index.php/ijlter/article/download/19119/pdf"
       }
     }
   },
-  "cursor": 26,
+  "cursor": 44,
   "provider_pauses": {
-    "provider:CORE": "2026-12-11T08:23:25.165031+00:00",
+    "provider:CORE": "2026-12-12T00:09:19.993036+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -12254,16 +12858,19 @@
       "https://onlinelibrary.wiley.com/doi/10.1002/jcal.70366",
       "https://onlinelibrary.wiley.com/doi/10.1002/jcal.70371",
       "https://onlinelibrary.wiley.com/doi/10.1111/ejed.70926",
+      "https://onlinelibrary.wiley.com/doi/10.1111/ics.70156",
       "https://onlinelibrary.wiley.com/doi/10.1111/inr.70270",
       "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/dhe.70234",
       "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/jcal.70366",
       "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/jcal.70371",
       "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/ejed.70926",
+      "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/ics.70156",
       "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/inr.70270",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1002/dhe.70234",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1002/jcal.70366",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1002/jcal.70371",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1111/ejed.70926",
+      "https://onlinelibrary.wiley.com/doi/pdf/10.1111/ics.70156",
       "https://onlinelibrary.wiley.com/doi/pdf/10.1111/inr.70270",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/appl.70251",
       "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/appl.70257",
@@ -12346,7 +12953,7 @@
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-11T08:23:25.165031+00:00",
+      "provider:CORE": "2026-12-12T00:09:19.993036+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
@@ -73297,25 +73904,363 @@
       },
       "reason": "replaced_input_version",
       "observed_at": "2026-12-10T09:03:48.174499+00:00"
+    },
+    {
+      "record_key": "bb85c4df7092fef3825acf978ccbfe86fd1e693360d93230a726a20b094eb2ca",
+      "publication_window": {
+        "from": "2026-11-30",
+        "to": "2026-12-06",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "893e08400a8dc7496382c08bc14b7c09eaf4a2c05a0115751b2515ab27bbee1d",
+        "kind": "nonacademic",
+        "published": "2026-12-03",
+        "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "status": "partial_full_text_not_reviewed",
+        "complete": true,
+        "attempts": 1,
+        "cursor": {
+          "known": 1,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [
+          "33ae26101e62868c3d437319f8a9d30595f25b49b4fd46bd6b8b6f4262324b5c"
+        ],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [
+            "bd82e0763be14bafb15447d35f419fadc9743b1143a1de4bd77e54a8a89ef031"
+          ],
+          "known_sources_only": false,
+          "doi_lookup_permitted": false
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "partial_full_text",
+            "retryable": false,
+            "stage": "article",
+            "provider": "original_article",
+            "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+            "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+          },
+          {
+            "status": "candidate_budget_exhausted",
+            "retryable": false,
+            "stage": "retrieval",
+            "candidates_attempted": 1
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+        "document": {
+          "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+          "document_version": "unspecified",
+          "semantic_completeness": "not_verified",
+          "review_status": "not_reviewed",
+          "source_text_saved": false,
+          "redistribution_granted": false,
+          "all_retrieved_text_chunked": true,
+          "chunks_total": 1,
+          "units": [
+            {
+              "unit": 1,
+              "characters": 243,
+              "has_text": true
+            },
+            {
+              "unit": 2,
+              "characters": 292,
+              "has_text": true
+            },
+            {
+              "unit": 3,
+              "characters": 45,
+              "has_text": true
+            },
+            {
+              "unit": 4,
+              "characters": 286,
+              "has_text": true
+            },
+            {
+              "unit": 5,
+              "characters": 111,
+              "has_text": true
+            },
+            {
+              "unit": 6,
+              "characters": 15,
+              "has_text": true
+            },
+            {
+              "unit": 7,
+              "characters": 137,
+              "has_text": true
+            },
+            {
+              "unit": 8,
+              "characters": 152,
+              "has_text": true
+            },
+            {
+              "unit": 9,
+              "characters": 399,
+              "has_text": true
+            },
+            {
+              "unit": 10,
+              "characters": 191,
+              "has_text": true
+            },
+            {
+              "unit": 11,
+              "characters": 262,
+              "has_text": true
+            },
+            {
+              "unit": 12,
+              "characters": 98,
+              "has_text": true
+            },
+            {
+              "unit": 13,
+              "characters": 95,
+              "has_text": true
+            },
+            {
+              "unit": 14,
+              "characters": 191,
+              "has_text": true
+            },
+            {
+              "unit": 15,
+              "characters": 155,
+              "has_text": true
+            },
+            {
+              "unit": 16,
+              "characters": 478,
+              "has_text": true
+            },
+            {
+              "unit": 17,
+              "characters": 126,
+              "has_text": true
+            },
+            {
+              "unit": 18,
+              "characters": 224,
+              "has_text": true
+            },
+            {
+              "unit": 19,
+              "characters": 179,
+              "has_text": true
+            },
+            {
+              "unit": 20,
+              "characters": 258,
+              "has_text": true
+            },
+            {
+              "unit": 21,
+              "characters": 16,
+              "has_text": true
+            },
+            {
+              "unit": 22,
+              "characters": 172,
+              "has_text": true
+            },
+            {
+              "unit": 23,
+              "characters": 148,
+              "has_text": true
+            },
+            {
+              "unit": 24,
+              "characters": 115,
+              "has_text": true
+            },
+            {
+              "unit": 25,
+              "characters": 171,
+              "has_text": true
+            }
+          ],
+          "chunk_intervals": [
+            {
+              "chunk": "C0001",
+              "ranges": [
+                {
+                  "unit": 1,
+                  "start": 0,
+                  "end": 243
+                },
+                {
+                  "unit": 2,
+                  "start": 0,
+                  "end": 292
+                },
+                {
+                  "unit": 3,
+                  "start": 0,
+                  "end": 45
+                },
+                {
+                  "unit": 4,
+                  "start": 0,
+                  "end": 286
+                },
+                {
+                  "unit": 5,
+                  "start": 0,
+                  "end": 111
+                },
+                {
+                  "unit": 6,
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "unit": 7,
+                  "start": 0,
+                  "end": 137
+                },
+                {
+                  "unit": 8,
+                  "start": 0,
+                  "end": 152
+                },
+                {
+                  "unit": 9,
+                  "start": 0,
+                  "end": 399
+                },
+                {
+                  "unit": 10,
+                  "start": 0,
+                  "end": 191
+                },
+                {
+                  "unit": 11,
+                  "start": 0,
+                  "end": 262
+                },
+                {
+                  "unit": 12,
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "unit": 13,
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "unit": 14,
+                  "start": 0,
+                  "end": 191
+                },
+                {
+                  "unit": 15,
+                  "start": 0,
+                  "end": 155
+                },
+                {
+                  "unit": 16,
+                  "start": 0,
+                  "end": 478
+                },
+                {
+                  "unit": 17,
+                  "start": 0,
+                  "end": 126
+                },
+                {
+                  "unit": 18,
+                  "start": 0,
+                  "end": 224
+                },
+                {
+                  "unit": 19,
+                  "start": 0,
+                  "end": 179
+                },
+                {
+                  "unit": 20,
+                  "start": 0,
+                  "end": 258
+                },
+                {
+                  "unit": 21,
+                  "start": 0,
+                  "end": 16
+                },
+                {
+                  "unit": 22,
+                  "start": 0,
+                  "end": 172
+                },
+                {
+                  "unit": 23,
+                  "start": 0,
+                  "end": 148
+                },
+                {
+                  "unit": 24,
+                  "start": 0,
+                  "end": 115
+                },
+                {
+                  "unit": 25,
+                  "start": 0,
+                  "end": 171
+                }
+              ]
+            }
+          ],
+          "evidence_status": "partial_full_text",
+          "html_completeness": "not_verified",
+          "characters_retrieved": 4583,
+          "units_retrieved": 25,
+          "source_sha256": "220bd1a777041bafa559b27ea0ebec14e258a19fa9803e2d9edd250d96bb8bae",
+          "html_extraction_version": "article-body-v3"
+        },
+        "document_evidence": {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+          "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+        },
+        "last_outcome": "partial_full_text"
+      },
+      "reason": "replaced_input_version",
+      "observed_at": "2026-12-11T23:26:56.783599+00:00"
     }
   ],
-  "input_fingerprint": "ed5a8ab079d9e8195baa211ff989db1dda57110b708e39d51e149bee472449cf",
-  "state_sha256": "ed9c316aa0ea557b04992c75f1c51df80fea308684d58f1f2aaf81e96a7812a4",
+  "input_fingerprint": "db887d9e9fef2d5f5e43c57ce56de7f29bdd8d072c22d186b5e44b5a6225ef1b",
+  "state_sha256": "a002dbf353f9d1c116a9f6f87cf3d5823a5b47d9f8f03aafad8299645b2b0411",
   "run": {
-    "checked_at": "2026-12-11T07:38:13.974213+00:00",
+    "checked_at": "2026-12-11T23:26:56.783599+00:00",
     "selected_records": 78,
     "attempted_records": 12,
     "attempted_stages": 12,
     "completed_records": 20,
     "pending_records": 58,
-    "deferred_retry_records": 49,
+    "deferred_retry_records": 50,
     "statuses": {
       "access_blocked": 6,
-      "full_document_retrieved_not_reviewed": 5,
-      "partial_full_text_not_reviewed": 8,
-      "pending": 4,
+      "full_document_retrieved_not_reviewed": 6,
+      "partial_full_text_not_reviewed": 7,
+      "pending": 3,
       "pending_routes": 5,
-      "rate_limited": 22,
+      "rate_limited": 23,
       "source_unavailable": 1,
       "temporarily_unavailable": 27
     },
@@ -73328,7 +74273,7 @@
     "item_time_budget_seconds": 60.0,
     "max_candidates_per_provider_stage": 8,
     "active_provider_pauses": {
-      "provider:CORE": "2026-12-11T08:23:25.165031+00:00"
+      "provider:CORE": "2026-12-12T00:09:19.993036+00:00"
     },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
