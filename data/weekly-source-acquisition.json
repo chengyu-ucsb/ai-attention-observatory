@@ -188,12 +188,12 @@
       "kind": "scholarly",
       "published": "2026-12-05",
       "source_url": "https://doi.org/10.21275/sr261128124040",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -204,8 +204,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
+      "last_outcome": "source_unavailable"
     },
     "2bcb97095e7a2ce72976e23a99372bad52b00d5c40c8a49fa2f5a0dec1abfaac": {
       "fingerprint": "410004382b5f2a7140e233bd928a3cb3b64f3a09e17e1541adcb622405a68b2a",
@@ -622,13 +632,16 @@
       "source_url": "https://doi.org/10.1108/ec-07-2025-0825",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "4ba3c020b33e03a3bc4db996a6957843cba342d2037a035de7ecc782b18c238d",
+        "cd468b8cb63944548f79c103d809d311921437f96fda9b10e926be07d46a4814"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -657,10 +670,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/ec/article-pdf/doi/10.1108/EC-07-2025-0825/12013830/ec-07-2025-0825en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/ec/article/doi/10.1108/EC-07-2025-0825/1412664/Bearing-fault-diagnosis-using-attention-based-CNN"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-09T01:02:56.916900+00:00",
@@ -670,6 +704,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "4ba3c020b33e03a3bc4db996a6957843cba342d2037a035de7ecc782b18c238d",
+            "cd468b8cb63944548f79c103d809d311921437f96fda9b10e926be07d46a4814"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -4417,98 +4460,6 @@
         }
       }
     },
-    "2481411d964f434a6fe933ef5b14108a8411449545d35b1c9142e5bd32e2a294": {
-      "fingerprint": "3f45a4819baa064c8213e53e6ce3b4c5f26f41a5845c76c7f2dcaac02f5ce76e",
-      "kind": "scholarly",
-      "published": "2026-11-30",
-      "source_url": "https://doi.org/10.22214/ijraset.2026.85613",
-      "status": "rate_limited",
-      "complete": false,
-      "attempts": 4,
-      "cursor": {
-        "known": 0,
-        "provider": 2,
-        "provider_tried": []
-      },
-      "tried_sources": [
-        "1027f21fe7137d62810957773b3b87c1625b7f48be478f436794557d898269c5",
-        "68fce5d4821f1ed3487c018564ab01b8e999f565b793740e93d5224128f07dcd"
-      ],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "no_exact_match",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "Europe PMC XML",
-          "candidates": 0
-        },
-        {
-          "status": "no_exact_match",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "OpenAIRE",
-          "candidates": 0
-        },
-        {
-          "status": "candidates",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "Semantic Scholar",
-          "candidates": 1
-        },
-        {
-          "status": "host_requires_review",
-          "retryable": false,
-          "stage": "article",
-          "provider": "Semantic Scholar",
-          "url": "https://doi.org/10.22214/ijraset.2026.85613"
-        },
-        {
-          "status": "candidates",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "Crossref publisher locations",
-          "candidates": 1
-        },
-        {
-          "status": "host_requires_review",
-          "retryable": false,
-          "stage": "article",
-          "provider": "source_route",
-          "url": "https://www.ijraset.com/best-journal/aipowered-emotionaware-companion-for-personalized-emotional-wellbeing-through-temple-recommendation-and-yatra-planning"
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-11T07:29:21.045710+00:00",
-      "last_outcome": "source_unavailable",
-      "next_retry_at": "2026-12-10T00:19:41.010445+00:00",
-      "provider_attempted_at": "2026-12-08T05:55:41.650290+00:00",
-      "provider_fallbacks": {
-        "3": {
-          "complete": true,
-          "tried_sources": [
-            "1027f21fe7137d62810957773b3b87c1625b7f48be478f436794557d898269c5"
-          ],
-          "status": "exhausted",
-          "attempted_at": "2026-12-09T23:22:56.230930+00:00"
-        },
-        "4": {
-          "complete": true,
-          "tried_sources": [
-            "68fce5d4821f1ed3487c018564ab01b8e999f565b793740e93d5224128f07dcd"
-          ],
-          "status": "exhausted",
-          "attempted_at": "2026-12-11T07:29:21.045710+00:00"
-        }
-      }
-    },
     "d7729c7116a447d54fa85e150150ce1b0ec69667d8a8f8815a5e9b186d39caa8": {
       "fingerprint": "cecbe03dfcac1e2c52c43c9ab77185355c8daffb4c9d5bc908bc4360e3c3a571",
       "kind": "scholarly",
@@ -5637,7 +5588,7 @@
       "source_url": "https://doi.org/10.22373/englisia.289",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -5682,11 +5633,18 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://publication.ar-raniry.ac.id/index.php/englisia/article/download/289/381"
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-10T09:10:06.378989+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:32:20.130750+00:00",
       "provider_fallbacks": {
@@ -5703,6 +5661,12 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:10:06.378989+00:00"
+        },
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -7518,19 +7482,21 @@
       }
     },
     "bb85c4df7092fef3825acf978ccbfe86fd1e693360d93230a726a20b094eb2ca": {
-      "fingerprint": "961fabf922d52678d1189ff620f6dcfc44384d4f05e56149d470ad9859fdd09d",
+      "fingerprint": "893e08400a8dc7496382c08bc14b7c09eaf4a2c05a0115751b2515ab27bbee1d",
       "kind": "nonacademic",
       "published": "2026-12-03",
       "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "33ae26101e62868c3d437319f8a9d30595f25b49b4fd46bd6b8b6f4262324b5c"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -7540,8 +7506,308 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+          "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
+      "document": {
+        "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 1,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 243,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 292,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 45,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 286,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 111,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 15,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 137,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 152,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 399,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 191,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 262,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 98,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 95,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 191,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 155,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 478,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 126,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 224,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 179,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 258,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 16,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 172,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 148,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 115,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 171,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 243
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 292
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 45
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 286
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 111
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 15
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 137
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 152
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 399
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 191
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 262
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 98
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 95
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 191
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 155
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 478
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 126
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 224
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 179
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 258
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 16
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 172
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 148
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 115
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 171
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 4583,
+        "units_retrieved": 25,
+        "source_sha256": "220bd1a777041bafa559b27ea0ebec14e258a19fa9803e2d9edd250d96bb8bae",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "final_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229"
+      },
+      "last_outcome": "partial_full_text"
     },
     "81130d6adcdccbeca31cf0e770060729e884ec2617350651cac2d91eed3840dd": {
       "fingerprint": "a638997dd2e56553723327b3e6338191d09de0f45edd3c6f6b3caf4bbd95bef6",
@@ -8100,13 +8366,14 @@
       "source_url": "https://doi.org/10.36948/ijfmr.2026.v08i06.93323",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "84e60708e4ae31b5344dad8c3f9e0fe046f3eb6967de281a3b79990adb025573",
         "f0ab47e60a23de0c43ade121a5582fd5cc7684233da484a2c3dc018e4a65d430"
       ],
       "plan": {
@@ -8144,10 +8411,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://www.ijfmr.com/papers/2026/6/93323.pdf"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.ijfmr.com/research-paper.php"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-09T01:02:56.916900+00:00",
@@ -8159,6 +8440,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "84e60708e4ae31b5344dad8c3f9e0fe046f3eb6967de281a3b79990adb025573"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -8207,13 +8496,14 @@
       "source_url": "https://doi.org/10.47392/irjaem.2026.0419",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "2c6e8e9d0ae395d3a897d7f793848d93935b851a08b8fcca6a114efa0c3b810f",
         "47d120224e5cbd7f60e16074819170094f2aff42347bb2b5b0ad4106ced3e091"
       ],
       "plan": {
@@ -8251,10 +8541,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://goldncloudpublications.com/index.php/irjaem/article/download/1889/1672"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://goldncloudpublications.com/index.php/irjaem/article/view/1889"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-08T13:41:33.491254+00:00",
@@ -8266,6 +8570,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "2c6e8e9d0ae395d3a897d7f793848d93935b851a08b8fcca6a114efa0c3b810f"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -8352,10 +8664,10 @@
       "source_url": "https://doi.org/10.52340/msact.2026.05",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -8373,10 +8685,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable"
     },
     "bc0264cc99785bbc5ff0df065b7907ec1d7a229ba9d8f0d19f953cf6f3f79a4b": {
@@ -8386,13 +8705,16 @@
       "source_url": "https://doi.org/10.1108/jhtt-05-2026-0663",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "44bd3a7ce0d7b730d848544d329b37dcb3303be8c9f200c745a690afdd0d5a15",
+        "90a5d2c8640ffad01bcdc58f7b60bc0bba93d719e45c3000068dad09073fd78b"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -8421,10 +8743,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jhtt/article-pdf/doi/10.1108/JHTT-05-2026-0663/12013787/jhtt-05-2026-0663en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jhtt/article/doi/10.1108/JHTT-05-2026-0663/1412658/From-perceived-traits-to-emotional-dependence"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-09T01:02:56.916900+00:00",
@@ -8434,6 +8777,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "44bd3a7ce0d7b730d848544d329b37dcb3303be8c9f200c745a690afdd0d5a15",
+            "90a5d2c8640ffad01bcdc58f7b60bc0bba93d719e45c3000068dad09073fd78b"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -8872,13 +9224,16 @@
       "source_url": "https://doi.org/10.1108/jkm-04-2026-0831",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "0ea29cd760a2eb68908a3d77a7b3544b1c80ff76b2a5036cae52d2aa42fb576c",
+        "201121785a5ffb5908a79f3f1fdd29c0fd2c0f0bd195387bbe4aee4840e6afd3"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -8907,10 +9262,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jkm/article-pdf/doi/10.1108/JKM-04-2026-0831/12016107/jkm-04-2026-0831en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jkm/article/doi/10.1108/JKM-04-2026-0831/1412937/Putting-the-pieces-together-when-generative-AI"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-09T01:02:56.916900+00:00",
@@ -8920,6 +9296,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "0ea29cd760a2eb68908a3d77a7b3544b1c80ff76b2a5036cae52d2aa42fb576c",
+            "201121785a5ffb5908a79f3f1fdd29c0fd2c0f0bd195387bbe4aee4840e6afd3"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -10104,7 +10489,7 @@
       "source_url": "https://doi.org/10.17576/islamiyyat-2026-4802-05",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -10140,11 +10525,18 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:31:57.348599+00:00",
       "provider_fallbacks": {
@@ -10159,6 +10551,12 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -11949,13 +12347,16 @@
       "source_url": "https://doi.org/10.1108/apjml-03-2026-0697",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "1419e25957cb1ed6b1a8b293c146f8baa5ca89ccb194046b295ce1766f7a3c2b",
+        "8930dbdc57fba569d9fece614471ecc291f6556f5920d11aab259171de68cba4"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -11984,10 +12385,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/apjml/article-pdf/doi/10.1108/APJML-03-2026-0697/12007302/apjml-03-2026-0697en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/apjml/article/doi/10.1108/APJML-03-2026-0697/1411829/AI-powered-fashion-trend-forecasting-enterprise"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-10T10:03:48.978440+00:00",
       "provider_attempted_at": "2026-12-09T01:02:56.916900+00:00",
@@ -11997,6 +12419,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "1419e25957cb1ed6b1a8b293c146f8baa5ca89ccb194046b295ce1766f7a3c2b",
+            "8930dbdc57fba569d9fece614471ecc291f6556f5920d11aab259171de68cba4"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -12007,7 +12438,7 @@
       "source_url": "https://doi.org/10.1108/dlo-08-2026-0511",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -12043,11 +12474,18 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-07T14:31:11.380376+00:00",
-      "last_attempt_at": "2026-12-10T09:03:48.174499+00:00",
+      "last_attempt_at": "2026-12-12T01:41:32.794374+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-07T15:31:34.590468+00:00",
       "provider_fallbacks": {
@@ -12062,6 +12500,12 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-10T09:03:48.174499+00:00"
+        },
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-12T01:41:32.794374+00:00"
         }
       }
     },
@@ -12836,7 +13280,7 @@
       }
     }
   },
-  "cursor": 44,
+  "cursor": 57,
   "provider_pauses": {
     "provider:CORE": "2026-12-12T00:09:19.993036+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
@@ -74242,25 +74686,163 @@
       },
       "reason": "replaced_input_version",
       "observed_at": "2026-12-11T23:26:56.783599+00:00"
+    },
+    {
+      "record_key": "2481411d964f434a6fe933ef5b14108a8411449545d35b1c9142e5bd32e2a294",
+      "publication_window": {
+        "from": "2026-11-30",
+        "to": "2026-12-06",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "3f45a4819baa064c8213e53e6ce3b4c5f26f41a5845c76c7f2dcaac02f5ce76e",
+        "kind": "scholarly",
+        "published": "2026-11-30",
+        "source_url": "https://doi.org/10.22214/ijraset.2026.85613",
+        "status": "rate_limited",
+        "complete": false,
+        "attempts": 4,
+        "cursor": {
+          "known": 0,
+          "provider": 2,
+          "provider_tried": []
+        },
+        "tried_sources": [
+          "1027f21fe7137d62810957773b3b87c1625b7f48be478f436794557d898269c5",
+          "68fce5d4821f1ed3487c018564ab01b8e999f565b793740e93d5224128f07dcd"
+        ],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [],
+          "known_sources_only": false,
+          "doi_lookup_permitted": true
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "no_exact_match",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Europe PMC XML",
+            "candidates": 0
+          },
+          {
+            "status": "no_exact_match",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "OpenAIRE",
+            "candidates": 0
+          },
+          {
+            "status": "candidates",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Semantic Scholar",
+            "candidates": 1
+          },
+          {
+            "status": "host_requires_review",
+            "retryable": false,
+            "stage": "article",
+            "provider": "Semantic Scholar",
+            "url": "https://doi.org/10.22214/ijraset.2026.85613"
+          },
+          {
+            "status": "candidates",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Crossref publisher locations",
+            "candidates": 1
+          },
+          {
+            "status": "host_requires_review",
+            "retryable": false,
+            "stage": "article",
+            "provider": "source_route",
+            "url": "https://www.ijraset.com/best-journal/aipowered-emotionaware-companion-for-personalized-emotional-wellbeing-through-temple-recommendation-and-yatra-planning"
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-11T07:29:21.045710+00:00",
+        "last_outcome": "source_unavailable",
+        "next_retry_at": "2026-12-10T00:19:41.010445+00:00",
+        "provider_attempted_at": "2026-12-08T05:55:41.650290+00:00",
+        "provider_fallbacks": {
+          "3": {
+            "complete": true,
+            "tried_sources": [
+              "1027f21fe7137d62810957773b3b87c1625b7f48be478f436794557d898269c5"
+            ],
+            "status": "exhausted",
+            "attempted_at": "2026-12-09T23:22:56.230930+00:00"
+          },
+          "4": {
+            "complete": true,
+            "tried_sources": [
+              "68fce5d4821f1ed3487c018564ab01b8e999f565b793740e93d5224128f07dcd"
+            ],
+            "status": "exhausted",
+            "attempted_at": "2026-12-11T07:29:21.045710+00:00"
+          }
+        }
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-12T01:41:32.794374+00:00"
+    },
+    {
+      "record_key": "bb85c4df7092fef3825acf978ccbfe86fd1e693360d93230a726a20b094eb2ca",
+      "publication_window": {
+        "from": "2026-11-30",
+        "to": "2026-12-06",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "961fabf922d52678d1189ff620f6dcfc44384d4f05e56149d470ad9859fdd09d",
+        "kind": "nonacademic",
+        "published": "2026-12-03",
+        "source_url": "https://theconversation.com/many-teachers-use-ai-for-lesson-plans-which-rarely-suggest-meaningful-uses-of-technology-for-students-295229",
+        "status": "pending",
+        "complete": false,
+        "attempts": 0,
+        "cursor": {
+          "known": 0,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [
+            "bd82e0763be14bafb15447d35f419fadc9743b1143a1de4bd77e54a8a89ef031"
+          ],
+          "known_sources_only": false,
+          "doi_lookup_permitted": false
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [],
+        "source_text_saved": false
+      },
+      "reason": "replaced_input_version",
+      "observed_at": "2026-12-12T01:41:32.794374+00:00"
     }
   ],
-  "input_fingerprint": "db887d9e9fef2d5f5e43c57ce56de7f29bdd8d072c22d186b5e44b5a6225ef1b",
-  "state_sha256": "a002dbf353f9d1c116a9f6f87cf3d5823a5b47d9f8f03aafad8299645b2b0411",
+  "input_fingerprint": "75818994a2e2416b63e65a639b50794d166b1da5d8217e984628e74c2fe77709",
+  "state_sha256": "b14ac58a3ac7c77e0d5e1207d0bb302f0f2524579b56cd99db9b33b66aa121a0",
   "run": {
-    "checked_at": "2026-12-11T23:26:56.783599+00:00",
-    "selected_records": 78,
+    "checked_at": "2026-12-12T01:41:32.794374+00:00",
+    "selected_records": 77,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 20,
-    "pending_records": 58,
-    "deferred_retry_records": 50,
+    "completed_records": 21,
+    "pending_records": 56,
+    "deferred_retry_records": 49,
     "statuses": {
       "access_blocked": 6,
       "full_document_retrieved_not_reviewed": 6,
-      "partial_full_text_not_reviewed": 7,
-      "pending": 3,
-      "pending_routes": 5,
-      "rate_limited": 23,
+      "partial_full_text_not_reviewed": 8,
+      "pending": 1,
+      "pending_routes": 6,
+      "rate_limited": 22,
       "source_unavailable": 1,
       "temporarily_unavailable": 27
     },
@@ -74272,9 +74854,7 @@
     "time_budget_seconds": 540.0,
     "item_time_budget_seconds": 60.0,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {
-      "provider:CORE": "2026-12-12T00:09:19.993036+00:00"
-    },
+    "active_provider_pauses": {},
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
