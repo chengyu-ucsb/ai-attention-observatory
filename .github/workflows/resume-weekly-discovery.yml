@@ -12,9 +12,16 @@ on:
     paths:
       - '.github/workflows/resume-weekly-discovery.yml'
   schedule:
-    # UTC schedules: move Monday's mid-morning source mutation after release.
+    # Keep routine non-Monday recovery on UTC, but anchor the edition closeout
+    # and late-index sweeps to the documented Eastern release timetable.
     - cron: '17 2,8,14,20 * * 0,2-6'
-    - cron: '17 2,8,17,20 * * 1'
+    - cron: '7 21 * * 0'
+      timezone: America/New_York
+    - cron: '7 2,6 * * 1'
+      timezone: America/New_York
+    # Monday source mutation resumes only after the noon release.
+    - cron: '17 12,15 * * 1'
+      timezone: America/New_York
   workflow_dispatch:
 permissions:
   contents: read
