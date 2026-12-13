@@ -456,7 +456,33 @@
       "action": "Anchored closeout at Sunday 9:07 p.m. America/New_York, late-index recovery at Monday 2:07 and 6:07 a.m., and post-release mutation at 12:17 and 3:17 p.m.; preserved the routine non-Monday UTC cadence.",
       "commit": "283c8d412cdf6ecbd5f6dfde8386d2053cc701b6",
       "verification": "The repaired workflow is present on remote main and GitHub accepted the schedule syntax; its push-triggered bounded resume run remains queued behind active source-processing work and was not canceled."
-    }
+    },
+    "sunday_triggered_checkpoints": [
+      {
+        "workflow": "Update research library",
+        "run_id": 49176902469,
+        "conclusion": "success",
+        "note": "Saved the source-checked Sunday editorial inputs without publishing the open week."
+      },
+      {
+        "workflow": "Finalize weekly source readings",
+        "run_id": 49177262112,
+        "conclusion": "success",
+        "note": "Processed the retained closed-week namespace; successful checkpoints were preserved."
+      },
+      {
+        "workflow": "Publish weekly edition",
+        "run_id": 49177642899,
+        "conclusion": "success",
+        "note": "The eligibility checks passed for the already closed Dec. 7 edition, while inference, composition and save steps were skipped; no Dec. 14 synthesis was published before the source window closed."
+      },
+      {
+        "workflow": "Publish observatory website",
+        "run_id": 49176902433,
+        "conclusion": "success",
+        "note": "Built, deployed and verified the live site and RSS for the Sunday source-check commit."
+      }
+    ]
   },
   "schedule": {
     "sunday_closeout": "2026-12-13T21:07:00-05:00",
