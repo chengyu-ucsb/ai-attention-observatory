@@ -450,7 +450,13 @@
         "id": "https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv",
         "action": "Recorded as an unrelated false positive; its changed acquisition receipt cannot support synthesis."
       }
-    ]
+    ],
+    "sunday_schedule_repair": {
+      "issue": "The discovery-resume workflow encoded the Sunday closeout and Monday late-index passes in UTC at times that did not match the documented Eastern timetable.",
+      "action": "Anchored closeout at Sunday 9:07 p.m. America/New_York, late-index recovery at Monday 2:07 and 6:07 a.m., and post-release mutation at 12:17 and 3:17 p.m.; preserved the routine non-Monday UTC cadence.",
+      "commit": "283c8d412cdf6ecbd5f6dfde8386d2053cc701b6",
+      "verification": "The repaired workflow is present on remote main and GitHub accepted the schedule syntax; its push-triggered bounded resume run remains queued behind active source-processing work and was not canceled."
+    }
   },
   "schedule": {
     "sunday_closeout": "2026-12-13T21:07:00-05:00",
@@ -492,14 +498,19 @@
     "audit_commit": "999030f7be0d70f9866dcec96c76b54562911775",
     "workflow_repair_commit": "33d934d4e54e773230d946686dbd56581dfc6532",
     "validated_refresh_commit": "d244b0b73eaf41526f2a8d629eb0c15470ef7e48",
-    "repository_validation": "Sunday source-check commit verified on remote main; triggered validation and Pages workflows pending.",
+    "repository_validation": "Sunday source checks and the schedule repair are present on remote main. The source-check commit passed the standard build, application validation, Pages deployment, and live edition/RSS comparison.",
     "pages_deployment": {
-      "status": "pending Sunday commit; open week remains unpublished"
+      "status": "success",
+      "source_commit": "6485eab49f6e498cc79e185514cf37542754ca96",
+      "run_id": 49176902433,
+      "live_verification_step": "success",
+      "completed_at": "2026-12-13T23:18:00Z"
     },
     "live_site": "https://chengyu-ucsb.github.io/ai-attention-observatory/",
-    "current_main_at_record": "752c661423048fcbd5a60f7adea4f67876d0f9d7",
+    "current_main_at_record": "659c17b6946d68a3750fffe2cd302e9ec0a3ce01",
     "current_main_before_friday_commit": "16ba8ee9d5c3801152fbab92c6d819a0fb039f87",
     "current_main_before_sunday_commit": "1db6fc8ca193661d2312b95b11082d2c381a2084",
-    "sunday_commit": "6485eab49f6e498cc79e185514cf37542754ca96"
+    "sunday_commit": "6485eab49f6e498cc79e185514cf37542754ca96",
+    "schedule_repair_commit": "283c8d412cdf6ecbd5f6dfde8386d2053cc701b6"
   }
 }
