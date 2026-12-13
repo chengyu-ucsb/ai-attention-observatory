@@ -6,8 +6,8 @@
     "timezone": "UTC",
     "status": "open"
   },
-  "checked_at": "2026-12-11T18:02:28-05:00",
-  "status": "friday_discovery_and_reading_in_progress",
+  "checked_at": "2026-12-13T18:07:00-05:00",
+  "status": "sunday_prepublication_audit_complete_window_open",
   "guardrails": {
     "no_early_publication": true,
     "metadata_candidates_are_not_public_eligible": true,
@@ -15,40 +15,45 @@
   },
   "current_packet": {
     "namespace": "data/weekly-preparation/2026-12-07",
-    "packet_items": 54,
-    "scholarly": 47,
-    "nonacademic": 7,
+    "packet_items": 57,
+    "scholarly": 49,
+    "nonacademic": 8,
     "genres": {
-      "scholarly": 47,
-      "analysis": 3,
+      "scholarly": 49,
+      "analysis": 4,
       "journalism": 4
     },
-    "genre_classification": "explicit in current packet; relevance still requires editorial screening",
+    "genre_classification": "Explicit in the current packet; relevance still requires editorial screening.",
     "acquisition": {
-      "selected": 54,
+      "selected": 57,
       "attempted": 12,
-      "completed": 5,
-      "pending": 49,
-      "deferred": 15,
+      "completed": 6,
+      "pending": 51,
+      "deferred": 18,
       "statuses": {
         "access_blocked": 3,
-        "partial_full_text_not_reviewed": 2,
-        "pending": 11,
-        "pending_routes": 23,
-        "temporarily_unavailable": 15
+        "partial_full_text_not_reviewed": 3,
+        "pending": 4,
+        "pending_routes": 29,
+        "rate_limited": 1,
+        "temporarily_unavailable": 17
       },
-      "completed_routes_note": "Two completed receipts contain partial, not yet reviewable full text; three are non-retryable access blocks. Completion is not a reading."
+      "completed_routes_note": "Three completed receipts contain partial, not independently reviewed text; one is an unrelated robotaxi false positive. Completion is not a reading."
     },
     "readings": {
       "attempted": 1,
-      "documents_retrieved": 1,
-      "partial_inputs": 1,
+      "documents_retrieved": 0,
+      "partial_inputs": 0,
       "summaries_completed": 0,
       "failed": 1,
-      "failure": "claim_verification_failed at synthesis for The Conversation analysis",
+      "failure": "acquisition_receipt_content_changed on the unrelated Rivian robotaxi record; the item is excluded from the proposed issue.",
+      "held_drafts": [
+        "The Conversation analysis remains held for claim verification even though a complete licensed republication is separately source-checked.",
+        "Nieman Lab remains held for copied source passage."
+      ],
       "public_eligible": false
     },
-    "assessment": "The metadata packet grew from 38 to 54 records, but the reading gate remains incomplete. Friday manual review preserves the failed machine hold while adding a legally accessible, source-checked republication and three additional current-week nonacademic readings."
+    "assessment": "The packet now contains 57 records, but raw volume overstates coverage because several records are unrelated or technically matched. Sunday manual review added one complete open-access randomized trial and one current policy interview while preserving all machine holds and the open-week gate."
   },
   "queries": [
     {
@@ -160,6 +165,47 @@
       "class": "open_web",
       "query": "AI might be skewing intelligence analysts' thinking exact title and licensed republication",
       "outcome": "Original was robots-blocked; complete Creative Commons republication by UPI matched the original author and Dec. 8 publication, enabling manual source checking without bypassing the provider."
+    },
+    {
+      "class": "academic_publisher",
+      "outlet": "Springer Nature / Journal of Computers in Education",
+      "query": "December 12-13 2026 generative AI cognitive load attention learning randomized trial",
+      "outcome": "Verified the complete open-access Dec. 12 RCT at DOI 10.1007/s40692-026-00415-z and source-checked design, denominators, measured outcomes, mixed/null results, and limits."
+    },
+    {
+      "class": "publisher",
+      "outlet": "Education Week, EdSurge, Chalkbeat and The Hechinger Report",
+      "query": "December 12-13 2026 AI learning attention education site searches",
+      "outcome": "No additional Dec. 12-13 education report was retained; the latest relevant surfaced Education Week item was Dec. 11 and outside this Sunday increment."
+    },
+    {
+      "class": "publisher",
+      "outlet": "The Guardian, Reuters, AP, BBC and NPR",
+      "query": "December 12-13 2026 AI attention cognition education newspaper searches",
+      "outcome": "No additional relevant dated report retained. BBC and NPR pages were robots-blocked, so the audit records the access limitation rather than treating it as absence of coverage."
+    },
+    {
+      "class": "publisher",
+      "outlet": "MIT Technology Review, Wired, Ars Technica, The Verge and 404 Media",
+      "query": "December 12-13 2026 AI attention feed search synthetic media site searches",
+      "outcome": "No new current-window item retained; screened current index results and rejected the packet's Rivian robotaxi article as unrelated to human attention."
+    },
+    {
+      "class": "publisher",
+      "outlet": "Tech Policy Press, Brookings and EFF",
+      "query": "December 12-13 2026 AI human attention agency cognition policy searches",
+      "outcome": "Source-checked Tech Policy Press's Dec. 13 interview on freedom of thought and professional judgment; its underlying report predates the issue, so the current item is treated as a policy interview rather than new research."
+    },
+    {
+      "class": "literature",
+      "query": "December 12-13 2026 generative AI critical thinking attention cognition open-access studies",
+      "outcome": "Confirmed the Dec. 12 Springer RCT as the substantive new academic admission; broader results were older, out of window, or not original-publication-date verified."
+    },
+    {
+      "class": "publisher_date_check",
+      "outlet": "Frontiers in Psychology",
+      "query": "DOI 10.3389/fpsyg.2026.1926078 and DOI 10.3389/fpsyg.2026.2062483",
+      "outcome": "No final formatted article or unambiguous original-publication date surfaced; both accepted-manuscript leads remain staged and excluded from synthesis."
     }
   ],
   "candidates": [
@@ -310,23 +356,52 @@
         "observed": "Dependency correlated with lower monitoring (-.19); the direct dependency-critical-thinking association was unstable, and moderation weakened after influential cases were removed.",
         "limit": "Single-wave self-report at one institution; no intervention, temporal ordering, or reliable direct effect; publisher page labels 11 Dec. as accepted and says final formatted version is forthcoming."
       }
+    },
+    {
+      "title": "Reduction in cognitive load mediates effect of help from GenAI Chatbot: evidence from a randomized trial",
+      "publication_date": "2026-12-12",
+      "genre": "randomized controlled trial",
+      "canonical_url": "https://doi.org/10.1007/s40692-026-00415-z",
+      "in_packet": true,
+      "disposition": "retained_source_checked_pending_pipeline_admission_and_art",
+      "relevance": "Directly tests a passage-grounded AI reading scaffold, cognitive load, and learning outcomes.",
+      "source_check": {
+        "example": "Ninety-two students were randomized 31/33/28; all groups read the same statistics texts, while the treatment group could select passages and request chatbot help.",
+        "observed": "Treatment comprehension exceeded both controls (g=.750 and .688); extraneous load was lower, intrinsic load was unchanged, vocabulary differences were null, and 3,358 interactions were logged.",
+        "limit": "One short elective course, self-reported load, wide treatment variation, borderline mediation fit, no long-term unaided transfer, and no causal link from specific use patterns to outcomes."
+      }
+    },
+    {
+      "title": "Researchers Map the Human Rights Risks of Large Language Models",
+      "publication_date": "2026-12-13",
+      "genre": "policy interview",
+      "canonical_url": "https://www.techpolicy.press/researchers-map-the-human-rights-risks-of-large-language-models/",
+      "in_packet": false,
+      "disposition": "retained_source_checked_pending_pipeline_admission_and_art",
+      "relevance": "Frames AI-related attention as freedom of thought and the practice through which professional judgment develops.",
+      "source_check": {
+        "example": "The interview discusses junior lawyers delegating document review and contract drafting and students delegating research, outlining, and drafting.",
+        "observed": "The underlying assessment drew on 56 interviews in 24 countries across law, journalism, and education.",
+        "limit": "No subgroup denominators, comparison condition, or direct cognitive outcome; the interview discusses an August report rather than presenting a new Dec. 13 study."
+      }
     }
   ],
   "emerging_questions": [
-    "Does AI feedback improve what learners notice on later tasks, or only the current output?",
+    "When does AI reduce extraneous load without replacing the cognitive work needed for later independent performance?",
+    "Why did the passage-grounded reading scaffold help many students but leave roughly seven treatment students below the control-group average?",
+    "Which professional tasks must remain practiced and visible so efficiency does not erode judgment?",
     "Does configuring AI to question and request justification change independent performance, not just critical-thinking disposition?",
     "When AI-generated media adapts frame by frame to a viewer, which traditional attention-economy safeguards still work?",
     "Who controls when AI summaries mediate students' search, and what learning evidence should govern that choice?",
     "How do institutional AI initiatives consume and organize faculty attention?",
-    "When is human oversight meaningful if reviewers lack time, evidence access, competence, or authority?",
-    "Which performance gains persist when AI support is removed?"
+    "When is human oversight meaningful if reviewers lack time, evidence access, competence, or authority?"
   ],
   "coverage_gaps": [
-    "Forty-nine acquisition records remain pending; the two partial full-text receipts are not source-reviewed.",
-    "The machine reading of The Conversation analysis remains held after claim verification failed. A complete licensed republication has now been source-checked in the editorial path; the hold is preserved until the preparation pipeline rebinds the new evidence.",
-    "Two directly relevant Frontiers advance pages expose detailed abstracts but label their December dates as acceptance and say the final formatted articles are forthcoming. They remain staged DOI leads until the original publication date and full article are verifiable.",
-    "The packet still contains broad false positives, including unrelated transport and technical AI records; relevance screening must precede reading and cannot be inferred from the 54-item count.",
-    "Sunday must cover Dec. 12-13, resume only pending routes, and complete the prepublication audit after the UTC window closes."
+    "Fifty-one acquisition records remain pending, but the packet includes obvious false positives; bounded closeout must prioritize relevance-screened routes rather than chase raw completion.",
+    "The complete Dec. 12 Springer RCT and Dec. 13 Tech Policy Press interview are source-checked in the editorial path but are not yet admitted, art-approved, or public; the closeout build must derive their commissioning state before publication.",
+    "The machine reading of The Conversation analysis remains held after claim verification failed. Its complete licensed republication is separately source-checked; the hold must remain recorded until the pipeline rebinds the evidence.",
+    "Two relevant Frontiers advance pages still expose acceptance dates rather than verified original-publication dates and final formatted full text; they remain staged and excluded.",
+    "The Monday issue window remains open until 2026-12-14T00:00:00Z (7:00 p.m. Eastern); no synthesis may be published before the scheduled post-closeout workflow."
   ],
   "operations": {
     "latest_material_failure": {
@@ -335,15 +410,15 @@
       "cause": "A data/runs.json update reached 101.64 MiB and GitHub rejected the push.",
       "repair": "Resolved Wednesday by bounded 64 MiB history retention in both discovery writers and the standard refresh path; subsequent discovery, reading, publication, and deployment jobs succeeded.",
       "repair_commit": "d244b0b73eaf41526f2a8d629eb0c15470ef7e48",
-      "latest_failure_query": "No failed workflow after 2026-12-09T14:45:21Z in the current GitHub failure record."
+      "latest_failure_query": "No failed workflow after 2026-12-09T14:45:21Z in the current GitHub failure record; Sunday final-reading, publication, deadline, backfill, and Pages checkpoints completed successfully."
     },
     "later_successful_checkpoints": [
-      48356041394,
-      48355409577,
-      48354498121,
-      48354498192
+      49090722883,
+      49092158571,
+      49092744323,
+      49093059416
     ],
-    "checkpoint_policy": "Preserve the 54-item packet, completed acquisition receipts, failed reading receipt, and provider retry state; do not restart discovery or repeat unchanged blocked routes.",
+    "checkpoint_policy": "Preserve the 57-item packet, completed acquisition receipts, all held reading receipts, provider retry state, and the new source-checked editorial entries; do not restart discovery or repeat unchanged blocked routes.",
     "friday_manual_repairs": [
       {
         "id": "https://theconversation.com/ai-might-be-skewing-intelligence-analysts-thinking-295942",
@@ -360,6 +435,20 @@
       {
         "id": "https://www.brookings.edu/articles/ai-has-created-an-invisible-governance-crisis/",
         "action": "Added source-checked policy analysis with oversight requirements and non-evaluative limit."
+      }
+    ],
+    "sunday_manual_repairs": [
+      {
+        "id": "doi:10.1007/s40692-026-00415-z",
+        "action": "Added a complete source-checked RCT account with exact 31/33/28 groups, task, measured comparisons, vocabulary null, interaction counts, and limits; retained the pipeline's pending acquisition receipt."
+      },
+      {
+        "id": "https://www.techpolicy.press/researchers-map-the-human-rights-risks-of-large-language-models/",
+        "action": "Added a source-checked Dec. 13 policy interview with 56-interview/24-country scope, professional examples, attribution, and non-causal limit."
+      },
+      {
+        "id": "https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv",
+        "action": "Recorded as an unrelated false positive; its changed acquisition receipt cannot support synthesis."
       }
     ]
   },
@@ -384,32 +473,33 @@
       "2026-12-14T11:30:00-05:00"
     ],
     "deadline": "2026-12-14T12:00:00-05:00",
-    "assessment": "Sunday closeout at 9:07 p.m. Eastern is followed by two late-index passes, two final-reading passes, three composition starts, and three verification passes. The 9:17 a.m. final composition start still leaves 2 hours 13 minutes to the 11:30 checked-live target and 2 hours 43 minutes to noon, provided Sunday converts source-checked leads into approved readings."
+    "assessment": "The UTC week closes at 7:00 p.m. Eastern. Scheduled closeout at 9:07 p.m. leaves 5 hours before the first 2:07 a.m. late-index pass, followed by two final-reading passes, three composition starts, and three live checks. The last 9:17 a.m. composition start leaves 2 hours 13 minutes to the 11:30 checked-live target and 2 hours 43 minutes to noon."
   },
   "art": {
     "active_commissions_for_new_ids": [],
     "accepted_existing_records": 138,
     "pending_new_ids": [],
-    "action": "No newly discovered source is otherwise eligible yet. Do not commission ahead of date, full-reading, and source-comparison gates; the hourly illustration monitor remains owner after admission."
+    "action": "No active commission existed at the Sunday audit. The normal build must derive pending commissions for otherwise eligible new IDs; the hourly illustration monitor remains owner. Keep both new readings out until approved cover and thumbnail receipts exist."
   },
   "next_actions": [
-    "Let the existing pipeline rebind the source-checked Conversation reading without clearing its recorded machine hold.",
-    "Resume pending acquisition routes without repeating completed or non-retryable blocked routes; exclude obvious relevance false positives before spending reading budget.",
-    "Verify publication dates and retrieve the full formatted Frontiers articles if the publisher releases them; otherwise keep them staged and out of synthesis.",
-    "Run Sunday searches for Dec. 12-13 and complete the prepublication audit after the UTC week closes.",
-    "Commission cover and thumbnail only for newly admitted readings, then independently verify both assets and source comparisons before composition."
+    "After the UTC week closes, let the scheduled 9:07 p.m. Eastern closeout resume only pending current-week cursors and admit source-checked readings.",
+    "Let the build derive art commissions for newly eligible IDs; do not bypass the approved cover-and-thumbnail gate.",
+    "Preserve the Conversation and Nieman machine holds and the unrelated Rivian failure; do not promote them to satisfy source counts.",
+    "Recheck the two Frontiers leads only if final formatted articles and original-publication dates become verifiable.",
+    "Use the existing 2:07/6:07 late-index, 3:27/6:27 final-reading, 4:17/7:17/9:17 composition, and 8:45/10:45/11:30 verification passes; publish no coverage-only placeholder."
   ],
   "verification": {
     "audit_commit": "999030f7be0d70f9866dcec96c76b54562911775",
     "workflow_repair_commit": "33d934d4e54e773230d946686dbd56581dfc6532",
     "validated_refresh_commit": "d244b0b73eaf41526f2a8d629eb0c15470ef7e48",
-    "repository_validation": "pending Friday commit and triggered workflow",
+    "repository_validation": "pending Sunday atomic commit and triggered validation workflows",
     "pages_deployment": {
-      "status": "pending Friday commit and triggered workflow; open week remains unpublished"
+      "status": "pending Sunday commit; open week remains unpublished"
     },
     "live_site": "https://chengyu-ucsb.github.io/ai-attention-observatory/",
     "current_main_at_record": "752c661423048fcbd5a60f7adea4f67876d0f9d7",
     "current_main_before_friday_commit": "16ba8ee9d5c3801152fbab92c6d819a0fb039f87",
-    "friday_commit": null
+    "current_main_before_sunday_commit": "1db6fc8ca193661d2312b95b11082d2c381a2084",
+    "sunday_commit": null
   }
 }
