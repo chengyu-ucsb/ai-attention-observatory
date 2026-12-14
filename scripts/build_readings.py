@@ -75,7 +75,10 @@ def make_note(r):
         interpretation=section("discussion",1800)
         caveat=section("limitations",1000)
         abstract=src or clean(r.get("preview"))
-        introduction=first_two(sentences(abstract),410) if abstract else ""
+        # A checked full-article account should not reopen with an abstract
+        # fragment when the editor supplied an original source-grounded lead.
+        reviewed_lead=clean(full.get("overview")) if full.get("original_paraphrases_only") else ""
+        introduction=reviewed_lead or (first_two(sentences(abstract),410) if abstract else "")
         kind="Original full-article editorial reading" if full.get("original_paraphrases_only") else "Licensed full-text excerpts"
         provider=full.get("provenance") or "Europe PMC licensed full text"
     elif len(src)>=90:

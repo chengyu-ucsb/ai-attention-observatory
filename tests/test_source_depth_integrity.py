@@ -25,6 +25,7 @@ def article():
 def review():
     return {"doi": "10.1111/test.12345", "verified_url": "https://example.org/article",
             "verified_on": "2026-11-18", "method": "Students completed two randomly assigned tasks.",
+            "overview": "The checked article compares two assigned tasks without replacing the task itself.",
             "results": "The observed groups differed on the second task only.",
             "discussion": "The authors discuss a possible explanation for the observed difference.",
             "limitations": "The single-session design did not measure later learning.",
@@ -95,6 +96,12 @@ class SourceDepthIntegrityTests(unittest.TestCase):
 
 
 class CheckedReviewLifecycleTests(unittest.TestCase):
+    def test_checked_overview_replaces_abstract_fragment(self):
+        row = article()
+        source = review()
+        checked.apply([row], {"articles": [source]})
+        self.assertEqual(build_readings.make_note(row)["overview"], source["overview"])
+
     def test_reapply_is_idempotent_and_preserves_machine_extract(self):
         row = article()
         row["analysis"] = {"fulltext_url": "https://example.org/licensed",
