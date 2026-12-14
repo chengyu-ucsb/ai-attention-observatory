@@ -49,9 +49,15 @@ def valid_source(source):
 
 def note_digest(note):
     """Bind adaptations to the exact checked notes, version and source location."""
-    fields = ("fulltext_url", "source_version", "source_checked", "source_sections", "overview",
+    # Preserve the established fingerprint for older reviews that did not carry
+    # a checked lead. A substantive checked overview is new evidence and must
+    # invalidate any adaptation registered against the previous notes; an empty
+    # compatibility field is not a source change.
+    fields = ("fulltext_url", "source_version", "source_checked", "source_sections",
               "methods", "results", "discussion", "limitations", "review_scope")
     payload = {key: note.get(key) for key in fields}
+    if isinstance(note.get("overview"), str) and note["overview"].strip():
+        payload["overview"] = note["overview"]
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False,
                                     separators=(",", ":")).encode()).hexdigest()
 
