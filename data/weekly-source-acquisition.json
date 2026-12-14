@@ -1663,12 +1663,12 @@
       "kind": "scholarly",
       "published": "2026-12-11",
       "source_url": "https://doi.org/10.52340/erp.2026.06.01",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1679,8 +1679,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "7c871a11666b035b195f94109d7197f6c92ef4c994dec0ebd8e3560a4dd24a57": {
       "fingerprint": "2223a14c2f2153242c5f8fc5639db95eb51f1034fcbdf49385938ce60bb00043",
@@ -2936,15 +2946,17 @@
       "kind": "nonacademic",
       "published": "2026-12-09",
       "source_url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "63b47b6a79e4243a22d3fe42f2950262734d04a7e8866c49dcc08f1dcb26704c"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -2954,8 +2966,158 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/",
+          "final_url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "document": {
+        "source_url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 1,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 280,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 233,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 513,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 411,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 259,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 298,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 671,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 340,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 91,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 133,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 280
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 233
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 513
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 411
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 259
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 298
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 671
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 340
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 91
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 133
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 3238,
+        "units_retrieved": 10,
+        "source_sha256": "bea10a51f6770d0bc8b967048fe7a6305321142a10b6bae76b9e3b82a211fc4c",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/",
+        "final_url": "https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/"
+      },
+      "last_outcome": "partial_full_text"
     },
     "a03986082ce43c207dd7e6fdd3bd8caede975cc6bd20272aa0486bf52bac0d1b": {
       "fingerprint": "8570239c8a67c24ada8ca3177d23d21a50455f45f563d720c500c320c2c42f1d",
@@ -3182,9 +3344,9 @@
       "kind": "scholarly",
       "published": "2026-12-08",
       "source_url": "https://doi.org/10.1108/lfet-07-2026-0101",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -3198,8 +3360,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-14T17:16:19.972862+00:00"
     },
     "b9386cda04a24c2bd69c4f1a527eaf6cb820d2f5816295a85856f635543fc713": {
       "fingerprint": "ed3fd5b85313b08f7991fca26b3b24ae4230163116cab8b3d25c72d54c769701",
@@ -3341,12 +3516,12 @@
       "kind": "scholarly",
       "published": "2026-12-10",
       "source_url": "https://doi.org/10.65713/qpv2i203",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -3357,8 +3532,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "dc8458a4b854a7937a9a3a4d08f067b253cc7cd6cac6a26a3d67dc6fd7e475d5": {
       "fingerprint": "1f86d07258b8afc3bac6cd3ad543bd39e614bd15717eea997924e5d5c3ea57b3",
@@ -3619,12 +3804,12 @@
       "kind": "scholarly",
       "published": "2026-12-08",
       "source_url": "https://doi.org/10.3390/educsci16122104",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -3635,8 +3820,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "b96da3acb1af75a4a45d1eb6770c6975e92211d0ab3d7d6333fd5c3143fd1832": {
       "fingerprint": "c7d82ca7c94203f5abce470a32020820e10ed4b091a6410783d006624202bb39",
@@ -4073,15 +4268,17 @@
       "kind": "nonacademic",
       "published": "2026-12-10",
       "source_url": "https://www.chalkbeat.org/2026/12/10/education-groups-ask-google-to-let-schools-disable-ai-overviews/",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "source_unavailable",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "cede54dc163dc5f105cabd3cb7e4c353a7b9046ddb263f162302ce4181cdbd79"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -4091,8 +4288,18 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.chalkbeat.org/2026/12/10/education-groups-ask-google-to-let-schools-disable-ai-overviews/"
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "2d6c3e85c4b8a7ff7044cffa272f74dd7ded306cf2e18db939c2954e8c197174": {
       "fingerprint": "e72abd105f9b4020cd6ac5494552435239cb5b468cb43328599731192602b021",
@@ -4245,9 +4452,9 @@
       "kind": "scholarly",
       "published": "2026-12-08",
       "source_url": "https://doi.org/10.55047/tires.v5i4.2479",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -4261,8 +4468,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-14T17:18:22.387614+00:00"
     },
     "d23714a3ff3797177f077dbfc51499a936988b22a69e75b7e531b898567d96c0": {
       "fingerprint": "666361cb3913c10653eb4b2a14891e9fd32df073e535815a1030ad3b12f2af0c",
@@ -4427,9 +4647,9 @@
       "kind": "scholarly",
       "published": "2026-12-07",
       "source_url": "https://doi.org/10.2196/109721",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -4443,8 +4663,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-14T17:16:42.682473+00:00"
     },
     "6aa1cf02260cc4f4064518605081783e6375dc2db6b8dbe2fcbff0d59457a70a": {
       "fingerprint": "ac0eccbc1285c51fc91984504e417b2250974a7bffc577a03a28017aeeb91cd8",
@@ -4533,12 +4766,12 @@
       "kind": "scholarly",
       "published": "2026-12-07",
       "source_url": "https://doi.org/10.70838/pemj.660203",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -4549,8 +4782,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "756d529d575c14c89b76328f536ea45d7e75bc9ef23e49521ddfa38d81263993": {
       "fingerprint": "72ed9dc3e37fc35fdd9fc5b879e18a15b3adeb6b284be6032ffcf2faa6904ee2",
@@ -4676,9 +4919,9 @@
       "kind": "scholarly",
       "published": "2026-12-09",
       "source_url": "https://doi.org/10.70188/hg7sbz38",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -4692,8 +4935,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-14T17:18:45.242621+00:00"
     },
     "057acf9008e2cf195917947399c79980449b33c7e7fdaf242b68a16dcb7ce77d": {
       "fingerprint": "009ed07fc6f235c7ad23590c406135a2ff07708e03f6bcbc2ff21b31f5a6bf80",
@@ -5435,9 +5691,9 @@
       "kind": "scholarly",
       "published": "2026-12-08",
       "source_url": "https://doi.org/10.1108/tg-09-2026-0704",
-      "status": "pending",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -5451,8 +5707,21 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0,
+          "retry_after_seconds": 3600
+        }
+      ],
+      "source_text_saved": false,
+      "provider_attempted_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-14T17:17:51.238200+00:00"
     },
     "af3e55679aeb0c0f6f16441e6bb07a5ef46c11ecf22c8de686081e25ad9e9966": {
       "fingerprint": "e029d60947d8967858778cda7dead38a492a5cafdfd6f02c73ae74c1d8462a40",
@@ -5677,12 +5946,12 @@
       "kind": "scholarly",
       "published": "2026-12-07",
       "source_url": "https://doi.org/10.59075/jsrd.v7i10.724",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -5693,8 +5962,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-14T16:15:56.864769+00:00",
+      "last_outcome": "source_unavailable"
     },
     "515e370da778720fa5c67d3debfe9cc276ce4f1ebd893e1515b923a008b0576f": {
       "fingerprint": "a0344122b7b62821d547c8b9e42d6d5a8c3dfc6cfd8cd99eaba33cc592bd698e",
@@ -5886,9 +6165,9 @@
       "last_outcome": "source_unavailable"
     }
   },
-  "cursor": 80,
+  "cursor": 92,
   "provider_pauses": {
-    "provider:CORE": "2026-12-14T15:49:22.025467+00:00",
+    "provider:CORE": "2026-12-14T16:56:26.657854+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -6006,7 +6285,7 @@
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-14T15:49:22.025467+00:00",
+      "provider:CORE": "2026-12-14T16:56:26.657854+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
@@ -73357,22 +73636,23 @@
     }
   ],
   "input_fingerprint": "1cde40bbcef0e80e6488140ca03cb6c35b6981512319592027957d9adeec2ffe",
-  "state_sha256": "bc3ad40aa4a539b74c9fb812c7b6d428654cc75e6c2f3fbb6514d8337e7ce331",
+  "state_sha256": "9ab12589f299fe268b929c846e3afbafbd7bf2660c9c349065838ea0d89df0e2",
   "run": {
-    "checked_at": "2026-12-14T15:53:03.337908+00:00",
+    "checked_at": "2026-12-14T16:15:56.864769+00:00",
     "selected_records": 151,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 5,
-    "pending_records": 146,
-    "deferred_retry_records": 12,
+    "completed_records": 7,
+    "pending_records": 144,
+    "deferred_retry_records": 17,
     "statuses": {
       "access_blocked": 2,
       "full_document_retrieved_not_reviewed": 1,
-      "partial_full_text_not_reviewed": 2,
-      "pending": 117,
-      "pending_routes": 17,
-      "temporarily_unavailable": 12
+      "partial_full_text_not_reviewed": 3,
+      "pending": 105,
+      "pending_routes": 22,
+      "source_unavailable": 1,
+      "temporarily_unavailable": 17
     },
     "excluded": {},
     "duplicate_records": 0,
@@ -73382,7 +73662,9 @@
     "time_budget_seconds": 540.0,
     "item_time_budget_seconds": 60.0,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {},
+    "active_provider_pauses": {
+      "provider:CORE": "2026-12-14T16:56:26.657854+00:00"
+    },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
