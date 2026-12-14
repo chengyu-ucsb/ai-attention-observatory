@@ -64,7 +64,8 @@ class QualityScreenTests(unittest.TestCase):
   x=source_quality.screen(self.study())
   self.assertEqual(x["decision"],"include")
   self.assertEqual(x["venue_level"],"priority")
-  self.assertEqual(source_quality.screen(self.study("Frontiers in Psychology"))["venue_level"],"specialist")\n  self.assertEqual(source_quality.screen(self.study("Journal of Computers in Education"))["venue_level"],"specialist")
+  self.assertEqual(source_quality.screen(self.study("Frontiers in Psychology"))["venue_level"],"specialist")
+  self.assertEqual(source_quality.screen(self.study("Journal of Computers in Education"))["venue_level"],"specialist")
 
  def test_metadata_provider_is_not_journal(self):
   self.assertEqual(source_quality.screen(self.study("Crossref"))["reason"],"publication_venue_unverified")
