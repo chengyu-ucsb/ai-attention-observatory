@@ -59,4 +59,40 @@ class EditorialReadingTests(unittest.TestCase):
         self.assertNotEqual(reading['research_type'],'editorial')
 
 
+    def test_manual_source_checked_intake_requires_exact_metadata(self):
+        from editorial_source_reviews import merge_source_checked_records, apply
+        review = {
+            "url":"https://example.org/checked","source_url":"https://example.org/checked",
+            "source_checked":"2026-12-11","title":"How AI changes student attention",
+            "author":"A. Reporter","thesis":"A source-specific thesis long enough for a public reading.",
+            "reasoning":"The author connects the system design to what students do.",
+            "examples":"A teacher compares an unaided task with an AI-assisted task.",
+            "tension":"The example identifies a concern but does not establish prevalence.",
+            "implications":"Keep the comparison visible.","open_question":"Does it transfer?",
+            "qualification":"This report contains no controlled outcome test.",
+            "reading_basis":"Complete original article checked.",
+            "intake":{"published":"2026-12-10","venue":"Example News",
+                      "lane":"AI & cognition","format":"Technology journalism",
+                      "source_type":"journalism"},
+        }
+        rows=[]
+        self.assertEqual(merge_source_checked_records(
+            rows,{"entries":[review]},today=__import__("datetime").date(2026,12,14)),1)
+        self.assertEqual(rows[0]["publication_date_provenance"]["basis"],
+                         "editor_verified_original_publication_date")
+        self.assertTrue(rows[0]["publication_date_provenance"]["independently_verified"])
+        applied=apply(rows,{"entries":[review]})[0]
+        self.assertEqual(applied["reading"]["level"],"curated")
+        self.assertEqual(applied["reading"]["overview"],review["thesis"])
+        self.assertIn("note_sha256",applied["source_review"])
+
+    def test_audit_style_review_without_intake_does_not_create_record(self):
+        from editorial_source_reviews import merge_source_checked_records
+        review={"url":"https://example.org/lead","source_checked":"2026-12-11"}
+        rows=[]
+        self.assertEqual(merge_source_checked_records(
+            rows,{"entries":[review]},today=__import__("datetime").date(2026,12,14)),0)
+        self.assertEqual(rows,[])
+
+
 if __name__=='__main__':unittest.main()

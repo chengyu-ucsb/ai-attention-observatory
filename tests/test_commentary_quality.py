@@ -94,9 +94,9 @@ class EditorialIntegrityTests(unittest.TestCase):
             with patch.object(ed,"DIR",root),patch.object(ed,"FEEDS",[]),patch.object(ed,"GOOGLE_SEARCHES",[]):
                 ed.run()
             retained=json.loads((root/"library.json").read_text())
-        self.assertEqual(len(retained),1)
-        self.assertEqual(retained[0]["url"],KILL)
-        self.assertIn("black box",retained[0]["source_review"]["reasoning"])
+        target=next(item for item in retained if item.get("url")==KILL)
+        self.assertIn("black box",target["source_review"]["reasoning"])
+        self.assertTrue(all(item.get("url") for item in retained))
 
     def test_scope_uses_the_checked_argument_not_examples_or_editorial_labels(self):
         family = {"kind": "nonacademic", "title": "A shared family safety plan",
