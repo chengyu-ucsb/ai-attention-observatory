@@ -68,7 +68,7 @@ def merge_source_checked_records(records,config=None,today=None):
             "format":intake["format"],"source_type":intake["source_type"],
             "source_type_basis":"manual_source_checked",
             "publication_date_provenance":{
-                "basis":"publisher_article_original_date",
+                "basis":"editor_verified_original_publication_date",
                 "raw":published.isoformat(),"date":published.isoformat(),
                 "timezone":"UTC","source_url":url,
                 "checked_on":source["source_checked"],
