@@ -24,7 +24,8 @@ from search_plan import OPEN_TOPIC, discovery_window
 from source_quality import emerging_human_topic
 from news_quality import useful_description, publisher_url
 from editorial_corrections import apply as apply_editorial_corrections
-from editorial_source_reviews import apply as apply_source_reviews
+from editorial_source_reviews import (apply as apply_source_reviews,
+                                      merge_source_checked_records)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIR = ROOT / "data"
@@ -538,6 +539,8 @@ def apply_discovery_evidence(data, status):
 def run(*, cached_only=False):
     path = DIR / "library.json"
     data = apply_source_reviews(apply_editorial_corrections(json.loads(path.read_text())))
+    manual_added = merge_source_checked_records(data)
+    data = apply_source_reviews(data)
     from editorial_feed_cache import load_cache, candidate_items, coverage_report
     cache = load_cache(DIR / "editorial-feed-cache.json", FEEDS)
     added, status, quarantine = collect(data, cached_items=candidate_items(cache, FEEDS, now=TODAY),
@@ -554,7 +557,11 @@ def run(*, cached_only=False):
     week = json.loads(week_path.read_text())
     start, end = previous_week(TODAY)
     week["items"] = [row for row in data if weekly_eligible(row, start, end)]
-    week["run"].update(total=len(data), nonacademic_added=len(added),
+    status["manual_source_checked_intake"] = {
+        "added": manual_added,
+        "policy": "Complete source review plus explicit publisher metadata; audit leads alone are not intake.",
+    }
+    week["run"].update(total=len(data), nonacademic_added=len(added) + manual_added,
         nonacademic_total=sum(x.get("kind") == "nonacademic" for x in data))
     week["run"]["new"] = week["run"].get("new", 0) + len(added)
     week["run"].setdefault("stats", {})["editorial_feeds"] = status
