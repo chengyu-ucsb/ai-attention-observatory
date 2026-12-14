@@ -79,7 +79,7 @@ class EditorialReadingTests(unittest.TestCase):
         self.assertEqual(merge_source_checked_records(
             rows,{"entries":[review]},today=__import__("datetime").date(2026,12,14)),1)
         self.assertEqual(rows[0]["publication_date_provenance"]["basis"],
-                         "publisher_article_original_date")
+                         "editor_verified_original_publication_date")
         self.assertTrue(rows[0]["publication_date_provenance"]["independently_verified"])
         applied=apply(rows,{"entries":[review]})[0]
         self.assertEqual(applied["reading"]["level"],"curated")
