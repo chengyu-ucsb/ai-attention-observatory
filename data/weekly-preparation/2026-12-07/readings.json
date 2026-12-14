@@ -6,9 +6,9 @@
     "to": "2026-12-13",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-14T14:17:20.821493+00:00",
+  "observation_at": "2026-12-14T14:29:51.252753+00:00",
   "packet_sha256": "a8f6c2b9a702b9da8ba676d728bacb890055c6254ee47f208ad91d7776549e3d",
-  "acquisition_state_sha256": "937a5450ff565d6f6cd28c2e978ffbc784dd947753175b9427766aae7f917b35",
+  "acquisition_state_sha256": "a42361b91d23d94a056bf048fc7b571386025700ddb98d978bf47fc5281e7435",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -3935,10 +3935,10 @@
         "metadata_observed_at": "2026-12-09T07:40:51.159035+00:00",
         "preparation_first_seen_at": "2026-12-09T07:40:51.159035+00:00",
         "complete_reading_attempt": {
-          "status": "copied_source_passage",
+          "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-12",
-          "next_at": "2026-12-14",
+          "last_at": "2026-12-14",
+          "next_at": "2026-12-16",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -3998,8 +3998,32 @@
         "first_seen": "2026-12-12",
         "content_access": "headline_only",
         "metadata_observed_at": "2026-12-12T01:27:09.287139+00:00",
-        "preparation_first_seen_at": "2026-12-12T04:11:31.883240+00:00"
-      }
+        "preparation_first_seen_at": "2026-12-12T04:11:31.883240+00:00",
+        "complete_reading_attempt": {
+          "status": "copied_source_passage",
+          "stage": "synthesis",
+          "last_at": "2026-12-14",
+          "next_at": "2026-12-16",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.niemanlab.org/2026/12/we-move-past-the-attention-economy/",
+              "status": "partial_full_text",
+              "final_url": "https://www.niemanlab.org/2026/12/we-move-past-the-attention-economy/",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.niemanlab.org/2026/12/we-move-past-the-attention-economy/"
+            }
+          ]
+        }
+      },
+      "acquisition_receipt_sha256": "96f594ad58066afa81b577117dcac64a2afc788203c7f37a0b1afd4ac7712d36"
     },
     "8cf3ea3f67082ddcf4fc599fea781ad0f0fcca844738d532c8e1fea0c9bf065a": {
       "input_fingerprint": "e43dabf45bf18876db90d4ea9700b06c1bf47eebf3e27af1a786e89b2d150158",
@@ -4309,5 +4333,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "793274260df0f6e4e81b8dcc66455c92b85edd47fceb9da53347c7fbf8128eee"
+  "metadata_sha256": "70e908cff67909fcae1bf1218fe45676addf02da066cd9832a8b03104c948b1e"
 }
