@@ -91,6 +91,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(pipeline.closeout_plan(self.root, NOW + dt.timedelta(days=7))['week'], '2026-11-09')
         self.assertEqual(pipeline.folder_for(self.root, NOW.replace(hour=0), 'preparing').name, '2026-11-09')
 
+    def test_preparing_packet_left_by_missed_closeout_is_a_hold_not_error(self):
+        observed = NOW - dt.timedelta(hours=11)
+        self.packet['observation_at'] = observed.isoformat()
+        self.packet['phase'] = 'preparing'
+        self.packet['run']['date'] = observed.date().isoformat()
+        self.save_packet()
+        result = pipeline.reading_plan(self.root, NOW, 'closed')
+        self.assertFalse(result['ready'])
+        self.assertEqual(result['status'], 'awaiting_closeout')
+
     def test_final_reading_requires_actual_late_index_packet(self):
         self.packet['coverage']['closeout_passes'].pop('late_index'); self.save_packet()
         self.assertFalse(pipeline.reading_plan(self.root, NOW)['ready'])

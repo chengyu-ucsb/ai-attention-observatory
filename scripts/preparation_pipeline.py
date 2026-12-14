@@ -116,9 +116,15 @@ def reading_plan(root=ROOT, now=None, phase="closed"):
     if not (folder / "packet.json").exists():
         return dict(result, status="awaiting_preparation")
     packet = read(folder / "packet.json")
-    validate_packet(packet, now)
     if packet["phase"] != phase:
-        return dict(result, status="awaiting_closeout")
+        # A missed closeout can leave the prior open-week packet in the folder
+        # that is now the closed-week namespace. Validate that packet against
+        # its own real observation before reporting a hold; do not reinterpret
+        # it as a closed packet or crash every downstream recovery check.
+        validate_packet(packet, packet.get("observation_at"))
+        return dict(result, status=("awaiting_closeout" if phase == "closed"
+                                    else "awaiting_preparation"))
+    validate_packet(packet, now)
     if phase == "closed":
         closed_packet(packet, now)
         if "late_index" not in packet["coverage"].get("closeout_passes", {}):
