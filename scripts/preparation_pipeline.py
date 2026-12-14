@@ -123,7 +123,9 @@ def reading_plan(root=ROOT, now=None, phase="closed"):
         # it as a closed packet or crash every downstream recovery check.
         validate_packet(packet, packet.get("observation_at"))
         return dict(result, status=("awaiting_closeout" if phase == "closed"
-                                    else "awaiting_preparation"))
+                                    else "awaiting_preparation"),
+                    packet_phase=packet["phase"],
+                    next_action=("closeout" if phase == "closed" else "prepare"))
     validate_packet(packet, now)
     if phase == "closed":
         closed_packet(packet, now)
