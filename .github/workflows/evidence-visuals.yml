@@ -69,7 +69,8 @@ jobs:
 
   # One-time trusted-branch recovery: save the tested projection without
   # transferring multi-megabyte JSON through the editorial connector.
-  # This job restores the original read-only workflow in its own commit.
+  # Restore the original read-only workflow through the editorial connection
+  # before merging; the runner's token must not edit workflow files.
   save-reviewed-projection:
     if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/visual-recheck-1999813-20261214' && github.repository == 'chengyu-ucsb/ai-attention-observatory'
     needs: check
@@ -83,7 +84,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
-      - name: Download validated projection and restore original workflow
+      - name: Download validated projection
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -103,13 +104,13 @@ jobs:
           for p in files:
               shutil.copyfile(p, Path("data") / p.name)
           PY
-          git show 8303bffdeec95ed6189f4479d000a6eee758004e:.github/workflows/evidence-visuals.yml > .github/workflows/evidence-visuals.yml
       - name: Check and save only the reviewed projections
         run: |
           set -euo pipefail
           git diff --check
-          git add -- data/editorial-weekly.json data/reading-review.json data/public-library.json data/public-weekly.json data/visual-work-queue.json .github/workflows/evidence-visuals.yml
+          git add -- data/editorial-weekly.json data/reading-review.json data/public-library.json data/public-weekly.json data/visual-work-queue.json
           git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save validated evidence visual projections and restore read-only checks'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save validated evidence visual projections'
           git push origin "HEAD:$GITHUB_REF"
