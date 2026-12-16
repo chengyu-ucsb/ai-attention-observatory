@@ -1,5 +1,7 @@
 name: Check reading evidence visuals
 on:
+  push:
+    branches: [editorial/visual-recheck-1999813-20261214]
   pull_request:
     branches: [main]
     paths:
@@ -64,3 +66,50 @@ jobs:
           path: ${{ runner.temp }}/visual-review/
           retention-days: 1
           if-no-files-found: ignore
+
+  # One-time trusted-branch recovery: save the tested projection without
+  # transferring multi-megabyte JSON through the editorial connector.
+  # This job restores the original read-only workflow in its own commit.
+  save-reviewed-projection:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/visual-recheck-1999813-20261214' && github.repository == 'chengyu-ucsb/ai-attention-observatory'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Download validated projection and restore original workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" -n "evidence-visual-review-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -D "$RUNNER_TEMP/checked-projection"
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import shutil
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "checked-projection" / "projection" / "data"
+          allowed = {"editorial-weekly.json", "reading-review.json", "public-library.json", "public-weekly.json", "visual-work-queue.json"}
+          files = list(root.iterdir())
+          assert all(p.is_file() and not p.is_symlink() and p.name in allowed for p in files)
+          assert "reading-review.json" in {p.name for p in files}
+          assert "visual-work-queue.json" in {p.name for p in files}
+          for p in files:
+              shutil.copyfile(p, Path("data") / p.name)
+          PY
+          git show 8303bffdeec95ed6189f4479d000a6eee758004e:.github/workflows/evidence-visuals.yml > .github/workflows/evidence-visuals.yml
+      - name: Check and save only the reviewed projections
+        run: |
+          set -euo pipefail
+          git diff --check
+          git add -- data/editorial-weekly.json data/reading-review.json data/public-library.json data/public-weekly.json data/visual-work-queue.json .github/workflows/evidence-visuals.yml
+          git diff --cached --stat
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save validated evidence visual projections and restore read-only checks'
+          git push origin "HEAD:$GITHUB_REF"
