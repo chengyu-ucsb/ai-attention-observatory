@@ -210649,7 +210649,9 @@
     "candidates": 265,
     "last_seven_days": 270,
     "nonacademic_added": 0,
-    "nonacademic_total": 79
+    "nonacademic_total": 79,
+    "editorial_selections_added": 0,
+    "product_examples": 4
   },
   "items": [
     {
@@ -215082,19 +215084,63 @@
       "metadata_observed_at": "2026-12-16T22:11:46.852628+00:00",
       "preparation_first_seen_at": "2026-12-16T22:11:46.852628+00:00",
       "reading": {
-        "level": "abstract",
-        "provenance": "Crossref publisher-supplied abstract",
-        "overview": "This paper presents a two-stage defensive pipeline pairing a class-balanced Conditional Variational Autoencoder with a Wasserstein Generative Adversarial Network and Gradient Penalty (CVAE-WGAN-GP) with a Residual Feature-Attention Network (ResAttnNet).",
+        "level": "full_text",
+        "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+        "overview": "Abstract Phishing campaigns increasingly combine homoglyph-masked URLs, obfuscated HTML Document Object Model (DOM) credential hooks, and large language model (LLM) paraphrasing to bypass conventional lexical filters. In production security operations centers, this evasion is compounded by severe positive-class scarcity, where benign traffic vastly outnumbers malicious lures.",
         "methods": "",
         "findings": "",
-        "interpretation": "",
+        "interpretation": "This paper presented a class-balanced CVAE-WGAN-GP and Residual Feature-Attention pipeline engineered for polymorphic phishing detection under severe class skew. Balancing generator minibatches 50/50, selecting critic-filtered Beta-interpolated samples, and training ResAttnNet with synthetic loss weight 0.55 yielded 0.9800 Accuracy, 0.8193 F1-score, and 0.8120 MCC on held-out test telemetry while cutting False Positive Rate by 38.04% over the unaugmented attention baseline at 0.0069 ms/sample latency. Integrated Gradients attributions confirmed that structural DOM hooks (47.82%) and semantic brand-impersonation signals remain critical when surface URL indicators are obfuscated. Future extensions will evaluate cross-corpus transfer on live enterprise telemetry streams, incorporate randomized smoothing for white-box DOM robustness, and test federated CVAE-WGAN training across multi-tenant security CRediT Authorship Contribution Statement: Maheshwari Antosh Dyade: Conceptualization, Methodology, Software, Validation, Formal analysis, Writing – original draft, Visualization. Dr. Sai Prasad Potharaju: Supervision, Methodology review, Validation, Writing – review & editing Declaration of Competing Interest: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. Funding Statement: This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Data and Code Availability: All benchmark scripts and evaluation outputs are available from the Ethical Approval: This study relies exclusively on programmatic multi-modal feature telemetry without human subjects, clinical records, or live credential harvesting. Declarati",
         "limitations": "",
         "sample": "",
-        "section_coverage": [],
-        "extraction_depth": "abstract_only",
-        "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
+        "section_coverage": [
+          "discussion"
+        ],
+        "extraction_depth": "limited",
+        "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "fulltext_attempt": {
+        "attempts": 1,
+        "last_at": "2026-12-16T22:49:02+00:00",
+        "pipeline_version": 3,
+        "status": "missing_sections",
+        "next_at": "2026-12-30T22:49:02+00:00"
+      },
+      "open_access_url": "https://doi.org/10.21203/rs.3.rs-11888326/v1",
+      "analysis": {
+        "provenance": "OpenAlex cached licensed OA PDF; local text extraction (not OCR)",
+        "license": "cc-by",
+        "fulltext_url": "https://doi.org/10.21203/rs.3.rs-11888326/v1",
+        "license_url": "https://doi.org/10.21203/rs.3.rs-11888326/v1",
+        "methods": "",
+        "results": "",
+        "discussion": "This paper presented a class-balanced CVAE-WGAN-GP and Residual Feature-Attention pipeline engineered for polymorphic phishing detection under severe class skew. Balancing generator minibatches 50/50, selecting critic-filtered Beta-interpolated samples, and training ResAttnNet with synthetic loss weight 0.55 yielded 0.9800 Accuracy, 0.8193 F1-score, and 0.8120 MCC on held-out test telemetry while cutting False Positive Rate by 38.04% over the unaugmented attention baseline at 0.0069 ms/sample latency. Integrated Gradients attributions confirmed that structural DOM hooks (47.82%) and semantic brand-impersonation signals remain critical when surface URL indicators are obfuscated. Future extensions will evaluate cross-corpus transfer on live enterprise telemetry streams, incorporate randomized smoothing for white-box DOM robustness, and test federated CVAE-WGAN training across multi-tenant security CRediT Authorship Contribution Statement: Maheshwari Antosh Dyade: Conceptualization, Methodology, Software, Validation, Formal analysis, Writing – original draft, Visualization. Dr. Sai Prasad Potharaju: Supervision, Methodology review, Validation, Writing – review & editing Declaration of Competing Interest: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. Funding Statement: This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Data and Code Availability: All benchmark scripts and evaluation outputs are available from the Ethical Approval: This study relies exclusively on programmatic multi-modal feature telemetry without human subjects, clinical records, or live credential harvesting. Declaration of Generative AI and AI-Assisted Technologies: In accordance with Elsevier, IEEE, and Springer Nature editorial guidelines on generative artificial intelligence, the authors disclose that AI- assisted coding and manuscript formatting tools were used solely to verify Python pipeline reproducibility, render publication figures, and check bibliographic consistency. All experimental hypotheses, mathematical derivations, empirical runs, statistical tests, and scientific conclusions were independently verified by the authors, who assume full responsibility for manuscript integrity.",
+        "limitations": "",
+        "figures": [],
+        "key_idea": "This paper presented a class-balanced CVAE-WGAN-GP and Residual Feature-Attention pipeline engineered for polymorphic phishing detection under severe class skew. Balancing generator minibatches 50/50, selecting critic-filtered Beta-interpolated samples, and training ResAttnNet wi",
+        "extraction_date": "2026-12-16",
+        "extraction_version": 3,
+        "sections_available": [
+          "discussion"
+        ],
+        "pdf_text_extraction": "pypdf; section boundary heuristics; check source"
+      },
+      "pdf_fulltext_attempt": {
+        "version": 1,
+        "status": "full_text",
+        "last_at": "2026-12-16",
+        "next_at": "2027-12-16",
+        "attempts": 1
       }
     },
     {
@@ -215557,6 +215603,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -216007,6 +216062,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -216367,6 +216431,40 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "fulltext_attempt": {
+        "attempts": 1,
+        "last_at": "2026-12-16T22:49:01+00:00",
+        "pipeline_version": 3,
+        "status": "waiting_for_machine_text",
+        "next_at": "2026-12-23T22:49:01+00:00"
+      },
+      "open_access_url": "https://doi.org/10.31235/osf.io/ct485",
+      "pdf_fulltext_attempt": {
+        "version": 1,
+        "status": "no_licensed_machine_pdf",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-06",
+        "attempts": 1
+      },
+      "repository_recovery": {
+        "version": 1,
+        "status": "provider_incomplete",
+        "last_at": "2026-12-16",
+        "next_at": "2026-12-18",
+        "attempts": 1,
+        "providers": [
+          "unpaywall_checked"
+        ]
       }
     },
     {
@@ -216434,6 +216532,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -216756,6 +216863,40 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "fulltext_attempt": {
+        "attempts": 1,
+        "last_at": "2026-12-16T22:49:01+00:00",
+        "pipeline_version": 3,
+        "status": "waiting_for_machine_text",
+        "next_at": "2026-12-23T22:49:01+00:00"
+      },
+      "open_access_url": "https://doi.org/10.31235/osf.io/ct485_v1",
+      "pdf_fulltext_attempt": {
+        "version": 1,
+        "status": "no_licensed_machine_pdf",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-06",
+        "attempts": 1
+      },
+      "repository_recovery": {
+        "version": 1,
+        "status": "provider_incomplete",
+        "last_at": "2026-12-16",
+        "next_at": "2026-12-18",
+        "attempts": 1,
+        "providers": [
+          "unpaywall_checked"
+        ]
       }
     },
     {
@@ -216834,6 +216975,22 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": true
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "publisher_html_attempt": {
+        "version": 2,
+        "status": "license_not_verified",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-15",
+        "attempts": 1
       }
     },
     {
@@ -216914,6 +217071,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -217176,6 +217342,33 @@
         "limitations": "",
         "sample": "",
         "notice": "No accessible abstract or licensed text has been indexed for this record."
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "fulltext_attempt": {
+        "attempts": 1,
+        "last_at": "2026-12-16T22:49:01+00:00",
+        "pipeline_version": 3,
+        "status": "waiting_for_license",
+        "next_at": "2026-12-30T22:49:02+00:00"
+      },
+      "open_access_url": "https://doi.org/10.33965/celda2026_202607l007",
+      "repository_recovery": {
+        "version": 1,
+        "status": "license_unverified",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-15",
+        "attempts": 1,
+        "providers": [
+          "unpaywall_checked"
+        ]
       }
     },
     {
@@ -217254,6 +217447,22 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "publisher_html_attempt": {
+        "version": 2,
+        "status": "license_not_verified",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-15",
+        "attempts": 1
       }
     },
     {
@@ -217711,6 +217920,33 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": true
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
+      },
+      "fulltext_attempt": {
+        "attempts": 1,
+        "last_at": "2026-12-16T22:49:02+00:00",
+        "pipeline_version": 3,
+        "status": "waiting_for_license",
+        "next_at": "2026-12-30T22:49:02+00:00"
+      },
+      "open_access_url": "https://doi.org/10.33989/2075-146x.2026.38.382224",
+      "repository_recovery": {
+        "version": 1,
+        "status": "license_unverified",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-15",
+        "attempts": 1,
+        "providers": [
+          "unpaywall_checked"
+        ]
       }
     },
     {
@@ -218169,6 +218405,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -227217,6 +227462,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
@@ -227457,6 +227711,15 @@
         "notice": "Structured highlights selected from the source abstract; not an appraisal of the full paper.",
         "research_type": "unclassified",
         "reported_findings": false
+      },
+      "oa_checked": "2026-12-16",
+      "oa_pass_version": 3,
+      "pmc_oai_attempt": {
+        "version": 1,
+        "status": "no_pmc_record",
+        "last_at": "2026-12-16",
+        "next_at": "2027-01-13",
+        "attempts": 1
       }
     },
     {
