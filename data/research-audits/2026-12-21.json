@@ -1,0 +1,354 @@
+{
+  "edition_date": "2026-12-21",
+  "publication_window": {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "timezone": "UTC",
+    "window_closed": false
+  },
+  "checked_at": "2026-12-16T23:08:06Z",
+  "status": "wednesday_discovery_source_check_complete_window_open",
+  "guardrails": {
+    "public_publication_performed": false,
+    "current_open_week_kept_staged": true,
+    "successful_checkpoints_preserved": true,
+    "unchanged_failed_inputs_rerun": false,
+    "held_draft_promoted": false,
+    "provider_restrictions_bypassed": false,
+    "third_party_messages_sent": false,
+    "paid_capacity_used": false
+  },
+  "current_packet": {
+    "namespace": "data/weekly-preparation/2026-12-14",
+    "observation_at": "2026-12-16T20:16:45.808769+00:00",
+    "phase": "preparing",
+    "status": "partial",
+    "public_eligible": false,
+    "source_checked": false,
+    "approved": false,
+    "items_total": 34,
+    "scholarly": 26,
+    "nonacademic": 8,
+    "publication_date_counts": {
+      "2026-12-14": 4,
+      "2026-12-15": 12,
+      "2026-12-16": 18
+    },
+    "genre_classification_present": true,
+    "configured_query_status": "partial",
+    "closeout_required": true,
+    "acquisition": {
+      "checked_at": "2026-12-16T20:52:19Z",
+      "attempted_this_run": 12,
+      "completed_this_run": 6,
+      "pending_total": 28,
+      "stop_reason": "record_limit",
+      "provider_pause": "CORE retry after 2026-12-16T21:52:19Z",
+      "status_counts": {
+        "temporarily_unavailable": 11,
+        "pending_routes": 8,
+        "pending": 9,
+        "source_unavailable": 3,
+        "partial_full_text_not_reviewed": 1,
+        "access_blocked": 2
+      }
+    },
+    "reading_receipts": {
+      "completed_source_checked_summaries": 0,
+      "explicit_machine_holds": 1,
+      "held_item": "The race for attention pivots to value",
+      "held_reason": "copied_source_passage",
+      "next_attempt_on_or_after": "2026-12-17",
+      "action": "hold preserved; not promoted"
+    },
+    "assessment": "Normal for Wednesday preparation, but not yet synthesis-ready. The independent search found relevant omissions, so the packet cannot be treated as comprehensive."
+  },
+  "job_review": {
+    "head_observed": "c0e8e3accbdb0023e1e459ecdb5669189c21ad04",
+    "scheduled_runs": [
+      {
+        "run_id": 49912802035,
+        "name": "Prepare rolling weekly readings",
+        "conclusion": "success",
+        "note": "Current-week capture step skipped because the saved packet was already current; no destructive restart."
+      },
+      {
+        "run_id": 49917630667,
+        "name": "Resume weekly source discovery",
+        "conclusion": "success",
+        "note": "Late-index resume and date/genre verification completed; recovery-only save steps skipped as unnecessary."
+      },
+      {
+        "run_id": 49918416297,
+        "name": "Finalize weekly source readings",
+        "conclusion": "success",
+        "note": "Bounded acquisition/reading completed; continuation step and verify job skipped because no additional due reading was dispatched."
+      },
+      {
+        "run_id": 49919579862,
+        "name": "Retrieve weekly article sources",
+        "conclusion": "success",
+        "note": "Bounded source retrieval and metadata checkpoint completed; verify job skipped because no downstream publication verification was required."
+      }
+    ],
+    "most_recent_failed_or_warning_state": {
+      "workflow_failure_observed": false,
+      "warnings": [
+        "Acquisition stopped at the bounded record limit with 28 records still pending.",
+        "One machine reading is held for a copied source passage.",
+        "Configured discovery remains partial and the publication window is still open."
+      ],
+      "repair": "Preserved all successful checkpoints and added omitted publisher-verified candidates through the supported brief-lead intake path; no failed input was replayed."
+    }
+  },
+  "searches": [
+    {
+      "lane": "academic_open_search",
+      "query": "site:frontiersin.org OR site:springer.com OR site:nature.com OR site:tandfonline.com \"generative AI\" attention learning cognitive offloading published December 14 2026 OR December 15 2026 OR December 16 2026",
+      "outcome": "Found three directly relevant open-access articles absent from the rolling packet and one Frontiers article requiring full-text review."
+    },
+    {
+      "lane": "education_reporting",
+      "query": "Education Week AI learning attention cognition December 14 2026 December 15 2026 December 16 2026",
+      "outcome": "Found an Education Week report on the Compass evidence map; source and counts checked."
+    },
+    {
+      "lane": "education_policy_and_practice",
+      "query": "site:insidehighered.com OR site:hechingerreport.org generative AI learning attention December 2026",
+      "outcome": "Found a SUNY assessment-policy report and Hechinger reporting on teacher-facing AI. The Hechinger claim was followed to the original NBER record."
+    },
+    {
+      "lane": "original_research_follow_up",
+      "query": "site:nber.org/papers/w36146 \"The Effects of Teacher-Facing Generative AI\"",
+      "outcome": "Verified NBER Working Paper 36146, DOI 10.3386/w36146, authors and abstract. The official record exposes only a December 2026 issue date, so exact-day eligibility remains unresolved."
+    },
+    {
+      "lane": "general_news_and_policy",
+      "query": "AI attention learning schools policy December 14 2026 December 15 2026 December 16 2026 AP BBC NPR Tech Policy Press",
+      "outcome": "Found an AP campus report dated December 16 but the original page was not legally accessible in this run; retained as access-blocked, not source checked. Other results were derivative, promotional, or outside the Observatory relevance threshold."
+    }
+  ],
+  "candidates": [
+    {
+      "canonical_id": "10.1186/s12916-026-05464-w",
+      "title": "Artificial intelligence chatbot use and cognitive outcomes among adolescents: findings from the Adolescent Brain Cognitive Development Study",
+      "genre": "research article",
+      "publication_date": "2026-12-15",
+      "source": "BMC Medicine",
+      "url": "https://doi.org/10.1186/s12916-026-05464-w",
+      "access": "open access full publisher HTML",
+      "disposition": "source_checked_brief_lead_staged",
+      "source_check": {
+        "people_and_task": "780 adolescents at 21 U.S. sites contributed three weeks of Android app-use data and completed objective NIH Toolbox cognitive tests.",
+        "concrete_example": "Forty participants used an educational AI app; the authors separately classified companion, educational and general-purpose AI apps.",
+        "measured_or_observed": "Any educational-chatbot use was associated with lower total, crystallized and fluid cognition. After false-discovery correction, picture-sequence memory and picture vocabulary remained lower; flanker, processing speed and card-sort outcomes were not significant.",
+        "counts_and_denominators": "140/780 used at least one AI app; 58 used companion, 40 educational and 63 general-purpose apps.",
+        "interpretation_changing_limit": "This is cross-sectional observational evidence. It cannot distinguish whether educational-chatbot use affected cognition or adolescents with different cognitive profiles selected those apps. Use was binary, Android-only, and did not capture browser/laptop use, content or intensity."
+      }
+    },
+    {
+      "canonical_id": "10.1007/s40692-026-00410-4",
+      "title": "Short- and long-term impacts of generative AI-assisted debugging on learning outcomes, retention, and perceptions",
+      "genre": "quasi-experimental research article",
+      "publication_date": "2026-12-15",
+      "source": "Journal of Computing in Higher Education",
+      "url": "https://doi.org/10.1007/s40692-026-00410-4",
+      "access": "open access full publisher HTML",
+      "disposition": "source_checked_brief_lead_staged",
+      "source_check": {
+        "people_and_task": "152 first-year undergraduates in six course sections completed five weekly two-hour debugging sessions; 79 used LLAMA assistance and 73 used traditional resources.",
+        "concrete_example": "Students debugged syntax, logical and runtime errors and later completed a closed-book assessment plus a seven-week delayed test.",
+        "measured_or_observed": "The AI-assisted group was faster and better on some immediate syntax and explanation tasks, but several logical-error comparisons were null and the traditional group did better on runtime errors in program writing. Closed-book total performance showed no clear group difference. At seven weeks the traditional group scored higher overall and on several conceptual and code-comprehension outcomes, while syntax and runtime conceptual comparisons were not significant.",
+        "counts_and_denominators": "79 AI-assisted and 73 control students; six sections; five sessions; delayed retention assessed seven weeks later.",
+        "interpretation_changing_limit": "Assignment was by existing course section rather than random selection. The study used one first-year course, one instructor and one model, and engagement with the assistant varied."
+      }
+    },
+    {
+      "canonical_id": "10.1007/s11412-026-09512-8",
+      "title": "Polished artifacts, fragile engagement? Tackling the challenge of reduced epistemic effort in human–AI knowledge construction",
+      "genre": "conceptual article",
+      "publication_date": "2026-12-14",
+      "source": "International Journal of Computer-Supported Collaborative Learning",
+      "url": "https://doi.org/10.1007/s11412-026-09512-8",
+      "access": "open access full publisher HTML",
+      "disposition": "source_checked_brief_lead_staged",
+      "source_check": {
+        "author_argument": "The authors connect automation bias with artifact-oriented epistemic closure: a polished AI-produced text or presentation can look complete enough to end critique and revision.",
+        "concrete_example": "They propose designing AI as an argumentative partner or challenger during knowledge-artifact construction rather than only as an answer generator.",
+        "measured_or_observed": "No participants or outcomes were measured; the article proposes mechanisms and design directions.",
+        "interpretation_changing_limit": "The arrows in the framework are hypotheses conditional on task, user and design. The paper does not establish a causal reduction in effort and explicitly calls for empirical validation."
+      }
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2055756",
+      "title": "AI Writing Assistant Use and Cognitive Offloading in L2 Writing: Longitudinal Evidence on Revision-Skill Transfer",
+      "genre": "longitudinal observational research article",
+      "publication_date": "2026-12-15",
+      "source": "Frontiers in Psychology",
+      "url": "https://doi.org/10.3389/fpsyg.2026.2055756",
+      "access": "publisher abstract verified",
+      "disposition": "brief_lead_staged_full_article_pending",
+      "source_check": {
+        "abstract_result": "The abstract reports a curvilinear association: unaided revision-skill transfer was lowest at both low and high use and highest at moderate use.",
+        "mixed_or_null_result": "The proposed indirect effect was borderline with a two-sided bootstrap p=.052 and a confidence interval including zero; the direct path was null.",
+        "interpretation_changing_limit": "A full-article check is still required for sample, task, time points, measurement invariance and denominators before editorial use."
+      }
+    },
+    {
+      "canonical_id": "10.3386/w36146",
+      "title": "The Effects of Teacher-Facing Generative AI: National K-12 Evidence",
+      "genre": "working paper",
+      "publication_date": null,
+      "publication_date_resolution": "NBER official record confirms December 2026 but not an exact day; Hechinger reported it on December 14. Keep ineligible until the original day is resolved.",
+      "source": "National Bureau of Economic Research",
+      "url": "https://doi.org/10.3386/w36146",
+      "disposition": "original_record_verified_full_paper_and_date_pending",
+      "source_check": {
+        "central_comparison": "A staggered difference-in-differences analysis compares achievement changes after district adoption of teacher-facing AI platforms with changes in nonadopting districts.",
+        "abstract_result": "The authors report gains of 0.066 standard deviations after two years and 0.136 in middle schools, alongside more differentiation and professional development in adopting districts.",
+        "interpretation_changing_limit": "District adoption was not randomized. Adopters differed from comparison districts, so the estimate is not equivalent to teacher-level assignment and the mechanism cannot be inferred from platform conversations alone."
+      }
+    },
+    {
+      "canonical_id": "education-week-compass-map-2026-12-14",
+      "title": "Harvard Researchers Map 2,000 AI Studies and Find Young Learners Left Out",
+      "genre": "news report",
+      "publication_date": "2026-12-14",
+      "source": "Education Week",
+      "url": "https://www.edweek.org/technology/harvard-researchers-map-2-000-ai-studies-and-find-young-learners-left-out/2026/12?view=register",
+      "disposition": "source_checked_nonacademic_candidate",
+      "source_check": {
+        "attributed_argument": "Education Week reports that the Compass evidence map contains nearly 2,000 studies and is concentrated on older students and a narrow set of developmental outcomes.",
+        "concrete_example": "The report says 80% of mapped studies examine ages 18–25, 9% children under 12 and 22% ages 12–17; age categories may overlap.",
+        "observed_gap": "Nearly two-thirds focus mainly on reasoning/metacognition, language/literacy, or agency/motivation, with less attention to relationships, morality and identity.",
+        "limit": "This is reporting about an evidence map, not an intervention outcome, and its claims should remain attributed to the researchers and map."
+      }
+    },
+    {
+      "canonical_id": "inside-higher-ed-suny-ai-learning-policy-2026-12-16",
+      "title": "SUNY Moves to Protect Learning in the AI Era",
+      "genre": "news/policy report",
+      "publication_date": "2026-12-16",
+      "source": "Inside Higher Ed",
+      "url": "https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era",
+      "disposition": "source_checked_nonacademic_candidate",
+      "source_check": {
+        "attributed_argument": "The report describes a proposed SUNY policy addendum asking programs to assess what students can do with and without AI.",
+        "concrete_example": "For asynchronous courses, the proposal would require at least one design element through which students demonstrate learning; oral or in-person work is offered as one example.",
+        "observed_or_measured": "The policy is open for a 45-day comment period and is not final. Nearly 200 faculty reportedly received stipends and technical support.",
+        "limit": "No learning or attention outcome was measured. This is policy reporting, and the proposal's effectiveness remains unknown."
+      }
+    },
+    {
+      "canonical_id": "hechinger-teacher-ai-2026-12-14",
+      "title": "First major US study of AI chatbots for teachers shows test scores increased in the districts that purchased them",
+      "genre": "news report",
+      "publication_date": "2026-12-14",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/",
+      "disposition": "source_checked_reporting_original_study_followed",
+      "source_check": {
+        "attributed_argument": "Hechinger reports an association between district purchases of teacher-facing AI and later test-score gains, while emphasizing that adoption was not random.",
+        "concrete_example": "On one platform, 72.1% of teachers used AI to differentiate materials and 51.6% of 337,826 conversations involved differentiation requests.",
+        "counts_and_denominators": "The report describes 353 districts, 4,243 adopting schools, approximately 2.4 million students and 36 states.",
+        "qualification": "The adopting districts were different from nonadopters; adjustment cannot eliminate selection. The report also cites a 10-week randomized Turkish study with no average gain and worse outcomes for lower-performing teachers, so the evidence is mixed."
+      }
+    },
+    {
+      "canonical_id": "ap-campus-ai-2026-12-16",
+      "title": "Campus AI use report",
+      "genre": "news report",
+      "publication_date": "2026-12-16",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/e0bc8b4f3849b02294d5303cf2d61b85",
+      "disposition": "access_blocked_not_source_checked",
+      "reason": "Search metadata suggested relevance to tutoring, mental health and changes in office-hours use, but the original article could not be legally accessed during this run. No account may be written from the headline or snippet."
+    }
+  ],
+  "emerging_questions": [
+    "When educational AI use and cognitive performance correlate, what evidence can separate selection into use from effects of use?",
+    "Can AI improve immediate debugging performance while weakening transfer or retention once the tool is removed?",
+    "When does a polished artifact prematurely stop critique, revision and epistemic effort?",
+    "Can assessment both with and without AI make preserved human capability visible without turning every course into surveillance?",
+    "Whose development is missing from the AI evidence base, especially children and outcomes involving relationships, identity and morality?",
+    "Do teacher-facing AI tools improve learning through differentiation, professional development, both, or neither—and how much of the observed gain reflects adoption selection?"
+  ],
+  "coverage_defects": [
+    {
+      "defect": "The rolling packet's configured query state is partial and omitted at least four relevant publisher records dated December 14–15.",
+      "action": "Added five DOI leads to data/brief-leads.json, with full-read status and date caveats recorded."
+    },
+    {
+      "defect": "Education Week, Inside Higher Ed and Hechinger coverage was absent from the packet.",
+      "action": "Source-checked the reports, followed Hechinger to the original NBER record, and retained them in this audit for bounded intake."
+    },
+    {
+      "defect": "Twenty-eight acquisition records remain pending and one reading is held for copied source text.",
+      "action": "Preserved cooldowns and the hold; no unchanged failure was replayed and no held text was promoted."
+    },
+    {
+      "defect": "The exact original-publication day for NBER Working Paper 36146 is not established by the official record.",
+      "action": "Kept the paper ineligible for the Dec. 14–20 window until the date and full central comparison are resolved."
+    }
+  ],
+  "operations": {
+    "brief_leads_commit": "a22fddd714aeb914dc0e1e0cae46867442160d5b",
+    "brief_leads_added": [
+      "10.1186/s12916-026-05464-w",
+      "10.1007/s40692-026-00410-4",
+      "10.1007/s11412-026-09512-8",
+      "10.3389/fpsyg.2026.2055756",
+      "10.3386/w36146"
+    ],
+    "public_readings_added": 0,
+    "newsletter_published": false,
+    "archive_summary_review_started": false,
+    "archive_reason": "The current edition is not yet on schedule for synthesis: the window is open, discovery is partial, and no current-week source-checked reading has cleared admission and art."
+  },
+  "article_art": {
+    "active_or_registered_matches_for_new_ids": 0,
+    "commissions_started_this_run": 0,
+    "reason": "The newly discovered records are staged leads, not canonical admitted readings. The hourly monitor should commission only after admission; pending art must not appear in the newly published set.",
+    "required_after_admission": "Approved original OpenAI editorial cover and separate thumbnail registered to the canonical ID, with both images inspected and the reader verified after deployment."
+  },
+  "schedule_readiness": {
+    "overall": "sufficient_margin_if_saved_checkpoints_continue",
+    "sunday_closeout": "21:07 America/New_York",
+    "monday_late_index": [
+      "02:07",
+      "06:07",
+      "14:07"
+    ],
+    "monday_final_reading": [
+      "03:27",
+      "06:27",
+      "12:27",
+      "15:27"
+    ],
+    "monday_synthesis": [
+      "04:17",
+      "07:17",
+      "09:17",
+      "16:17"
+    ],
+    "monday_release_verification": [
+      "08:45",
+      "10:45",
+      "11:30"
+    ],
+    "independent_deadline_release": [
+      "12:05",
+      "13:05"
+    ],
+    "publication_deadline": "12:00 America/New_York",
+    "note": "Configured schedules provide multiple recovery slots before the 11:30 checked-synthesis target. GitHub scheduling is an opportunity rather than a punctuality guarantee, so Sunday prepublication audit remains required."
+  },
+  "next_actions": [
+    "Friday: verify the full Frontiers L2-writing article, sample, denominators, three waves, transfer task and the p=.052 indirect effect.",
+    "Friday: read the full NBER working paper, resolve its exact original-publication day from a primary record, and compare adopting and nonadopting groups before eligibility.",
+    "Friday: rerun simple academic and outlet searches for Dec. 17–18 publications, including Education Week and outlets absent from feeds.",
+    "Sunday: complete the prepublication audit, resolve all still-relevant pending full texts and dates, record source comparisons, and confirm genre balance.",
+    "After canonical admission: allow the existing hourly illustration monitor to commission and inspect both cover and thumbnail; keep art-pending cards unpublished.",
+    "Only after the Dec. 14–20 UTC window closes: finalize readings and synthesize under the existing Dec. 21 issue identity."
+  ]
+}
