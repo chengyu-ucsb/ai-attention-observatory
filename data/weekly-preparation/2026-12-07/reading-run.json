@@ -3,36 +3,36 @@
   "kind": "preparation_reading_run",
   "phase": "closed",
   "reading_policy_version": 2,
-  "started_at": "2026-12-16T22:32:40.301459+00:00",
-  "finished_at": "2026-12-16T22:34:58.241353+00:00",
+  "started_at": "2026-12-17T08:39:50.733965+00:00",
+  "finished_at": "2026-12-17T08:41:36.248186+00:00",
   "publication_window": {
     "from": "2026-12-07",
     "to": "2026-12-13",
     "timezone": "UTC"
   },
   "bindings": {
-    "packet.json": "5c7dcaa1d6257446933bad6f088eaaa66daa50133551f76240cbbe72cae0e6c7",
-    "acquisition.json": "7b5b06307e4f37e00b24ea785a2fd775865ee4aa2895d4d94f48698021a7aff8",
-    "readings.json": "20789e5a34b6780ceea1cad5add3ab707b3ed152c4685a4c52d63b687fcdb7f7"
+    "packet.json": "b8fc8b62e0c3c13735abcf13096781f589308d25eea9571a007b3851eb98b3fa",
+    "acquisition.json": "6697d2e558b1684f7b27093793bbf5dba8ca65ac456a23a4c5b712a738a7c16e",
+    "readings.json": "8ec4529049e68f2791f4674ab3d7a468eb6f1257064aec3f38c76d3fe7a80944"
   },
   "stages": {
     "acquire": {
-      "checked_at": "2026-12-16T22:32:42.230974+00:00",
+      "checked_at": "2026-12-17T08:39:52.083202+00:00",
       "selected_records": 265,
       "attempted_records": 12,
       "attempted_stages": 12,
       "completed_records": 12,
       "pending_records": 253,
-      "deferred_retry_records": 114,
+      "deferred_retry_records": 122,
       "statuses": {
         "access_blocked": 3,
         "full_document_retrieved_not_reviewed": 1,
         "partial_full_text_not_reviewed": 5,
-        "pending": 74,
+        "pending": 66,
         "pending_routes": 65,
         "rate_limited": 12,
         "source_unavailable": 3,
-        "temporarily_unavailable": 102
+        "temporarily_unavailable": 110
       },
       "excluded": {},
       "duplicate_records": 0,
@@ -42,32 +42,34 @@
       "time_budget_seconds": 480,
       "item_time_budget_seconds": 60,
       "max_candidates_per_provider_stage": 8,
-      "active_provider_pauses": {
-        "provider:CORE": "2026-12-16T23:25:40.701364+00:00"
-      },
+      "active_provider_pauses": {},
       "scope": "Selected previous-week records only; not comprehensive web coverage.",
       "model_used": false,
       "publication_or_review_performed": false
     },
     "review": {
-      "attempted": 0,
+      "attempted": 1,
       "documents_retrieved": 0,
       "partial_inputs": 0,
       "summaries_completed": 0,
-      "failed": 0,
-      "failure_reasons": {},
-      "failure_stages": {},
+      "failed": 1,
+      "failure_reasons": {
+        "acquisition_receipt_content_changed": 1
+      },
+      "failure_stages": {
+        "retrieval": 1
+      },
       "article_accounts": 0,
       "evidence_only_readings": 0,
       "source_text_saved": false,
       "skipped_no_model": false,
       "selection": {
         "considered": 6,
-        "eligible": 0,
+        "eligible": 1,
         "deferred_by_limit": 0,
         "skipped": {
           "unverified_venue": 1,
-          "retry_cooldown": 5
+          "retry_cooldown": 4
         }
       }
     },
