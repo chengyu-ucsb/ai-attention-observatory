@@ -248,11 +248,13 @@ for(const mode of ["reflect","hint","answer"]){
   if(i===5){
    const excerpt=compare.children[1],label=compare.children[2],swap=compare.children[3];
    const before=excerpt.textContent,initial=label.textContent,choices=by("assist-choices").children.slice();
-   assert.match(initial,/AI copyedited/);assert.equal(label.getAttribute("aria-live"),"polite");
+   assert.match(initial,/AI copyedited/);assert.equal(label.getAttribute("role"),"status");
+   assert.equal(label.getAttribute("aria-atomic"),"true");assert.equal(swap.getAttribute("aria-pressed"),"false");
    swap.focus();swap.click();
    assert.equal(excerpt.textContent,before);assert.match(label.textContent,/human editor/);
+   assert.equal(swap.getAttribute("aria-pressed"),"true");
    assert.equal(doc.activeElement,swap);assert.deepEqual(by("assist-choices").children,choices);
-   swap.click();assert.equal(label.textContent,initial);
+   swap.click();assert.equal(label.textContent,initial);assert.equal(swap.getAttribute("aria-pressed"),"false");
   }
   const options=descendants(by("assist-choices")).filter(x=>x.classes.has("assist-option"));
   assert.equal(options.length,3);options[[1,0,1,2,1,1][i]].click();
@@ -290,9 +292,23 @@ by("assist-scenario").value="1";by("assist-scenario").handlers.change[0]();
 assert.equal(by("assist-counter").textContent,"SCENARIO 2 / 6");assert.equal(by("assist-feedback").children.length,0);
 assert.equal(by("assist-next").hidden,true);assert(descendants(by("assist-reply")).some(x=>x.textContent==="FULL ANSWER"));
 for(const invalid of ["-1","6","bad"]){by("assist-scenario").value=invalid;by("assist-scenario").handlers.change[0]();assert.equal(by("assist-counter").textContent,"SCENARIO 2 / 6")}
+// Changing help must not change which editor is shown. Leaving the scenario resets it.
+function pickAssist(index){by("assist-scenario").value=String(index);by("assist-scenario").handlers.change[0]()}
+const comparison=by("assist-comparison");
+pickAssist(5);comparison.children[3].click();
+doc.querySelectorAll("[data-assist-mode]").find(x=>x.dataset.assistMode==="hint").click();
+assert.match(comparison.children[2].textContent,/human editor/);
+assert.equal(comparison.children[3].getAttribute("aria-pressed"),"true");
+doc.querySelectorAll("[data-assist-mode]").find(x=>x.dataset.assistMode==="answer").click();
+assert.match(comparison.children[2].textContent,/human editor/);
+pickAssist(4);pickAssist(5);
+assert.match(comparison.children[2].textContent,/AI copyedited/);
+assert.equal(comparison.children[3].getAttribute("aria-pressed"),"false");
+comparison.children[3].click();
 // Reset clears all activities while retaining explicit mode choices and focus.
 by("play-reset").click();assert.equal(by("recovery-history").children.length,0);
 assert.equal(by("recovery-interaction").children.length,0);assert.equal(by("assist-counter").textContent,"SCENARIO 1 / 6");
+pickAssist(5);assert.equal(comparison.children[3].getAttribute("aria-pressed"),"false");pickAssist(0);
 assert.equal(by("switch-results").hidden,true);assert.equal(by("switch-timing").value,"timed");
 assert.equal(doc.activeElement,by("play-reset"));assert.match(by("play-session-status").textContent,/results are cleared/);
 // The Lab's section menu can hide the whole activities region without changing

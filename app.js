@@ -1621,7 +1621,7 @@ function showPaper(x){
   }else if(reviewedAccount){
    const account=make("div","rv-longform rv-study-account");
    paragraph(account,conceptual?"How the authors developed the framework":review?"What the authors reviewed":"How the study worked",r.methods);
-   if(!conceptual)paragraph(account,review?"What the studies showed":"What the researchers observed",r.findings);
+   paragraph(account,conceptual?"The paper’s main argument":review?"What the studies showed":"What the researchers observed",r.findings);
    paragraph(account,conceptual?"What the framework proposes":"How the authors interpret it",r.interpretation);
    paragraph(account,conceptual?"What still needs testing":review?"Limits of the evidence":"What the design leaves open",r.limitations);
    body.append(account);
