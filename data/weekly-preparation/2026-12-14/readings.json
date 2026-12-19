@@ -6,9 +6,9 @@
     "to": "2026-12-20",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-19T02:50:11.390627+00:00",
+  "observation_at": "2026-12-19T06:16:55.920757+00:00",
   "packet_sha256": "1114542cffc8bbcb978a1fafff252793b7dbf7cef81af1ff06f806ae40769afb",
-  "acquisition_state_sha256": "61c69edb1048b566a1d748ddcd68fa4583edea42d523c29063f003f9abfe95fe",
+  "acquisition_state_sha256": "3c197a5f294b405b7a75617982969315b3a0e21b30f64735e52b8a46b4875c58",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -3931,8 +3931,8 @@
         "complete_reading_attempt": {
           "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-17",
-          "next_at": "2026-12-19",
+          "last_at": "2026-12-19",
+          "next_at": "2026-12-21",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -3994,10 +3994,10 @@
         "metadata_observed_at": "2026-12-14T15:04:41.718812+00:00",
         "preparation_first_seen_at": "2026-12-15T14:42:14.091001+00:00",
         "complete_reading_attempt": {
-          "status": "copied_source_passage",
+          "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-17",
-          "next_at": "2026-12-19",
+          "last_at": "2026-12-19",
+          "next_at": "2026-12-21",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -4403,8 +4403,7 @@
     "summaries_completed": 0,
     "failed": 2,
     "failure_reasons": {
-      "copied_source_passage": 1,
-      "claim_verification_failed": 1
+      "claim_verification_failed": 2
     },
     "failure_stages": {
       "synthesis": 2
@@ -4415,10 +4414,12 @@
     "skipped_no_model": false,
     "selection": {
       "considered": 4,
-      "eligible": 4,
-      "deferred_by_limit": 2,
-      "skipped": {}
+      "eligible": 2,
+      "deferred_by_limit": 0,
+      "skipped": {
+        "retry_cooldown": 2
+      }
     }
   },
-  "metadata_sha256": "633a8182ae4b0d6e0b6fd3dea2a6a3716b5eaca440d07ddab59f6c2e937bc368"
+  "metadata_sha256": "bde689bb79887ae32bb3556ceaf5bce9423f903dede1ffc6be4baea25461206c"
 }
