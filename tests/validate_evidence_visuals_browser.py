@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -112,7 +113,20 @@ def main():
     parser.add_argument('--url', help='Optional deployed site with the same freshly built data')
     args = parser.parse_args()
     public = {canonical_identity(row): row for row in data('public-library')}
-    changed = changed_decisions(args.base, public) if args.base else set()
+    # A PR event can retain a stale base SHA while checkout has the current
+    # synthetic merge commit. Its first parent is the exact base of the tree
+    # being tested (also available with the workflow's depth-two checkout).
+    base = args.base
+    ref = os.environ.get('GITHUB_REF', '')
+    if base and ref.startswith('refs/pull/') and ref.endswith('/merge'):
+        parents = subprocess.check_output(
+            ['git', 'show', '-s', '--format=%P', 'HEAD'], cwd=ROOT, text=True).split()
+        assert len(parents) == 2, 'Expected a synthetic two-parent PR merge checkout'
+        if parents[0] != base:
+            print(f'PR event base {base} differs from checked-out merge base {parents[0]}; '
+                  'checking changes against the actual merge base')
+            base = parents[0]
+    changed = changed_decisions(base, public) if base else set()
     targets = {key: row for key, row in public.items()
                if (row.get('visual') or {}).get('kind') in REVIEWED_KINDS or key in changed}
     with server() as local_url, sync_playwright() as p:
