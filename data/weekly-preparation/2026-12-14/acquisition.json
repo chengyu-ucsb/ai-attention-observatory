@@ -188,9 +188,9 @@
       "kind": "scholarly",
       "published": "2026-12-16",
       "source_url": "https://doi.org/10.1108/dlo-06-2026-0353",
-      "status": "pending_routes",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -218,11 +218,21 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "provider_attempted_at": "2026-12-19T02:49:35.441784+00:00",
+      "next_retry_at": "2026-12-19T03:49:57.929960+00:00"
     },
     "849b2a4e6a199f0730e3f54d4a9951625ea23bd5a2e190f16de1bbaa71521df4": {
       "fingerprint": "18dc67d68e63209106a7183d77fa33f7de481a424bb1632cb76973cf254ea73c",
@@ -394,12 +404,12 @@
       "kind": "scholarly",
       "published": "2026-12-18",
       "source_url": "https://doi.org/10.1108/jices-01-2026-0035",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -410,8 +420,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable"
     },
     "cb7f2fea25c07b0c4657d2cb75e0da35d237996bf007a51ac426d317f85d81d4": {
       "fingerprint": "bfd0d348782675a6c30a6f6240f3084cc1a85786e1ace81acefc4ad033f31e8e",
@@ -847,7 +867,7 @@
       "source_url": "https://doi.org/10.20897/jirais/20148",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -870,13 +890,28 @@
           "failure_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-17T04:53:01.564476+00:00"
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-17T04:53:01.564476+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-19T02:49:35.441784+00:00"
+        }
+      }
     },
     "10667d2b44995956f5663e19f10da9c7a8062c8d4571f7fea645abea637ee50a": {
       "fingerprint": "d62e876661f158ad5f4e656012893ccdff948dbfc72b9d8dfd8ea97183924355",
@@ -1159,7 +1194,7 @@
       "source_url": "https://doi.org/10.29140/aile.2026.105215",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -1188,11 +1223,18 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "CORE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-16T05:33:06.295099+00:00",
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-16T06:34:06.136391+00:00",
       "provider_fallbacks": {
@@ -1201,6 +1243,12 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-17T03:52:31.620614+00:00"
+        },
+        "2": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-19T02:49:35.441784+00:00"
         }
       }
     },
@@ -1243,15 +1291,17 @@
       "kind": "scholarly",
       "published": "2026-12-14",
       "source_url": "https://doi.org/10.30686/1609-9192-2026-6-113-119",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 4,
+      "status": "source_unavailable",
+      "complete": true,
+      "attempts": 5,
       "cursor": {
         "known": 0,
-        "provider": 4,
+        "provider": 5,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "34a8114caf284f47407ece2dcd2b8b60000be4ce0d1d22823705943e67105d74"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -1287,10 +1337,24 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://mining-media.ru/en/articles/original-paper/20580-development-and-computer-modeling-of-a-multiflow-ejector-using-euler-s-legacy-and-ai-tools"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
       "last_outcome": "source_unavailable"
     },
     "239b376d0634b5c3eca203211e38f3ee80bca29d4b7ed809eaca8462f64dc190": {
@@ -1446,7 +1510,7 @@
       "source_url": "https://doi.org/10.3389/feduc.2026.1998975",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -1469,25 +1533,40 @@
           "failure_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-17T04:53:04.271599+00:00"
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-17T04:53:04.271599+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-19T02:49:35.441784+00:00"
+        }
+      }
     },
     "4464da36f52791cc30b692231b2714d4ac4ffb955d64edf47bf280dd2c978abf": {
       "fingerprint": "481ed2d381379ae09620791342de1aab64ad706550bcaedafa79d12e01e623e8",
       "kind": "scholarly",
       "published": "2026-12-17",
       "source_url": "https://doi.org/10.3389/fmed.2026.1948446",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1498,8 +1577,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable"
     },
     "f97419424b2234ebd6158fe7cdc6c66bfbfa4c6a24f5da53936991bc2cf86980": {
       "fingerprint": "cfcac0ea5774f52b8ac5e7625f5c198d34a4d5ab1dff74a6cd57c2f375a06949",
@@ -1532,7 +1621,7 @@
       "source_url": "https://doi.org/10.3389/fpsyg.2026.2014728",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -1555,13 +1644,28 @@
           "failure_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-17T04:53:02.249876+00:00"
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-17T04:53:02.249876+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-19T02:49:35.441784+00:00"
+        }
+      }
     },
     "4c0187e4f7e7f4d9c07ea8ef7e1ae55aa7f3706cba6ae59514c8bc238b9632fe": {
       "fingerprint": "47e6bb4a05c3a1118e5e4a4244dd3c0f76a7c14ca7b3d7a278c37b66fed1a9f0",
@@ -1570,7 +1674,7 @@
       "source_url": "https://doi.org/10.3389/fpsyg.2026.2022868",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 0,
@@ -1593,13 +1697,28 @@
           "failure_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
       "provider_attempted_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_attempt_at": "2026-12-17T03:52:31.620614+00:00",
-      "last_outcome": "temporarily_unavailable",
-      "next_retry_at": "2026-12-17T04:53:00.699169+00:00"
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-17T04:53:00.699169+00:00",
+      "provider_fallbacks": {
+        "1": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-19T02:49:35.441784+00:00"
+        }
+      }
     },
     "be4ed3ead888a08a5b8f693047a3c8156011775c910ae007e377527471cd1fa6": {
       "fingerprint": "61019b7bb457b2ca08f4dfc0751bf37d22bec3f7e70e2947ea7a047b0eab2fc0",
@@ -1723,12 +1842,12 @@
       "kind": "scholarly",
       "published": "2026-12-17",
       "source_url": "https://doi.org/10.3390/aiagents1010001",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1739,8 +1858,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "source_unavailable"
     },
     "ca24335de3779d9b2431897a1406f571a096cad1cb6b71cd5764992955329aeb": {
       "fingerprint": "718d53e4a27a49796ca9cace1bc4b71ca9fe17010e7fdffc0d2199ad5ad4e832",
@@ -2896,6 +3025,32 @@
       },
       "last_outcome": "partial_full_text"
     },
+    "0aed991b90d1d76fc329a1fd5ccdbce7b84ab1ccd37b51bc2fefc0111d62a3c3": {
+      "fingerprint": "f4711114aa02ef167fb95bf3bd71a3a5d30ffeb7ce373927a799873a0a8804f5",
+      "kind": "nonacademic",
+      "published": "2026-12-18",
+      "source_url": "https://www.niemanlab.org/2026/12/we-cant-automate-emotional-support/",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [
+          "d1511d75660b3ef271209f205710bb9107ceb0f99d82f19b19814442d83640e2"
+        ],
+        "known_sources_only": false,
+        "doi_lookup_permitted": false
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
+    },
     "140d942a4fd955aaa9941afc1bf07504c5500c46f5498a7b1a7ff6951b65566e": {
       "fingerprint": "82223b81b5e8063bf63dc9591ff1ef93e3a3b04d692c38adb1e8fb2fb2a8e83f",
       "kind": "nonacademic",
@@ -3422,6 +3577,32 @@
       "last_attempt_at": "2026-12-16T05:33:06.295099+00:00",
       "last_outcome": "access_blocked"
     },
+    "b65e3dc4835665ab2b218bdf93991d2dbf339123cb2efc95cf9c5e4ac38ec28c": {
+      "fingerprint": "007c22ec17309fd6527b927cb45335b10e08c99d42bf1b931063e70f7c47ebe0",
+      "kind": "nonacademic",
+      "published": "2026-12-18",
+      "source_url": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [
+          "24170b647448975ad3814fe361327ec3adb4ffb11a5b68a671ecab973d1cc94e"
+        ],
+        "known_sources_only": false,
+        "doi_lookup_permitted": false
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
+    },
     "0e6762ac9983300173fdf5060e650eab559169eb5bede386e7bac9b1abcc9bd4": {
       "fingerprint": "97c20bda9e573e47e04fb50d760c6ba843d4c98171d0ac20cbea57cfe88414c9",
       "kind": "nonacademic",
@@ -3471,15 +3652,17 @@
       "kind": "nonacademic",
       "published": "2026-12-17",
       "source_url": "https://www.theguardian.com/wellness/2026/aug/07/biggest-wellness-trends-2026",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "access_blocked",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "37c0a27dc916966a5a75e768e284aa8094782eae1a5be28849306979c44346bd"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -3489,23 +3672,41 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "access_challenge_not_article",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theguardian.com/wellness/2026/aug/07/biggest-wellness-trends-2026"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "last_outcome": "access_blocked"
     },
     "63a2011b7f1f01e685148800e628b2efdee603ae4c83a57da445b445d6fd50cc": {
       "fingerprint": "8379a330d5561854cbe5366e48f1ffe8254ef2f37b0e50bd0fc0d9e836c31cc5",
       "kind": "nonacademic",
       "published": "2026-12-18",
       "source_url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "7dae6578e696468de15c14709287d3675bfb89fe6974aa6cd1bc62dcd0147de0"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -3515,11 +3716,781 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+          "final_url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-19T02:49:35.441784+00:00",
+      "document": {
+        "source_url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 3,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 66,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 127,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 20,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 26,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 19,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 66,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 127,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 20,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 26,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 191,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 281,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 263,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 377,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 621,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 82,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 132,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 30,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 17,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 545,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 348,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 42,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 13,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 525,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 157,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 306,
+            "has_text": true
+          },
+          {
+            "unit": 26,
+            "characters": 213,
+            "has_text": true
+          },
+          {
+            "unit": 27,
+            "characters": 340,
+            "has_text": true
+          },
+          {
+            "unit": 28,
+            "characters": 100,
+            "has_text": true
+          },
+          {
+            "unit": 29,
+            "characters": 30,
+            "has_text": true
+          },
+          {
+            "unit": 30,
+            "characters": 21,
+            "has_text": true
+          },
+          {
+            "unit": 31,
+            "characters": 547,
+            "has_text": true
+          },
+          {
+            "unit": 32,
+            "characters": 232,
+            "has_text": true
+          },
+          {
+            "unit": 33,
+            "characters": 248,
+            "has_text": true
+          },
+          {
+            "unit": 34,
+            "characters": 264,
+            "has_text": true
+          },
+          {
+            "unit": 35,
+            "characters": 62,
+            "has_text": true
+          },
+          {
+            "unit": 36,
+            "characters": 13,
+            "has_text": true
+          },
+          {
+            "unit": 37,
+            "characters": 336,
+            "has_text": true
+          },
+          {
+            "unit": 38,
+            "characters": 352,
+            "has_text": true
+          },
+          {
+            "unit": 39,
+            "characters": 437,
+            "has_text": true
+          },
+          {
+            "unit": 40,
+            "characters": 70,
+            "has_text": true
+          },
+          {
+            "unit": 41,
+            "characters": 19,
+            "has_text": true
+          },
+          {
+            "unit": 42,
+            "characters": 20,
+            "has_text": true
+          },
+          {
+            "unit": 43,
+            "characters": 413,
+            "has_text": true
+          },
+          {
+            "unit": 44,
+            "characters": 356,
+            "has_text": true
+          },
+          {
+            "unit": 45,
+            "characters": 7,
+            "has_text": true
+          },
+          {
+            "unit": 46,
+            "characters": 50,
+            "has_text": true
+          },
+          {
+            "unit": 47,
+            "characters": 65,
+            "has_text": true
+          },
+          {
+            "unit": 48,
+            "characters": 50,
+            "has_text": true
+          },
+          {
+            "unit": 49,
+            "characters": 574,
+            "has_text": true
+          },
+          {
+            "unit": 50,
+            "characters": 255,
+            "has_text": true
+          },
+          {
+            "unit": 51,
+            "characters": 494,
+            "has_text": true
+          },
+          {
+            "unit": 52,
+            "characters": 99,
+            "has_text": true
+          },
+          {
+            "unit": 53,
+            "characters": 30,
+            "has_text": true
+          },
+          {
+            "unit": 54,
+            "characters": 33,
+            "has_text": true
+          },
+          {
+            "unit": 55,
+            "characters": 356,
+            "has_text": true
+          },
+          {
+            "unit": 56,
+            "characters": 434,
+            "has_text": true
+          },
+          {
+            "unit": 57,
+            "characters": 408,
+            "has_text": true
+          },
+          {
+            "unit": 58,
+            "characters": 161,
+            "has_text": true
+          },
+          {
+            "unit": 59,
+            "characters": 128,
+            "has_text": true
+          },
+          {
+            "unit": 60,
+            "characters": 17,
+            "has_text": true
+          },
+          {
+            "unit": 61,
+            "characters": 12,
+            "has_text": true
+          },
+          {
+            "unit": 62,
+            "characters": 12,
+            "has_text": true
+          },
+          {
+            "unit": 63,
+            "characters": 72,
+            "has_text": true
+          },
+          {
+            "unit": 64,
+            "characters": 29,
+            "has_text": true
+          },
+          {
+            "unit": 65,
+            "characters": 45,
+            "has_text": true
+          },
+          {
+            "unit": 66,
+            "characters": 50,
+            "has_text": true
+          },
+          {
+            "unit": 67,
+            "characters": 66,
+            "has_text": true
+          },
+          {
+            "unit": 68,
+            "characters": 23,
+            "has_text": true
+          },
+          {
+            "unit": 69,
+            "characters": 35,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 66
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 127
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 20
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 26
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 19
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 66
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 127
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 20
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 26
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 191
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 281
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 263
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 377
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 621
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 82
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 132
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 30
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 17
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 545
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 348
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 42
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 13
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 525
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 157
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 306
+              },
+              {
+                "unit": 26,
+                "start": 0,
+                "end": 213
+              },
+              {
+                "unit": 27,
+                "start": 0,
+                "end": 340
+              },
+              {
+                "unit": 28,
+                "start": 0,
+                "end": 100
+              },
+              {
+                "unit": 29,
+                "start": 0,
+                "end": 30
+              },
+              {
+                "unit": 30,
+                "start": 0,
+                "end": 21
+              },
+              {
+                "unit": 31,
+                "start": 0,
+                "end": 312
+              },
+              {
+                "unit": 31,
+                "start": 312,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 31,
+                "start": 338,
+                "end": 547
+              },
+              {
+                "unit": 32,
+                "start": 0,
+                "end": 232
+              },
+              {
+                "unit": 33,
+                "start": 0,
+                "end": 248
+              },
+              {
+                "unit": 34,
+                "start": 0,
+                "end": 264
+              },
+              {
+                "unit": 35,
+                "start": 0,
+                "end": 62
+              },
+              {
+                "unit": 36,
+                "start": 0,
+                "end": 13
+              },
+              {
+                "unit": 37,
+                "start": 0,
+                "end": 336
+              },
+              {
+                "unit": 38,
+                "start": 0,
+                "end": 352
+              },
+              {
+                "unit": 39,
+                "start": 0,
+                "end": 437
+              },
+              {
+                "unit": 40,
+                "start": 0,
+                "end": 70
+              },
+              {
+                "unit": 41,
+                "start": 0,
+                "end": 19
+              },
+              {
+                "unit": 42,
+                "start": 0,
+                "end": 20
+              },
+              {
+                "unit": 43,
+                "start": 0,
+                "end": 413
+              },
+              {
+                "unit": 44,
+                "start": 0,
+                "end": 356
+              },
+              {
+                "unit": 45,
+                "start": 0,
+                "end": 7
+              },
+              {
+                "unit": 46,
+                "start": 0,
+                "end": 50
+              },
+              {
+                "unit": 47,
+                "start": 0,
+                "end": 65
+              },
+              {
+                "unit": 48,
+                "start": 0,
+                "end": 50
+              },
+              {
+                "unit": 49,
+                "start": 0,
+                "end": 574
+              },
+              {
+                "unit": 50,
+                "start": 0,
+                "end": 255
+              },
+              {
+                "unit": 51,
+                "start": 0,
+                "end": 494
+              },
+              {
+                "unit": 52,
+                "start": 0,
+                "end": 99
+              },
+              {
+                "unit": 53,
+                "start": 0,
+                "end": 30
+              },
+              {
+                "unit": 54,
+                "start": 0,
+                "end": 33
+              },
+              {
+                "unit": 55,
+                "start": 0,
+                "end": 356
+              },
+              {
+                "unit": 56,
+                "start": 0,
+                "end": 271
+              },
+              {
+                "unit": 56,
+                "start": 271,
+                "end": 430
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 56,
+                "start": 430,
+                "end": 434
+              },
+              {
+                "unit": 57,
+                "start": 0,
+                "end": 408
+              },
+              {
+                "unit": 58,
+                "start": 0,
+                "end": 161
+              },
+              {
+                "unit": 59,
+                "start": 0,
+                "end": 128
+              },
+              {
+                "unit": 60,
+                "start": 0,
+                "end": 17
+              },
+              {
+                "unit": 61,
+                "start": 0,
+                "end": 12
+              },
+              {
+                "unit": 62,
+                "start": 0,
+                "end": 12
+              },
+              {
+                "unit": 63,
+                "start": 0,
+                "end": 72
+              },
+              {
+                "unit": 64,
+                "start": 0,
+                "end": 29
+              },
+              {
+                "unit": 65,
+                "start": 0,
+                "end": 45
+              },
+              {
+                "unit": 66,
+                "start": 0,
+                "end": 50
+              },
+              {
+                "unit": 67,
+                "start": 0,
+                "end": 66
+              },
+              {
+                "unit": 68,
+                "start": 0,
+                "end": 23
+              },
+              {
+                "unit": 69,
+                "start": 0,
+                "end": 35
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 12073,
+        "units_retrieved": 69,
+        "source_sha256": "08b044e5993b9ae86e8701736c1080c5dde38c402a7e1d742fdf1369956ac9e4",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+        "final_url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day"
+      },
+      "last_outcome": "partial_full_text"
     }
   },
-  "cursor": 16,
+  "cursor": 31,
   "provider_pauses": {
     "provider:CORE": "2026-12-17T18:55:42.312954+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
@@ -3576,6 +4547,8 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13811632/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13814365/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826983/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13834690/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843378/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844057/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13846650/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847716/",
@@ -3648,7 +4621,8 @@
       "https://www.theguardian.com/technology/2026/nov/29/ai-may-not-have-a-soul-but-our-encounters-with-it-may-transform-ours",
       "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality",
       "https://www.theguardian.com/technology/ng-interactive/2026/dec/15/prediction-markets-probability-ai-future",
-      "https://www.theguardian.com/us-news/2026/dec/08/labor-union-issue-ai-regulation-report"
+      "https://www.theguardian.com/us-news/2026/dec/08/labor-union-issue-ai-regulation-report",
+      "https://www.theguardian.com/wellness/2026/aug/07/biggest-wellness-trends-2026"
     ],
     "denied_providers": [],
     "provider_pauses": {
@@ -3658,24 +4632,24 @@
   },
   "closed_windows": [],
   "dispositions": [],
-  "input_fingerprint": "d9c012fe7a80d6046c3c01627fa428faf9aaa84458d94f9da168e7ea0ba5e231",
-  "state_sha256": "3132f6bd1a3fcc95d5566a36ea01f50b81be6b7809a69bfdf2c8e6f3ee65103a",
+  "input_fingerprint": "69faec1e5fef7e93f0bae40d63318b79210273508733c95cea3e19896432b78d",
+  "state_sha256": "61c69edb1048b566a1d748ddcd68fa4583edea42d523c29063f003f9abfe95fe",
   "run": {
-    "checked_at": "2026-12-18T17:36:05.160566+00:00",
-    "selected_records": 68,
+    "checked_at": "2026-12-19T02:49:35.441784+00:00",
+    "selected_records": 70,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 8,
-    "pending_records": 60,
-    "deferred_retry_records": 22,
+    "completed_records": 11,
+    "pending_records": 59,
+    "deferred_retry_records": 23,
     "statuses": {
-      "access_blocked": 2,
-      "partial_full_text_not_reviewed": 3,
-      "pending": 17,
-      "pending_routes": 21,
+      "access_blocked": 3,
+      "partial_full_text_not_reviewed": 4,
+      "pending": 14,
+      "pending_routes": 22,
       "rate_limited": 5,
-      "source_unavailable": 3,
-      "temporarily_unavailable": 17
+      "source_unavailable": 4,
+      "temporarily_unavailable": 18
     },
     "excluded": {},
     "duplicate_records": 0,
