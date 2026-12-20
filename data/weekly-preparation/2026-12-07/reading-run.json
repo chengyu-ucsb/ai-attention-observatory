@@ -3,36 +3,36 @@
   "kind": "preparation_reading_run",
   "phase": "closed",
   "reading_policy_version": 2,
-  "started_at": "2026-12-19T18:44:58.963027+00:00",
-  "finished_at": "2026-12-19T18:45:28.346362+00:00",
+  "started_at": "2026-12-20T08:14:30.377403+00:00",
+  "finished_at": "2026-12-20T08:21:16.413549+00:00",
   "publication_window": {
     "from": "2026-12-07",
     "to": "2026-12-13",
     "timezone": "UTC"
   },
   "bindings": {
-    "packet.json": "92a6fddb681d968cb152b0158f819ef93259add3b665ad649201c550132aed3c",
-    "acquisition.json": "0c562cddc85f183eadc78d110c2d6d8b6d8ffcfff95f75d6d80b160b51cae132",
-    "readings.json": "42b36ea26fb0a744fe78047cb5ecdea7ced48358b92ebad69de2f39efefd4805"
+    "packet.json": "0d98a059ae7e1a122014ebfaf1801995691a5a602bfc78d4c9b6a290f2bda143",
+    "acquisition.json": "45c42e3367c689b91976f548c3d21675b12978cc8f8a3f8f7677dda0f2092bdf",
+    "readings.json": "e51e7a79d96364f7b3bf93d9db97aec96777dc1846ced8700893eb83a9e3ba15"
   },
   "stages": {
     "acquire": {
-      "checked_at": "2026-12-19T18:45:00.626780+00:00",
-      "selected_records": 334,
+      "checked_at": "2026-12-20T08:14:32.893549+00:00",
+      "selected_records": 351,
       "attempted_records": 12,
       "attempted_stages": 12,
-      "completed_records": 16,
-      "pending_records": 318,
-      "deferred_retry_records": 132,
+      "completed_records": 17,
+      "pending_records": 334,
+      "deferred_retry_records": 138,
       "statuses": {
         "access_blocked": 3,
         "full_document_retrieved_not_reviewed": 3,
         "partial_full_text_not_reviewed": 5,
-        "pending": 53,
-        "pending_routes": 133,
+        "pending": 64,
+        "pending_routes": 132,
         "rate_limited": 14,
-        "source_unavailable": 5,
-        "temporarily_unavailable": 118
+        "source_unavailable": 6,
+        "temporarily_unavailable": 124
       },
       "excluded": {},
       "duplicate_records": 0,
@@ -48,24 +48,28 @@
       "publication_or_review_performed": false
     },
     "review": {
-      "attempted": 0,
-      "documents_retrieved": 0,
-      "partial_inputs": 0,
+      "attempted": 2,
+      "documents_retrieved": 2,
+      "partial_inputs": 2,
       "summaries_completed": 0,
-      "failed": 0,
-      "failure_reasons": {},
-      "failure_stages": {},
+      "failed": 2,
+      "failure_reasons": {
+        "claim_verification_failed": 2
+      },
+      "failure_stages": {
+        "synthesis": 2
+      },
       "article_accounts": 0,
       "evidence_only_readings": 0,
       "source_text_saved": false,
       "skipped_no_model": false,
       "selection": {
         "considered": 8,
-        "eligible": 0,
-        "deferred_by_limit": 0,
+        "eligible": 4,
+        "deferred_by_limit": 2,
         "skipped": {
           "unverified_venue": 3,
-          "retry_cooldown": 5
+          "retry_cooldown": 1
         }
       }
     },
