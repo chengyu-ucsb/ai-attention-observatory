@@ -6,9 +6,9 @@
     "to": "2026-12-20",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-21T09:37:39.982025+00:00",
+  "observation_at": "2026-12-21T09:47:30.624629+00:00",
   "packet_sha256": "be4e491ba18ae454b4f056a2a0a1dcafa025f406d7a4ba67f6d9e7aca7366bff",
-  "acquisition_state_sha256": "f978077bb5d523e18b0b31523621cc6a62fe7c199cfa7d645793702ca89399d5",
+  "acquisition_state_sha256": "7c65e93efc295201bb82b611b69cd5dd52a5b27ed3325104964740a747ddc04f",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -5177,8 +5177,8 @@
         "complete_reading_attempt": {
           "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-19",
-          "next_at": "2026-12-21",
+          "last_at": "2026-12-21",
+          "next_at": "2026-12-23",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -5303,8 +5303,32 @@
         "first_seen": "2026-12-19",
         "content_access": "headline_only",
         "metadata_observed_at": "2026-12-18T23:38:14.411772+00:00",
-        "preparation_first_seen_at": "2026-12-19T02:07:26.669484+00:00"
-      }
+        "preparation_first_seen_at": "2026-12-19T02:07:26.669484+00:00",
+        "complete_reading_attempt": {
+          "status": "claim_length_invalid",
+          "stage": "synthesis",
+          "last_at": "2026-12-21",
+          "next_at": "2026-12-23",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.niemanlab.org/2026/12/we-cant-automate-emotional-support/",
+              "status": "partial_full_text",
+              "final_url": "https://www.niemanlab.org/2026/12/we-cant-automate-emotional-support/",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.niemanlab.org/2026/12/we-cant-automate-emotional-support/"
+            }
+          ]
+        }
+      },
+      "acquisition_receipt_sha256": "6430f622b371dc5a45610eb0d1e5b022430cd5871d92857b3f3abc41a66a4b67"
     },
     "140d942a4fd955aaa9941afc1bf07504c5500c46f5498a7b1a7ff6951b65566e": {
       "input_fingerprint": "82223b81b5e8063bf63dc9591ff1ef93e3a3b04d692c38adb1e8fb2fb2a8e83f",
@@ -5647,5 +5671,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "fe7fc2affe677fbb4db68fa3bd355bc5bc291e81cb207dffbf95e31dbc8ca6b9"
+  "metadata_sha256": "8b6ed65906b524d44c95a58b7018520d0206390d131505d66f55f64b7d1d1c99"
 }
