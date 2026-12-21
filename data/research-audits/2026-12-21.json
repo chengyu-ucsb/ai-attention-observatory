@@ -6,10 +6,10 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-21T14:08:00Z",
-  "status": "monday_source_checked_compact_staged_art_approved_deployment_pending",
+  "checked_at": "2026-12-21T14:12:00Z",
+  "status": "monday_compact_edition_source_checked_and_verified_live",
   "guardrails": {
-    "public_publication_performed": false,
+    "public_publication_performed": true,
     "current_open_week_kept_staged": false,
     "successful_checkpoints_preserved": true,
     "unchanged_failed_inputs_rerun": false,
@@ -557,7 +557,7 @@
       "10.3389/fpsyg.2026.2022868"
     ],
     "public_readings_added": 2,
-    "newsletter_published": false,
+    "newsletter_published": true,
     "archive_summary_review_started": false,
     "archive_reason": "The Dec. 14–20 source window is still open and current-week canonical admission/art remain pending; archive work was not allowed to displace Sunday closeout readiness.",
     "monday_editorial_commit": "545c490d463bc9193bdae4c8213b51fec12fba36",
@@ -565,6 +565,18 @@
     "automatic_final_reading": {
       "status": "stopped_at_daily_attempt_budget_after_changed_inputs",
       "action": "Preserved prior receipts and used the supported manual source-checked path; no unchanged failed input was rerun."
+    },
+    "pages_run": {
+      "run_id": 50817343835,
+      "job_id": 156830663475,
+      "commit": "fffc5129c32605acb3913f74a742572e58d696ea",
+      "conclusion": "success",
+      "verified_steps": [
+        "Build safe public reading library and RSS",
+        "Validate published application",
+        "Deploy Pages",
+        "Verify live edition and RSS against deployed artifact"
+      ]
     }
   },
   "article_art": {
@@ -660,7 +672,7 @@
     ]
   },
   "prepublication_audit": {
-    "completed_at": "2026-12-21T14:08:00Z",
+    "completed_at": "2026-12-21T14:12:00Z",
     "source_window_closed": true,
     "publication_attempted": true,
     "checks": {
@@ -670,10 +682,72 @@
       "full_text": "new Frontiers and NYU originals read; accepted-only/metadata-only records held",
       "source_comparisons": "completed for every candidate proposed in the staged structure",
       "art": "Two canonical covers and two separate thumbnails approved, committed and visually inspected.",
-      "jobs": "Automatic reader daily-budget hold and initial art-gated Pages failure inspected; unchanged inputs were not replayed. A fresh build is warranted by the approved-art commit and this audit update.",
-      "schedule": "Sunday 21:07 closeout and Monday 02:07/06:07 late-index, 03:27/06:27 final-reading, 04:17/07:17/09:17 composition and 08:45/10:45/11:30 verification opportunities confirmed"
+      "jobs": "Pages run 50817343835 completed successfully, including public build validation, deployment and live issue/RSS verification.",
+      "schedule": "Sunday 21:07 closeout and Monday 02:07/06:07 late-index, 03:27/06:27 final-reading, 04:17/07:17/09:17 composition and 08:45/10:45/11:30 verification opportunities confirmed",
+      "live_signoff": "Permanent issue, RSS, JSON, public-weekly data, one research reader and one nonacademic reader opened and checked against the source-review trail."
     },
     "blockers_threatening_deadline": [],
-    "note": "A two-reading source-checked compact synthesis is staged under the existing Monday identity. Live permanent-page, RSS, JSON and reader verification remains pending."
+    "note": "The source-checked compact edition is live under the existing Monday URL and feed identity. No coverage placeholder or held draft was promoted."
+  },
+  "monday_source_comparisons": [
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2022868",
+      "result": "passed",
+      "central_comparison_or_argument": "This is a two-wave observational self-report association, not an assigned intervention. The public account retains 568/816, four weeks, β=.259 and β=-.611, the significant reversed mediator ordering, and the absence of achievement, logs or unaided performance."
+    },
+    {
+      "canonical_id": "https://apnews.com/article/ai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85",
+      "result": "passed",
+      "central_comparison_or_argument": "The reporting contrasts AI as a first stop with office hours and group work while also including students who attempted more ambitious work. The public account retains the 24% versus almost-half office-hours indicator and explicitly states that the report does not establish AI caused the decline."
+    }
+  ],
+  "live_verification": {
+    "verified_at": "2026-12-21T14:12:00Z",
+    "permanent_issue": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html",
+      "result": "passed",
+      "identity": "The Attention Brief #10 — Feeling empowered is not the same as learning more",
+      "source_count": 2,
+      "format": "compact"
+    },
+    "rss": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issue-feed.xml",
+      "result": "passed",
+      "first_item_matches_permanent_issue": true
+    },
+    "json_feed": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/issue-feed.json",
+      "result": "passed",
+      "first_item_id": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html",
+      "same_feed_identity": true
+    },
+    "research_reader": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.3389%2Ffpsyg.2026.2022868",
+      "result": "passed",
+      "checks": [
+        "concise title",
+        "task and design",
+        "counts and denominator",
+        "mixed result",
+        "interpretation-changing limit",
+        "approved cover"
+      ]
+    },
+    "nonacademic_reader": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/https%3A%2F%2Fapnews.com%2Farticle%2Fai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85",
+      "result": "passed",
+      "checks": [
+        "concise title",
+        "concrete student and instructor examples",
+        "reported denominator context",
+        "causal qualification",
+        "approved cover"
+      ]
+    },
+    "public_weekly": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/public-weekly.json",
+      "result": "passed",
+      "current_window_items": 2
+    }
   }
 }
