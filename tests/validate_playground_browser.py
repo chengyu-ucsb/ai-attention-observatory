@@ -350,17 +350,21 @@ def check(page, url, width, screenshots, zoom=1, browser_name="chromium"):
             assert page.locator("#assist-counter").inner_text() == f"SCENARIO {i} / 6"
             if i == 6:
                 comparison = page.locator("#assist-comparison")
-                swap = comparison.get_by_role("button", name="Switch editing disclosure")
+                swap = comparison.get_by_role("button", name="Show human-editor disclosure", pressed=False)
+                status = comparison.get_by_role("status")
+                expect(status).to_contain_text("AI copyedited")
                 excerpt = comparison.locator("blockquote").inner_text()
                 choices = page.locator(".assist-option").all_text_contents()
                 swap.focus()
                 page.keyboard.press("Space")
-                expect(swap).to_be_focused()
-                assert "human editor" in comparison.inner_text()
+                expect(comparison.get_by_role("button", name="Show human-editor disclosure", pressed=True)).to_be_focused()
+                expect(status).to_contain_text("human editor")
                 assert comparison.locator("blockquote").inner_text() == excerpt
                 assert page.locator(".assist-option").all_text_contents() == choices
                 page.keyboard.press("Enter")
-                assert "AI copyedited" in comparison.inner_text()
+                expect(swap).to_be_focused()
+                expect(status).to_contain_text("AI copyedited")
+                assert swap.bounding_box()["height"] >= 44
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             else:
                 assert page.locator("#assist-comparison").is_hidden()
@@ -407,7 +411,22 @@ def check(page, url, width, screenshots, zoom=1, browser_name="chromium"):
     assert picker.input_value() == "2"
     assert page.locator("#assist-counter").inner_text() == "SCENARIO 3 / 6"
     assert page.evaluate("document.activeElement.id") == "assist-scenario"
+    # Changing help should only change the help, not the displayed disclosure.
+    picker.select_option("5")
+    comparison = page.locator("#assist-comparison")
+    disclosure_button = comparison.get_by_role("button", name="Show human-editor disclosure")
+    disclosure_button.focus()
+    page.keyboard.press("Space")
+    page.locator('[data-assist-mode="hint"]').click()
+    expect(comparison.get_by_role("status")).to_contain_text("human editor")
+    expect(disclosure_button).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-assist-mode="answer"]').click()
+    expect(disclosure_button).to_have_attribute("aria-pressed", "true")
+    picker.select_option("4")
+    picker.select_option("5")
+    expect(disclosure_button).to_have_attribute("aria-pressed", "false")
     # Jump directly to the new question, then leave an answered question safely.
+    picker.focus()
     picker.select_option("4")
     assert page.locator("#assist-counter").inner_text() == "SCENARIO 5 / 6"
     assert page.evaluate("document.activeElement.id") == "assist-scenario"
