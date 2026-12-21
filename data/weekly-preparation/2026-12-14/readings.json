@@ -6,9 +6,9 @@
     "to": "2026-12-20",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-21T09:47:30.624629+00:00",
+  "observation_at": "2026-12-21T09:55:01.935410+00:00",
   "packet_sha256": "be4e491ba18ae454b4f056a2a0a1dcafa025f406d7a4ba67f6d9e7aca7366bff",
-  "acquisition_state_sha256": "7c65e93efc295201bb82b611b69cd5dd52a5b27ed3325104964740a747ddc04f",
+  "acquisition_state_sha256": "0c45b49413a10f98f6befaa09e5bd77d40797eae5d89866e0afff31bb2b0e537",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -3170,8 +3170,32 @@
         "discovery_query": "ChatGPT metacognition memory cognitive effort",
         "historical_backfill": false,
         "metadata_observed_at": "2026-12-21T09:06:49.404985+00:00",
-        "preparation_first_seen_at": "2026-12-16T20:16:45.808769+00:00"
-      }
+        "preparation_first_seen_at": "2026-12-16T20:16:45.808769+00:00",
+        "complete_reading_attempt": {
+          "status": "copied_source_passage",
+          "stage": "synthesis",
+          "last_at": "2026-12-21",
+          "next_at": "2026-12-23",
+          "provider_diagnostics": [
+            {
+              "stage": "article",
+              "provider": "validated_acquisition_checkpoint",
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1998975/pdf",
+              "status": "full_document_retrieved",
+              "final_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1998975/pdf",
+              "retryable": false
+            },
+            {
+              "stage": "handoff",
+              "provider": "validated_acquisition_checkpoint",
+              "status": "acquisition_receipt_revalidated",
+              "retryable": false,
+              "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1998975/pdf"
+            }
+          ]
+        }
+      },
+      "acquisition_receipt_sha256": "e8a8acc636353622271aee08d80d97204aaa7503b3aa6a24132064d9632b2455"
     },
     "4464da36f52791cc30b692231b2714d4ac4ffb955d64edf47bf280dd2c978abf": {
       "input_fingerprint": "481ed2d381379ae09620791342de1aab64ad706550bcaedafa79d12e01e623e8",
@@ -4403,7 +4427,8 @@
         "historical_backfill": false,
         "metadata_observed_at": "2026-12-17T17:14:07.251492+00:00",
         "preparation_first_seen_at": "2026-12-17T17:14:07.251492+00:00"
-      }
+      },
+      "acquisition_receipt_sha256": "0eb82746bcf509f9f41f5dc83fe1d771104b82903511ae399e985f50daef0dfc"
     },
     "9ec82ca25059b48eaeee97cd257f957660d9d47b55a5e4ef2abb57eb95700d63": {
       "input_fingerprint": "091cb7aafeca2f3428e2ca2716c10e5a9cf107d67f224098ca3ccc199edeb40f",
@@ -5242,8 +5267,8 @@
         "complete_reading_attempt": {
           "status": "claim_verification_failed",
           "stage": "synthesis",
-          "last_at": "2026-12-19",
-          "next_at": "2026-12-21",
+          "last_at": "2026-12-21",
+          "next_at": "2026-12-23",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -5671,5 +5696,5 @@
     "source_text_saved": false,
     "approved": false
   },
-  "metadata_sha256": "8b6ed65906b524d44c95a58b7018520d0206390d131505d66f55f64b7d1d1c99"
+  "metadata_sha256": "45d86e692b3946d49dd9367c0335e1e12d270411b91c71c70f413e45e0a91919"
 }
