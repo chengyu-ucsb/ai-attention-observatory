@@ -6,11 +6,11 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-20T23:02:33Z",
-  "status": "sunday_prepublication_audit_complete_window_open",
+  "checked_at": "2026-12-21T14:08:00Z",
+  "status": "monday_source_checked_compact_staged_art_approved_deployment_pending",
   "guardrails": {
     "public_publication_performed": false,
-    "current_open_week_kept_staged": true,
+    "current_open_week_kept_staged": false,
     "successful_checkpoints_preserved": true,
     "unchanged_failed_inputs_rerun": false,
     "held_draft_promoted": false,
@@ -106,15 +106,12 @@
       }
     ],
     "most_recent_failed_or_warning_state": {
-      "workflow_failure_observed": false,
+      "workflow_failure_observed": true,
       "warnings": [
-        "Acquisition remains bounded and partial: 63 of 78 records are pending and 21 are deferred under retry controls.",
-        "Six considered readings remain under retry cooldown and one has an unverified venue.",
-        "The generated packet lacks an explicit genre field; manual genre classification is complete only for source-checked candidates.",
-        "No current-week reading has yet cleared canonical admission and article-art review.",
-        "Configured discovery remains partial and the UTC source window is still open."
+        "Automatic final reading stopped at the configured daily attempt budget after source inputs changed.",
+        "The first Monday Pages build failed closed because both eligible cards were still withheld for required article art."
       ],
-      "repair": "Preserved successful checkpoints; independently read a new open academic original, the full NYU evaluation behind Chalkbeat's report, and the full AP campus report; staged one new DOI lead and source-checked research/reporting records without replaying failed inputs."
+      "repair": "Did not replay unchanged machine inputs. Used the supported manual source-checked editorial path, committed the compact synthesis, completed the existing illustration commission, and verified both 1200x800 covers and separate 320x213 thumbnails before requesting a fresh build from changed inputs."
     }
   },
   "searches": [
@@ -543,8 +540,8 @@
       "action": "Preserved exact-day ineligibility and did not substitute SSRN, companion-report or crawl dates."
     },
     {
-      "defect": "No current-week reading has cleared canonical admission or the required cover-and-thumbnail review.",
-      "action": "Kept all new cards staged. No active art work exists for the new ID; the derived queue and hourly monitor should act only after closeout admission."
+      "defect": "The two admitted current-week readings initially lacked approved article art and were withheld from the public build.",
+      "action": "Resolved through the existing commissioning queue. Both canonical IDs now have approved original covers and separate thumbnails registered on main; all four actual assets passed visual review."
     }
   ],
   "operations": {
@@ -559,18 +556,32 @@
       "10.1038/s41598-026-73472-0",
       "10.3389/fpsyg.2026.2022868"
     ],
-    "public_readings_added": 0,
+    "public_readings_added": 2,
     "newsletter_published": false,
     "archive_summary_review_started": false,
-    "archive_reason": "The Dec. 14–20 source window is still open and current-week canonical admission/art remain pending; archive work was not allowed to displace Sunday closeout readiness."
+    "archive_reason": "The Dec. 14–20 source window is still open and current-week canonical admission/art remain pending; archive work was not allowed to displace Sunday closeout readiness.",
+    "monday_editorial_commit": "545c490d463bc9193bdae4c8213b51fec12fba36",
+    "article_art_merge_commit": "390c2a03281fbecb415db8be186cc1eec6689bd4",
+    "automatic_final_reading": {
+      "status": "stopped_at_daily_attempt_budget_after_changed_inputs",
+      "action": "Preserved prior receipts and used the supported manual source-checked path; no unchanged failed input was rerun."
+    }
   },
   "article_art": {
-    "active_or_registered_matches_for_new_ids": 0,
+    "active_or_registered_matches_for_new_ids": 2,
     "commissioning_pending": {},
-    "approved_existing_receipts": 144,
-    "commissions_started_this_run": 0,
-    "reason": "The newly checked records are staged leads or candidates, not canonical admitted readings. No active work exists on 10.3389/fpsyg.2026.2022868. A fresh canonical build derives the queue after admission; pending art must not appear in the newly published set.",
-    "required_after_admission": "Approved original OpenAI editorial cover and separate thumbnail registered to the canonical ID, both inspected, followed by deployed-reader verification."
+    "approved_existing_receipts": 146,
+    "commissions_started_this_run": 1,
+    "approved_ids": [
+      "doi:10.3389/fpsyg.2026.2022868",
+      "url:https://apnews.com/article/ai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85"
+    ],
+    "visual_review": {
+      "completed_at": "2026-12-21T14:05:00Z",
+      "full_size_and_thumbnail_inspected": true,
+      "result": "approved",
+      "note": "The survey cover foregrounds a student completing a response scale and the campus cover keeps chatbot flashcards and an open office door visible. Both distinct thumbnails preserve the editorial idea at 320x213 without adding unsupported data or text."
+    }
   },
   "schedule_readiness": {
     "overall": "sufficient_margin_confirmed",
@@ -649,20 +660,20 @@
     ]
   },
   "prepublication_audit": {
-    "completed_at": "2026-12-20T23:02:33Z",
-    "source_window_closed": false,
-    "publication_attempted": false,
+    "completed_at": "2026-12-21T14:08:00Z",
+    "source_window_closed": true,
+    "publication_attempted": true,
     "checks": {
       "rolling_packet": "78 records reconciled against main",
       "acquisition_and_receipts": "63 pending; bounded controls retained",
       "genre": "manual genres recorded for all source-checked candidates; generated-field defect recorded",
       "full_text": "new Frontiers and NYU originals read; accepted-only/metadata-only records held",
       "source_comparisons": "completed for every candidate proposed in the staged structure",
-      "art": "no active commissions; canonical admission required before queue derivation",
-      "jobs": "latest preparation, composition-gate, deadline-gate and Pages runs inspected; no failing workflow found",
+      "art": "Two canonical covers and two separate thumbnails approved, committed and visually inspected.",
+      "jobs": "Automatic reader daily-budget hold and initial art-gated Pages failure inspected; unchanged inputs were not replayed. A fresh build is warranted by the approved-art commit and this audit update.",
       "schedule": "Sunday 21:07 closeout and Monday 02:07/06:07 late-index, 03:27/06:27 final-reading, 04:17/07:17/09:17 composition and 08:45/10:45/11:30 verification opportunities confirmed"
     },
     "blockers_threatening_deadline": [],
-    "note": "The edition is not published early. Closeout remains scheduled after the UTC source window ends; the staged evidence set is sufficient for a substantive edition if canonical admission and art proceed normally."
+    "note": "A two-reading source-checked compact synthesis is staged under the existing Monday identity. Live permanent-page, RSS, JSON and reader verification remains pending."
   }
 }
