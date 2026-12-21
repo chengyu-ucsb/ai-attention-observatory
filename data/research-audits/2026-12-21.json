@@ -4,7 +4,8 @@
     "start": "2026-12-14",
     "end": "2026-12-20",
     "timezone": "UTC",
-    "window_closed": false
+    "window_closed": true,
+    "closed_at": "2026-12-21T00:00:00Z"
   },
   "checked_at": "2026-12-21T14:12:00Z",
   "status": "monday_compact_edition_source_checked_and_verified_live",
@@ -75,10 +76,15 @@
       "skipped_unverified_venue": 1,
       "action": "Successful packet and acquisition checkpoints preserved. Sunday manual source checks were staged through the supported brief-lead and research-audit paths; no held or incomplete machine account was promoted."
     },
-    "assessment": "Sunday review now supplies multiple source-checked academic, reporting, policy and commentary candidates beyond the feed packet. The edition remains intentionally staged until the Dec. 14–20 UTC window closes; scheduled closeout must reconcile the new manual evidence with canonical admission and art."
+    "assessment": "Sunday review now supplies multiple source-checked academic, reporting, policy and commentary candidates beyond the feed packet. The edition remains intentionally staged until the Dec. 14–20 UTC window closes; scheduled closeout must reconcile the new manual evidence with canonical admission and art.",
+    "edition_selection": {
+      "status": "source_checked_compact_published",
+      "selected_items": 2,
+      "note": "The automated packet remains a bounded partial acquisition checkpoint. The published selection uses two independently source-checked eligible records; unreviewed packet records were not promoted."
+    }
   },
   "job_review": {
-    "head_observed": "3fef70e5176c88ca904e3ccf37b34de6a3d9ab0e",
+    "head_observed": "98d5679d53b8210ebf40c9459a0b24ebcc0ebbca",
     "scheduled_runs": [
       {
         "run_id": 50688524573,
@@ -112,7 +118,17 @@
         "The first Monday Pages build failed closed because both eligible cards were still withheld for required article art."
       ],
       "repair": "Did not replay unchanged machine inputs. Used the supported manual source-checked editorial path, committed the compact synthesis, completed the existing illustration commission, and verified both 1200x800 covers and separate 320x213 thumbnails before requesting a fresh build from changed inputs."
-    }
+    },
+    "nonblocking_warnings": [
+      {
+        "workflow": "Check Experimental Lab",
+        "run_id": 50816234978,
+        "conclusion": "failure",
+        "diagnosis": "Chromium-only collection-boundary assertion for existing archive reading 10.1007/s00146-025-02400-z; WebKit and Firefox passed the same browsing/responsive checks, and the Pages build, validation, deployment, issue, feeds, and both current readers passed.",
+        "deadline_impact": "none",
+        "action": "Recorded for the Lab maintenance path; did not displace or roll back the verified Monday release."
+      }
+    ]
   },
   "searches": [
     {
