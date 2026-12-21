@@ -4,13 +4,14 @@
     "start": "2026-12-14",
     "end": "2026-12-20",
     "timezone": "UTC",
-    "window_closed": false
+    "window_closed": true,
+    "closed_at": "2026-12-21T00:00:00Z"
   },
-  "checked_at": "2026-12-18T23:03:32Z",
-  "status": "friday_discovery_and_source_check_complete_window_open",
+  "checked_at": "2026-12-21T14:12:00Z",
+  "status": "monday_compact_edition_source_checked_and_verified_live",
   "guardrails": {
-    "public_publication_performed": false,
-    "current_open_week_kept_staged": true,
+    "public_publication_performed": true,
+    "current_open_week_kept_staged": false,
     "successful_checkpoints_preserved": true,
     "unchanged_failed_inputs_rerun": false,
     "held_draft_promoted": false,
@@ -20,117 +21,114 @@
   },
   "current_packet": {
     "namespace": "data/weekly-preparation/2026-12-14",
-    "observation_at": "2026-12-18T16:46:08.793302+00:00",
+    "observation_at": "2026-12-20T17:14:16.998203+00:00",
     "phase": "preparing",
     "status": "partial",
     "public_eligible": false,
     "source_checked": false,
     "approved": false,
-    "items_total": 68,
-    "scholarly": 57,
-    "nonacademic": 11,
+    "items_total": 78,
+    "scholarly": 65,
+    "nonacademic": 13,
     "publication_date_counts": {
       "2026-12-14": 4,
       "2026-12-15": 12,
       "2026-12-16": 18,
-      "2026-12-17": 17,
-      "2026-12-18": 17
+      "2026-12-17": 18,
+      "2026-12-18": 19,
+      "2026-12-19": 1,
+      "2026-12-20": 6
     },
-    "genre_classification_present": true,
+    "genre_classification_present": false,
+    "genre_resolution": "The generated packet exposes scholarly/nonacademic kind and venue but no explicit genre on any of 78 records. Every source-checked candidate below is manually classified by article type; unreviewed packet records remain ineligible.",
     "configured_query_status": "partial",
+    "configured_queries_completed": 10,
+    "configured_queries_pending": 22,
+    "query_plan_drift": false,
     "closeout_required": true,
     "acquisition": {
-      "checked_at": "2026-12-18T17:36:05.160566+00:00",
+      "checked_at": "2026-12-20T17:14:05.843425+00:00",
       "attempted_this_run": 12,
-      "completed_this_run": 8,
-      "pending_total": 60,
-      "deferred_retry_records": 22,
+      "completed_total": 15,
+      "pending_total": 63,
+      "deferred_retry_records": 21,
       "stop_reason": "record_limit",
       "active_provider_pauses": {},
       "status_counts": {
-        "temporarily_unavailable": 17,
-        "pending_routes": 21,
-        "pending": 17,
-        "rate_limited": 5,
-        "source_unavailable": 3,
-        "partial_full_text_not_reviewed": 3,
-        "access_blocked": 2
+        "access_blocked": 4,
+        "full_document_retrieved_not_reviewed": 2,
+        "partial_full_text_not_reviewed": 5,
+        "pending": 7,
+        "pending_routes": 35,
+        "rate_limited": 3,
+        "source_unavailable": 4,
+        "temporarily_unavailable": 18
       }
     },
     "reading_receipts": {
-      "observation_at": "2026-12-18T17:36:49.643154+00:00",
-      "records": 68,
+      "observation_at": "2026-12-20T17:14:16.998203+00:00",
+      "records": 78,
       "completed_source_checked_summaries": 0,
       "explicit_machine_holds": 0,
-      "considered_for_review": 3,
+      "considered_for_review": 7,
       "eligible_for_review": 0,
-      "skipped_retry_cooldown": 3,
-      "action": "Successful packet and acquisition checkpoints preserved; Friday manual source checks staged through the supported brief-lead and research-audit paths, not promoted to public readings."
+      "skipped_retry_cooldown": 6,
+      "skipped_unverified_venue": 1,
+      "action": "Successful packet and acquisition checkpoints preserved. Sunday manual source checks were staged through the supported brief-lead and research-audit paths; no held or incomplete machine account was promoted."
     },
-    "assessment": "Friday discovery found additional relevant academic, reporting and commentary material. The edition is not yet synthesis-ready because the UTC window remains open, configured coverage is partial, and no current-week reading has cleared canonical admission and art."
+    "assessment": "Sunday review now supplies multiple source-checked academic, reporting, policy and commentary candidates beyond the feed packet. The edition remains intentionally staged until the Dec. 14–20 UTC window closes; scheduled closeout must reconcile the new manual evidence with canonical admission and art.",
+    "edition_selection": {
+      "status": "source_checked_compact_published",
+      "selected_items": 2,
+      "note": "The automated packet remains a bounded partial acquisition checkpoint. The published selection uses two independently source-checked eligible records; unreviewed packet records were not promoted."
+    }
   },
   "job_review": {
-    "head_observed": "ff00c367e9f5a80c6a5cd0ce9947763a56681bcc",
+    "head_observed": "98d5679d53b8210ebf40c9459a0b24ebcc0ebbca",
     "scheduled_runs": [
       {
-        "run_id": 50357102029,
+        "run_id": 50688524573,
         "name": "Prepare rolling weekly readings",
         "conclusion": "success",
-        "note": "Saved packet was current, so capture and model stages skipped without restarting discovery."
+        "note": "Current packet/calendar check passed; capture, acquisition and model-reading stages were skipped because no work was due at that checkpoint. Verification skipped because nothing was published."
       },
       {
-        "run_id": 50358714674,
-        "name": "Deepen source readings",
-        "conclusion": "success",
-        "note": "Bounded reading checkpoint completed; no public synthesis was attempted."
-      },
-      {
-        "run_id": 50367469696,
-        "name": "Finalize weekly source readings",
-        "conclusion": "success",
-        "note": "Bounded reading step completed; continuation and verification skipped because no due reading was dispatched."
-      },
-      {
-        "run_id": 50369226484,
-        "name": "Retrieve weekly article sources",
-        "conclusion": "success",
-        "note": "Bounded acquisition completed; publication verification skipped because the open-week run did not publish."
-      },
-      {
-        "run_id": 50374607900,
-        "name": "Catch up full-text backlog",
-        "conclusion": "success",
-        "note": "Backlog checkpoint completed without replacing current-week state."
-      },
-      {
-        "run_id": 50388739774,
+        "run_id": 50676584903,
         "name": "Publish weekly edition",
         "conclusion": "success",
-        "note": "Composition and release steps were skipped while the week was open and no final reading existed; this is expected gating, not a published edition."
+        "note": "Offline validation and final-reading requirement passed; composition and save steps were correctly skipped while the source week remained open."
       },
       {
-        "run_id": 50387825895,
+        "run_id": 50676372903,
         "name": "Meet weekly publication deadline",
         "conclusion": "success",
-        "note": "Release steps were skipped because no open-week release was due."
+        "note": "Release-needed check passed; release and deploy steps were correctly skipped because no Monday edition was due yet."
       },
       {
-        "run_id": 50390510149,
+        "run_id": 50677858414,
         "name": "Publish observatory website",
         "conclusion": "success",
-        "note": "Build, Pages deployment, live site, RSS and JSON verification all completed."
+        "note": "Build, Pages deployment, live site, RSS and JSON verification all succeeded."
       }
     ],
     "most_recent_failed_or_warning_state": {
-      "workflow_failure_observed": false,
+      "workflow_failure_observed": true,
       "warnings": [
-        "Acquisition remains bounded and partial: 60 of 68 records are pending or deferred.",
-        "Three otherwise considered readings remain under retry cooldown.",
-        "No current-week source-checked reading has yet cleared canonical admission and article-art review.",
-        "Configured discovery remains partial and the publication window is still open."
+        "Automatic final reading stopped at the configured daily attempt budget after source inputs changed.",
+        "The first Monday Pages build failed closed because both eligible cards were still withheld for required article art."
       ],
-      "repair": "Preserved successful checkpoints; independently read two new open academic originals, completed the full NBER comparison check, source-checked new Education Week and EdSurge items, and staged two additional DOI leads. No held or unchanged machine draft was replayed."
-    }
+      "repair": "Did not replay unchanged machine inputs. Used the supported manual source-checked editorial path, committed the compact synthesis, completed the existing illustration commission, and verified both 1200x800 covers and separate 320x213 thumbnails before requesting a fresh build from changed inputs."
+    },
+    "nonblocking_warnings": [
+      {
+        "workflow": "Check Experimental Lab",
+        "run_id": 50816234978,
+        "conclusion": "failure",
+        "diagnosis": "Chromium-only collection-boundary assertion for existing archive reading 10.1007/s00146-025-02400-z; WebKit and Firefox passed the same browsing/responsive checks, and the Pages build, validation, deployment, issue, feeds, and both current readers passed.",
+        "deadline_impact": "none",
+        "action": "Recorded for the Lab maintenance path; did not displace or roll back the verified Monday release."
+      }
+    ]
   },
   "searches": [
     {
@@ -182,6 +180,31 @@
       "lane": "friday_original_research_follow_up",
       "query": "site:blueprintlabs.mit.edu OR site:bfi.uchicago.edu \"The Effects of Teacher-Facing Generative AI\"",
       "outcome": "Read the full 87-page institute version of NBER Working Paper 36146 and verified the central comparison, denominators, mixed mechanism evidence and limits. The primary NBER record still supplies only a December 2026 issue month, so exact-window eligibility remains unresolved."
+    },
+    {
+      "lane": "sunday_academic_open_search",
+      "query": "site:frontiersin.org OR site:nature.com OR site:springer.com OR site:acm.org \"generative AI\" attention cognition learning \"December 19, 2026\" OR \"December 20, 2026\"",
+      "outcome": "No distinct Dec. 19–20 primary study cleared source review. Follow-up searches resolved the complete Dec. 16 Frontiers article 10.3389/fpsyg.2026.2022868; two other Frontiers records still exposed accepted-article abstracts and remain ineligible."
+    },
+    {
+      "lane": "sunday_publisher_follow_up",
+      "query": "10.3389/fpsyg.2026.2014728; 10.3389/fpsyg.2026.2002876; 10.1145/3849384; 10.3389/fpsyg.2026.2022868",
+      "outcome": "Read the complete original for 10.3389/fpsyg.2026.2022868 and checked its model, sample, attrition, reversed mediation and limits. The AI-literacy and compulsive-use Frontiers pages still warned that final formatted versions were pending; the ACM item was available only through secondary metadata, so none was promoted."
+    },
+    {
+      "lane": "sunday_education_reporting_and_original_follow_up",
+      "query": "site:edweek.org OR site:edsurge.com OR site:insidehighered.com OR site:hechingerreport.org OR site:chalkbeat.org AI learning attention December 19 2026 OR December 20 2026",
+      "outcome": "No new Education Week item dated Dec. 19–20 cleared relevance. Found Chalkbeat's Dec. 17 account of NYC critical-AI-literacy training, followed it to the complete 37-page NYU Research Alliance report, and checked the teacher/student denominators, self-report measures and nonrepresentative sample."
+    },
+    {
+      "lane": "sunday_general_news",
+      "query": "site:reuters.com OR site:apnews.com OR site:bbc.com OR site:npr.org OR site:theguardian.com artificial intelligence attention students learning December 14 2026..December 20 2026",
+      "outcome": "Read the complete Dec. 16 AP campus report. BBC and NPR were blocked by robots and were not reconstructed from snippets. Guardian results duplicated the already checked Google/FTC school-search event; Reuters/AP coverage of that event was not double counted."
+    },
+    {
+      "lane": "sunday_policy_and_media_commentary",
+      "query": "site:techpolicy.press OR site:eff.org OR site:niemanlab.org AI attention choice search schools December 14 2026..December 20 2026",
+      "outcome": "No distinct new source-cleared item improved the evidence set. Tech Policy Press and Guardian results duplicated the Google-school-search policy event; Nieman Lab prediction essays were screened as commentary and not treated as empirical evidence. The EFF item remained unavailable through supported retrieval."
     }
   ],
   "candidates": [
@@ -407,6 +430,93 @@
       "url": "https://doi.org/10.1080/00220671.2026.2776345",
       "disposition": "metadata_only_provider_access_pending",
       "reason": "Publisher and discovery records expose bibliographic metadata without an abstract or legally accessible full text. No outcome claim was staged."
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2022868",
+      "title": "Perceived learning empowerment, cognitive load, motivation, and deep study with generative AI",
+      "genre": "two-wave observational survey research article",
+      "publication_date": "2026-12-16",
+      "source": "Frontiers in Psychology",
+      "url": "https://doi.org/10.3389/fpsyg.2026.2022868",
+      "access": "complete open-access publisher HTML and PDF",
+      "disposition": "source_checked_brief_lead_staged",
+      "source_check": {
+        "people_and_task": "568 students from nine Chinese universities who had used generative AI for study completed two surveys four weeks apart; 816 valid respondents completed Time 1 and 568 were retained.",
+        "concrete_example": "The survey distinguished feeling that AI-supported study was meaningful, competence-building and self-directed from reported deep-study behaviors such as connecting ideas and critically examining evidence.",
+        "measured_or_observed": "Perceived learning empowerment at Time 1 was associated with more self-reported deep-study strategies at Time 2 (β=.259) and lower extraneous cognitive load (β=-.611). Lower load was associated with stronger intrinsic motivation, and motivation with deep strategies. Mastery goals strengthened the lower-load path; performance goals weakened it without reversing it.",
+        "mixed_or_null_result": "The proposed serial indirect association was significant, but the reversed ordering of motivation and cognitive load was also significant. The study measured no achievement or preserved unaided performance.",
+        "counts_and_denominators": "568/816 valid Time-1 respondents were retained (69.6%); nine universities; four-week interval. Forty percent named DeepSeek as their main tool.",
+        "interpretation_changing_limit": "Load, motivation and deep strategies were all self-reported in the second wave, so their temporal order is not established and students who already study deeply may feel more empowered. About 30% attrition, convenience sampling and no usage logs or performance outcome limit causal and behavioral claims."
+      }
+    },
+    {
+      "canonical_id": "ap-campus-ai-social-fabric-2026-12-16",
+      "title": "AI is changing life on college campuses, adding to concerns about student mental health",
+      "genre": "reported feature",
+      "publication_date": "2026-12-16",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/ai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85",
+      "access": "complete publisher article",
+      "disposition": "source_checked_nonacademic_candidate",
+      "source_check": {
+        "attributed_argument": "AP reports that some students and faculty see AI tutoring and emotional support displacing office hours, study groups and informal campus interaction, while others use it to attempt more ambitious work.",
+        "concrete_example": "A University of Chicago senior described replacing office hours with chatbot-generated flashcards and practice tests; an MIT instructor extended class time for group work after office hours became quiet.",
+        "measured_or_observed": "The only quantified campus indicator in the report is a Stanford freshman survey: 24% reportedly attended office hours regularly, down from almost half two years earlier. Other evidence consists of interviews and institutional responses.",
+        "qualification": "The article does not establish that AI caused the decline. Pandemic-era changes, competition and broader campus culture are plausible alternatives, and the MIT committee claim remains an institutional assessment rather than a controlled outcome."
+      }
+    },
+    {
+      "canonical_id": "nyu-eeai-critical-ai-literacy-2026-12",
+      "title": "Beyond the Tools: Building Critical AI Literacy Among Educators and Students",
+      "genre": "mixed-methods program evaluation report",
+      "publication_date": "2026-12",
+      "publication_date_resolution": "The NYU primary record supplies December 2026 only; retain as an exact-day-unresolved report unless the publisher provides a dated release record.",
+      "source": "NYU Research Alliance for New York City Schools",
+      "url": "https://steinhardt.nyu.edu/research-alliance/research/beyond-tools-building-critical-ai-literacy-among-educators-and-students",
+      "access": "complete 37-page publisher PDF",
+      "disposition": "source_checked_primary_report_exact_day_unresolved",
+      "companion": {
+        "source": "Chalkbeat",
+        "publication_date": "2026-12-17",
+        "url": "https://www.chalkbeat.org/newyork/2026/12/17/generative-ai-in-nyc-schools-study-finds-gaps-in-training/",
+        "disposition": "source_checked_reporting_companion_not_double_counted"
+      },
+      "source_check": {
+        "people_and_task": "More than 120 competitively selected NYC educators completed 22 sessions totaling over 60 hours across eight months. Evaluation data included a survey of 97 fellows, four focus groups with 27 fellows and a closing survey of students in grades 7–12 from 20 schools.",
+        "concrete_example": "Students were taught to inspect risks and bias and decide when to use or opt out of AI; one classroom activity asked learners to trace how training data and developer choices can produce biased outputs.",
+        "measured_or_observed": "Among 408 student respondents, 28% reported using AI to complete homework/classwork and 15% to answer test questions quickly; 29% still lacked confidence judging whether an AI tool was safe. Fellows' self-reported basic understanding of how generative AI works rose from 59% before the fellowship to 100% afterward.",
+        "counts_and_denominators": "Student figures use N=398–408 depending on item; teacher survey N=97; focus groups N=27; more than 120 educators participated. The student sample came from 20 fellows' schools.",
+        "interpretation_changing_limit": "This was a volunteer, competitively selected program without a comparison group or baseline student performance test. Outcomes are mostly self-reports, the student sample overrepresented boys and Asian students, and the report warns against generalizing to NYC students districtwide."
+      }
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2014728",
+      "title": "AI literacy and learning engagement in generative AI-assisted learning",
+      "genre": "survey research article",
+      "publication_date": "2026-12-16",
+      "source": "Frontiers in Psychology",
+      "url": "https://doi.org/10.3389/fpsyg.2026.2014728",
+      "access": "publisher accepted-article abstract; final formatted full article pending",
+      "disposition": "full_article_pending_ineligible",
+      "source_check": {
+        "abstract_result": "The abstract reports a 905-student survey in which AI literacy, offloading and self-reported engagement were positively associated and metacognitive regulation modestly strengthened the offloading–engagement association.",
+        "interpretation_changing_limit": "The publisher still labels the record as awaiting the final formatted article. Tasks, item wording, denominators after screening, model tables and limitations cannot be verified from the abstract, so no public account is eligible."
+      }
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2002876",
+      "title": "Conscientiousness, academic anxiety, and compulsive ChatGPT use among Chinese university students",
+      "genre": "three-wave prospective survey research article",
+      "publication_date": "2026-12-18",
+      "source": "Frontiers in Psychology",
+      "url": "https://doi.org/10.3389/fpsyg.2026.2002876",
+      "access": "publisher abstract while formatted full article remains pending",
+      "disposition": "full_article_pending_ineligible",
+      "source_check": {
+        "abstract_result": "The abstract reports 180 students surveyed at two-week intervals. Conscientiousness was not directly associated with later compulsive use, but an indirect association through academic anxiety was reported.",
+        "mixed_or_null_result": "The direct association was null.",
+        "interpretation_changing_limit": "The publisher page still warns that the formatted article is pending. Attrition, measures, model estimates and study limits cannot be independently checked, and prospective ordering does not establish causal mediation."
+      }
     }
   ],
   "emerging_questions": [
@@ -419,36 +529,39 @@
     "Does response-contingent AI reflection improve only the outcomes it directly rehearses, leaving transfer unchanged?",
     "Is AI literacy useful for sustained engagement only when learners also possess motivation and self-regulatory routines?",
     "Who should control whether AI answers appear in ordinary search—vendors, schools, parents or individual users?",
-    "Can visible tool-choice rationales help learners notice what AI or digital workflows crowd out, and how would that be tested?"
+    "Can visible tool-choice rationales help learners notice what AI or digital workflows crowd out, and how would that be tested?",
+    "Does feeling empowered by AI correspond to observable study behavior and preserved performance, or mainly to a favorable self-appraisal?",
+    "Can intensive critical-AI-literacy training improve students' judgment about when to opt out, and which outcomes require behavioral rather than self-report tests?",
+    "Are quieter office hours and more solitary study caused by AI access, or by pandemic-era habits, competition and other campus changes?"
   ],
   "coverage_defects": [
     {
-      "defect": "Configured packet discovery is still partial; Friday additions from Springer, Nature, Education Week and EdSurge were not fully represented in admitted readings.",
-      "action": "Read the available originals, added two DOI leads, and recorded the source-checked reporting/commentary for bounded intake without publishing early."
+      "defect": "Configured packet discovery is still partial, with 22 of 32 current-window queries pending under bounded request and time limits.",
+      "action": "Completed independent academic, Education Week/education-practice, general-news, policy and media searches; preserved the configured checkpoint for the scheduled closeout instead of restarting it."
     },
     {
-      "defect": "Sixty of 68 acquisition records remain pending or deferred, including three under retry cooldown and a new Taylor & Francis record with metadata only.",
-      "action": "Preserved provider controls and cooldowns; did not replay unchanged failures or infer outcomes from titles."
+      "defect": "Sixty-three of 78 acquisition records remain pending and 21 are deferred; six reviewed records are under retry cooldown and one has an unverified venue.",
+      "action": "Used legally accessible publisher originals for the strongest unresolved candidates, preserved provider controls, and did not replay unchanged failures."
     },
     {
-      "defect": "The Frontiers L2-writing article remains an accepted-article abstract rather than a complete formatted article.",
-      "action": "Retained the abstract result and nulls internally but kept the record ineligible for public synthesis pending the full sample, task and denominator check."
+      "defect": "All 78 generated packet records lack an explicit genre field.",
+      "action": "Classified every source-checked candidate by genre in this audit. Unreviewed records remain ineligible; closeout should carry genre into canonical admission rather than infer from venue alone."
     },
     {
-      "defect": "NBER Working Paper 36146 now has a complete source comparison but the primary NBER record gives only a December issue month.",
-      "action": "Resolved the full-paper evidence and preserved exact-day ineligibility; SSRN posting and written dates were not substituted for the original NBER publication day."
+      "defect": "Two Frontiers records expose accepted-article abstracts rather than complete formatted articles, the Taylor & Francis study remains metadata-only, and EFF remains unavailable through supported retrieval.",
+      "action": "Kept each pending and ineligible; no account was inferred from a headline or abstract."
     },
     {
-      "defect": "The EFF commentary is still headline/feed-only in the packet.",
-      "action": "Kept it pending and did not write an article-level account from the headline."
+      "defect": "The primary NBER and NYU report records provide only a month, not an exact original-publication day.",
+      "action": "Preserved exact-day ineligibility and did not substitute SSRN, companion-report or crawl dates."
     },
     {
-      "defect": "No current-week reading has cleared canonical admission or the required cover-and-thumbnail review.",
-      "action": "Kept all new cards staged. The existing hourly illustration monitor should act only after admission."
+      "defect": "The two admitted current-week readings initially lacked approved article art and were withheld from the public build.",
+      "action": "Resolved through the existing commissioning queue. Both canonical IDs now have approved original covers and separate thumbnails registered on main; all four actual assets passed visual review."
     }
   ],
   "operations": {
-    "brief_leads_commit": "ff00c367e9f5a80c6a5cd0ce9947763a56681bcc",
+    "brief_leads_commit": "59b189829871f9d729554dcec605e912c39d4276",
     "brief_leads_added": [
       "10.1186/s12916-026-05464-w",
       "10.1007/s40692-026-00410-4",
@@ -456,21 +569,50 @@
       "10.3389/fpsyg.2026.2055756",
       "10.3386/w36146",
       "10.1186/s41239-026-00649-y",
-      "10.1038/s41598-026-73472-0"
+      "10.1038/s41598-026-73472-0",
+      "10.3389/fpsyg.2026.2022868"
     ],
-    "public_readings_added": 0,
-    "newsletter_published": false,
+    "public_readings_added": 2,
+    "newsletter_published": true,
     "archive_summary_review_started": false,
-    "archive_reason": "The current edition is not yet synthesis-ready: the UTC window is open, discovery and acquisition remain partial, and no current-week source-checked reading has cleared canonical admission and art."
+    "archive_reason": "The Dec. 14–20 source window is still open and current-week canonical admission/art remain pending; archive work was not allowed to displace Sunday closeout readiness.",
+    "monday_editorial_commit": "545c490d463bc9193bdae4c8213b51fec12fba36",
+    "article_art_merge_commit": "390c2a03281fbecb415db8be186cc1eec6689bd4",
+    "automatic_final_reading": {
+      "status": "stopped_at_daily_attempt_budget_after_changed_inputs",
+      "action": "Preserved prior receipts and used the supported manual source-checked path; no unchanged failed input was rerun."
+    },
+    "pages_run": {
+      "run_id": 50817343835,
+      "job_id": 156830663475,
+      "commit": "fffc5129c32605acb3913f74a742572e58d696ea",
+      "conclusion": "success",
+      "verified_steps": [
+        "Build safe public reading library and RSS",
+        "Validate published application",
+        "Deploy Pages",
+        "Verify live edition and RSS against deployed artifact"
+      ]
+    }
   },
   "article_art": {
-    "active_or_registered_matches_for_new_ids": 0,
-    "commissions_started_this_run": 0,
-    "reason": "The newly checked records are staged leads or candidates, not canonical admitted readings. The hourly monitor should commission only after admission; pending art must not appear in the newly published set.",
-    "required_after_admission": "Approved original OpenAI editorial cover and separate thumbnail registered to the canonical ID, with both images inspected and the deployed reader verified."
+    "active_or_registered_matches_for_new_ids": 2,
+    "commissioning_pending": {},
+    "approved_existing_receipts": 146,
+    "commissions_started_this_run": 1,
+    "approved_ids": [
+      "doi:10.3389/fpsyg.2026.2022868",
+      "url:https://apnews.com/article/ai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85"
+    ],
+    "visual_review": {
+      "completed_at": "2026-12-21T14:05:00Z",
+      "full_size_and_thumbnail_inspected": true,
+      "result": "approved",
+      "note": "The survey cover foregrounds a student completing a response scale and the campus cover keeps chatbot flashcards and an open office door visible. Both distinct thumbnails preserve the editorial idea at 320x213 without adding unsupported data or text."
+    }
   },
   "schedule_readiness": {
-    "overall": "sufficient_margin_if_saved_checkpoints_continue",
+    "overall": "sufficient_margin_confirmed",
     "sunday_closeout": "21:07 America/New_York",
     "monday_late_index": [
       "02:07",
@@ -495,13 +637,133 @@
       "13:05"
     ],
     "publication_deadline": "12:00 America/New_York",
-    "note": "The 11:30 checked-synthesis target has multiple final-reading, composition and verification opportunities after the Sunday 21:07 closeout. GitHub schedules are opportunities rather than punctuality guarantees; the Sunday prepublication audit remains mandatory."
+    "note": "The 11:30 checked-synthesis target retains multiple final-reading, composition and verification opportunities after the scheduled Sunday 21:07 closeout. Latest gating and Pages jobs succeeded; skipped composition/release steps were due to the open calendar, not a failed draft."
   },
   "next_actions": [
-    "Sunday: search and source-check Dec. 19–20 additions, recheck Education Week and other non-feed outlets, and complete the prepublication audit after the UTC window closes.",
-    "Sunday: resolve still-relevant pending full texts and dates, including the Frontiers accepted article, EFF commentary and Taylor & Francis programming study if the supported routes become available.",
-    "Sunday: record independent central-comparison checks for every source proposed for synthesis and keep any failed or inconclusive comparison out.",
-    "After canonical admission: allow the existing hourly illustration monitor to commission and inspect both cover and thumbnail; keep art-pending cards unpublished.",
-    "Only after the Dec. 14–20 UTC window closes: finalize readings and synthesize under the existing Dec. 21 issue identity."
-  ]
+    "At 21:07 Sunday Eastern, run the scheduled closeout after the Dec. 14–20 UTC window is closed, reconciling the saved audit and brief leads without restarting discovery.",
+    "At Monday 02:07 and 06:07, use the scheduled late-index passes only for genuinely new or date-resolved records.",
+    "At Monday 03:27/06:27, complete final reading and source-comparison checks; keep accepted-only, metadata-only and month-only records out.",
+    "After canonical admission, let the derived article-art queue and hourly monitor commission and review cover and thumbnail; keep art-pending cards unpublished.",
+    "Compose at the existing 04:17/07:17/09:17 opportunities and verify the permanent issue, RSS and JSON at 08:45/10:45/11:30 before noon."
+  ],
+  "draft_structure": {
+    "status": "staged_not_published",
+    "working_thesis": "This week's evidence is less about whether AI helps or harms in the abstract than about what happens when it reallocates cognitive work: immediate performance, felt empowerment, durable unaided capability and social participation can move in different directions.",
+    "sections": [
+      {
+        "heading": "Performance now, capability later",
+        "sources": [
+          "10.1007/s40692-026-00410-4",
+          "10.1186/s41239-026-00649-y",
+          "10.1007/s11412-026-09512-8"
+        ],
+        "focus": "Contrast immediate debugging/reflection benefits with null transfer, later traditional-group advantages and the risk that polished artifacts close inquiry."
+      },
+      {
+        "heading": "Self-regulation changes what offloading means",
+        "sources": [
+          "10.1038/s41598-026-73472-0",
+          "10.3389/fpsyg.2026.2022868",
+          "10.1186/s12916-026-05464-w"
+        ],
+        "focus": "Separate self-reported engagement and empowerment from measured cognition; preserve selection, reversed-order and noncausal limits."
+      },
+      {
+        "heading": "Institutions decide what attention is for",
+        "sources": [
+          "10.3386/w36146",
+          "education-week-google-school-controls-2026-12-16",
+          "nyu-eeai-critical-ai-literacy-2026-12",
+          "ap-campus-ai-social-fabric-2026-12-16"
+        ],
+        "focus": "Connect teacher-facing tools, AI-search choice, critical literacy and campus interaction without treating policy or interviews as outcome evidence."
+      }
+    ],
+    "required_qualifications": [
+      "Assignment by course section is not randomization.",
+      "Adoption timing is not randomized assignment.",
+      "Self-reported engagement is not observed learning behavior.",
+      "Null transfer and reversed mediation remain visible.",
+      "Month-only publisher dates remain outside the dated edition until resolved."
+    ]
+  },
+  "prepublication_audit": {
+    "completed_at": "2026-12-21T14:12:00Z",
+    "source_window_closed": true,
+    "publication_attempted": true,
+    "checks": {
+      "rolling_packet": "78 records reconciled against main",
+      "acquisition_and_receipts": "63 pending; bounded controls retained",
+      "genre": "manual genres recorded for all source-checked candidates; generated-field defect recorded",
+      "full_text": "new Frontiers and NYU originals read; accepted-only/metadata-only records held",
+      "source_comparisons": "completed for every candidate proposed in the staged structure",
+      "art": "Two canonical covers and two separate thumbnails approved, committed and visually inspected.",
+      "jobs": "Pages run 50817343835 completed successfully, including public build validation, deployment and live issue/RSS verification.",
+      "schedule": "Sunday 21:07 closeout and Monday 02:07/06:07 late-index, 03:27/06:27 final-reading, 04:17/07:17/09:17 composition and 08:45/10:45/11:30 verification opportunities confirmed",
+      "live_signoff": "Permanent issue, RSS, JSON, public-weekly data, one research reader and one nonacademic reader opened and checked against the source-review trail."
+    },
+    "blockers_threatening_deadline": [],
+    "note": "The source-checked compact edition is live under the existing Monday URL and feed identity. No coverage placeholder or held draft was promoted."
+  },
+  "monday_source_comparisons": [
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2022868",
+      "result": "passed",
+      "central_comparison_or_argument": "This is a two-wave observational self-report association, not an assigned intervention. The public account retains 568/816, four weeks, β=.259 and β=-.611, the significant reversed mediator ordering, and the absence of achievement, logs or unaided performance."
+    },
+    {
+      "canonical_id": "https://apnews.com/article/ai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85",
+      "result": "passed",
+      "central_comparison_or_argument": "The reporting contrasts AI as a first stop with office hours and group work while also including students who attempted more ambitious work. The public account retains the 24% versus almost-half office-hours indicator and explicitly states that the report does not establish AI caused the decline."
+    }
+  ],
+  "live_verification": {
+    "verified_at": "2026-12-21T14:12:00Z",
+    "permanent_issue": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html",
+      "result": "passed",
+      "identity": "The Attention Brief #10 — Feeling empowered is not the same as learning more",
+      "source_count": 2,
+      "format": "compact"
+    },
+    "rss": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issue-feed.xml",
+      "result": "passed",
+      "first_item_matches_permanent_issue": true
+    },
+    "json_feed": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/issue-feed.json",
+      "result": "passed",
+      "first_item_id": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html",
+      "same_feed_identity": true
+    },
+    "research_reader": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.3389%2Ffpsyg.2026.2022868",
+      "result": "passed",
+      "checks": [
+        "concise title",
+        "task and design",
+        "counts and denominator",
+        "mixed result",
+        "interpretation-changing limit",
+        "approved cover"
+      ]
+    },
+    "nonacademic_reader": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/https%3A%2F%2Fapnews.com%2Farticle%2Fai-college-mental-health-e0bc8b4f3849b02294d5303cf2d61b85",
+      "result": "passed",
+      "checks": [
+        "concise title",
+        "concrete student and instructor examples",
+        "reported denominator context",
+        "causal qualification",
+        "approved cover"
+      ]
+    },
+    "public_weekly": {
+      "url": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/public-weekly.json",
+      "result": "passed",
+      "current_window_items": 2
+    }
+  }
 }
