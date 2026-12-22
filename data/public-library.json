@@ -20602,6 +20602,100 @@
         "unpaywall_checked"
       ]
     },
+    "complete_reading_attempt": {
+      "status": "no_article_text_available",
+      "stage": "retrieval",
+      "last_at": "2026-12-22",
+      "next_at": "2026-12-24",
+      "provider_diagnostics": [
+        {
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "status": "candidates",
+          "candidates": 3,
+          "candidates_retained": 3,
+          "retryable": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher deposit",
+          "url": "https://www.tandfonline.com/doi/pdf/10.1080/10494820.2026.2744894",
+          "retryable": false,
+          "status": "host_access_denied_this_run",
+          "network_attempted": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher deposit",
+          "url": "https://www.tandfonline.com/doi/full-xml/10.1080/10494820.2026.2744894",
+          "retryable": false,
+          "status": "host_access_denied_this_run",
+          "network_attempted": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher landing page",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/10494820.2026.2744894",
+          "retryable": false,
+          "status": "host_access_denied_this_run",
+          "network_attempted": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAlex XML and OA locations",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "status": "candidates",
+          "candidates": 1,
+          "candidates_retained": 1,
+          "retryable": false
+        },
+        {
+          "stage": "article",
+          "provider": "OpenAIRE",
+          "url": "https://doi.org/10.1080/10494820.2026.2744894",
+          "status": "host_requires_review",
+          "retryable": false,
+          "network_attempted": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "Unpaywall",
+          "retryable": false,
+          "status": "contact_not_configured"
+        },
+        {
+          "stage": "discovery",
+          "provider": "CORE",
+          "retryable": true,
+          "failure_url": "https://api.core.ac.uk/v3/search/works",
+          "status": "http_429",
+          "retry_after_seconds": 3600
+        },
+        {
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        }
+      ]
+    },
     "reader_genre": "research",
     "visual": {
       "kind": "evidence_snapshot",
@@ -24985,6 +25079,22 @@
       "last_at": "2026-10-22",
       "reason": "ValueError",
       "next_at": "2026-11-05"
+    },
+    "complete_reading_attempt": {
+      "status": "claim_verification_failed",
+      "stage": "synthesis",
+      "last_at": "2026-12-22",
+      "next_at": "2026-12-24",
+      "provider_diagnostics": [
+        {
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.techpolicy.press/the-internet-was-built-for-human-agency-ai-agents-are-changing-the-rules/",
+          "status": "partial_full_text",
+          "final_url": "https://www.techpolicy.press/the-internet-was-built-for-human-agency-ai-agents-are-changing-the-rules/",
+          "retryable": false
+        }
+      ]
     },
     "reader_genre": "analysis",
     "visual": {
@@ -36327,7 +36437,7 @@
     "discovery_scope": "preparation",
     "discovery_query": "ChatGPT metacognition memory cognitive effort",
     "historical_backfill": false,
-    "metadata_observed_at": "2026-12-21T23:34:31.289840+00:00",
+    "metadata_observed_at": "2026-12-22T20:25:25.094805+00:00",
     "preparation_first_seen_at": "2026-12-16T20:16:45.808769+00:00",
     "fulltext_attempt": {
       "attempts": 1,
