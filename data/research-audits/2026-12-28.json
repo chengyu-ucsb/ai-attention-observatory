@@ -1,0 +1,484 @@
+{
+  "edition_date": "2026-12-28",
+  "publication_window": {
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "timezone": "UTC",
+    "window_closed": false
+  },
+  "checked_at": "2026-12-23T23:02:48Z",
+  "status": "wednesday_discovery_and_source_check_staged",
+  "current_packet": {
+    "observed_main": "92be950c4ae61d8af9f0b24b01aa366ccaa631aa",
+    "namespace": "data/weekly-preparation/2026-12-21",
+    "observation_at": "2026-12-23T17:54:32.149040+00:00",
+    "phase": "preparing",
+    "status": "partial",
+    "items_total": 28,
+    "scholarly": 27,
+    "nonacademic": 1,
+    "explicit_item_genres": 0,
+    "quarantine_count": 9,
+    "configured_queries": [
+      {
+        "day": "2026-12-21",
+        "completed": 10,
+        "pending": 22
+      },
+      {
+        "day": "2026-12-22",
+        "completed": 9,
+        "pending": 23
+      },
+      {
+        "day": "2026-12-23",
+        "completed": 8,
+        "pending": 24
+      }
+    ],
+    "acquisition": {
+      "checked_at": "2026-12-23T18:20:04.979081+00:00",
+      "selected_records": 28,
+      "attempted_records": 12,
+      "attempted_stages": 12,
+      "completed_records": 1,
+      "pending_records": 27,
+      "deferred_retry_records": 4,
+      "statuses": {
+        "access_blocked": 1,
+        "pending": 1,
+        "pending_routes": 22,
+        "rate_limited": 3,
+        "temporarily_unavailable": 1
+      },
+      "excluded": {},
+      "duplicate_records": 0,
+      "stop_reason": "record_limit",
+      "known_sources_only": false,
+      "limit": 12,
+      "time_budget_seconds": 480,
+      "item_time_budget_seconds": 60,
+      "max_candidates_per_provider_stage": 8,
+      "active_provider_pauses": {
+        "provider:CORE": "2026-12-23T19:20:07.726331+00:00"
+      },
+      "scope": "Selected previous-week records only; not comprehensive web coverage.",
+      "model_used": false,
+      "publication_or_review_performed": false
+    },
+    "reading_receipts": {
+      "observation_at": "2026-12-23T18:20:15.765928+00:00",
+      "records": 28,
+      "review_run": {
+        "attempted": 0,
+        "documents_retrieved": 0,
+        "partial_inputs": 0,
+        "summaries_completed": 0,
+        "failed": 0,
+        "failure_reasons": {},
+        "failure_stages": {},
+        "article_accounts": 0,
+        "evidence_only_readings": 0,
+        "source_text_saved": false,
+        "skipped_no_model": false,
+        "selection": {
+          "considered": 0,
+          "eligible": 0,
+          "deferred_by_limit": 0,
+          "skipped": {}
+        }
+      },
+      "explicit_machine_holds_found": 0
+    },
+    "eligible_for_publication_from_staging": 0
+  },
+  "job_review": {
+    "latest_deployment": {
+      "run_id": 51450962511,
+      "conclusion": "success",
+      "live_verification_step": "success"
+    },
+    "workflow_outcomes": [
+      {
+        "id": 51420741061,
+        "note": "Rolling job passed but skipped capture and machine reading for that invocation."
+      },
+      {
+        "id": 51428412384,
+        "note": "Acquisition metadata save passed."
+      },
+      {
+        "id": 51434131297,
+        "note": "Final reader skipped model work; no new final machine reading credited."
+      },
+      {
+        "id": 51447335139,
+        "note": "Edition workflow green with composition/deployment skipped during the open week."
+      }
+    ],
+    "recent_failures": [
+      {
+        "id": 50816234978,
+        "note": "Previously recorded Chromium-only archive Lab check; no observed impact on edition."
+      },
+      {
+        "id": 50815532995,
+        "note": "Dec. 21 Pages failure before required art was approved. Later deployment and live gate passed."
+      },
+      {
+        "id": 50815153287,
+        "note": "Earlier Dec. 21 Pages failure; last-week audit records subsequent repair."
+      }
+    ]
+  },
+  "searches": [
+    {
+      "method": "web system2",
+      "queries": [
+        "AI attention OR cognitive offloading OR agency after:2026-12-20 before:2026-12-24"
+      ],
+      "outcome": "Open discovery surfaced earlier offloading work. No publisher-verified in-window source from this query alone."
+    },
+    {
+      "method": "web system2",
+      "queries": [
+        "generative AI learning study memory judgment after:2026-12-20 before:2026-12-24",
+        "AI work attention interruptions decision deskilling after:2026-12-20 before:2026-12-24"
+      ],
+      "outcome": "Learning and work searches returned older research and leads with uncertain dates. No in-window evidence accepted from this batch alone."
+    },
+    {
+      "method": "web system2",
+      "queries": [
+        "ChatGPT study students learning engagement site:frontiersin.org OR site:link.springer.com OR site:nature.com after:2026-12-20 before:2026-12-24",
+        "AI metacognition focus human study site:arxiv.org OR site:osf.io OR site:acm.org after:2026-12-20 before:2026-12-24"
+      ],
+      "outcome": "Publisher and preprint search returned mostly earlier work. Kept publisher-date checks separate from crawl dates."
+    },
+    {
+      "method": "web system2",
+      "queries": [
+        "AI attention learning after:2026-12-20 before:2026-12-24 site:edweek.org OR site:insidehighered.com OR site:edsurge.com OR site:chalkbeat.org OR site:hechingerreport.org",
+        "AI chatbot search attention after:2026-12-20 before:2026-12-24 site:apnews.com OR site:reuters.com OR site:theguardian.com OR site:bbc.com OR site:npr.org"
+      ],
+      "outcome": "Found EdSurge Dec. 23 and Chalkbeat Dec. 22. BBC and NPR access was robots-blocked in this search; no date-verified general news candidate accepted from these grouped results."
+    },
+    {
+      "method": "web system2",
+      "queries": [
+        "AI attention feeds chatbot work after:2026-12-20 before:2026-12-24 site:technologyreview.com OR site:wired.com OR site:arstechnica.com OR site:theverge.com OR site:404media.co",
+        "AI attention autonomy children work after:2026-12-20 before:2026-12-24 site:theconversation.com OR site:techpolicy.press OR site:brookings.edu OR site:eff.org"
+      ],
+      "outcome": "Found 404 Media Dec. 22. The Conversation early-childhood article was Dec. 16. Tech Policy Press family-law lead surfaced but was not selected for this pass."
+    },
+    {
+      "method": "web system3",
+      "queries": [
+        "AI learning \"December 22, 2026\" study OR students",
+        "generative AI human judgment \"December 21, 2026\" study"
+      ],
+      "outcome": "Found three derivative research articles. Traced to and checked the Dec. 21–22 Frontiers originals for the grading workshop, software projects and engagement. Logged corresponding original DOI only for source-count purposes."
+    },
+    {
+      "method": "web system3",
+      "queries": [
+        "\"December 23, 2026\" AI study students site:frontiersin.org OR site:link.springer.com OR site:mdpi.com",
+        "AI site:edweek.org after:2026-12-20 before:2026-12-24"
+      ],
+      "outcome": "Found Dec. 22 pharmacy study and older research. Broader Education Week results prompted a targeted follow-up."
+    },
+    {
+      "method": "web system3",
+      "queries": [
+        "AI-generated messages attention verification after:2026-12-20 before:2026-12-24",
+        "AI school chatbot policy after:2026-12-20 before:2026-12-24 site:techpolicy.press OR site:brookings.edu OR site:eff.org OR site:ftc.gov"
+      ],
+      "outcome": "Found FTC press-release text. Its case and filings are dated Dec. 16, so retain for background only."
+    },
+    {
+      "method": "targeted publisher and archive follow-up",
+      "queries": [
+        "\"10.1177/02761467261519127\" cognitive extraction",
+        "\"10.1108/jarhe-07-2026-1654\"",
+        "\"10.1002/jcal.70367\" Wiley full text",
+        "\"10.1016/j.compedu.2025.105448\" full text scaffolding",
+        "\"10.3389/fpsyg.2026.1979940\"",
+        "\"10.1080/2331186x.2026.2710458\""
+      ],
+      "outcome": "Checked the Dec. 23 translation study at the Frontiers publisher. Wiley was inaccessible, ScienceDirect was inaccessible but a Monash repository copy was located, and the SAGE candidate could not be read via its publisher route. Emerald and Taylor & Francis leads still need usable originals."
+    },
+    {
+      "method": "web system2",
+      "queries": [
+        "site:edweek.org/technology AI December 2026 school after:2026-12-20 before:2026-12-24",
+        "Google Gemini children FTC December 21 2026 news after:2026-12-20 before:2026-12-24",
+        "AI attention distraction December 22 2026 news after:2026-12-20 before:2026-12-24"
+      ],
+      "outcome": "Found Dec. 22 Education Week opinion by the NYC schools chancellor. The related Education Week news report and FTC case are both Dec. 16. Date-resolved related sources are background."
+    }
+  ],
+  "candidates": [
+    {
+      "canonical_id": "10.3389/fcomp.2026.1974501",
+      "title": "Exploring academic achievement and learning motivation in LLM-supported project-based learning: a quasi-experimental study",
+      "publication_date": "2026-12-22",
+      "genre": "quasi-experimental research",
+      "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1974501/full",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "AI support and software project scores",
+      "account": "Two intact classes of first-year software engineering students spent four weeks on the same project deliverables. The 44 students in the model-supported class could ask for help with a failing code snippet or compare design options, then verify and adapt the output. The other 47 used course materials and ordinary web search. Project scores averaged 84.48 and 78.36 respectively. The baseline-adjusted gap was 5.99 points (95% CI 4.50–7.49). Total motivation did not clearly differ and the exploratory self-efficacy difference did not survive correction. The class timetable determined who got support and the instructor knew each class’s condition when scoring. The grades included assisted work, and the study had no independent test of learning.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Class allocation by scheduling, two classes only. Compare both baseline scores (65.14 and 62.89) and both post-project means. The motivation contrast violates the equal-slope assumption and a separate gain comparison also found no clear difference.",
+        "locators": [
+          "Methods §§3.1–3.4",
+          "Results §§4.1–4.2, Tables 1–6",
+          "Discussion §5.3"
+        ]
+      },
+      "art_concept": "A student traces an error from a code printout beside two hand-drawn design alternatives."
+    },
+    {
+      "canonical_id": "10.3389/feduc.2026.2086313",
+      "title": "A Bakhtinian framework for preparing teachers to answer the machine when assessing multilingual student writing with generative artificial intelligence",
+      "publication_date": "2026-12-21",
+      "genre": "conceptual framework with single-group pilot",
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2086313/full",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "When a teacher has to overrule the grade",
+      "account": "Two workshops asked future primary teachers to compare automated grading with their own judgment. The written case received 8/10 while the system missed irony. The later case was an oral presentation whose transcript-based score missed eye contact and an unsuitable reply. Of 65 recruits, 62 were analyzed. The self-perception scale rose from 3.10 to 3.49, and the case-rubric mean was 8.06/15 for the first case and 9.40/15 for the second. The rubric contrast for recognizing the distinction between correction and competence assessment did not clearly differ. The cases used different formats, there was no comparison group, and a single author rated both sets of answers, so the scores cannot isolate workshop gains or establish an effect on multilingual writing assessment.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "The same participants answered different cases at each time point, while the self-perception instrument was repeated. The workshops did not directly test the later multilingual framework.",
+        "locators": [
+          "§§4.1–4.8 and Table 2",
+          "§6.4 limitations"
+        ]
+      },
+      "art_concept": "A trainee teacher annotates an ironic sentence beside a machine-generated grading sheet."
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.1988576",
+      "title": "Three faces of student engagement in AI-assisted environments: the associations of behavioral, emotional, and cognitive effort with perceived durable learning outcomes through academic motivation",
+      "publication_date": "2026-12-22",
+      "genre": "cross-sectional survey research",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/full",
+      "in_packet": true,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "What students think will stick after AI-assisted study",
+      "account": "The authors surveyed 602 undergraduate users of DeepSeek or Doubao at six universities in Jinan. Students rated what they did when studying with AI and whether what they learned would remain useful. For example, the cognitive-effort measures asked about the thinking students put into understanding and evaluating material. Behavioral participation and emotional investment were positively related to perceived durable learning in the models. Cognitive effort had no clear direct relationship after adding motivation (B = 0.020, p = .663), although it was associated with motivation and the indirect model was positive. The study assessed these reports at one time. It did not track retention, performance or independent use over time.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Compare self-reported behavioral and emotional involvement with the null cognitive-effort direct path. Motivation is a statistical intermediary in a cross-sectional model, not observed temporal mediation.",
+        "locators": [
+          "Method §§3.1–3.2, Tables 1–2",
+          "Results §§4.7–4.8, Tables 5–8",
+          "Discussion and conclusion"
+        ]
+      },
+      "art_concept": "A student stops beside a survey and a notebook of AI-assisted study reflections."
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.1979940",
+      "title": "From AI translation dependence to vocabulary knowledge: a conditional process model of cognitive offloading, translation monitoring, and self-reported metalinguistic awareness",
+      "publication_date": "2026-12-23",
+      "genre": "three-wave observational research with receptive-vocabulary test",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1979940/full",
+      "in_packet": true,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Translation habits and vocabulary without AI",
+      "account": "Across 24 classes at four Chinese universities, 636 of 720 invited learners completed the first survey and 550 entered the final analysis. The first wave measured reliance on AI translation, the second measured offloading and checking translations, and the third combined a self-rating of language awareness with a 30-item supervised vocabulary test. Students matched definitions to words without a device or dictionary. Reliance was associated with greater reported offloading (β=.479) and less checking (β=−.361). At the next link, offloading and checking related in opposite directions to self-rated awareness (β=−.329 and .405), which was positively associated with receptive scores (β=.381). Students selected their own use habits, and the last self-rating and test happened together. The study does not establish an effect of translation use on vocabulary growth.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "The vocabulary outcome was observed under unaided conditions, unlike the concurrent awareness rating. This is an association across learners. Table 5 and the class-cluster sensitivity check preserve both directions.",
+        "locators": [
+          "§§4.1–4.3 and Table 1",
+          "§5.1, Table 5 and Supplementary Table S4",
+          "§7 limitations"
+        ]
+      },
+      "art_concept": "A student matches a printed definition to a word while a closed translation device sits away from the test."
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2049382",
+      "title": "Generative artificial intelligence in education: student learning experiences and administrator perspectives",
+      "publication_date": "2026-12-22",
+      "genre": "qualitative pre/post evaluative case study",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2049382/full",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "What pharmacy students noticed after learning to check AI",
+      "account": "Fifteen students at one pharmacy faculty took a 12-week, 36-hour course that included checking AI-generated information. Researchers interviewed students before and after and separately interviewed seven academic administrators. Ten students later described gains in efficiency and seven in prompt writing. A student advised comparing chatbot output with reliable sources, while administrators expressed concern about misinformation and unchecked use. These are reported experiences from a purposive sample, with an instructor involved in the research. No comparison group, observation of study behavior or performance test establishes that the course improved AI proficiency or learning.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Before/after interviews with the same student group and a separate institutional perspective. Theme counts are interviews, not performance outcomes.",
+        "locators": [
+          "§§3–4, Tables 1–5",
+          "§8 limitations"
+        ]
+      },
+      "art_concept": "A student checks an AI study response against a pharmacy reference during a workshop."
+    },
+    {
+      "canonical_id": "https://www.edsurge.com/news/why-an-ai-infused-curriculum-wont-help-most-students",
+      "title": "Why an AI-Infused Curriculum Won’t Help Most Students",
+      "publication_date": "2026-12-23",
+      "genre": "practitioner opinion",
+      "url": "https://www.edsurge.com/news/why-an-ai-infused-curriculum-wont-help-most-students",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "What teachers do with the time saved on lesson plans",
+      "account": "Court Shuller argues that generating a lesson is easier than sequencing instruction across grades. In her district, a shared curriculum freed a teacher team to look at weak argument-writing results and trace when students learned to address alternate claims. They found that the unit fell near the end of the year, when field trips and celebrations disrupted pacing. She acknowledges that schools with limited staff or materials may find AI planning or tutoring useful. Her account illustrates where teachers can spend their planning attention. It provides no effect size, outcome denominator or comparison with an AI-planned classroom. A cited tutoring grant concerns a study to be conducted, so it offers no result.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Read as a teacher’s argument and local example. Preserve the concession on staffing and the difference between the grant and completed evidence.",
+        "locators": [
+          "Why Teachers Turn to an AI-Infused Curriculum",
+          "A Better Alternative",
+          "Conclusion"
+        ]
+      },
+      "art_concept": "Teachers compare a marked-up grade-level curriculum calendar beside an argument-writing assignment."
+    },
+    {
+      "canonical_id": "https://www.404media.co/please-stop-talking-to-me-with-ai/",
+      "title": "Please Stop Talking to Me with AI",
+      "publication_date": "2026-12-22",
+      "genre": "first-person opinion",
+      "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "When AI-written messages change what a reader can trust",
+      "account": "Journalist Joseph Cox argues that generated messages can put new verification work on the recipient. One person confirmed using a chatbot to compose a news tip after he asked. Another supplied an AI-written first-person account that Cox could not quote as the sender’s own words even though the sender vouched for its accuracy. He acknowledges why contacting a journalist can make someone want drafting assistance. His examples explain a decision to ask for direct testimony or disengage. The essay offers no survey or estimate of how common the behavior is, and its examples concern what senders chose to do rather than features of the messaging service.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Two described episodes with admissions of AI use. Stylistic cues alone are not proof of AI authorship. Preserve the author's situational explanation.",
+        "locators": [
+          "Main essay, examples and final paragraphs"
+        ]
+      },
+      "art_concept": "A reporter’s phone sits beside two separate notes for a source's words and drafted copy."
+    },
+    {
+      "canonical_id": "https://www.edweek.org/technology/opinion-nyc-schools-chief-were-standing-up-to-big-tech-you-can-too/2026/12",
+      "title": "NYC Schools Chief: We’re Standing Up to Big Tech. You Can, Too",
+      "publication_date": "2026-12-22",
+      "genre": "policy opinion by district official",
+      "url": "https://www.edweek.org/technology/opinion-nyc-schools-chief-were-standing-up-to-big-tech-you-can-too/2026/12",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Who controls the first screen in a school search?",
+      "account": "Schools Chancellor Kamar Samuels argues districts should decide when search and classroom tools introduce AI. He describes reviewing screen use, setting age-specific school policies and setting up an advisory coalition. When Google initially tied access to search to keeping AI features, he says New York City examined other search engines. The Dec. 16 FTC case and Education Week reporting provide earlier context for the Dec. 22 argument and are not additional current-window sources. The editorial presents a policymaker’s reasoning and account of district steps. It does not measure attention or learning and gives no denominator for how many students changed their search behavior.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Distinguish attributed claims and practical advice from measured outcomes. Link the FTC case dated Dec. 16 as background, using the agency's original case date instead of the search label.",
+        "locators": [
+          "Article introduction and recommendations 1–4",
+          "FTC case 2423011, Dec. 16"
+        ],
+        "background_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini"
+      },
+      "art_concept": "A district administrator compares two school search screens alongside community feedback notes."
+    },
+    {
+      "canonical_id": "10.1177/02761467261519127",
+      "title": "The Cognitive Extraction Economy",
+      "publication_date": "2026-12-23 (packet metadata; publisher check pending)",
+      "url": "https://journals.sagepub.com/doi/10.1177/02761467261519127",
+      "disposition": "publisher_full_text_unavailable_in_search",
+      "in_packet": true
+    },
+    {
+      "canonical_id": "10.1108/jarhe-07-2026-1654",
+      "title": "Generative AI as an assistive tool in Indonesian academic writing",
+      "publication_date": "2026-12-23 (packet metadata; publisher check pending)",
+      "in_packet": true,
+      "disposition": "unread_original"
+    },
+    {
+      "canonical_id": "10.1080/2331186x.2026.2710458",
+      "title": "Detecting metacognition as mediator between engagement with LLMs and reflection of LLMs’ usage in Chinese EFL writing",
+      "publication_date": "2026-12-22 (packet metadata; publisher check pending)",
+      "in_packet": true,
+      "disposition": "unread_original"
+    },
+    {
+      "canonical_id": "https://cbnewsletters.chalkbeat.org/p/newsletter-title-e7178b5f493532d6",
+      "title": "What I learned covering American education in 2026",
+      "publication_date": "2026-12-22",
+      "genre": "year-end commentary",
+      "disposition": "lower_priority; AI is one segment of a retrospective, with no separate fresh attention evidence"
+    },
+    {
+      "canonical_id": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini",
+      "title": "Google Gemini",
+      "publication_date": "2026-12-16",
+      "genre": "regulatory case",
+      "disposition": "out_of_window_primary_context_for_Education_Week_opinion"
+    },
+    {
+      "canonical_id": "https://www.edweek.org/technology/schools-win-google-lets-districts-disable-ai-without-losing-search/2026/12",
+      "title": "Schools Win: Google Lets Districts Disable AI Without Losing Search",
+      "publication_date": "2026-12-16",
+      "genre": "reporting",
+      "disposition": "out_of_window; includes Google response and district context"
+    }
+  ],
+  "emerging_questions": [
+    "What work does AI save the author, and what verification does it hand to a teacher, reporter or recipient?",
+    "When do stronger assisted deliverables coexist with unchanged motivation or uncertainty about independent proficiency?",
+    "Can schools preserve an ordinary search path so AI use remains a deliberate choice?",
+    "What changes when evidence is an unaided vocabulary test, a project scored with assistance available, or a learner’s expectation that knowledge will last?"
+  ],
+  "draft_structure": {
+    "status": "staged_not_published",
+    "sections": [
+      "Assisted project grades, perceived durability and demonstrated unaided vocabulary",
+      "What people still need to read, notice and justify in assessment or interviews",
+      "Who decides which tools appear first in school search"
+    ]
+  },
+  "operations": {
+    "nominated_dois": [
+      "10.3389/fcomp.2026.1974501",
+      "10.3389/feduc.2026.2086313",
+      "10.3389/fpsyg.2026.2049382"
+    ],
+    "brief_leads_commit": "07a23b343e9f80a50f2e436f31dadf2af41a69e1",
+    "art": {
+      "pending_on_main_at_observation": [],
+      "status": "Source-grounded briefs staged here. No new reading released or approval claimed. Check the queue and active assignments when eligible records are admitted, including separately published companions."
+    }
+  },
+  "schedule_readiness": {
+    "sunday_closeout": "21:07 Eastern, 67 minutes after Dec. 27 UTC close",
+    "monday_late_index": [
+      "02:07",
+      "06:07"
+    ],
+    "monday_final_reading": [
+      "03:27",
+      "06:27"
+    ],
+    "monday_synthesis": [
+      "04:17",
+      "07:17",
+      "09:17"
+    ],
+    "monday_release_verification": [
+      "08:45",
+      "10:45",
+      "11:30"
+    ],
+    "monday_deadline": "12:00 Eastern, Dec. 28",
+    "nominal_margin": "09:17 plus the 60-minute synthesis and 20-minute deploy/verify budget ends 10:37, 53 minutes before the 11:30 target, assuming timely job start and current input. Prior-week delays are a risk, not proof this week will miss."
+  },
+  "remaining_work": [
+    "Continue open-window search and targeted full-text resolution, especially work and media outside education. Review newer acquisitions and receipt changes Friday.",
+    "Resolve the SAGE and Emerald candidates through publisher or lawful repository access. Preserve the pending state if only metadata is available.",
+    "At closeout reconcile each proposed canonical identity, publication date, genre, reading receipt and art queue. Independently compare claims if machine-generated text is considered.",
+    "Archive first-priority DOI 10.1002/jcal.70367 currently lacks an accessible primary full-text route in this search. The next DOI, 10.1016/j.compedu.2025.105448, has a Monash repository copy to check against the existing public article."
+  ]
+}
