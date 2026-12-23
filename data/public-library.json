@@ -32779,48 +32779,9 @@
     "historical_backfill": true,
     "abstract_updated": "2026-10-26",
     "oa_meta_checked": "2026-10-26",
-    "open_access_url": "https://doi.org/10.1016/j.compedu.2025.105448",
+    "open_access_url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf",
     "open_access_license": "cc-by",
     "open_access_version": "publishedVersion",
-    "reading": {
-      "level": "full_text",
-      "provenance": "OpenAlex OA GROBID XML (automatic parsing; verify source)",
-      "overview": "Generative Artificial Intelligence (GenAI) holds a potential to advance existing educational technologies with capabilities to automatically generate personalised scaffolds that support students’ self-regulated learning (SRL). While advancements in large language models (LLMs) promise improvements in the adaptability and quality of educational technologies for SRL, there remain concerns about the…",
-      "methods": "To evaluate LLM-generated scaffolds before they're provided to students, we conducted a study employing two novel GenAI-enabled automated evaluation approaches: reliability evaluation and quality evaluation. These approaches were tested on a dataset of LLM-generated scaffolds designed for a secondary school reading-writing task context. The procedure is illustrated in Fig. 1 . First, the scaffold dataset was generated using the GenAI-enabled SRL scaffolding method. Next, the generated scaffolds were evaluated using the reliability evaluation and quality evaluation approaches. Results from these evaluations were compared against human expert annotations to assess the effectiveness and biases of the proposed methods. The proposed approaches are aimed to be used to evaluate LLM-generated scaffolds before they are provided to students, so that this step can automatically screen out low-quality and hallucinated scaffolds, triggering LLM regeneration of the scaffolds, and choose high-quality scaffolds from multiple LLM-generated scaffolds. We collected trace data by asking learners to do a multi-source reading-writing task. Participants were asked to read two sets of documents about two topics: (1) Artificial Intelligence and (2) Artificial Intelligence in Medicine. They were required to compose an essay in 200-300 words elaborating their vision of the application of AI in medicine in the future. The time limit for reading and writing the essay was 45 minutes. We enrolled 66 studen",
-      "findings": "For RQ1, the results of the current study demonstrated that multi-agent configurations of advanced LLMs, particularly GPT-4-Turbo, exhibited near-perfect alignment with human annotations, validating their potential to replace human coders in identifying SRL processes. This finding is consistent with prior studies showing LLMs' superior text comprehension abilities (Yang et al., 2024; Soltan et al., 2022) . Multi-agent structures significantly outperformed single-agent configurations in the current study, reinforcing prior research on modular task-solving in LLMs, which suggests that dividing tasks across multiple specialised agents improves reliability (Han et al., 2024; Wu et al., 2023) . However, single-agent parsers failed to accurately identify processes in their own generated scaffolds, highlighting deficits in their self-monitoring capabilities. This aligns with findings that LLMs can produce inconsistent outputs when tasked with both generation and evaluation (Zhang et al., 2023c) . The persisting hallucination issue, particularly untargeted, irrelevant or erroneous SRL processes in scaffolds, reflects LLMs' probabilistic generation nature (Zhao et al., 2023) . This underscores the importance of applying our reliability evaluation method in GenAIenabled scaffolding workflows by integrating LLM-based SRL process parsers into the evaluation of LLM-generated scaffolds before providing them to students to screen out these unreliable scaffolds and ask for regeneration of reliable scaffolds, which can mitigate the risk of using LLMs, which may generate content that is not always relevant or meaningful (Zhao et al., 2023) . Furthermore, LLM parsers used in the current study outperformed a fine-tuned BERT baseline, illustrating their flexibility and accuracy, especially in contexts where large annotated datasets for fine-tuning are unavailable. These findings validate the suitability of LLM-based parsers for scalable educational applications. For RQ2, the LLM-as-a-Judge framework showed potential in mitigating hallucination issues, with GPT-4-Turbo outperforming other LLM Judges and the BERT baseline. This aligns with prior findings showing GPT-4's success in evaluating content quality with moderate agreement with human judgments (Zheng et al., 2024; Huang et al., 2024) . However, this moderate agreement and the 70% success rate in rejecting hallucinated scaffolds also indicate that even state-of-the-art LLMs have limitations in this domain, especially when serving in high-stakes or nuanced scenarios to ensure reliability and accountability. The failure of weaker LLM Judges, such as GPT-3.5-Turbo and Gemini-Pro, to reliably reject hallucinations mirrors findings from prior studies that highlight the challenges weaker LLMs face in nuanced evaluation tasks (Zheng et al., 2024) . One reason for these weak relatively results is that our work uses and tests a general LLM-as-a-Judge prompt to assess quality of LLM-generated scaffolds because the general",
-      "interpretation": "The findings of this study provide important insights into how GenAI, particularly LLMs, can be effectively leveraged to evaluate personalised scaffolds for SRL. By investigating two innovative approaches: 1) reliability evaluation using LLM-based SRL process parsers and 2) quality evaluation with LLM-as-a-Judge, we addressed the challenges of hallucination mitigation and scaffold quality assessment. These findings not only highlight the scalability of GenAI-powered scaffolding systems but also uncover critical challenges such as biases and alignment with human expectations. Below, we discuss the implications of the results for each RQ, alongside their relation to prior studies, recommendations for future research, and practical applications. This study demonstrated the potential of GenAI to enhance the evaluation of personalised scaffolds for SRL by introducing two scalable approaches: LLM-based reliability evaluation and quality evaluation using LLM-as-a-Judge. Multi-agent structures, particularly with advanced models like GPT-4-Turbo, showed high reliability in parsing SRL processes, aligning closely with human annotations while outperforming BERT model baselines. Secondly, using LLMs like GPT-4-Turbo as a Judge method proved effective in mitigating hallucination issues, albeit with limitations, such as moderate success in detecting unreliable scaffolds and biases including position, verbosity, sequential API calling and self-enhancement biases. These findings highlight the promise of GenAI for automating and improving scaffold quality while addressing challenges to fairness and transparency. The proposed methodologies and workflows lay the groundwork for scalable, efficient educational interventions, with future work needed to refine LLM prompts, mitigate biases, an",
-      "limitations": "As shown in Table 5 , consistency levels of Judge decisions before and after swapping scaffold positions in the evaluation prompt ranged from 70.5% (95% CI = [70.7%, 73.5%]) for GPT-3.5-Turbo Judge to 77.3% (95% CI = [77.3%, 77.3%]) for Gemini-Pro Judge. Among the LLM Judges, Gemini-Pro had the most consistent performance, maintaining the highest positional consistency and the lowest bias towards the first-position scaffolds. Specifically, only 10.9% of Gemini-Pro preferences favored first-position scaffolds compared to 20.4% for GPT-4-Turbo and 21.7% for GPT-3.5-Turbo. As shown in Fig. 6 , GPT-4-Turbo Judge produced tie results in 7.58% of cases (95% CI = [6.07%, 9.08%]), whereas GPT-3.5-Turbo and Gemini-Pro rarely gave tie results (0.08% and 0%, respectively). This discrepancy may reflect divergent handling of ambiguous scaffolds, despite the same prompt settings. Overall, although all Judges exhibited a moderate degree of positional consistency, GPT-4-Turbo and GPT-3.5-Turbo showed ",
-      "sample": "",
-      "section_coverage": [
-        "methods",
-        "results",
-        "discussion",
-        "limitations"
-      ],
-      "extraction_depth": "multi_section",
-      "notice": "Excerpts from licensed article sections; automatically selected, not independently reviewed.",
-      "research_type": "unclassified",
-      "reported_findings": true,
-      "digest": {
-        "idea": "Towards reliable generative AI-driven scaffolding: Reducing hallucinations and enhancing quality in self-regulated learning support",
-        "explain": "",
-        "approach": "Participants were asked to read two sets of documents about two topics: (1) Artificial Intelligence and (2) Artificial Intelligence in Medicine.",
-        "approach_source": "full_text",
-        "finding": "",
-        "finding_source": "none",
-        "interpretation": "",
-        "limitation": "",
-        "limitation_source": "none",
-        "tags": [
-          "Metacognition",
-          "Learning",
-          "Social context"
-        ],
-        "status": "automatically_condensed_source_text",
-        "editorial_basis": "full_text",
-        "reading_mode": "research_question"
-      }
-    },
     "oa_checked": "2026-11-09",
     "oa_pass_version": 3,
     "pmc_oai_attempt": {
@@ -32875,68 +32836,105 @@
       ]
     },
     "oa_grobid_checked": "2026-11-09",
-    "reader_genre": "research",
-    "visual": {
-      "id": "learning-prompt-conflicts",
-      "kind": "reviewed_comparison",
-      "title": "How often did AI-generated study tips conflict with the instructions?",
-      "description": "Expert readers checked 144 tips from each model. They flagged tips that contradicted requirements in the prompt, such as which part of the student’s learning process needed support.",
-      "headers": [
-        "Model that wrote the tips",
-        "Tips flagged (out of 144)"
+    "research_type": "comparative_benchmark_study",
+    "verified_article_review": {
+      "provenance": "Original paraphrases from the checked PDF article",
+      "fulltext_url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf",
+      "overview": "A model can check whether an AI study hint addresses the intended learning strategy. In this benchmark, the best model judge reached 70% accuracy against expert labels, while the other two performed near chance.",
+      "methods": "Sixty-six students aged 12–15 at two Australian secondary schools read sources about AI and wrote 200–300 words on its future use in medicine. The team used their activity records to simulate tailored study hints at three times in the task. The students supplied the traces, and each of three language models generated 198 hints from those traces, or three per student. The researchers tested whether a separate model could identify the study strategies a hint addressed and whether model judges could avoid favoring an unreliable hint in pairwise comparisons.",
+      "results": "GPT-4-Turbo produced hints with the highest precision for the requested strategies (0.613, compared with 0.528 for GPT-3.5-Turbo and 0.355 for Gemini-Pro). Gemini-Pro had the lowest error rate on a separate measure, so the rankings depended on what was counted. GPT-4-Turbo as a separate evaluator reached 70% accuracy (95% CI 63%–77%) and moderate agreement with expert labels (κ = .40). GPT-3.5-Turbo and Gemini-Pro scored 48% and 52%, with both intervals spanning chance. The judges could change their decisions when the same two hints switched positions.",
+      "discussion": "The authors propose separating hint generation from checking, using a second model to check whether a draft addresses the intended strategy before presenting it. They recommend keeping people involved and improving judging criteria because even the strongest judge missed some clearly unsuitable hints.",
+      "limitations": "The comparison was an offline benchmark from one short reading-and-writing task. Learners did not receive the evaluated hints, so the study cannot show that automated screening improved attention, learning or later independent performance. The tested judges also showed sensitivity to position, length or their own model family's output.",
+      "original_paraphrases_only": true,
+      "review_scope": "Matched DOI, journal imprint and online date on the university-hosted version of record. Checked sample and task, simulated hint counts, separate generation and judge comparisons, and limits in the Results and Discussion. Original paraphrases only.",
+      "source_checked": "2026-12-23",
+      "source_format": "PDF",
+      "source_version": "Publisher version of record hosted by Monash University",
+      "source_sections": [
+        "§3.1 and Table 1",
+        "§§3.4.1–3.4.2, generation and evaluation benchmark",
+        "Tables 3–5 and Figures 4–5",
+        "§§5.4–5.5 and conclusion"
       ],
-      "rows": [
-        [
-          "GPT-3.5-Turbo",
-          "29"
-        ],
-        [
-          "Gemini-Pro",
-          "19"
-        ],
-        [
-          "GPT-4-Turbo",
-          "0"
-        ]
+      "previous_metadata": {
+        "research_type": {
+          "present": false,
+          "value": null
+        },
+        "open_access_url": {
+          "present": true,
+          "value": "https://doi.org/10.1016/j.compedu.2025.105448"
+        },
+        "published": {
+          "present": true,
+          "value": "2025-09-02"
+        },
+        "publication_date_provenance": {
+          "present": false,
+          "value": null
+        }
+      },
+      "note_sha256": "121200d31f7d4f378e4ae40f926f14d9f62e4f8153c65d422f60d65b6d486171"
+    },
+    "editorial_digest": {
+      "idea": "Checking AI-generated study hints",
+      "explain": "Researchers generated possible study hints from student activity traces, then tested whether models could identify the intended strategies and screen out unreliable suggestions.",
+      "approach": "An offline benchmark based on one task completed by 66 students, with 198 simulated hints per model.",
+      "finding": "The strongest model judge reached 70% accuracy against expert labels. The other two scored 48% and 52%, with intervals covering chance.",
+      "limitation": "Students supplied the traces but did not use the evaluated hints. The study measured judge accuracy, not what students learned.",
+      "tags": [
+        "Self-regulated learning",
+        "AI-generated feedback",
+        "Offline benchmark"
+      ]
+    },
+    "source_review_status": "editorially_checked_full_article",
+    "reading": {
+      "level": "full_text",
+      "provenance": "Original paraphrases from the checked PDF article",
+      "overview": "A model can check whether an AI study hint addresses the intended learning strategy. In this benchmark, the best model judge reached 70% accuracy against expert labels, while the other two performed near chance.",
+      "methods": "Sixty-six students aged 12–15 at two Australian secondary schools read sources about AI and wrote 200–300 words on its future use in medicine. The team used their activity records to simulate tailored study hints at three times in the task. The students supplied the traces, and each of three language models generated 198 hints from those traces, or three per student. The researchers tested whether a separate model could identify the study strategies a hint addressed and whether model judges could avoid favoring an unreliable hint in pairwise comparisons.",
+      "findings": "GPT-4-Turbo produced hints with the highest precision for the requested strategies (0.613, compared with 0.528 for GPT-3.5-Turbo and 0.355 for Gemini-Pro). Gemini-Pro had the lowest error rate on a separate measure, so the rankings depended on what was counted. GPT-4-Turbo as a separate evaluator reached 70% accuracy (95% CI 63%–77%) and moderate agreement with expert labels (κ = .40). GPT-3.5-Turbo and Gemini-Pro scored 48% and 52%, with both intervals spanning chance. The judges could change their decisions when the same two hints switched positions.",
+      "interpretation": "The authors propose separating hint generation from checking, using a second model to check whether a draft addresses the intended strategy before presenting it. They recommend keeping people involved and improving judging criteria because even the strongest judge missed some clearly unsuitable hints.",
+      "limitations": "The comparison was an offline benchmark from one short reading-and-writing task. Learners did not receive the evaluated hints, so the study cannot show that automated screening improved attention, learning or later independent performance. The tested judges also showed sensitivity to position, length or their own model family's output.",
+      "sample": "",
+      "section_coverage": [
+        "methods",
+        "results",
+        "discussion",
+        "limitations"
       ],
-      "caption": "Each set covered three points in the work of 48 students. The count measures conflicts that experts identified in this sample. It does not show whether the tips improved learning.",
-      "chart": {
-        "kind": "bar",
-        "unit": "tips",
-        "maximum": 144
-      },
-      "doi": "10.1016/j.compedu.2025.105448",
-      "reading_id": "checked-extraction",
-      "source": {
-        "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf",
-        "indexed_url": "https://doi.org/10.1016/j.compedu.2025.105448",
-        "version": "checked_indexed_full_text",
-        "extraction_sha256": "459649ddf57ba8d908352ceb0189b53632068d746c69dfe2f64eb1acedbbe850",
-        "locator": "§3.3.2, Human expert benchmark 2, pp. 8–9; §3.2, models and prompts",
-        "attribution": "Qian et al. (2026)"
-      },
-      "rights": "original_factual_display_no_source_image",
-      "review": {
-        "kind": "ai_source_check",
-        "status": "checked",
-        "checked_on": "2026-12-01",
-        "scope": "Checked the published PDF archived by Monash: 144 items per model, 48 flagged across all 432, 29 from GPT-3.5-Turbo and 19 from Gemini-Pro, leaving zero from GPT-4-Turbo.",
-        "payload_sha256": "55056c011b7a27b11ef87793eecfb464d19c9bb778d0e93b08097b9335ebb954"
+      "extraction_depth": "multi_section",
+      "notice": "Full publisher article reviewed and paraphrased; no copied full-text passages are stored.",
+      "research_type": "comparative_benchmark_study",
+      "reported_findings": true,
+      "digest": {
+        "idea": "Checking AI-generated study hints",
+        "explain": "Researchers generated possible study hints from student activity traces, then tested whether models could identify the intended strategies and screen out unreliable suggestions.",
+        "approach": "An offline benchmark based on one task completed by 66 students, with 198 simulated hints per model.",
+        "finding": "The strongest model judge reached 70% accuracy against expert labels. The other two scored 48% and 52%, with intervals covering chance.",
+        "limitation": "Students supplied the traces but did not use the evaluated hints. The study measured judge accuracy, not what students learned.",
+        "tags": [
+          "Self-regulated learning",
+          "AI-generated feedback",
+          "Offline benchmark"
+        ],
+        "status": "editorially_written_from_indexed_sections",
+        "editorial_basis": "publisher_full_article_paraphrased",
+        "finding_source": "editorial"
       }
     },
-    "visual_extraction_receipt": {
-      "sha256": "459649ddf57ba8d908352ceb0189b53632068d746c69dfe2f64eb1acedbbe850",
-      "indexed_url": "https://doi.org/10.1016/j.compedu.2025.105448",
-      "source_url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf"
+    "reader_genre": "research",
+    "visual": {
+      "kind": "illustration_only",
+      "reason": "reviewed_visual_requires_recheck"
     },
     "plain_reading": {
-      "lead": "Researchers checked AI-generated study tips for a school reading and writing task. They compared automated checks with expert judgments and found that changing the order of two tips could change which one an AI judge preferred.",
-      "basis": "Indexed article",
-      "basis_sha256": "36a54ce44b9406311079f4a708afedb47d62f431b3a33bcab9871fa6287d60d6",
-      "status": "reviewed",
-      "reason": "source_bound_edit",
-      "detail": "One part of the study asked several AI systems to identify the learning activity described in a study tip. The researchers compared their labels with judgments from human experts.",
-      "limit": "Agreement with experts on the test material does not show whether a tip helps a pupil learn."
+      "lead": "",
+      "basis": "Checked article notes",
+      "basis_sha256": "3d2bca1b632cb2b604d7d482f9eedc1c33d774296d961c2c5993a1cae9a457f4",
+      "status": "needs_review",
+      "reason": "source_changed"
     },
     "display_headline": "Making AI study support more reliable",
     "source_quality": {
@@ -32949,7 +32947,7 @@
       "kind": "editorial_illustration",
       "status": "ready",
       "renderer_version": "editorial-override-1",
-      "input_fingerprint": "de1bc3a09590fc2b4950f5a69c9a7c2429c72c07eb74ab288985f3ec020478f9",
+      "input_fingerprint": "4774e49f451b287ae4c724edc3880b86ba3556d040a6ab577085696b9b1e4103",
       "motif": "editor_selected",
       "semantic_basis": "editor_selected",
       "context": "classroom",
@@ -32985,8 +32983,8 @@
       "candidate_index": 0,
       "candidate_count": 1,
       "candidate_policy_version": "grounded-pairs-1",
-      "candidate_pool_fingerprint": "589811f7cd059c722f18cc0f8a5c192076dfa20aa07b52a85719de395e2ba19a",
-      "candidate_fingerprint": "5c97fd7e7017c8956a39fd3770b7bd4c731f6e061fef0da082846ac5703ca157",
+      "candidate_pool_fingerprint": "8e4c31a2cbde89288a9acb43f425b528608d00b49ce7d44d1876d105992ef2bb",
+      "candidate_fingerprint": "2a63988825843e77e93340ff97b641bda4a7d8ff7f79a31b64fbee34a1290bb8",
       "src": "assets/editorial-covers/scaffold-plumbline.webp",
       "asset_fingerprint": "2244c3dc506c22e3b6aca1e210c0f98ec96b60077c3165fd47cfce69fae113a4",
       "width": 1200,
@@ -32999,9 +32997,9 @@
       "retry_status": "accepted",
       "retry_attempts": [
         {
-          "status": "ready",
-          "candidate_fingerprint": "5c97fd7e7017c8956a39fd3770b7bd4c731f6e061fef0da082846ac5703ca157",
           "candidate_index": 0,
+          "candidate_fingerprint": "2a63988825843e77e93340ff97b641bda4a7d8ff7f79a31b64fbee34a1290bb8",
+          "status": "ready",
           "review_reasons": []
         }
       ],
