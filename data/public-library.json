@@ -32926,8 +32926,51 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "reviewed_visual_requires_recheck"
+      "id": "learning-prompt-conflicts",
+      "kind": "reviewed_comparison",
+      "title": "How often did AI-generated study tips conflict with the instructions?",
+      "description": "Expert readers checked 144 tips from each model. They flagged tips that contradicted requirements in the prompt, such as which part of the student’s learning process needed support.",
+      "headers": [
+        "Model that wrote the tips",
+        "Tips flagged (out of 144)"
+      ],
+      "rows": [
+        [
+          "GPT-3.5-Turbo",
+          "29"
+        ],
+        [
+          "Gemini-Pro",
+          "19"
+        ],
+        [
+          "GPT-4-Turbo",
+          "0"
+        ]
+      ],
+      "caption": "Each set covered three points in the work of 48 students. The count measures conflicts that experts identified in this sample. It does not show whether the tips improved learning.",
+      "chart": {
+        "kind": "bar",
+        "unit": "tips",
+        "maximum": 144
+      },
+      "doi": "10.1016/j.compedu.2025.105448",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/731014658/727401711-oa.pdf",
+        "version": "Publisher version of record hosted by Monash University",
+        "notes_sha256": "121200d31f7d4f378e4ae40f926f14d9f62e4f8153c65d422f60d65b6d486171",
+        "locator": "§3.3.2, Human expert benchmark 2, pp. 8–9; §3.2, models and prompts",
+        "attribution": "Qian et al. (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-23",
+        "scope": "Rechecked §3.3.2 in the Monash-hosted publisher article. In the final round, expert readers assessed 144 hints per model from 48 students at three time points each. Of 432 hints, they flagged 48: 29 from GPT-3.5-Turbo, 19 from Gemini-Pro and zero from GPT-4-Turbo. This subset is distinct from the 198 generated hints per model in the full corpus. No student learning inference is made.",
+        "payload_sha256": "e9d24668dcbed24fd85ce7a52d70c95b70b4ff86a543ec7691751d9ead59bac9"
+      }
     },
     "plain_reading": {
       "lead": "",
@@ -32997,9 +33040,9 @@
       "retry_status": "accepted",
       "retry_attempts": [
         {
-          "candidate_index": 0,
-          "candidate_fingerprint": "2a63988825843e77e93340ff97b641bda4a7d8ff7f79a31b64fbee34a1290bb8",
           "status": "ready",
+          "candidate_fingerprint": "2a63988825843e77e93340ff97b641bda4a7d8ff7f79a31b64fbee34a1290bb8",
+          "candidate_index": 0,
           "review_reasons": []
         }
       ],
