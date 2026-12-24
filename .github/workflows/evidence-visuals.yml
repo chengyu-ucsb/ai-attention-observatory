@@ -64,3 +64,50 @@ jobs:
           path: ${{ runner.temp }}/visual-review/
           retention-days: 1
           if-no-files-found: ignore
+
+      - name: Emit bounded read-only projection patches for hosted review recovery
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(['git', *args]).decode('utf-8')
+
+          # Only the tracked, generated projections; never source inputs or credentials.
+          allowed = {
+              'data/editorial-weekly.json', 'data/public-weekly.json',
+              'data/public-library.json', 'data/reading-review.json',
+              'data/visual-work-queue.json',
+          }
+          changed = set(git('diff', '--name-only', 'HEAD', '--', 'data').splitlines())
+          if changed - allowed:
+              print('PROJECTION_RECOVERY_SKIPPED: unexpected changed data paths; use artifact')
+              raise SystemExit(0)
+          files = []
+          patches = {}
+          for path in sorted(changed):
+              patch = git('diff', '--no-color', '--no-ext-diff', '--unified=0', 'HEAD', '--', path)
+              files.append({
+                  'path': path,
+                  'before': git('rev-parse', 'HEAD:' + path).strip(),
+                  'after': git('hash-object', path).strip(),
+              })
+              patches[path] = patch
+          if sum(len(p.encode('utf-8')) for p in patches.values()) > 262144:
+              print('PROJECTION_RECOVERY_SKIPPED: delta exceeds 256 KiB; use artifact')
+              raise SystemExit(0)
+          print('PROJECTION_RECOVERY_MANIFEST ' + json.dumps({
+              'checkout': git('rev-parse', 'HEAD').strip(),
+              'parents': git('show', '-s', '--format=%P', 'HEAD').split(),
+              'files': files,
+          }))
+          for path, patch in patches.items():
+              for offset in range(0, len(patch), 1024):
+                  print('PROJECTION_RECOVERY_CHUNK ' + json.dumps({
+                      'path': path, 'offset': offset,
+                      'text': patch[offset:offset + 1024],
+                  }))
+          print('PROJECTION_RECOVERY_END')
+          PY

@@ -547,27 +547,60 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
-        {
-          "label": "Research approach",
-          "text": "Randomized trial with 92 students assigned 31/33/28 across three conditions in an eight-week elective course.",
-          "source": "editorial"
-        },
-        {
-          "label": "Reported finding",
-          "text": "The chatbot group scored higher on comprehension than both comparison groups and reported lower extraneous load; intrinsic load was unchanged and vocabulary differences were null.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "A short single-course study with self-reported load, borderline mediation fit, heterogeneous use, and no long-term unaided transfer test.",
-          "source": "editorial"
-        }
-      ]
+      "kind": "reviewed_comparison",
+      "id": "statistics-reading-chatbot-outcomes",
+      "doi": "10.1007/s40692-026-00415-z",
+      "reading_id": "verified-notes",
+      "title": "What improved when students could ask a chatbot for help?",
+      "description": "In an eight-week statistics course, 92 English-language learners were randomly assigned to chatbot support (31), the same reader with surveys but no chatbot (33), or the reader alone (28).",
+      "headers": [
+        "Measure",
+        "When and how",
+        "Chatbot group compared with controls"
+      ],
+      "rows": [
+        [
+          "Reading comprehension",
+          "Week 8 test",
+          "Higher than both controls (Hedges’ g = 0.750 vs. active control; 0.688 vs. reader alone)"
+        ],
+        [
+          "Avoidable mental effort",
+          "Self-report during course",
+          "Lower vs. active control (adjusted b = −1.40 on a 0–10 scale)"
+        ],
+        [
+          "Effort devoted to learning",
+          "Self-report during course",
+          "Higher vs. active control (adjusted b = 1.39 on a 0–10 scale)"
+        ],
+        [
+          "Difficulty of the material",
+          "Self-report during course",
+          "No clear difference vs. active control"
+        ],
+        [
+          "Vocabulary",
+          "Week 8 test",
+          "No clear difference from reader alone in the reported adjusted comparisons"
+        ]
+      ],
+      "caption": "Comprehension comparisons adjust for baseline scores; effect sizes use unadjusted post-test standard deviations. Only the chatbot and active-control groups (64 students) reported cognitive load. The chatbot group also attended an AI ethics workshop. The study did not test long-term unaided transfer; the mediation model had borderline fit. A null finding does not establish equivalence.",
+      "source": {
+        "url": "https://link.springer.com/article/10.1007/s40692-026-00415-z",
+        "version": "publisher version of record",
+        "notes_sha256": "e24a7e3b872ec0e0743a001555a2447a86c29a9d5016d9e5c3952f14a96f4832",
+        "locator": "Methods: procedure and measures; Results RQ1a–RQ1d, Tables 8–14; Discussion and limitations",
+        "attribution": "Veng & Rutherford (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-15",
+        "scope": "Checked original publisher HTML procedure, participants, measures, and RQ1a–RQ1d Results. Preserved both comprehension comparisons, survey-only denominator, adjusted coefficients, null findings, workshop difference, and borderline mediation fit; no long-term transfer was measured. Rechecked RQ1 results and the 0–10 scale; separate measurement-type column avoids broken mobile labels.",
+        "payload_sha256": "09f7239f458f6865f3021819000c9834bb5bcac8224eefbd225219b9d2be232b"
+      }
     },
     "plain_reading": {
       "lead": "Students could select a passage and ask a grounded chatbot for help while reading the same statistics texts as two comparison groups.",
@@ -19626,8 +19659,55 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "illustration_only",
-      "reason": "reviewed_visual_requires_recheck"
+      "kind": "reviewed_comparison",
+      "id": "teacher-wellbeing-indirect-associations",
+      "title": "How did AI acceptance relate to how teachers felt at work?",
+      "description": "A one-time self-report survey of 807 university physical education teachers in China compared three indirect associations in the main statistical model and a fourth in an alternative model.",
+      "caption": "These are unstandardized indirect associations, not changes caused by AI. Both orders of the two intermediate measures had intervals excluding zero; the survey cannot establish which came first.",
+      "headers": [
+        "Intermediate measures in the model",
+        "Estimate",
+        "95% bootstrap interval"
+      ],
+      "rows": [
+        [
+          "Digital well-being",
+          "0.0421",
+          "0.0271 to 0.0586"
+        ],
+        [
+          "Trying new approaches at work",
+          "0.0397",
+          "0.0261 to 0.0561"
+        ],
+        [
+          "Digital well-being, then trying new approaches",
+          "0.0211",
+          "0.0149 to 0.0297"
+        ],
+        [
+          "Alternative model: trying new approaches, then digital well-being",
+          "0.0099",
+          "0.0060 to 0.0152"
+        ]
+      ],
+      "doi": "10.3389/fpsyg.2026.1999813",
+      "reading_id": "verified-notes",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1999813/full",
+        "version": "publisher version of record",
+        "notes_sha256": "5b7b84d8bfcee72b3aa404963be281a19790ca72c8e8b0846612fd0ae4ce904b",
+        "locator": "Methods 3.1; Results Table 8 (Ind1–Ind3) and section 4.7 (reversed order).",
+        "attribution": "Miao (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-14",
+        "scope": "Rechecked the publisher HTML Methods 3.1, Table 8 and section 4.7. All four estimates and confidence limits match the source. The fourth row is a separate reversed-order model on the same 807 one-time survey responses; neither ordering establishes temporal mediation.",
+        "payload_sha256": "010490d08d16b7c7a94a2df133f0dc65dacd18a578345f497e578d8342381a25"
+      }
     },
     "plain_reading": {
       "lead": "",
@@ -36644,27 +36724,41 @@
     },
     "reader_genre": "research",
     "visual": {
-      "kind": "evidence_snapshot",
-      "basis": "full_text",
-      "status": "edited",
-      "finding_source": "editorial",
-      "blocks": [
+      "kind": "reviewed_sequence",
+      "basis": "study_procedure",
+      "id": "ai-study-empowerment-two-surveys",
+      "doi": "10.3389/fpsyg.2026.2022868",
+      "reading_id": "verified-notes",
+      "title": "What did the two surveys measure, and when?",
+      "description": "University students in China who used generative AI for study completed two questionnaires four weeks apart.",
+      "steps": [
         {
-          "label": "Research approach",
-          "text": "Two-wave observational survey of 568 retained students from 816 valid Time 1 respondents across nine Chinese universities.",
-          "source": "editorial"
+          "id": "first-survey",
+          "title": "First survey",
+          "detail": "816 valid responses. Students rated how empowered they felt when studying with AI and whether their goals focused on mastering material or outperforming others."
         },
         {
-          "label": "Reported finding",
-          "text": "Empowerment was associated with more deep-study strategies (β = 0.259) and lower extraneous load (β = −0.611). The proposed serial pathway was significant, but the reversed mediator order was significant too.",
-          "source": "editorial"
-        },
-        {
-          "label": "What remains uncertain",
-          "text": "All later variables were self-reported in the same wave, about 30% of Time 1 respondents were lost, and the study measured neither tool use nor unaided performance.",
-          "source": "editorial"
+          "id": "second-survey",
+          "title": "Four weeks later",
+          "detail": "568 students remained in the matched sample (69.6% of the first valid responses). They rated unnecessary mental effort, intrinsic motivation and deep study strategies in the same questionnaire."
         }
-      ]
+      ],
+      "caption": "The second survey measured all three later variables together, not one after another. There was no baseline measure of deep study strategies, no AI usage log and no learning performance test. Roughly 30% of valid first-survey respondents were not retained.",
+      "source": {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2022868/full",
+        "version": "publisher version of record",
+        "notes_sha256": "da92fc73a935b08cbf2e09ddc45427d1f560742f6beb89ec0ffb57385aa9c57a",
+        "locator": "Methods 3.1–3.2; Limitations 5.3",
+        "attribution": "Wang (2026)"
+      },
+      "rights": "original_factual_display_no_source_image",
+      "review": {
+        "kind": "ai_source_check",
+        "status": "checked",
+        "checked_on": "2026-12-21",
+        "scope": "Checked publisher Methods 3.1–3.2, Table 1 and Limitations 5.3 for survey timing, 816 valid first-wave responses, 568 matched retained students and 69.6% retention. All focal measures are self-reported; the later measures share a time point. The procedure shows timing only, not causal paths.",
+        "payload_sha256": "caf3b7a7ca4d0cb0f42f9ce5f0406de31703f22efe6e788c3406e55f24fc46c2"
+      }
     },
     "plain_reading": {
       "lead": "Students rated whether AI-supported study felt meaningful, competence-building, and self-directed, then four weeks later reported mental load, motivation, and deep-study strategies such as connecting ideas and examining evidence.",
