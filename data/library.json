@@ -158210,6 +158210,88 @@
       "providers": [
         "unpaywall_checked"
       ]
+    },
+    "complete_reading_attempt": {
+      "status": "no_article_text_available",
+      "stage": "retrieval",
+      "last_at": "2026-12-25",
+      "next_at": "2026-12-27",
+      "provider_diagnostics": [
+        {
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "status": "candidates",
+          "candidates": 3,
+          "candidates_retained": 3,
+          "retryable": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher deposit",
+          "url": "https://link.springer.com/content/pdf/10.1007/s12528-026-09507-2.pdf",
+          "retryable": true,
+          "failure_url": "https://link.springer.com/robots.txt",
+          "status": "article_http_503",
+          "retry_after_seconds": 1
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher deposit",
+          "url": "https://link.springer.com/article/10.1007/s12528-026-09507-2",
+          "status": "rate_limit_pause",
+          "retryable": true,
+          "retry_after_seconds": 1,
+          "failure_url": "https://link.springer.com/article/10.1007/s12528-026-09507-2",
+          "network_attempted": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher landing page",
+          "url": "https://link.springer.com/10.1007/s12528-026-09507-2",
+          "status": "rate_limit_pause",
+          "retryable": true,
+          "retry_after_seconds": 1,
+          "failure_url": "https://link.springer.com/10.1007/s12528-026-09507-2",
+          "network_attempted": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAlex XML and OA locations",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "retryable": true,
+          "status": "TimeoutError",
+          "retry_after_seconds": 3600
+        },
+        {
+          "stage": "discovery",
+          "provider": "Unpaywall",
+          "retryable": false,
+          "status": "contact_not_configured"
+        },
+        {
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        }
+      ]
     }
   },
   {
@@ -159790,6 +159872,91 @@
       "providers": [
         "unpaywall_checked",
         "s2_candidate"
+      ]
+    },
+    "complete_reading_attempt": {
+      "status": "no_article_text_available",
+      "stage": "retrieval",
+      "last_at": "2026-12-25",
+      "next_at": "2026-12-27",
+      "provider_diagnostics": [
+        {
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "status": "no_exact_match",
+          "candidates": 0,
+          "candidates_retained": 0,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "status": "candidates",
+          "candidates": 2,
+          "candidates_retained": 2,
+          "retryable": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher deposit",
+          "url": "https://academic.oup.com/acn/article-pdf/41/Supplement_2/ii60/71662561/acag065.178.pdf",
+          "status": "host_requires_review",
+          "retryable": false,
+          "network_attempted": false
+        },
+        {
+          "stage": "article",
+          "provider": "Crossref publisher landing page",
+          "url": "https://academic.oup.com/acn/article/41/Supplement_2/ii60/8875522",
+          "status": "host_requires_review",
+          "retryable": false,
+          "network_attempted": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAlex XML and OA locations",
+          "status": "candidates",
+          "candidates": 3,
+          "candidates_retained": 3,
+          "retryable": false
+        },
+        {
+          "stage": "article",
+          "provider": "OpenAlex content API",
+          "url": "https://content.openalex.org/works/W7220861207.grobid-xml",
+          "retryable": false,
+          "status": "structured_article_identity_unverified"
+        },
+        {
+          "stage": "article",
+          "provider": "OpenAlex OA location",
+          "url": "https://doi.org/10.1093/arclin/acag065.178",
+          "status": "host_requires_review",
+          "retryable": false,
+          "network_attempted": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "status": "candidates",
+          "candidates": 1,
+          "candidates_retained": 1,
+          "retryable": false
+        },
+        {
+          "stage": "discovery",
+          "provider": "Unpaywall",
+          "retryable": false,
+          "status": "contact_not_configured"
+        },
+        {
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "status": "candidates",
+          "candidates": 1,
+          "candidates_retained": 1,
+          "retryable": false
+        }
       ]
     }
   },
