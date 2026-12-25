@@ -6,7 +6,7 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-25T23:06:52Z",
+  "checked_at": "2026-12-25T23:15:41Z",
   "status": "friday_source_checks_staged_for_sunday_closeout",
   "current_packet": {
     "observed_main": "e81c338b704a60baa6407503a5719d5269198756",
@@ -114,13 +114,19 @@
       ],
       "machine_hold": "The receipt records a copied_source_passage synthesis failure, one venue verification skip, and one retry cooldown. The receipt does not name the failed item. Independent publisher checks for both full-document records are staged in this audit. The original machine hold is still recorded."
     },
-    "eligible_for_publication_from_staging": false
+    "eligible_for_publication_from_staging": false,
+    "current_week_coverage": {
+      "checked_academic": 7,
+      "checked_nonacademic": 8,
+      "source": "Independent source-checked audit candidates. Intake, current-input validation and art checks still determine public eligibility."
+    }
   },
   "job_review": {
     "latest_deployment": {
-      "run_id": 51855719296,
-      "job_id": 160318761028,
+      "run_id": 51862050265,
+      "job_id": 160339730067,
       "conclusion": "success",
+      "head_sha": "8c247aa68c9ddc7efc9df710729657d8ae61c45e",
       "live_verification_step": "success"
     },
     "workflow_outcomes": [
@@ -134,11 +140,11 @@
       },
       {
         "id": 51836110676,
-        "note": "Deepen job ran the reading step. Check the receipt for the synthesis failure."
+        "note": "Historical deepen job retrieved no article text for two attempts. This is separate from the current-week copied-passage receipt."
       },
       {
         "id": 51844647357,
-        "note": "Final-reader invocation passed with its model step skipped."
+        "note": "This invocation addressed the prior closed week, starting Dec. 14. The saved final reading had a changed library input and the model and final-input stages skipped. No current-week final reading inferred."
       },
       {
         "id": 51853861933,
@@ -343,6 +349,48 @@
         "\"10.1080/2331186X.2026.2710458\" full text"
       ],
       "outcome": "Seattle Times route restricted and partner links did not resolve first publication. Nature original accepted-article PDF located. No legitimately open Emerald manuscript or exact Cogent full text found in this search."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI human distraction interruption attention news after:2026-12-20 before:2026-12-26 site:arstechnica.com OR site:ft.com OR site:washingtonpost.com",
+        "\"December 24, 2026\" AI human attention technology work commentary reporting",
+        "\"December 25, 2026\" \"AI\" \"attention\" distraction news human oversight",
+        "AI childhood agency attention December 21 22 23 24 25 2026 policy school chatbot site:techpolicy.press OR site:theconversation.com OR site:eff.org"
+      ],
+      "outcome": "The Atlantic feature passed original-date and source-fidelity checks. General federal oversight coverage lacked a specific attention outcome. 404 Media’s Project Lily report dates to September 14."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "\"Silicon Valley Is Debating Whether AI Should Rule Us\" The Atlantic date",
+        "\"Schools are grappling with AI policies\" \"December 19\" Ariel Gilreath Neal Morton",
+        "\"Schools are grappling with AI policies\" \"December 21\" Ariel Gilreath Neal Morton"
+      ],
+      "outcome": "Confirmed The Atlantic’s Dec. 24 timestamp on the original report. Seattle’s Child shows a Dec. 21 update without resolving the shared school-policy story’s original day."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "\"Beyond Access: How GenAI Literacy Relates to Task Performance\" pdf Chen Liu Ren Lian Jia",
+        "\"Beyond Access\" \"70367\" GenAI accepted manuscript university",
+        "\"10.1080/09297049.2026.2744732\" full text sustained attention waiting children accepted manuscript"
+      ],
+      "outcome": "No accessible full manuscript surfaced for the oldest Wiley record. Located original publisher and PubMed records for the next sustained-attention archive item. Recheck second before editorial promotion."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "after:2026-12-20 before:2026-12-26 site:arxiv.org human participants generative AI attention cognitive offloading user study",
+        "after:2026-12-20 before:2026-12-26 site:osf.io OR site:psyarxiv.com OR site:ssrn.com AI attention learning memory human experiments",
+        "after:2026-12-20 before:2026-12-26 generative AI work intensity human oversight worker multitasking study original publisher",
+        "after:2026-12-20 before:2026-12-26 chatbot agency loneliness human attention research site:acm.org OR site:nature.com"
+      ],
+      "outcome": "Search returned older workplace studies, including duplicate versions of Shifting Work Patterns with Generative AI. No additional in-window human-outcome preprint was verified."
     }
   ],
   "candidates": [
@@ -525,7 +573,8 @@
       "in_packet": true,
       "disposition": "publisher_date_confirmed_full_text_restricted",
       "genre": "cross-sectional survey research",
-      "note": "Emerald’s Dec. 23 publisher page redirects to the access-limited abstract. An exact DOI and author search did not find an open manuscript. Do not substitute the abstract."
+      "note": "Emerald’s Dec. 23 publisher page redirects to the access-limited abstract. An exact DOI and author search did not find an open manuscript. Do not substitute the abstract.",
+      "url": "https://www.emerald.com/jarhe/article-abstract/doi/10.1108/JARHE-07-2026-1654/1416834/Generative-AI-as-an-assistive-tool-in-Indonesian?redirectedFrom=fulltext"
     },
     {
       "canonical_id": "10.1080/2331186x.2026.2710458",
@@ -692,7 +741,11 @@
       "url": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
       "publication_date": null,
       "disposition": "first_publication_date_unresolved",
-      "note": "The full co-published report and its classroom examples are relevant. The Hechinger page shows Dec. 21 beside Dec. 19. The Seattle Times route is restricted and other partner links did not verify first publication. Keep the linked earlier district analysis separate from the reporting."
+      "note": "The full co-published report and its classroom examples are relevant. The Hechinger page shows Dec. 21 beside Dec. 19. The Seattle Times route is restricted and other partner links did not verify first publication. Keep the linked earlier district analysis separate from the reporting.",
+      "source_comparison": {
+        "result": "article_read_date_unresolved",
+        "comparison": "The report’s local examples establish comparison across school settings. The Seattle’s Child copy shows a Dec. 21 update, which does not establish first publication. The linked CEMD report did not open in this session. No policy percentages appear in the prepared copy."
+      }
     },
     {
       "canonical_id": "10.3724/SP.J.1042.2027.0137",
@@ -717,6 +770,34 @@
       "publication_date": "2026-12-25",
       "disposition": "context_only_attention_relevance_low",
       "note": "Read the report. AI drafting probation records is a proposal with no change in attention or oversight measured, and the older government forum material is attributed context."
+    },
+    {
+      "canonical_id": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+      "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+      "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
+      "publication_date": "2026-12-24",
+      "genre": "reported technology analysis",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Who keeps authority when AI decides?",
+      "account": "Lila Shroff reports on a debate about who makes decisions as people and institutions delegate more to AI. She describes a December gathering where more than 100 agents attended, some fitted with physical parts, and one responded over the speakers to a comment by the organizer. Shroff argues that companies’ encouragement of delegation sits uneasily with public assurances from Anthropic and OpenAI leaders that people should retain control. She also notes that Anthropic qualified its earlier guidance. The observations and statements show how participants describe human agency. They do not establish a change in cognition, attention or institutional control.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Read the publisher’s December 24 reporting, conference description and company leaders’ replies. Followed Anthropic’s linked guidance and research pages as context without counting them as separate readings.",
+        "locators": [
+          "Original publisher timestamp and metadata",
+          "Coevolution Conference scene",
+          "Company leaders’ replies and linked updated guidance"
+        ],
+        "lineage": [
+          {
+            "url": "https://www.anthropic.com/research/disempowerment-patterns",
+            "date": "2026-01-28",
+            "status": "Prior research cited by the article. Excluded as a separate current-week candidate."
+          }
+        ]
+      },
+      "art_concept": "A meeting table with place cards for people and a small device at one seat."
     }
   ],
   "emerging_questions": [
@@ -749,14 +830,15 @@
     "art": {
       "pending_on_main_at_observation": [],
       "status": "Source-grounded briefs staged here. No new reading released or approval claimed. Check the queue and active assignments when eligible records are admitted, including separately published companions.",
-      "friday_status": "Four source-based briefs added in this audit. Eligible readers are staged. Check active assignments and queue state before requesting pairs, and check both rendered assets before any new reading enters the public set."
+      "friday_status": "Five source-based briefs are staged in this audit. The commissioned-art registry was checked. No approvals or eligible public additions were claimed for these open-window drafts. Recheck assignments before commissioning, and verify both files and the live reader before admitting any new source."
     },
     "archive_review": {
       "priority_unresolved": [
         "10.1002/jcal.70367"
       ],
       "source_checked_and_committed": [
-        "10.1016/j.compedu.2025.105448"
+        "10.1016/j.compedu.2025.105448",
+        "10.1038/s41598-026-77337-4"
       ],
       "commit": "e90279ea378bc6c1c264fab9a53d2df9b2710c6e",
       "deployment_run": 51460337323,
@@ -771,12 +853,25 @@
         ],
         "original_located": "10.1038/s41598-026-77337-4",
         "source_url": "https://www.nature.com/articles/s41598-026-77337-4_reference.pdf",
-        "state": "Publisher’s accepted PDF located. Existing accepted reader comparison table requires source rebinding if the reading account is revised."
+        "state": "Verified live",
+        "archive_id": "10.1038/s41598-026-77337-4",
+        "commit": "8c247aa68c9ddc7efc9df710729657d8ae61c45e",
+        "scheduled_deployment": 51862050265,
+        "deployment_run": 51862050265,
+        "deployment_job": 160339730067,
+        "live_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.1038%2Fs41598-026-77337-4",
+        "publication_verification": "After the successful Pages run, opened the deployed reader. Verified the full-article badge, 34 and 33 students, three originality scores in each class, mixed outcomes, self-report and class-level limit, original cover at 1200 × 800, and retained four-stage table with publisher PDF link.",
+        "still_listed_in_main_quality_audit": false,
+        "next_archive_ids": [
+          "10.1002/jcal.70367",
+          "10.1080/09297049.2026.2744732",
+          "10.1080/10447318.2026.2722522"
+        ]
       }
     }
   },
   "schedule_readiness": {
-    "sunday_closeout": "21:07 Eastern, 67 minutes after Dec. 27 UTC close",
+    "sunday_closeout": "Sunday 21:07 Eastern (02:07 UTC Monday), 127 minutes after the Dec. 27 UTC window closes.",
     "monday_late_index": [
       "02:07",
       "06:07"
@@ -941,5 +1036,89 @@
         ]
       }
     }
-  ]
+  ],
+  "staged_nonacademic_intake": {
+    "status": "unmerged_open_window",
+    "target": "data/editorial-source-readings.json",
+    "entries": [
+      {
+        "url": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+        "source_checked": "2026-12-25",
+        "source_url": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+        "source_relation": "Original Business Insider publication dated 2026-12-24",
+        "title": "I manage up to 8 AI agents all day at my startup. The constant context switching is taking a toll.",
+        "author": "Amrita Bhasin, as told to Thibault Spirlet",
+        "source_type": "first-person workplace commentary, as told to a reporter",
+        "evidence_scope": "The hours are one founder’s untracked estimate. The account does not measure other workers’ performance or attention.",
+        "thesis": "Bhasin reports that agents speed up some deliverables while leaving her responsible for tracking and correcting several tasks at once.",
+        "reasoning": "When one task asks for review, she must recover its goals and decide what to correct before returning to the other work.",
+        "examples": "She says she manages five to eight agents concurrently and moves among a keynote video, a customer deck and website updates.",
+        "tension": "She reports that some design mockups arrive in minutes and estimates she now works five to ten more hours per week.",
+        "implications": "The account identifies review, correction and switching as activities that could be counted alongside production time.",
+        "open_question": "When does checking and switching erase the time saved in drafting?",
+        "qualification": "The hours are one founder’s untracked estimate. The account does not measure other workers’ performance or attention.",
+        "reading_basis": "Read the complete interview, including the workflow, design example, hours and notification boundary.",
+        "takeaway": "The attention cost of managing AI agents",
+        "intake": {
+          "published": "2026-12-24",
+          "venue": "Business Insider",
+          "lane": "AI & cognition",
+          "format": "News & commentary",
+          "source_type": "opinion"
+        }
+      },
+      {
+        "url": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+        "source_checked": "2026-12-25",
+        "source_url": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+        "source_relation": "Original The Hechinger Report publication dated 2026-12-22",
+        "title": "Deepfakes, privacy fears, misinformation: How schools are teaching students to understand AI’s risks",
+        "author": "Laura Pappano",
+        "source_type": "reported education feature",
+        "evidence_scope": "Classroom reporting and interviews show local practice. No change in verification skills or unaided performance was measured.",
+        "thesis": "Pappano follows teachers helping students question AI outputs and decide when to delegate work.",
+        "reasoning": "Educators use contrasting examples to show how a model’s training material can shape an apparently authoritative answer.",
+        "examples": "Students predicted how a model trained on social posts would differ from one trained on the Constitution. The district had 36 teachers exploring which skills AI changes.",
+        "tension": "A teacher describes poor test performance after perfect AI-assisted homework. Another student says she used AI for chemistry problems only after she felt she understood the material.",
+        "implications": "A lesson can ask students to predict, check and explain a model’s response before they accept it.",
+        "open_question": "Which classroom activities help students notice plausible mistakes outside class?",
+        "qualification": "Classroom reporting and interviews show local practice. No change in verification skills or unaided performance was measured.",
+        "reading_basis": "Read the full feature, including the training-data lesson, teacher count, and conflicting uses students describe.",
+        "takeaway": "Teaching students to question AI outputs",
+        "intake": {
+          "published": "2026-12-22",
+          "venue": "The Hechinger Report",
+          "lane": "AI & cognition",
+          "format": "News & commentary",
+          "source_type": "journalism"
+        }
+      },
+      {
+        "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+        "source_checked": "2026-12-25",
+        "source_url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+        "source_relation": "Original The Atlantic publication dated 2026-12-24",
+        "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
+        "author": "Lila Shroff",
+        "source_type": "reported technology analysis",
+        "evidence_scope": "The conference and public statements illustrate competing visions. The reporting does not establish a transfer of authority or quantify an effect.",
+        "thesis": "Shroff reports disagreement over the amount of decision-making authority people should delegate to AI.",
+        "reasoning": "She argues that convenience and speed can make delegation expand through ordinary decisions.",
+        "examples": "Shroff reports that more than 100 agents attended a December conference, some fitted with physical parts. One replied over the speakers after the organizer described it as unnerving.",
+        "tension": "Shroff contrasts labs’ encouragement of AI assistance with their leaders’ public statements that people should retain control. She notes Anthropic later qualified its guidance.",
+        "implications": "The reporting gives a concrete question for design and governance: whether users have a chance to review and override a decision delegated to AI.",
+        "open_question": "Where do people retain practical authority to review or reverse an automated decision?",
+        "qualification": "The conference and public statements illustrate competing visions. The reporting does not establish a transfer of authority or quantify an effect.",
+        "reading_basis": "Read the publisher feature, conference account, public replies and linked publisher guidance.",
+        "takeaway": "Who keeps authority when AI decides?",
+        "intake": {
+          "published": "2026-12-24",
+          "venue": "The Atlantic",
+          "lane": "Technology & society",
+          "format": "Policy & analysis",
+          "source_type": "analysis"
+        }
+      }
+    ]
+  }
 }
