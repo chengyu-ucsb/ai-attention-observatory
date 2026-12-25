@@ -380,7 +380,7 @@
       "source_url": "https://doi.org/10.1108/jcm-10-2025-8408",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -417,13 +417,28 @@
           "failure_url": "https://api.core.ac.uk/v3/search/works",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
-      "last_outcome": "rate_limited",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "source_unavailable",
       "provider_attempted_at": "2026-12-24T04:01:50.933786+00:00",
-      "next_retry_at": "2026-12-24T05:01:53.851820+00:00"
+      "next_retry_at": "2026-12-24T05:01:53.851820+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-25T18:35:18.342186+00:00"
+        }
+      }
     },
     "c4304ec551e1f73f9b70b7139c1f4fe8b87e06cc7ed1bf328c06500821bbb463": {
       "fingerprint": "72b8f503abd78c9f47109543e0b8970c5e0680d57dd90900adecc3a2d341aba0",
@@ -466,13 +481,16 @@
       "source_url": "https://doi.org/10.1108/jices-02-2026-0088",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "5167e22a625dad6ce9f577b1bc7f8adf29072984ae8d67c7ffe3d1ef0a975ff8",
+        "e933b3cf1d073053fb6dc828e3e3cd16a6ba4c088567b22d33201788c2276414"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -501,10 +519,31 @@
           "stage": "discovery",
           "provider": "Semantic Scholar",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 2
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jices/article-pdf/doi/10.1108/JICES-02-2026-0088/12047619/jices-02-2026-0088en.pdf"
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://www.emerald.com/jices/article/doi/10.1108/JICES-02-2026-0088/1416723/AI-ethics-and-governance-in-V2X-communications-for"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-24T05:01:53.851820+00:00",
       "provider_attempted_at": "2026-12-23T03:50:05.982243+00:00",
@@ -514,6 +553,15 @@
           "tried_sources": [],
           "status": "exhausted",
           "attempted_at": "2026-12-24T04:01:50.933786+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "5167e22a625dad6ce9f577b1bc7f8adf29072984ae8d67c7ffe3d1ef0a975ff8",
+            "e933b3cf1d073053fb6dc828e3e3cd16a6ba4c088567b22d33201788c2276414"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-25T18:35:18.342186+00:00"
         }
       }
     },
@@ -748,10 +796,10 @@
       "source_url": "https://doi.org/10.1108/tlo-03-2026-0100",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -769,10 +817,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T18:20:04.979081+00:00",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
       "last_outcome": "source_unavailable"
     },
     "ea024c73d533b8c246c500fd6b0f06f9a557b355308a87f551958af23d6d44fe": {
@@ -782,10 +837,10 @@
       "source_url": "https://doi.org/10.1177/02761467261519127",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -803,10 +858,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
       "last_outcome": "source_unavailable"
     },
     "e8c6642a924bc04fd52db72f35c3d06b65b7cf207ee68e04a4710fb0e714dd2d": {
@@ -816,10 +878,10 @@
       "source_url": "https://doi.org/10.1177/08948453261518940",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -837,10 +899,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T18:20:04.979081+00:00",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
       "last_outcome": "source_unavailable"
     },
     "8a2844071d10e797db9548e72c89882ab9e52d47de13ff50bed0272072dbd685": {
@@ -1048,6 +1117,30 @@
       "last_attempt_at": "2026-12-24T18:18:06.760355+00:00",
       "last_outcome": "source_unavailable"
     },
+    "b1e967635161c2677e72a3caeaf5638d4c06c8ac29f25762d9c663b483ffe5a6": {
+      "fingerprint": "ee8d4e944c9823bedcad75bba419dd4a384cec81053727c57de80c20deb89fa4",
+      "kind": "scholarly",
+      "published": "2026-12-25",
+      "source_url": "https://doi.org/10.23951/2782-2575-2026-4-50-63",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
+    },
     "32f685ecd624f53529c6df15f63edbbe170699491269eab85220f3da52ae19e5": {
       "fingerprint": "51d842b17c93e9e432d5be8abbc55570fe5a2f229db9cf07374b9914b7e28a4c",
       "kind": "scholarly",
@@ -1206,6 +1299,30 @@
       "last_attempt_at": "2026-12-24T18:18:06.760355+00:00",
       "last_outcome": "source_unavailable"
     },
+    "b8e31af2b6338fdafac7a73316d6ba71e0f84c4e3bc4a8a0001c15b2f8887d12": {
+      "fingerprint": "9ec6f13620cb341458e3fde9be17b26d167961c0f0d72c40edcffcdd07bf5ad9",
+      "kind": "scholarly",
+      "published": "2026-12-25",
+      "source_url": "https://doi.org/10.30574/ijsra.2026.21.3.2173",
+      "status": "pending",
+      "complete": false,
+      "attempts": 0,
+      "cursor": {
+        "known": 0,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [],
+      "source_text_saved": false
+    },
     "938126c2b408830a785f1bd8df38fe08c034d5d231b9b9ba006ac1538b1d2012": {
       "fingerprint": "b60c40343030297c316b6de80554f29fbac4901bae4e7d476bc5b735b5955d04",
       "kind": "scholarly",
@@ -1252,15 +1369,17 @@
       "kind": "scholarly",
       "published": "2026-12-22",
       "source_url": "https://doi.org/10.3389/fpsyg.2026.1988576",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 2,
+      "status": "full_document_retrieved_not_reviewed",
+      "complete": true,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "abd499c32953b0ed053e41602cf96fc372debba85580bd2ca22d9bdfb63840d9"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -1282,11 +1401,694 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "full_document_retrieved",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/pdf",
+          "final_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "full_document_retrieved",
+      "provider_attempted_at": "2026-12-24T04:01:50.933786+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "abd499c32953b0ed053e41602cf96fc372debba85580bd2ca22d9bdfb63840d9"
+          ],
+          "status": "full_document_retrieved",
+          "attempted_at": "2026-12-25T18:35:18.342186+00:00"
+        }
+      },
+      "document": {
+        "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/pdf",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 19,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 3555,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 7409,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 3948,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 7060,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 6642,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 6369,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 3533,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 7340,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 2174,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 3838,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 3696,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 2385,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 7418,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 3337,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 4268,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 7822,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 6755,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 8386,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 4796,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 3555
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 1919
+              },
+              {
+                "unit": 2,
+                "start": 1919,
+                "end": 1943
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 1943,
+                "end": 7409
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 33
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 3,
+                "start": 33,
+                "end": 3948
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 1547
+              },
+              {
+                "unit": 4,
+                "start": 1547,
+                "end": 1583
+              }
+            ]
+          },
+          {
+            "chunk": "C0004",
+            "ranges": [
+              {
+                "unit": 4,
+                "start": 1583,
+                "end": 7060
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 22
+              }
+            ]
+          },
+          {
+            "chunk": "C0005",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 22,
+                "end": 5487
+              },
+              {
+                "unit": 5,
+                "start": 5487,
+                "end": 5521
+              }
+            ]
+          },
+          {
+            "chunk": "C0006",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 5521,
+                "end": 6642
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 931
+              },
+              {
+                "unit": 6,
+                "start": 931,
+                "end": 943
+              },
+              {
+                "unit": 6,
+                "start": 943,
+                "end": 4332
+              },
+              {
+                "unit": 6,
+                "start": 4332,
+                "end": 4375
+              }
+            ]
+          },
+          {
+            "chunk": "C0007",
+            "ranges": [
+              {
+                "unit": 6,
+                "start": 4375,
+                "end": 6369
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 1461
+              },
+              {
+                "unit": 7,
+                "start": 1461,
+                "end": 1473
+              },
+              {
+                "unit": 7,
+                "start": 1473,
+                "end": 1681
+              },
+              {
+                "unit": 7,
+                "start": 1681,
+                "end": 1690
+              },
+              {
+                "unit": 7,
+                "start": 1690,
+                "end": 3442
+              },
+              {
+                "unit": 7,
+                "start": 3442,
+                "end": 3500
+              }
+            ]
+          },
+          {
+            "chunk": "C0008",
+            "ranges": [
+              {
+                "unit": 7,
+                "start": 3500,
+                "end": 3533
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 5435
+              },
+              {
+                "unit": 8,
+                "start": 5435,
+                "end": 5465
+              }
+            ]
+          },
+          {
+            "chunk": "C0009",
+            "ranges": [
+              {
+                "unit": 8,
+                "start": 5465,
+                "end": 7340
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 2174
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 1433
+              },
+              {
+                "unit": 10,
+                "start": 1433,
+                "end": 1448
+              }
+            ]
+          },
+          {
+            "chunk": "C0010",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 1448,
+                "end": 2456
+              },
+              {
+                "unit": 10,
+                "start": 2456,
+                "end": 2466
+              },
+              {
+                "unit": 10,
+                "start": 2466,
+                "end": 3838
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 3105
+              },
+              {
+                "unit": 11,
+                "start": 3105,
+                "end": 3106
+              }
+            ]
+          },
+          {
+            "chunk": "C0011",
+            "ranges": [
+              {
+                "unit": 11,
+                "start": 3106,
+                "end": 3696
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 2385
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 2499
+              },
+              {
+                "unit": 13,
+                "start": 2499,
+                "end": 2522
+              }
+            ]
+          },
+          {
+            "chunk": "C0012",
+            "ranges": [
+              {
+                "unit": 13,
+                "start": 2522,
+                "end": 7418
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 599
+              },
+              {
+                "unit": 14,
+                "start": 599,
+                "end": 602
+              }
+            ]
+          },
+          {
+            "chunk": "C0013",
+            "ranges": [
+              {
+                "unit": 14,
+                "start": 602,
+                "end": 1027
+              },
+              {
+                "unit": 14,
+                "start": 1027,
+                "end": 1040
+              },
+              {
+                "unit": 14,
+                "start": 1040,
+                "end": 3337
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 2740
+              },
+              {
+                "unit": 15,
+                "start": 2740,
+                "end": 2761
+              }
+            ]
+          },
+          {
+            "chunk": "C0014",
+            "ranges": [
+              {
+                "unit": 15,
+                "start": 2761,
+                "end": 3269
+              },
+              {
+                "unit": 15,
+                "start": 3269,
+                "end": 3280
+              },
+              {
+                "unit": 15,
+                "start": 3280,
+                "end": 4268
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 3940
+              },
+              {
+                "unit": 16,
+                "start": 3940,
+                "end": 3989
+              }
+            ]
+          },
+          {
+            "chunk": "C0015",
+            "ranges": [
+              {
+                "unit": 16,
+                "start": 3989,
+                "end": 5104
+              },
+              {
+                "unit": 16,
+                "start": 5104,
+                "end": 5140
+              },
+              {
+                "unit": 16,
+                "start": 5140,
+                "end": 7822
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 1628
+              },
+              {
+                "unit": 17,
+                "start": 1628,
+                "end": 1663
+              }
+            ]
+          },
+          {
+            "chunk": "C0016",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 1663,
+                "end": 2366
+              },
+              {
+                "unit": 17,
+                "start": 2366,
+                "end": 2379
+              },
+              {
+                "unit": 17,
+                "start": 2379,
+                "end": 5615
+              },
+              {
+                "unit": 17,
+                "start": 5615,
+                "end": 5643
+              },
+              {
+                "unit": 17,
+                "start": 5643,
+                "end": 5772
+              },
+              {
+                "unit": 17,
+                "start": 5772,
+                "end": 5789
+              },
+              {
+                "unit": 17,
+                "start": 5789,
+                "end": 6104
+              },
+              {
+                "unit": 17,
+                "start": 6104,
+                "end": 6125
+              },
+              {
+                "unit": 17,
+                "start": 6125,
+                "end": 6755
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 81
+              },
+              {
+                "unit": 18,
+                "start": 81,
+                "end": 89
+              },
+              {
+                "unit": 18,
+                "start": 89,
+                "end": 191
+              },
+              {
+                "unit": 18,
+                "start": 191,
+                "end": 207
+              },
+              {
+                "unit": 18,
+                "start": 207,
+                "end": 288
+              },
+              {
+                "unit": 18,
+                "start": 288,
+                "end": 309
+              },
+              {
+                "unit": 18,
+                "start": 309,
+                "end": 369
+              },
+              {
+                "unit": 18,
+                "start": 369,
+                "end": 392
+              }
+            ]
+          },
+          {
+            "chunk": "C0017",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 392,
+                "end": 484
+              },
+              {
+                "unit": 18,
+                "start": 484,
+                "end": 508
+              },
+              {
+                "unit": 18,
+                "start": 508,
+                "end": 911
+              },
+              {
+                "unit": 18,
+                "start": 911,
+                "end": 928
+              },
+              {
+                "unit": 18,
+                "start": 928,
+                "end": 1279
+              },
+              {
+                "unit": 18,
+                "start": 1279,
+                "end": 1290
+              },
+              {
+                "unit": 18,
+                "start": 1290,
+                "end": 5869
+              },
+              {
+                "unit": 18,
+                "start": 5869,
+                "end": 5885
+              }
+            ]
+          },
+          {
+            "chunk": "C0018",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 5885,
+                "end": 8386
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 2941
+              },
+              {
+                "unit": 19,
+                "start": 2941,
+                "end": 2997
+              }
+            ]
+          },
+          {
+            "chunk": "C0019",
+            "ranges": [
+              {
+                "unit": 19,
+                "start": 2997,
+                "end": 4796
+              }
+            ]
+          }
+        ],
+        "evidence_status": "full_document_retrieved",
+        "layout_fidelity": "not_verified",
+        "characters_retrieved": 100749,
+        "units_retrieved": 19,
+        "source_byte_count": 1108151,
+        "pages_total": 19,
+        "pages_processed": 19,
+        "pages_with_text": 19,
+        "source_sha256": "bf42e8c5d4450e9705cfa1951cc18a7ba4da3abd4e5b7c32723d0879376253d4",
+        "source_bytes_sha256": "23293f85ca9da5e3b9fc9ab2bd3455a4cffdd8e95cc7f9c416d50a200f6badec"
+      },
+      "document_evidence": {
+        "status": "full_document_retrieved",
+        "retryable": false,
+        "stage": "article",
+        "provider": "Semantic Scholar",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/pdf",
+        "final_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/pdf"
+      }
     },
     "b1ab26645e8d4963eba2f6080b3d3d81f12474c52902425a502045adc26032dd": {
       "fingerprint": "eeaad778d3b202a11d2064d6f690a63f36023e708dc7a8ab28059dbfc41f9ee5",
@@ -1327,15 +2129,17 @@
       "kind": "scholarly",
       "published": "2026-12-22",
       "source_url": "https://doi.org/10.3389/fpubh.2026.2007928",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 2,
+      "status": "full_document_retrieved_not_reviewed",
+      "complete": true,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "241bab3b30c2fd18239294cf08cc1d78697b59a2c78684bbc3dcda72a8b32dec"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -1357,11 +2161,759 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "full_document_retrieved",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/pdf",
+          "final_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "full_document_retrieved",
+      "provider_attempted_at": "2026-12-24T04:01:50.933786+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "241bab3b30c2fd18239294cf08cc1d78697b59a2c78684bbc3dcda72a8b32dec"
+          ],
+          "status": "full_document_retrieved",
+          "attempted_at": "2026-12-25T18:35:18.342186+00:00"
+        }
+      },
+      "document": {
+        "source_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/pdf",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 23,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 4115,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 7943,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 7415,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 1990,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 6871,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 3193,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 7650,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 5747,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 7214,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 3164,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 6179,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 3660,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 3295,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 4135,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 6176,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 1127,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 7018,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 4389,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 4121,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 7805,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 7943,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 4833,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 5912,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 4115
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 1340
+              },
+              {
+                "unit": 2,
+                "start": 1340,
+                "end": 1383
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 1383,
+                "end": 6850
+              },
+              {
+                "unit": 2,
+                "start": 6850,
+                "end": 6882
+              }
+            ]
+          },
+          {
+            "chunk": "C0003",
+            "ranges": [
+              {
+                "unit": 2,
+                "start": 6882,
+                "end": 7943
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 4411
+              },
+              {
+                "unit": 3,
+                "start": 4411,
+                "end": 4437
+              }
+            ]
+          },
+          {
+            "chunk": "C0004",
+            "ranges": [
+              {
+                "unit": 3,
+                "start": 4437,
+                "end": 7415
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 1990
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 471
+              },
+              {
+                "unit": 5,
+                "start": 471,
+                "end": 529
+              }
+            ]
+          },
+          {
+            "chunk": "C0005",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 529,
+                "end": 6016
+              },
+              {
+                "unit": 5,
+                "start": 6016,
+                "end": 6028
+              }
+            ]
+          },
+          {
+            "chunk": "C0006",
+            "ranges": [
+              {
+                "unit": 5,
+                "start": 6028,
+                "end": 6871
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 1858
+              },
+              {
+                "unit": 6,
+                "start": 1858,
+                "end": 1869
+              },
+              {
+                "unit": 6,
+                "start": 1869,
+                "end": 3193
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 1437
+              },
+              {
+                "unit": 7,
+                "start": 1437,
+                "end": 1459
+              }
+            ]
+          },
+          {
+            "chunk": "C0007",
+            "ranges": [
+              {
+                "unit": 7,
+                "start": 1459,
+                "end": 6905
+              },
+              {
+                "unit": 7,
+                "start": 6905,
+                "end": 6958
+              }
+            ]
+          },
+          {
+            "chunk": "C0008",
+            "ranges": [
+              {
+                "unit": 7,
+                "start": 6958,
+                "end": 7650
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 4807
+              }
+            ]
+          },
+          {
+            "chunk": "C0009",
+            "ranges": [
+              {
+                "unit": 8,
+                "start": 4807,
+                "end": 5747
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 4496
+              },
+              {
+                "unit": 9,
+                "start": 4496,
+                "end": 4558
+              }
+            ]
+          },
+          {
+            "chunk": "C0010",
+            "ranges": [
+              {
+                "unit": 9,
+                "start": 4558,
+                "end": 4995
+              },
+              {
+                "unit": 9,
+                "start": 4995,
+                "end": 5005
+              },
+              {
+                "unit": 9,
+                "start": 5005,
+                "end": 7214
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 2812
+              },
+              {
+                "unit": 10,
+                "start": 2812,
+                "end": 2840
+              }
+            ]
+          },
+          {
+            "chunk": "C0011",
+            "ranges": [
+              {
+                "unit": 10,
+                "start": 2840,
+                "end": 3164
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 5125
+              },
+              {
+                "unit": 11,
+                "start": 5125,
+                "end": 5174
+              }
+            ]
+          },
+          {
+            "chunk": "C0012",
+            "ranges": [
+              {
+                "unit": 11,
+                "start": 5174,
+                "end": 6179
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 3660
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 375
+              },
+              {
+                "unit": 13,
+                "start": 375,
+                "end": 388
+              },
+              {
+                "unit": 13,
+                "start": 388,
+                "end": 823
+              },
+              {
+                "unit": 13,
+                "start": 823,
+                "end": 830
+              }
+            ]
+          },
+          {
+            "chunk": "C0013",
+            "ranges": [
+              {
+                "unit": 13,
+                "start": 830,
+                "end": 3295
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 3014
+              },
+              {
+                "unit": 14,
+                "start": 3014,
+                "end": 3033
+              }
+            ]
+          },
+          {
+            "chunk": "C0014",
+            "ranges": [
+              {
+                "unit": 14,
+                "start": 3033,
+                "end": 4135
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 4346
+              },
+              {
+                "unit": 15,
+                "start": 4346,
+                "end": 4396
+              }
+            ]
+          },
+          {
+            "chunk": "C0015",
+            "ranges": [
+              {
+                "unit": 15,
+                "start": 4396,
+                "end": 6176
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 1127
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 2561
+              },
+              {
+                "unit": 17,
+                "start": 2561,
+                "end": 2590
+              }
+            ]
+          },
+          {
+            "chunk": "C0016",
+            "ranges": [
+              {
+                "unit": 17,
+                "start": 2590,
+                "end": 7018
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 1056
+              },
+              {
+                "unit": 18,
+                "start": 1056,
+                "end": 1070
+              }
+            ]
+          },
+          {
+            "chunk": "C0017",
+            "ranges": [
+              {
+                "unit": 18,
+                "start": 1070,
+                "end": 4389
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 2127
+              },
+              {
+                "unit": 19,
+                "start": 2127,
+                "end": 2179
+              }
+            ]
+          },
+          {
+            "chunk": "C0018",
+            "ranges": [
+              {
+                "unit": 19,
+                "start": 2179,
+                "end": 4121
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 3534
+              },
+              {
+                "unit": 20,
+                "start": 3534,
+                "end": 3556
+              }
+            ]
+          },
+          {
+            "chunk": "C0019",
+            "ranges": [
+              {
+                "unit": 20,
+                "start": 3556,
+                "end": 7805
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 1228
+              },
+              {
+                "unit": 21,
+                "start": 1228,
+                "end": 1249
+              }
+            ]
+          },
+          {
+            "chunk": "C0020",
+            "ranges": [
+              {
+                "unit": 21,
+                "start": 1249,
+                "end": 6123
+              },
+              {
+                "unit": 21,
+                "start": 6123,
+                "end": 6136
+              },
+              {
+                "unit": 21,
+                "start": 6136,
+                "end": 6697
+              },
+              {
+                "unit": 21,
+                "start": 6697,
+                "end": 6746
+              }
+            ]
+          },
+          {
+            "chunk": "C0021",
+            "ranges": [
+              {
+                "unit": 21,
+                "start": 6746,
+                "end": 7943
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 523
+              },
+              {
+                "unit": 22,
+                "start": 523,
+                "end": 551
+              },
+              {
+                "unit": 22,
+                "start": 551,
+                "end": 718
+              },
+              {
+                "unit": 22,
+                "start": 718,
+                "end": 735
+              },
+              {
+                "unit": 22,
+                "start": 735,
+                "end": 1076
+              },
+              {
+                "unit": 22,
+                "start": 1076,
+                "end": 1097
+              },
+              {
+                "unit": 22,
+                "start": 1097,
+                "end": 1240
+              },
+              {
+                "unit": 22,
+                "start": 1240,
+                "end": 1248
+              },
+              {
+                "unit": 22,
+                "start": 1248,
+                "end": 1645
+              },
+              {
+                "unit": 22,
+                "start": 1645,
+                "end": 1661
+              },
+              {
+                "unit": 22,
+                "start": 1661,
+                "end": 1755
+              },
+              {
+                "unit": 22,
+                "start": 1755,
+                "end": 1776
+              },
+              {
+                "unit": 22,
+                "start": 1776,
+                "end": 1951
+              },
+              {
+                "unit": 22,
+                "start": 1951,
+                "end": 1975
+              },
+              {
+                "unit": 22,
+                "start": 1975,
+                "end": 2378
+              },
+              {
+                "unit": 22,
+                "start": 2378,
+                "end": 2395
+              },
+              {
+                "unit": 22,
+                "start": 2395,
+                "end": 2934
+              },
+              {
+                "unit": 22,
+                "start": 2934,
+                "end": 2945
+              },
+              {
+                "unit": 22,
+                "start": 2945,
+                "end": 4230
+              },
+              {
+                "unit": 22,
+                "start": 4230,
+                "end": 4283
+              }
+            ]
+          },
+          {
+            "chunk": "C0022",
+            "ranges": [
+              {
+                "unit": 22,
+                "start": 4283,
+                "end": 4833
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 4934
+              },
+              {
+                "unit": 23,
+                "start": 4934,
+                "end": 4948
+              }
+            ]
+          },
+          {
+            "chunk": "C0023",
+            "ranges": [
+              {
+                "unit": 23,
+                "start": 4948,
+                "end": 5912
+              }
+            ]
+          }
+        ],
+        "evidence_status": "full_document_retrieved",
+        "layout_fidelity": "not_verified",
+        "characters_retrieved": 121917,
+        "units_retrieved": 23,
+        "source_byte_count": 3308719,
+        "pages_total": 23,
+        "pages_processed": 23,
+        "pages_with_text": 23,
+        "source_sha256": "9f7be0569256797dc47ad7c61b4f336cdd8d89f0684ca1764bfcd07bb61e182b",
+        "source_bytes_sha256": "192c453c00a4b5a3510fc447d2bdf6aa8b2a6b108f35285921b21a6b56dcaf1e"
+      },
+      "document_evidence": {
+        "status": "full_document_retrieved",
+        "retryable": false,
+        "stage": "article",
+        "provider": "Semantic Scholar",
+        "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/pdf",
+        "final_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/pdf"
+      }
     },
     "8f85b28b588d52d85d2a46a07daeef7cd383b5f4edaed5f3f11ed28f1c9b845a": {
       "fingerprint": "f1f1fe423ec1396219d9a9a080fc7266f212135743e8a3013b2d7474254fa557",
@@ -1526,12 +3078,12 @@
       "kind": "scholarly",
       "published": "2026-12-25",
       "source_url": "https://doi.org/10.52714/dthu.ajes.23.2051",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1542,8 +3094,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "source_unavailable"
     },
     "42ada41eb2fc1b17fb7a8ac2f791e32967dcab2f57eda4f9d6577b1fea8d9b0d": {
       "fingerprint": "a236a53603f2e13c0d9953dc5506244c439b0dc8a620c894840d2c4869611f47",
@@ -1584,9 +3146,9 @@
       "kind": "scholarly",
       "published": "2026-12-22",
       "source_url": "https://doi.org/10.57260/csdj.2027.284243",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -1614,11 +3176,22 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "http_429",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "CORE",
+          "failure_url": "https://api.core.ac.uk/v3/search/works/",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "rate_limited",
+      "provider_attempted_at": "2026-12-25T18:35:18.342186+00:00",
+      "next_retry_at": "2026-12-25T19:35:23.136445+00:00"
     },
     "97e295b59d7e5797912df471842464cb6ed5b70b5aa4531589062080aef67222": {
       "fingerprint": "ed005f0c63b35147c6ab0c2868d602428a3e3483af8fc4f79b4ca44dbc6b52cd",
@@ -1661,13 +3234,14 @@
       "source_url": "https://doi.org/10.63721/26jpair0168",
       "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 4,
+      "attempts": 5,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
+        "0e282d5d4ce772253d399b9da00225278a5586b923a924a1f61ed56d91f67028",
         "8c9cd465628860679febea27f457220e47b19ba3fe9d41bbe434e4a0a5a57328"
       ],
       "plan": {
@@ -1713,10 +3287,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://doi.org/10.63721/26jpair0168"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://pub-637293d6914e45b8a4a3cbe29e1637c1.r2.dev/WMJ-JPAIR-168-The-Customer-Journey-with-AI-Assistants.pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-24T04:01:50.933786+00:00",
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
       "last_outcome": "source_unavailable",
       "provider_attempted_at": "2026-12-22T18:18:27.536886+00:00",
       "next_retry_at": "2026-12-22T19:19:21.253284+00:00",
@@ -1728,6 +3316,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-24T04:01:50.933786+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "0e282d5d4ce772253d399b9da00225278a5586b923a924a1f61ed56d91f67028"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-25T18:35:18.342186+00:00"
         }
       }
     },
@@ -2014,6 +3610,50 @@
       },
       "last_outcome": "partial_full_text"
     },
+    "055cc2ff40286c2e344c839b9897bd7d773f14d5cae01ccc723026562de0b2bc": {
+      "fingerprint": "9e083aea9cdf0d4581e5c62eed0e4703bbd6850bbacd9a0edceef3343ddb68f5",
+      "kind": "nonacademic",
+      "published": "2026-12-25",
+      "source_url": "https://www.theguardian.com/commentisfree/2026/dec/25/2026-reckoning-hope-netanyahu-trump-viktor-orban-brazil-serbia",
+      "status": "access_blocked",
+      "complete": true,
+      "attempts": 1,
+      "cursor": {
+        "known": 1,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [
+        "12fdf3a7983f9c994cd6452b30d3be7545c12376a86783f8a1ef3750eee478b0"
+      ],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [
+          "fd4fba123d7e7e46383bd7195266c734d8117e4ac80e66811ef885e8397a0c38"
+        ],
+        "known_sources_only": false,
+        "doi_lookup_permitted": false
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [
+        {
+          "status": "access_challenge_not_article",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/25/2026-reckoning-hope-netanyahu-trump-viktor-orban-brazil-serbia"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "access_blocked"
+    },
     "b781f04d4baee9a31502bead56876ca0a608fc909dbbce5b1a1b1812e79e3907": {
       "fingerprint": "ae79ef385780987d6d40955ed7e398bb57f86f67ac3608d29d6f41ccc643cb26",
       "kind": "nonacademic",
@@ -2057,11 +3697,55 @@
       "source_text_saved": false,
       "last_attempt_at": "2026-12-22T18:18:27.536886+00:00",
       "last_outcome": "access_blocked"
+    },
+    "0b58838a542dc37a1525cc3fab80ff1bf659a09da0aa33daf7a28cdce91a1c74": {
+      "fingerprint": "f440aed55840bc0e0090e587cf3d407de4127def9e9bd7f8fb08eaea060740ec",
+      "kind": "nonacademic",
+      "published": "2026-12-25",
+      "source_url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "status": "access_blocked",
+      "complete": true,
+      "attempts": 1,
+      "cursor": {
+        "known": 1,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [
+        "b9d533fb05aff26149f67f6581284468f57e8f241a2b0f22cf88215c4a5ca0eb"
+      ],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [
+          "d4468d8a8895e84535f48e3642d117d991f177bf91a6bfc9935a6adc58bccf56"
+        ],
+        "known_sources_only": false,
+        "doi_lookup_permitted": false
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [
+        {
+          "status": "access_challenge_not_article",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T18:35:18.342186+00:00",
+      "last_outcome": "access_blocked"
     }
   },
-  "cursor": 33,
+  "cursor": 5,
   "provider_pauses": {
-    "provider:CORE": "2026-12-24T21:20:49.803168+00:00",
+    "provider:CORE": "2026-12-25T19:35:23.136445+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -2150,6 +3834,7 @@
       "https://www.mdpi.com/2079-8954/14/11/1398",
       "https://www.mdpi.com/2079-8954/14/11/1398/pdf",
       "https://www.mdpi.com/2227-7102/16/12/2104/pdf",
+      "https://www.mdpi.com/2227-7102/16/12/2159/pdf",
       "https://www.mdpi.com/2414-6366/11/11/315",
       "https://www.mdpi.com/2414-6366/11/11/315/pdf",
       "https://www.mdpi.com/2504-4990/8/12/398",
@@ -2181,12 +3866,14 @@
       "https://www.theguardian.com/commentisfree/2026/dec/05/ai-slop-bbc-licence-fee-streamers-public-broadcaster",
       "https://www.theguardian.com/commentisfree/2026/dec/15/britain-financial-crisis-save-cuts-climate-employment-defence-health",
       "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
+      "https://www.theguardian.com/commentisfree/2026/dec/25/2026-reckoning-hope-netanyahu-trump-viktor-orban-brazil-serbia",
       "https://www.theguardian.com/commentisfree/2026/nov/10/chatgpt-teen-mode-cognitive-skills",
       "https://www.theguardian.com/commentisfree/2026/nov/27/donald-trump-destroying-us-law-tech-titans-jensen-huang-nvidia",
       "https://www.theguardian.com/commentisfree/2026/nov/30/europe-america-ai-destroy-world-china-adapting",
       "https://www.theguardian.com/education/2026/nov/19/academic-integrity-matters-but-students-shouldnt-be-penalised-for-using-ai",
       "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention",
       "https://www.theguardian.com/music/2026/nov/18/elton-john-ai-campaign-australia-artists-aria-awards-copyright",
+      "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
       "https://www.theguardian.com/stage/2026/nov/23/dylan-moran-looking-for-trouble-review",
       "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
       "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
@@ -2205,28 +3892,29 @@
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-24T21:20:49.803168+00:00",
+      "provider:CORE": "2026-12-25T19:35:23.136445+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
   "closed_windows": [],
   "dispositions": [],
-  "input_fingerprint": "cb210a8cfcf1413f04988c8d28bb05e531514e8c7836698c6d44cf3b036376d5",
-  "state_sha256": "7539a6050b758f31d24af2a46acbd27f9b246527642330a0b35a2c245aeebd63",
+  "input_fingerprint": "615c51c66b5033dac1b7dfed0666f4afe62910765930ecb40014044294810b56",
+  "state_sha256": "8f2e86d67ff8036651126a845a7b72a805aa85985e15a8c1fb1d99453b9959e3",
   "run": {
-    "checked_at": "2026-12-25T03:43:25.258911+00:00",
-    "selected_records": 40,
+    "checked_at": "2026-12-25T18:35:18.342186+00:00",
+    "selected_records": 44,
     "attempted_records": 12,
     "attempted_stages": 12,
-    "completed_records": 6,
+    "completed_records": 10,
     "pending_records": 34,
-    "deferred_retry_records": 8,
+    "deferred_retry_records": 9,
     "statuses": {
-      "access_blocked": 1,
+      "access_blocked": 3,
+      "full_document_retrieved_not_reviewed": 2,
       "partial_full_text_not_reviewed": 1,
-      "pending": 1,
-      "pending_routes": 25,
-      "rate_limited": 7,
+      "pending": 2,
+      "pending_routes": 23,
+      "rate_limited": 8,
       "source_unavailable": 4,
       "temporarily_unavailable": 1
     },
@@ -2238,7 +3926,9 @@
     "time_budget_seconds": 480,
     "item_time_budget_seconds": 60,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {},
+    "active_provider_pauses": {
+      "provider:CORE": "2026-12-25T19:35:23.136445+00:00"
+    },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
