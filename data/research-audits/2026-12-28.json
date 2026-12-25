@@ -6,19 +6,19 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-23T23:02:48Z",
-  "status": "wednesday_discovery_and_source_check_staged",
+  "checked_at": "2026-12-25T23:06:52Z",
+  "status": "friday_source_checks_staged_for_sunday_closeout",
   "current_packet": {
-    "observed_main": "92be950c4ae61d8af9f0b24b01aa366ccaa631aa",
+    "observed_main": "e81c338b704a60baa6407503a5719d5269198756",
     "namespace": "data/weekly-preparation/2026-12-21",
-    "observation_at": "2026-12-23T17:54:32.149040+00:00",
+    "observation_at": "2026-12-25T17:43:34.991323+00:00",
     "phase": "preparing",
     "status": "partial",
-    "items_total": 28,
-    "scholarly": 27,
-    "nonacademic": 1,
+    "items_total": 44,
+    "scholarly": 39,
+    "nonacademic": 5,
     "explicit_item_genres": 0,
-    "quarantine_count": 9,
+    "quarantine_count": 14,
     "configured_queries": [
       {
         "day": "2026-12-21",
@@ -32,23 +32,36 @@
       },
       {
         "day": "2026-12-23",
-        "completed": 8,
-        "pending": 24
+        "completed": 9,
+        "pending": 23
+      },
+      {
+        "day": "2026-12-24",
+        "completed": 9,
+        "pending": 23
+      },
+      {
+        "day": "2026-12-25",
+        "completed": 7,
+        "pending": 25
       }
     ],
     "acquisition": {
-      "checked_at": "2026-12-23T18:20:04.979081+00:00",
-      "selected_records": 28,
+      "checked_at": "2026-12-25T18:35:18.342186+00:00",
+      "selected_records": 44,
       "attempted_records": 12,
       "attempted_stages": 12,
-      "completed_records": 1,
-      "pending_records": 27,
-      "deferred_retry_records": 4,
+      "completed_records": 10,
+      "pending_records": 34,
+      "deferred_retry_records": 9,
       "statuses": {
-        "access_blocked": 1,
-        "pending": 1,
-        "pending_routes": 22,
-        "rate_limited": 3,
+        "access_blocked": 3,
+        "full_document_retrieved_not_reviewed": 2,
+        "partial_full_text_not_reviewed": 1,
+        "pending": 2,
+        "pending_routes": 23,
+        "rate_limited": 8,
+        "source_unavailable": 4,
         "temporarily_unavailable": 1
       },
       "excluded": {},
@@ -60,60 +73,80 @@
       "item_time_budget_seconds": 60,
       "max_candidates_per_provider_stage": 8,
       "active_provider_pauses": {
-        "provider:CORE": "2026-12-23T19:20:07.726331+00:00"
+        "provider:CORE": "2026-12-25T19:35:23.136445+00:00"
       },
       "scope": "Selected previous-week records only; not comprehensive web coverage.",
       "model_used": false,
       "publication_or_review_performed": false
     },
     "reading_receipts": {
-      "observation_at": "2026-12-23T18:20:15.765928+00:00",
-      "records": 28,
+      "observation_at": "2026-12-25T18:35:31.256237+00:00",
+      "records": 44,
       "review_run": {
-        "attempted": 0,
-        "documents_retrieved": 0,
+        "attempted": 1,
+        "documents_retrieved": 1,
         "partial_inputs": 0,
         "summaries_completed": 0,
-        "failed": 0,
-        "failure_reasons": {},
-        "failure_stages": {},
+        "failed": 1,
+        "failure_reasons": {
+          "copied_source_passage": 1
+        },
+        "failure_stages": {
+          "synthesis": 1
+        },
         "article_accounts": 0,
         "evidence_only_readings": 0,
         "source_text_saved": false,
         "skipped_no_model": false,
         "selection": {
-          "considered": 0,
-          "eligible": 0,
+          "considered": 3,
+          "eligible": 1,
           "deferred_by_limit": 0,
-          "skipped": {}
+          "skipped": {
+            "unverified_venue": 1,
+            "retry_cooldown": 1
+          }
         }
       },
-      "explicit_machine_holds_found": 0
+      "full_document_ids": [
+        "10.3389/fpsyg.2026.1988576",
+        "10.3389/fpubh.2026.2007928"
+      ],
+      "machine_hold": "The receipt records a copied_source_passage synthesis failure, one venue verification skip, and one retry cooldown. The receipt does not name the failed item. Independent publisher checks for both full-document records are staged in this audit. The original machine hold is still recorded."
     },
-    "eligible_for_publication_from_staging": 0
+    "eligible_for_publication_from_staging": false
   },
   "job_review": {
     "latest_deployment": {
-      "run_id": 51450962511,
+      "run_id": 51855719296,
+      "job_id": 160318761028,
       "conclusion": "success",
       "live_verification_step": "success"
     },
     "workflow_outcomes": [
       {
-        "id": 51420741061,
-        "note": "Rolling job passed but skipped capture and machine reading for that invocation."
+        "id": 51835530457,
+        "note": "Rolling preparation passed. Capture and model stages skipped in this invocation."
       },
       {
-        "id": 51428412384,
-        "note": "Acquisition metadata save passed."
+        "id": 51841062113,
+        "note": "Bounded acquisition saved its metadata receipts."
       },
       {
-        "id": 51434131297,
-        "note": "Final reader skipped model work; no new final machine reading credited."
+        "id": 51836110676,
+        "note": "Deepen job ran the reading step. Check the receipt for the synthesis failure."
       },
       {
-        "id": 51447335139,
-        "note": "Edition workflow green with composition/deployment skipped during the open week."
+        "id": 51844647357,
+        "note": "Final-reader invocation passed with its model step skipped."
+      },
+      {
+        "id": 51853861933,
+        "note": "Weekly workflow passed with composition and deployment skipped while the window remained open."
+      },
+      {
+        "id": 51854206714,
+        "note": "Deadline-check invocation passed with the release window steps skipped before Monday."
       }
     ],
     "recent_failures": [
@@ -233,6 +266,83 @@
         "site:theguardian.com \"Dune is a warning about the dangers of artificial intelligence\""
       ],
       "outcome": "Verified both Dec. 22 originals. One is personal commentary about attention and digital defaults; the other is a cultural interpretation about delegation of judgment."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI human attention distraction agency work after:2026-12-23 before:2026-12-26",
+        "AI decision making verification deskilling human work after:2026-12-23 before:2026-12-26"
+      ],
+      "outcome": "Business Insider’s Dec. 24 founder account passed the full reading check. Frontiers 1914119 is Sept. 24 and ActivTrak’s longer-workday report is Oct. 29. Human Clarity Institute shows a Dec. 23 update but no verified original day."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "generative AI learning cognitive effort metacognition after:2026-12-23 before:2026-12-26",
+        "\"December 24, 2026\" AI student learning site:frontiersin.org OR site:link.springer.com OR site:mdpi.com"
+      ],
+      "outcome": "SAGE 21582440261497399 first appeared Oct. 27, and Frontiers 2003031 appeared Nov. 17. The Chinese Academy journal displays conflicting Dec. 23 and Jan. 15 dates. Two in-window Frontiers records from the rolling packet were independently read."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI education site:edweek.org after:2026-12-23 before:2026-12-26",
+        "AI schools chatbot after:2026-12-23 before:2026-12-26 site:chalkbeat.org OR site:edsurge.com OR site:hechingerreport.org OR site:insidehighered.com"
+      ],
+      "outcome": "Education Week alternatives returned earlier reports. Hechinger’s Dec. 22 classroom reporting passed reading. The jointly published Hechinger school-policy report needs first-publication verification across partners before inclusion."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI work human review after:2026-12-23 before:2026-12-26 site:apnews.com OR site:reuters.com OR site:theguardian.com OR site:bbc.com OR site:npr.org",
+        "chatbot attention oversight after:2026-12-23 before:2026-12-26 site:404media.co OR site:wired.com OR site:technologyreview.com OR site:theverge.com"
+      ],
+      "outcome": "The Guardian’s Dec. 25 civil-service article was checked for attention relevance. The proposed uses concern drafting and administration, with no direct evidence about human attention. Other results were out of window or off-scope."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI agency children chatbot policy after:2026-12-23 before:2026-12-26 site:techpolicy.press OR site:brookings.edu OR site:eff.org OR site:theconversation.com",
+        "AI attention trust memory \"December 25, 2026\""
+      ],
+      "outcome": "TechPolicy.Press family law is Dec. 17 and the Brookings young-children policy brief is Dec. 3. The search returned no additional verified in-window eligible policy article. Children’s rules and skills remain covered by the checked Hechinger and Education Week pieces."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "\"10.1080/10447318.2026.2722522\" critical thinking HCI full text",
+        "\"10.1002/jcal.70367\" Chen Liu Ren Lian Jia open full text",
+        "\"10.1108/jarhe-07-2026-1654\" Emerald",
+        "\"10.1080/2331186x.2026.2710458\" metacognition"
+      ],
+      "outcome": "Emerald’s publisher confirms Dec. 23 but limits access to abstract. Cogent Education appeared in third-party metadata only. Wiley and the first HCI archive DOI did not yield a usable author or publisher manuscript in this lookup."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "AI education \"December 25, 2026\" original research study",
+        "AI human attention \"December 24, 2026\" research human cognition",
+        "generative AI workplace interruptions OR multitasking \"December 24, 2026\""
+      ],
+      "outcome": "Additional simple date queries yielded rediscoveries and model benchmarks without measured human attention outcomes."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-25",
+      "queries": [
+        "site:seattletimes.com \"schools are grappling with AI policies\" Umatilla December 2026",
+        "\"10.1038/s41598-026-77337-4\" full text Scientific Reports",
+        "\"10.1108/JARHE-07-2026-1654\" Astuty repository Generative AI academic writing",
+        "\"10.1080/2331186X.2026.2710458\" full text"
+      ],
+      "outcome": "Seattle Times route restricted and partner links did not resolve first publication. Nature original accepted-article PDF located. No legitimately open Emerald manuscript or exact Cogent full text found in this search."
     }
   ],
   "candidates": [
@@ -411,9 +521,11 @@
     {
       "canonical_id": "10.1108/jarhe-07-2026-1654",
       "title": "Generative AI as an assistive tool in Indonesian academic writing",
-      "publication_date": "2026-12-23 (packet metadata; publisher check pending)",
+      "publication_date": "2026-12-23",
       "in_packet": true,
-      "disposition": "unread_original"
+      "disposition": "publisher_date_confirmed_full_text_restricted",
+      "genre": "cross-sectional survey research",
+      "note": "Emerald’s Dec. 23 publisher page redirects to the access-limited abstract. An exact DOI and author search did not find an open manuscript. Do not substitute the abstract."
     },
     {
       "canonical_id": "10.1080/2331186x.2026.2710458",
@@ -487,20 +599,144 @@
         ]
       },
       "art_concept": "An abstract editorial scene of a reader weighing two accounts beside an unlabeled stack of records, with no depiction of copyrighted characters."
+    },
+    {
+      "canonical_id": "10.3389/fpubh.2026.2007928",
+      "title": "Research on the relationship between the use of artificial intelligence personalized learning platforms and cognitive efficacy and academic mental health of school-aged children",
+      "publication_date": "2026-12-22",
+      "genre": "retrospective observational research",
+      "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/full",
+      "in_packet": true,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Adaptive practice and sustained attention",
+      "account": "Researchers reviewed 352 of 496 fourth- and fifth-graders’ records. Six existing classes used an after-school platform that picked the next question and gave hints after errors. Six classes used paper exercises and teacher marking. At week 16 the 176 platform students repeated an average of 5.92 digits backward versus 5.51 among the 176 comparison students. The adjusted standardized difference was 0.29 (95% CI 0.07 to 0.51). Stroop interference was also lower. The groups showed no clear differences in sustained-attention misses, switching costs or standardized math or Chinese scores. The digit-span gap narrowed the following semester and the week-16 interval crossed zero under a pessimistic missing-record assumption. Schools introduced the platform where implementation was feasible. The groups already differed in home computer access, and usage logs count activity and duration without observing how closely students attend.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "Table 3 confirms 176 per group and a baseline digit span of 5.21 versus 5.18. Table 5 gives week 8, 16 and second-semester means and corrected week-16 tests. Table 10 gives the signed sensitivity interval, −0.01 to 0.43, despite a lost minus sign in prose. Observe cognitive-task performance separately from school survey outcomes and session logs.",
+        "locators": [
+          "Methods §§2.1–2.4, Tables 1–3",
+          "Results §§3.2–3.5, Tables 4–6",
+          "Sensitivity analysis Table 10"
+        ]
+      },
+      "art_concept": "A paper exercise and adaptive onscreen hint beside a separate backward-recall task."
+    },
+    {
+      "canonical_id": "10.3389/fpsyg.2026.2045175",
+      "title": "Functional and cognitive dependence on generative AI and academic procrastination among university students: a moderated mediation model of self-regulated learning and academic stress",
+      "publication_date": "2026-12-24",
+      "genre": "cross-sectional survey research",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2045175/full",
+      "in_packet": true,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "AI reliance and reported procrastination",
+      "account": "The study analyzed 648 of 760 questionnaires returned by Chinese undergraduates who had recently used generative AI for coursework. Students reported relying more on AI for completing tasks such as gathering information than for making judgments or organizing ideas. Both types of reliance were associated with more reported procrastination. The adjusted total association was larger for relying on AI for thinking (β 0.356) than for task execution (β 0.211). The survey captured the outcomes and proposed explanations at the same time and recorded no actual submission delays. It cannot determine whether reliance preceded procrastination or whether students who already delayed work turned to AI more often.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "These are two subscales measured within the same participants. Table 2 gives means 3.31 versus 2.82 for functional and cognitive reliance. Table 3 gives the positive direct associations of 0.170 and 0.257 respectively and the contrast interval for the total association, 0.036 to 0.255. The fitted paths do not establish time order.",
+        "locators": [
+          "Methods §§3.1–3.2",
+          "Results §§4.1–4.2, Tables 2–3",
+          "Discussion, limitations"
+        ]
+      },
+      "art_concept": "Two study workspaces showing lookup on one side and delegated judgment on the other."
+    },
+    {
+      "canonical_id": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+      "title": "I manage up to 8 AI agents all day at my startup. The constant context switching is taking a toll.",
+      "publication_date": "2026-12-24",
+      "genre": "first-person workplace commentary, as told to a reporter",
+      "url": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "The attention cost of managing AI agents",
+      "account": "Sotira cofounder Amrita Bhasin tells Business Insider she manages five to eight agents at a time. In one example she moves from AI feedback on a keynote video to checking a customer deck and giving further directions on the website. She says design mockups can arrive in minutes, but she still corrects fonts, colors and images and estimates that she now works five to ten more hours per week. She describes turning off dinner notifications as a boundary against evening monitoring. This is one founder’s untracked before-and-after estimate. The account shows what she monitors and how she experiences it, with no independent measurement of work time or attention.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "The publishing timestamp is Dec. 24 UTC. The claim about speed applies to some mockups, while the additional weekly hours are her estimate of overall workload. Retain both attributed claims.",
+        "locators": [
+          "Publisher date and byline",
+          "My role is now managing agents",
+          "I can get work done that used to take weeks",
+          "Agents can work all night. I can't."
+        ]
+      },
+      "art_concept": "An operator’s desk with three distinct task streams and a muted notification indicator."
+    },
+    {
+      "canonical_id": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+      "title": "Deepfakes, privacy fears, misinformation: How schools are teaching students to understand AI’s risks",
+      "publication_date": "2026-12-22",
+      "genre": "reported education feature",
+      "url": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+      "in_packet": false,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Teaching students to question AI outputs",
+      "account": "Laura Pappano reports on educators making AI outputs a subject of classroom inquiry. In a Vermont lesson, students predicted how a model trained on social posts would answer differently from one trained on the Constitution. The district had 36 teachers exploring which skills AI changes. A teacher describes a student whose AI-assisted homework scored 100 even though the student missed all the related test questions. Another student describes using AI to shorten an AP Chemistry problem set after she felt she understood it. These observations show what students and teachers are trying and where they disagree. The reporting does not measure how the lessons change verification skill or unaided performance.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "The publisher gives Dec. 22 as the initial date and Dec. 24 as the update. The 36 refers to teachers in a district initiative. The homework and test example is one teacher’s report, with no denominator for either class or district outcomes. The Vermont initiative is curriculum context, not a separate new study.",
+        "locators": [
+          "Publisher byline and republication date",
+          "Vermont training-data exercise",
+          "Teacher account of homework and test",
+          "Student AP Chemistry and study-aid accounts"
+        ]
+      },
+      "art_concept": "A classroom sorting contrasting training examples beside a polished response marked for review."
+    },
+    {
+      "canonical_id": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
+      "title": "Schools are grappling with AI policies",
+      "url": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
+      "publication_date": null,
+      "disposition": "first_publication_date_unresolved",
+      "note": "The full co-published report and its classroom examples are relevant. The Hechinger page shows Dec. 21 beside Dec. 19. The Seattle Times route is restricted and other partner links did not verify first publication. Keep the linked earlier district analysis separate from the reporting."
+    },
+    {
+      "canonical_id": "10.3724/SP.J.1042.2027.0137",
+      "title": "Psychological mechanisms of AI-supported generative learning",
+      "url": "https://journal.psych.ac.cn/xlkxjz/EN/10.3724/SP.J.1042.2027.0137",
+      "publication_date": null,
+      "disposition": "first_publication_date_unresolved",
+      "note": "Publisher labels conflict: Published Dec. 23, 2026 and Online Jan. 15, 2027. Keep out of this week unless the original online date is established."
+    },
+    {
+      "canonical_id": "https://humanclarityinstitute.com/benchmarks/ai-fatigue/",
+      "title": "AI fatigue benchmark",
+      "url": "https://humanclarityinstitute.com/benchmarks/ai-fatigue/",
+      "publication_date": null,
+      "disposition": "first_publication_date_unresolved",
+      "note": "Publisher shows Dec. 23 last updated. The underlying self-selected survey spans 2025–26. Do not treat the update as an original release or use it as causal evidence."
+    },
+    {
+      "canonical_id": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "title": "AI and the UK civil service",
+      "url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "publication_date": "2026-12-25",
+      "disposition": "context_only_attention_relevance_low",
+      "note": "Read the report. AI drafting probation records is a proposal with no change in attention or oversight measured, and the older government forum material is attributed context."
     }
   ],
   "emerging_questions": [
     "What work does AI save the author, and what verification does it hand to a teacher, reporter or recipient?",
     "When do stronger assisted deliverables coexist with unchanged motivation or uncertainty about independent proficiency?",
     "Can schools preserve an ordinary search path so AI use remains a deliberate choice?",
-    "What changes when evidence is an unaided vocabulary test, a project scored with assistance available, or a learner’s expectation that knowledge will last?"
+    "What changes when evidence is an unaided vocabulary test, a project scored with assistance available, or a learner’s expectation that knowledge will last?",
+    "When agents run tasks in parallel, who tracks their state and gives feedback as their outputs arrive?",
+    "When adaptive practice shows a difference on a timed test, does it carry over to sustained attention or school performance?",
+    "What changes when students hand over a judgment rather than use AI for a discrete task?"
   ],
   "draft_structure": {
     "status": "staged_not_published",
     "sections": [
       "Assisted project grades, perceived durability and demonstrated unaided vocabulary",
       "What people still need to read, notice and justify in assessment or interviews",
-      "Who decides which tools appear first in school search"
+      "Who decides which tools appear first in school search",
+      "The supervisor’s attention budget: concurrent agents and the feedback they still need",
+      "Short-term task performance, sustained attention and independent learning",
+      "What students learn to verify when AI output sounds plausible"
     ]
   },
   "operations": {
@@ -512,7 +748,8 @@
     "brief_leads_commit": "07a23b343e9f80a50f2e436f31dadf2af41a69e1",
     "art": {
       "pending_on_main_at_observation": [],
-      "status": "Source-grounded briefs staged here. No new reading released or approval claimed. Check the queue and active assignments when eligible records are admitted, including separately published companions."
+      "status": "Source-grounded briefs staged here. No new reading released or approval claimed. Check the queue and active assignments when eligible records are admitted, including separately published companions.",
+      "friday_status": "Four source-based briefs added in this audit. Eligible readers are staged. Check active assignments and queue state before requesting pairs, and check both rendered assets before any new reading enters the public set."
     },
     "archive_review": {
       "priority_unresolved": [
@@ -527,7 +764,15 @@
       "publication_verification": "Verified live in the deployed reader. The full-article account, original cover and rechecked chart were all visible. The chart retained 29, 19 and 0 flags per 144 hints, and the reader distinguished that subset from the full generated corpus and the model-judge accuracy comparison.",
       "visual_commit": "557d403f94faf39b4e753bd95b4389ae3d9f1e30",
       "deployment_job": 159027449159,
-      "live_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.1016%2Fj.compedu.2025.105448"
+      "live_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.1016%2Fj.compedu.2025.105448",
+      "friday_check": {
+        "pending": [
+          "10.1002/jcal.70367"
+        ],
+        "original_located": "10.1038/s41598-026-77337-4",
+        "source_url": "https://www.nature.com/articles/s41598-026-77337-4_reference.pdf",
+        "state": "Publisher’s accepted PDF located. Existing accepted reader comparison table requires source rebinding if the reading account is revised."
+      }
     }
   },
   "schedule_readiness": {
@@ -554,9 +799,147 @@
     "nominal_margin": "09:17 plus the 60-minute synthesis and 20-minute deploy/verify budget ends 10:37, 53 minutes before the 11:30 target, assuming timely job start and current input. Prior-week delays are a risk, not proof this week will miss."
   },
   "remaining_work": [
-    "Continue open-window search and targeted full-text resolution, especially work and media outside education. Review newer acquisitions and receipt changes Friday.",
-    "Resolve the SAGE and Emerald candidates through publisher or lawful repository access. Preserve the pending state if only metadata is available.",
-    "At closeout reconcile each proposed canonical identity, publication date, genre, reading receipt and art queue. Independently compare claims if machine-generated text is considered.",
-    "Archive DOI 10.1002/jcal.70367 still needs a legitimate full-text route. The next-priority DOI 10.1016/j.compedu.2025.105448 has been revised and verified live."
+    "Finish both UTC weekend days and Sunday’s closeout audit. Recheck provider windows and defer unchanged restricted paths.",
+    "At final assembly, reconcile these independent source checks with the exact current input and publication dates. Do not use a held model draft.",
+    "Check commission ownership and approvals against each newly eligible canonical ID. Admit only when both approved images and live reader checks pass.",
+    "If the Monday machine run cannot complete, use the documented source-checked fallback and the same issue identity. Verify the permanent issue, RSS and JSON.",
+    "Resolve the Dec. 21/Dec. 19 co-publication discrepancy and monitor lawfully accessible copies of the Emerald, Cogent and SAGE candidates."
+  ],
+  "previous_observations": [
+    {
+      "checked_at": "2026-12-23T23:02:48Z",
+      "current_packet": {
+        "observed_main": "92be950c4ae61d8af9f0b24b01aa366ccaa631aa",
+        "namespace": "data/weekly-preparation/2026-12-21",
+        "observation_at": "2026-12-23T17:54:32.149040+00:00",
+        "phase": "preparing",
+        "status": "partial",
+        "items_total": 28,
+        "scholarly": 27,
+        "nonacademic": 1,
+        "explicit_item_genres": 0,
+        "quarantine_count": 9,
+        "configured_queries": [
+          {
+            "day": "2026-12-21",
+            "completed": 10,
+            "pending": 22
+          },
+          {
+            "day": "2026-12-22",
+            "completed": 9,
+            "pending": 23
+          },
+          {
+            "day": "2026-12-23",
+            "completed": 8,
+            "pending": 24
+          }
+        ],
+        "acquisition": {
+          "checked_at": "2026-12-23T18:20:04.979081+00:00",
+          "selected_records": 28,
+          "attempted_records": 12,
+          "attempted_stages": 12,
+          "completed_records": 1,
+          "pending_records": 27,
+          "deferred_retry_records": 4,
+          "statuses": {
+            "access_blocked": 1,
+            "pending": 1,
+            "pending_routes": 22,
+            "rate_limited": 3,
+            "temporarily_unavailable": 1
+          },
+          "excluded": {},
+          "duplicate_records": 0,
+          "stop_reason": "record_limit",
+          "known_sources_only": false,
+          "limit": 12,
+          "time_budget_seconds": 480,
+          "item_time_budget_seconds": 60,
+          "max_candidates_per_provider_stage": 8,
+          "active_provider_pauses": {
+            "provider:CORE": "2026-12-23T19:20:07.726331+00:00"
+          },
+          "scope": "Selected previous-week records only; not comprehensive web coverage.",
+          "model_used": false,
+          "publication_or_review_performed": false
+        },
+        "reading_receipts": {
+          "observation_at": "2026-12-23T18:20:15.765928+00:00",
+          "records": 28,
+          "review_run": {
+            "attempted": 0,
+            "documents_retrieved": 0,
+            "partial_inputs": 0,
+            "summaries_completed": 0,
+            "failed": 0,
+            "failure_reasons": {},
+            "failure_stages": {},
+            "article_accounts": 0,
+            "evidence_only_readings": 0,
+            "source_text_saved": false,
+            "skipped_no_model": false,
+            "selection": {
+              "considered": 0,
+              "eligible": 0,
+              "deferred_by_limit": 0,
+              "skipped": {}
+            }
+          },
+          "explicit_machine_holds_found": 0
+        },
+        "eligible_for_publication_from_staging": 0
+      },
+      "job_review": {
+        "latest_deployment": {
+          "run_id": 51855719296,
+          "job_id": 160318761028,
+          "conclusion": "success",
+          "live_verification_step": "success"
+        },
+        "workflow_outcomes": [
+          {
+            "id": 51835530457,
+            "note": "Rolling preparation passed. Capture and model stages skipped in this invocation."
+          },
+          {
+            "id": 51841062113,
+            "note": "Bounded acquisition saved its metadata receipts."
+          },
+          {
+            "id": 51836110676,
+            "note": "Deepen job ran the reading step. Check the receipt for the synthesis failure."
+          },
+          {
+            "id": 51844647357,
+            "note": "Final-reader invocation passed with its model step skipped."
+          },
+          {
+            "id": 51853861933,
+            "note": "Weekly workflow passed with composition and deployment skipped while the window remained open."
+          },
+          {
+            "id": 51854206714,
+            "note": "Deadline-check invocation passed with the release window steps skipped before Monday."
+          }
+        ],
+        "recent_failures": [
+          {
+            "id": 50816234978,
+            "note": "Previously recorded Chromium-only archive Lab check; no observed impact on edition."
+          },
+          {
+            "id": 50815532995,
+            "note": "Dec. 21 Pages failure before required art was approved. Later deployment and live gate passed."
+          },
+          {
+            "id": 50815153287,
+            "note": "Earlier Dec. 21 Pages failure; last-week audit records subsequent repair."
+          }
+        ]
+      }
+    }
   ]
 }
