@@ -251,12 +251,12 @@
       "kind": "scholarly",
       "published": "2026-12-16",
       "source_url": "https://doi.org/10.1007/s41133-026-00092-8",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -267,8 +267,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable"
     },
     "8fe650fe46936afa645e0625866437f91621a920bc154414476a7839162ab182": {
       "fingerprint": "a66d701499a79f8d5385c2178c534afa0ae6542a22acbdc159295ffb1ccd8e31",
@@ -2414,9 +2424,9 @@
       "kind": "scholarly",
       "published": "2026-12-16",
       "source_url": "https://doi.org/10.1186/s40594-026-00661-8",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -2444,11 +2454,44 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "article_http_503",
+          "retryable": true,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://link.springer.com/content/pdf/10.1186/s40594-026-00661-8.pdf",
+          "failure_url": "https://link.springer.com/robots.txt",
+          "retry_after_seconds": 1
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "next_retry_at": "2026-12-25T10:24:36.522505+00:00",
+      "provider_attempted_at": "2026-12-23T09:20:17.666523+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": false,
+          "tried_sources": [],
+          "status": "temporarily_unavailable",
+          "attempted_at": "2026-12-25T09:36:58.854178+00:00",
+          "next_retry_at": "2026-12-25T09:37:33.911176+00:00"
+        }
+      }
     },
     "f1674735f1301c956db627c0542141ed0f09782c10962c7bce7f05ec8bff089b": {
       "fingerprint": "1d791daeed41d8cdaa87b65ef5e4e9134b3d526491689f65d128f33b6ece3151",
@@ -2621,9 +2664,9 @@
       "kind": "scholarly",
       "published": "2026-12-14",
       "source_url": "https://doi.org/10.1287/msom.2026.1364",
-      "status": "pending_routes",
+      "status": "temporarily_unavailable",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
         "provider": 1,
@@ -2644,11 +2687,21 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "TimeoutError",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "temporarily_unavailable",
+      "provider_attempted_at": "2026-12-25T09:36:58.854178+00:00",
+      "next_retry_at": "2026-12-25T10:37:22.679261+00:00"
     },
     "585828c567f76e189307cbdb0b3eefa9e845f7e26e59ce2a9f33415742bca890": {
       "fingerprint": "bf9ff32d783f9f6df842b2d54e991678fa9a16a2052c7dfbcde8a18875d55070",
@@ -3582,15 +3635,17 @@
       "kind": "scholarly",
       "published": "2026-12-15",
       "source_url": "https://doi.org/10.2196/93655",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "cf60a97b5286f1c147541bc90bf5994a1c04eb9f42c325f931dc8ecd84b48648"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [],
@@ -3612,11 +3667,37 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "Semantic Scholar",
+          "url": "https://doi.org/10.2196/93655"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable",
+      "next_retry_at": "2026-12-25T10:24:36.522505+00:00",
+      "provider_attempted_at": "2026-12-23T09:20:17.666523+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [
+            "cf60a97b5286f1c147541bc90bf5994a1c04eb9f42c325f931dc8ecd84b48648"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-25T09:36:58.854178+00:00"
+        }
+      }
     },
     "7e6c0a528aef0c0f5523af6d8f7d11f3d953322ae56d6c4e9d7e2adc85373037": {
       "fingerprint": "66410a46b8dd158c4de4d584a54cd55a90fc3ccd2060c0c13393ad0334caea9a",
@@ -8222,10 +8303,10 @@
       "source_url": "https://doi.org/10.3389/feduc.2026.2029291",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -8243,10 +8324,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
       "last_outcome": "source_unavailable"
     },
     "75af28b532da7cbfdf2eb604995bf9cdd2064518f028f4fa606b424288bf8ef2": {
@@ -8976,12 +9064,12 @@
       "kind": "scholarly",
       "published": "2026-12-14",
       "source_url": "https://doi.org/10.3389/fpsyg.2026.1965469",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -8992,8 +9080,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable"
     },
     "f97419424b2234ebd6158fe7cdc6c66bfbfa4c6a24f5da53936991bc2cf86980": {
       "fingerprint": "cfcac0ea5774f52b8ac5e7625f5c198d34a4d5ab1dff74a6cd57c2f375a06949",
@@ -10594,12 +10692,12 @@
       "kind": "scholarly",
       "published": "2026-12-18",
       "source_url": "https://doi.org/10.3390/vetsci13121405",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -10610,8 +10708,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable"
     },
     "c6622f29b61246fa133a3724976be44cde670cc56bffec0fc5f33fe8afcba46f": {
       "fingerprint": "88d52ae0c675361fe05cab9bbbddc66de48d40ecf7a0af0253fda5d55fb48ec4",
@@ -10903,12 +11011,12 @@
       "kind": "scholarly",
       "published": "2026-12-14",
       "source_url": "https://doi.org/10.35542/osf.io/vkg3n_v2",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -10919,8 +11027,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable"
     },
     "4052f7dd879cdd5c9640c61326658f2101f0d6b45d287d0f9e1fe40c2708b413": {
       "fingerprint": "9e5fc2d510d723b1e9f41cd605cb73a8f760fc4d7df0bec789741893c5472183",
@@ -11889,14 +12007,15 @@
       "source_url": "https://doi.org/10.51865/cejgsd.2026.8.2.5",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [
-        "0dd3c2cccaa6f4f2bc6d1da6a14709fef951184b65a27f4424f590f22f396dbc"
+        "0dd3c2cccaa6f4f2bc6d1da6a14709fef951184b65a27f4424f590f22f396dbc",
+        "552f0198ad9f2a2c792df2328761229bf38c3e1f7488728c75b08c8d65a887ea"
       ],
       "plan": {
         "provider_plan_version": 2,
@@ -11933,10 +12052,24 @@
           "stage": "article",
           "provider": "Semantic Scholar",
           "url": "https://doi.org/10.51865/cejgsd.2026.8.2.5"
+        },
+        {
+          "status": "candidates",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Crossref publisher locations",
+          "candidates": 1
+        },
+        {
+          "status": "host_requires_review",
+          "retryable": false,
+          "stage": "article",
+          "provider": "source_route",
+          "url": "https://cejgsd.org/CEJGSD_2026-08/02/article/05/110-123.pdf"
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
       "last_outcome": "source_unavailable",
       "next_retry_at": "2026-12-23T10:03:55.724884+00:00",
       "provider_attempted_at": "2026-12-21T10:07:27.968224+00:00",
@@ -11948,6 +12081,14 @@
           ],
           "status": "exhausted",
           "attempted_at": "2026-12-23T09:20:17.666523+00:00"
+        },
+        "4": {
+          "complete": true,
+          "tried_sources": [
+            "552f0198ad9f2a2c792df2328761229bf38c3e1f7488728c75b08c8d65a887ea"
+          ],
+          "status": "exhausted",
+          "attempted_at": "2026-12-25T09:36:58.854178+00:00"
         }
       }
     },
@@ -13242,12 +13383,12 @@
       "kind": "scholarly",
       "published": "2026-12-18",
       "source_url": "https://doi.org/10.6007/ijarped/v15-i4/29703",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -13258,8 +13399,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
+      "last_outcome": "source_unavailable"
     },
     "660e73af3d9b648e1925a0078f5777aadd591d6c88551a673af7694df073ca14": {
       "fingerprint": "a5bdbfbf3eeeb80b5a75de392847d812855fda0408e2749f22979134d40f6fac",
@@ -13576,10 +13727,10 @@
       "source_url": "https://doi.org/10.64388/ire1726987",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -13597,10 +13748,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
       "last_outcome": "source_unavailable"
     },
     "ea7013eb6a3cab954bcdcd872a0a64436317b59a8be698c063e93e725da36097": {
@@ -13868,10 +14026,10 @@
       "source_url": "https://doi.org/10.67942/ijcer.2026.13.4.1130",
       "status": "pending_routes",
       "complete": false,
-      "attempts": 1,
+      "attempts": 2,
       "cursor": {
         "known": 0,
-        "provider": 1,
+        "provider": 2,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -13889,10 +14047,17 @@
           "stage": "discovery",
           "provider": "Europe PMC XML",
           "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-23T09:20:17.666523+00:00",
+      "last_attempt_at": "2026-12-25T09:36:58.854178+00:00",
       "last_outcome": "source_unavailable"
     },
     "1e620cc10c3608b924f9b35d8f00dbf67ae4a40186261d91c43b95fa32454600": {
@@ -18040,7 +18205,7 @@
       ]
     }
   },
-  "cursor": 136,
+  "cursor": 149,
   "provider_pauses": {
     "provider:CORE": "2026-12-25T10:24:36.522505+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
@@ -20128,24 +20293,24 @@
     }
   ],
   "input_fingerprint": "f1df5df5fc67c286e86a6331054a978ed7b0f06b780f7adf8f3439ce2cd3b033",
-  "state_sha256": "6d26473726409476f7f442ca1dd336cddd8601478dd7dc80ab37bcf66a173006",
+  "state_sha256": "ccbd4c5c2dbffa718a4fc38007f71955b8e06a2fa8c90160b3f0068ae2594ea5",
   "run": {
-    "checked_at": "2026-12-25T09:26:56.891309+00:00",
+    "checked_at": "2026-12-25T09:36:58.854178+00:00",
     "selected_records": 199,
     "attempted_records": 12,
     "attempted_stages": 12,
     "completed_records": 31,
     "pending_records": 168,
-    "deferred_retry_records": 46,
+    "deferred_retry_records": 49,
     "statuses": {
       "access_blocked": 5,
       "full_document_retrieved_not_reviewed": 9,
       "partial_full_text_not_reviewed": 6,
-      "pending": 27,
-      "pending_routes": 95,
-      "rate_limited": 32,
+      "pending": 22,
+      "pending_routes": 97,
+      "rate_limited": 34,
       "source_unavailable": 11,
-      "temporarily_unavailable": 14
+      "temporarily_unavailable": 15
     },
     "excluded": {},
     "duplicate_records": 0,
