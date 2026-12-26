@@ -1,6 +1,6 @@
 {
   "run": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "mode": "weekly",
     "publication_window": {
       "from": "2026-12-14",
@@ -11,7 +11,7 @@
       "scope": "original_publication_date_previous_completed_week"
     },
     "selection_basis": "original_publication_date_previous_completed_week",
-    "preparation_observation_at": "2026-12-25T19:48:43.357202+00:00",
+    "preparation_observation_at": "2026-12-26T18:50:28.870653+00:00",
     "stats": {
       "discovery_status": "partial",
       "preparation_coverage": {
@@ -28,7 +28,7 @@
         },
         "closeout_started_at": "2026-12-21T08:47:31.740501+00:00",
         "coverage_note": "Bounded configured provider queries and publisher snapshots only. Delayed indexing, unavailable sources and unresolved dates can remain partial; calendar closure is not exhaustive coverage, source review or approval.",
-        "academic_requests_this_run": 4,
+        "academic_requests_this_run": 5,
         "academic": [
           {
             "window": {
@@ -239,18 +239,27 @@
                   },
                   "pending_queries": 25,
                   "action": "retained for explicit historical recovery; excluded from current week"
+                },
+                {
+                  "window_id": "preparation:2026-12-26:2026-12-26",
+                  "window": {
+                    "from": "2026-12-26",
+                    "to": "2026-12-26"
+                  },
+                  "pending_queries": 25,
+                  "action": "retained for explicit historical recovery; excluded from current week"
                 }
               ],
               "query_plan_drift": false,
               "superseded_queries": 0,
               "provider_state": {
                 "OpenAlex": {
-                  "last_request_at": 1798228123.357202,
+                  "last_request_at": 1798311028.870653,
                   "consecutive_failures": 0,
                   "next_retry_at": 0
                 },
                 "Crossref": {
-                  "last_request_at": 1798228123.357202,
+                  "last_request_at": 1798311028.870653,
                   "consecutive_failures": 0,
                   "next_retry_at": 0
                 },
@@ -262,8 +271,8 @@
               }
             },
             "general": {
-              "openalex": 2805,
-              "crossref": 4195,
+              "openalex": 2905,
+              "crossref": 4495,
               "provider_windows": [
                 {
                   "provider": "OpenAlex",
@@ -401,17 +410,17 @@
                   "query": "AI attention management intervention focus assistant",
                   "filter": "from_publication_date:2026-12-14,to_publication_date:2026-12-20",
                   "pages": 4,
-                  "pages_this_run": 1,
-                  "cached_pages": 3,
-                  "requests_this_run": 1,
+                  "pages_this_run": 0,
+                  "cached_pages": 4,
+                  "requests_this_run": 0,
                   "records_seen": 400,
                   "records_unique": 393,
                   "provider_total": 660,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "truncated",
+                  "status": "error",
                   "truncated": true,
-                  "reason": "page budget reached",
+                  "reason": "Preparation request/time budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
@@ -427,17 +436,17 @@
                   "query": "generative AI self regulation learning intervention",
                   "filter": "from_publication_date:2026-12-14,to_publication_date:2026-12-20",
                   "pages": 4,
-                  "pages_this_run": 1,
-                  "cached_pages": 3,
-                  "requests_this_run": 1,
+                  "pages_this_run": 0,
+                  "cached_pages": 4,
+                  "requests_this_run": 0,
                   "records_seen": 400,
                   "records_unique": 394,
                   "provider_total": 1255,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "truncated",
+                  "status": "error",
                   "truncated": true,
-                  "reason": "page budget reached",
+                  "reason": "Preparation request/time budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
@@ -452,22 +461,22 @@
                   "query_id": "8c5410418a57f13f457c34fc324dca8ddfd031e1836eaf31745c6adfe0752847",
                   "query": "artificial intelligence attention economy cognitive autonomy",
                   "filter": "from_publication_date:2026-12-14,to_publication_date:2026-12-20",
-                  "pages": 3,
-                  "pages_this_run": 0,
+                  "pages": 4,
+                  "pages_this_run": 1,
                   "cached_pages": 3,
-                  "requests_this_run": 0,
-                  "records_seen": 257,
-                  "records_unique": 254,
-                  "provider_total": 276,
+                  "requests_this_run": 1,
+                  "records_seen": 317,
+                  "records_unique": 255,
+                  "provider_total": 290,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "error",
+                  "status": "truncated",
                   "truncated": true,
-                  "reason": "Preparation request/time budget reached",
+                  "reason": "provider did not supply a new cursor",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
-                  "observed_at": 1798102035.061798,
+                  "observed_at": 1798311028.870653,
                   "window_id": "closeout_late_index:2026-12-14:2026-12-20",
                   "resumable": true,
                   "theme": "Technology & society",
@@ -478,22 +487,22 @@
                   "query_id": "182e9f6fa92691ffbbbbfbfab99bda3c686ed99ad2a939ed4524a50a13f1e055",
                   "query": "generative AI interface attention design human agency",
                   "filter": "from_publication_date:2026-12-14,to_publication_date:2026-12-20",
-                  "pages": 3,
-                  "pages_this_run": 0,
+                  "pages": 4,
+                  "pages_this_run": 1,
                   "cached_pages": 3,
-                  "requests_this_run": 0,
-                  "records_seen": 300,
-                  "records_unique": 295,
-                  "provider_total": 664,
+                  "requests_this_run": 1,
+                  "records_seen": 400,
+                  "records_unique": 394,
+                  "provider_total": 678,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "error",
+                  "status": "truncated",
                   "truncated": true,
-                  "reason": "Preparation request/time budget reached",
+                  "reason": "page budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
-                  "observed_at": 1798102035.061798,
+                  "observed_at": 1798311028.870653,
                   "window_id": "closeout_late_index:2026-12-14:2026-12-20",
                   "resumable": true,
                   "theme": "Technology & society",
@@ -687,17 +696,17 @@
                   "query": "digital distraction notification fatigue attention",
                   "filter": "from-pub-date:2026-12-14,until-pub-date:2026-12-20",
                   "pages": 4,
-                  "pages_this_run": 1,
-                  "cached_pages": 3,
-                  "requests_this_run": 1,
+                  "pages_this_run": 0,
+                  "cached_pages": 4,
+                  "requests_this_run": 0,
                   "records_seen": 400,
                   "records_unique": 400,
                   "provider_total": 3915,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "truncated",
+                  "status": "error",
                   "truncated": true,
-                  "reason": "page budget reached",
+                  "reason": "Preparation request/time budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
@@ -713,17 +722,17 @@
                   "query": "AI attention management intervention focus assistant",
                   "filter": "from-pub-date:2026-12-14,until-pub-date:2026-12-20",
                   "pages": 4,
-                  "pages_this_run": 1,
-                  "cached_pages": 3,
-                  "requests_this_run": 1,
+                  "pages_this_run": 0,
+                  "cached_pages": 4,
+                  "requests_this_run": 0,
                   "records_seen": 395,
                   "records_unique": 395,
                   "provider_total": 8051,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "truncated",
+                  "status": "error",
                   "truncated": true,
-                  "reason": "page budget reached",
+                  "reason": "Preparation request/time budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
@@ -738,22 +747,22 @@
                   "query_id": "e089818750b6d810ba0c196de65108acd66d81aad32523cc445d929b7869187d",
                   "query": "generative AI self regulation learning intervention",
                   "filter": "from-pub-date:2026-12-14,until-pub-date:2026-12-20",
-                  "pages": 3,
-                  "pages_this_run": 0,
+                  "pages": 4,
+                  "pages_this_run": 1,
                   "cached_pages": 3,
-                  "requests_this_run": 0,
-                  "records_seen": 300,
-                  "records_unique": 300,
-                  "provider_total": 8858,
+                  "requests_this_run": 1,
+                  "records_seen": 400,
+                  "records_unique": 400,
+                  "provider_total": 9127,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "error",
+                  "status": "truncated",
                   "truncated": true,
-                  "reason": "Preparation request/time budget reached",
+                  "reason": "page budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
-                  "observed_at": 1798102035.061798,
+                  "observed_at": 1798311028.870653,
                   "window_id": "closeout_late_index:2026-12-14:2026-12-20",
                   "resumable": true,
                   "theme": "Interventions",
@@ -764,22 +773,22 @@
                   "query_id": "d860437b0d4214ca4e31f424c86c359580268058d213f34a0f05dfeb900d65ff",
                   "query": "artificial intelligence attention economy cognitive autonomy",
                   "filter": "from-pub-date:2026-12-14,until-pub-date:2026-12-20",
-                  "pages": 3,
-                  "pages_this_run": 0,
+                  "pages": 4,
+                  "pages_this_run": 1,
                   "cached_pages": 3,
-                  "requests_this_run": 0,
-                  "records_seen": 300,
-                  "records_unique": 300,
-                  "provider_total": 4361,
+                  "requests_this_run": 1,
+                  "records_seen": 400,
+                  "records_unique": 400,
+                  "provider_total": 4512,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "error",
+                  "status": "truncated",
                   "truncated": true,
-                  "reason": "Preparation request/time budget reached",
+                  "reason": "page budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
-                  "observed_at": 1798102035.061798,
+                  "observed_at": 1798311028.870653,
                   "window_id": "closeout_late_index:2026-12-14:2026-12-20",
                   "resumable": true,
                   "theme": "Technology & society",
@@ -790,22 +799,22 @@
                   "query_id": "514e3b87e351123397686821bdcd8ed4b2db0319a3c98e646075c056d264cf74",
                   "query": "generative AI interface attention design human agency",
                   "filter": "from-pub-date:2026-12-14,until-pub-date:2026-12-20",
-                  "pages": 3,
-                  "pages_this_run": 0,
+                  "pages": 4,
+                  "pages_this_run": 1,
                   "cached_pages": 3,
-                  "requests_this_run": 0,
-                  "records_seen": 300,
-                  "records_unique": 300,
-                  "provider_total": 7637,
+                  "requests_this_run": 1,
+                  "records_seen": 400,
+                  "records_unique": 400,
+                  "provider_total": 7781,
                   "max_pages": 1,
                   "page_size": 100,
-                  "status": "error",
+                  "status": "truncated",
                   "truncated": true,
-                  "reason": "Preparation request/time budget reached",
+                  "reason": "page budget reached",
                   "completion_scope": "configured provider query and original publication window only",
                   "query_status": "partial",
                   "index_note": "Provider indexes can change during traversal; this is not a frozen snapshot or exhaustive literature coverage",
-                  "observed_at": 1798142290.36553,
+                  "observed_at": 1798311028.870653,
                   "window_id": "closeout_late_index:2026-12-14:2026-12-20",
                   "resumable": true,
                   "theme": "Technology & society",
@@ -890,10 +899,10 @@
                   "scope": "closeout_late_index"
                 }
               ],
-              "publication_date_rejected": 1357,
-              "publication_date_unverified": 1070,
+              "publication_date_rejected": 1449,
+              "publication_date_unverified": 1095,
               "date_lookups": 1,
-              "date_lookups_deferred": 956,
+              "date_lookups_deferred": 974,
               "search_scopes": [
                 {
                   "theme": "AI & cognition",
@@ -981,7 +990,7 @@
                 }
               ],
               "queries_planned": 24,
-              "queries_attempted": 4,
+              "queries_attempted": 5,
               "arxiv_publication_verification": {
                 "provider": "arXiv",
                 "purpose": "v1 original publication date",
@@ -990,12 +999,12 @@
                 "requests": 20,
                 "verified": 0,
                 "failures": 20,
-                "deferred": 36,
+                "deferred": 40,
                 "status": "partial"
               },
               "crossref_provider_paused": true,
               "queries_completed": 3,
-              "queries_deferred": 17,
+              "queries_deferred": 16,
               "discovery_status": "partial",
               "configured_query_status": "partial",
               "checkpoint": {
@@ -1202,18 +1211,27 @@
                     },
                     "pending_queries": 25,
                     "action": "retained for explicit historical recovery; excluded from current week"
+                  },
+                  {
+                    "window_id": "preparation:2026-12-26:2026-12-26",
+                    "window": {
+                      "from": "2026-12-26",
+                      "to": "2026-12-26"
+                    },
+                    "pending_queries": 25,
+                    "action": "retained for explicit historical recovery; excluded from current week"
                   }
                 ],
                 "query_plan_drift": false,
                 "superseded_queries": 0,
                 "provider_state": {
                   "OpenAlex": {
-                    "last_request_at": 1798228123.357202,
+                    "last_request_at": 1798311028.870653,
                     "consecutive_failures": 0,
                     "next_retry_at": 0
                   },
                   "Crossref": {
-                    "last_request_at": 1798228123.357202,
+                    "last_request_at": 1798311028.870653,
                     "consecutive_failures": 0,
                     "next_retry_at": 0
                   },
@@ -1445,7 +1463,7 @@
           }
         ],
         "publisher_snapshots": {
-          "checked_at": "2026-12-25T19:48:43.357202+00:00",
+          "checked_at": "2026-12-26T18:50:28.870653+00:00",
           "requests": 0,
           "sources": [
             {
@@ -1502,7 +1520,7 @@
         },
         "editorial": {
           "schema_version": 1,
-          "checked_on": "2026-12-25",
+          "checked_on": "2026-12-26",
           "publication_window": {
             "from": "2026-12-14",
             "to": "2026-12-20",
@@ -1532,7 +1550,7 @@
                 "method": "publisher_feed",
                 "feed_id": "conversation-ai",
                 "feed_url": "https://theconversation.com/topics/artificial-intelligence-ai-90/articles.atom",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T20:16:45.808769+00:00"
               }
             },
@@ -1551,7 +1569,7 @@
                 "method": "publisher_feed",
                 "feed_id": "verge",
                 "feed_url": "https://www.theverge.com/rss/index.xml",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-18T14:58:30.417526+00:00"
               }
             },
@@ -1570,7 +1588,7 @@
                 "method": "publisher_feed",
                 "feed_id": "guardian-ai",
                 "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
               }
             },
@@ -1589,7 +1607,7 @@
                 "method": "publisher_feed",
                 "feed_id": "guardian-ai",
                 "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-17T18:58:45.509623+00:00"
               }
             },
@@ -1608,7 +1626,7 @@
                 "method": "publisher_feed",
                 "feed_id": "guardian-ai",
                 "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
               }
             },
@@ -1627,7 +1645,7 @@
                 "method": "publisher_feed",
                 "feed_id": "guardian-opinion",
                 "feed_url": "https://www.theguardian.com/commentisfree/rss",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
               }
             },
@@ -1646,7 +1664,7 @@
                 "method": "publisher_feed",
                 "feed_id": "guardian-opinion",
                 "feed_url": "https://www.theguardian.com/commentisfree/rss",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
               }
             },
@@ -1665,7 +1683,7 @@
                 "method": "publisher_feed",
                 "feed_id": "nieman-lab",
                 "feed_url": "https://www.niemanlab.org/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-14T15:04:41.718812+00:00"
               }
             },
@@ -1684,7 +1702,7 @@
                 "method": "publisher_feed",
                 "feed_id": "nieman-lab",
                 "feed_url": "https://www.niemanlab.org/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
               }
             },
@@ -1703,7 +1721,7 @@
                 "method": "publisher_feed",
                 "feed_id": "nieman-lab",
                 "feed_url": "https://www.niemanlab.org/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
               }
             },
@@ -1722,7 +1740,7 @@
                 "method": "publisher_feed",
                 "feed_id": "nieman-lab",
                 "feed_url": "https://www.niemanlab.org/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
               }
             },
@@ -1741,7 +1759,7 @@
                 "method": "publisher_feed",
                 "feed_id": "nieman-lab",
                 "feed_url": "https://www.niemanlab.org/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
               }
             },
@@ -1760,7 +1778,7 @@
                 "method": "publisher_feed",
                 "feed_id": "eff",
                 "feed_url": "https://www.eff.org/rss/updates.xml",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-17T23:35:04.720774+00:00"
               }
             },
@@ -1779,7 +1797,7 @@
                 "method": "publisher_feed",
                 "feed_id": "mit-tech-review",
                 "feed_url": "https://www.technologyreview.com/feed/",
-                "checked_at": "2026-12-25",
+                "checked_at": "2026-12-26",
                 "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
               }
             }
@@ -2087,7 +2105,6 @@
           "OpenAlex search unavailable: Preparation request/time budget reached",
           "OpenAlex search unavailable: Preparation request/time budget reached",
           "OpenAlex search unavailable: Preparation request/time budget reached",
-          "Crossref search unavailable: Preparation request/time budget reached",
           "Crossref search unavailable: Preparation request/time budget reached",
           "Crossref search unavailable: Preparation request/time budget reached",
           "Crossref search unavailable: Preparation request/time budget reached",
@@ -101743,8 +101760,7 @@
               "source_url": "https://export.arxiv.org/api/query?id_list=2612.26618v1",
               "version_url": "https://arxiv.org/abs/2612.26618v1",
               "status": "unresolved",
-              "reason": "HTTP None",
-              "verification_error": true
+              "reason": "arXiv verification budget or provider pause"
             }
           ],
           "10.48550/arxiv.2612.28760": [
@@ -132169,13 +132185,3788 @@
               "status": "unresolved",
               "reason": "arXiv verification budget or provider pause"
             }
+          ],
+          "10.17759/psyedu.2026180405": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.51952/9781529256604.ch003": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.3384/9789181188059": [
+            "2026-12-18",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-18"
+            }
+          ],
+          "10.1088/1751-8121/aec8d6": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1017/9781009775632.011": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.012": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.013": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.014": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.015": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.018": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.024": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.025": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.033": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.035": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.037": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.045": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1107/s2052252526010924": [
+            "2026-12-18",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1,
+                    1
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-18"
+            }
+          ],
+          "10.1364/ol.614795": [
+            "2026-12-18",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1,
+                    1
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-18"
+            }
+          ],
+          "10.1088/1402-4896/aec99a": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.64358/w47cpm45": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.64358/ht212y75": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.1364/optcon.615519": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1515/9783112274149-002": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.68668/fvp/3060": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.1080/00223131.2026.2771854": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.51952/9781529258202.ch009": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.64358/1akxrh08": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.15294/jpp.v43i2.67306": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.31851/indiktika.v9i1.22215": [
+            "2026-12-19",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    19
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    19
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    19
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-19"
+            }
+          ],
+          "10.51917/dialogo.2026.13.1.10": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    20
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.1364/oe.618186": [
+            "2026-12-16",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    16
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    28
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    16
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    16
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-16"
+            }
+          ],
+          "10.18572/1812-3945-2026-4-58-67": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1007/978-981-92-6318-9_4": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027
+                  ],
+                  "precision": "unresolved"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.1007/s10462-026-11689-1": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1176/appi.psychotherapy.20250081": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1176/appi.psychotherapy.20260027": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1097/yct.0000000000001360": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.3389/fphy.2026.1974936": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.21203/rs.3.rs-12060178/v1": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s00170-026-19699-7": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s10668-026-08390-2": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s44163-026-03026-w": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.64628/aao.r77k5vn94": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s00604-026-08636-w": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1
+                  ],
+                  "precision": "unresolved"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.3389/fpubh.2026.2001991": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.25258/ijddt.16.83s.29": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.3389/frai.2026.2029967": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.3389/frai.2026.1984352": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.62411/faith.3048-3719-496": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1108/rjta-10-2025-0249": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.3389/frai.2026.1978488": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.70716/ecoma.v4i4.900": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.46303/tpicd.2026.14": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.26599/ce.2026.9730135": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1186/s12909-026-10720-x": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s11696-026-06203-4": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.12688/f1000research.195847.1": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s10644-026-10105-6": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s00449-026-03473-w": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1
+                  ],
+                  "precision": "unresolved"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s43546-026-01634-3": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s00170-026-19706-x": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1142/s1469026826500720": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.26599/ce.2026.9730137": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.4208/jcm.2509-m2025-0039": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.26434/chemrxiv.15013879/v1": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.47637/sienna.v7i2.2614": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.47637/sienna.v7i2.2654": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1007/s10578-026-02152-x": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1080/09692290.2026.2766536": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.4324/9781003781202-19": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.70413/si-v04-i94-a13839": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.38146/bsz-ajia.2026.v74.i11.pp2927-2954": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.70413/zdift-v05-i38-a13837": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.38146/bsz-ajia.2026.v74.i11.pp3303-3327": [
+            "2026-12-14",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    14
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-14"
+            }
+          ],
+          "10.1364/ao.616118": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1,
+                    1
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1364/ao.618087": [
+            "2026-12-18",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2027,
+                    1,
+                    1
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    18
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-18"
+            }
+          ],
+          "10.1103/5cpp-ts7d": [
+            "2026-12-15",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    15
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-15"
+            }
+          ],
+          "10.1149/1945-7111/aec8b5": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    28
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.002": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.007": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.008": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.009": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.013": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.017": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.018": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.019": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.023": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.025": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.026": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009470469.034": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.022": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1017/9781009775632.042": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-print",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-print",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.1080/24725854.2026.2771793": [
+            "2026-12-17",
+            {
+              "source": "Crossref publisher metadata",
+              "evidence": [
+                {
+                  "field": "published-online",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "published",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                },
+                {
+                  "field": "issued",
+                  "date_parts": [
+                    2026,
+                    12,
+                    17
+                  ],
+                  "precision": "day"
+                }
+              ],
+              "policy": "earliest precise publication event; no registry timestamp fallback",
+              "status": "day_known",
+              "field": "published-online",
+              "value": "2026-12-17"
+            }
+          ],
+          "10.48550/arxiv.2612.32274": [
+            "",
+            {
+              "source": "Official arXiv Atom metadata",
+              "basis": "arxiv_first_submitted",
+              "field": "published",
+              "requested_id": "2612.32274v1",
+              "source_url": "https://export.arxiv.org/api/query?id_list=2612.32274v1",
+              "version_url": "https://arxiv.org/abs/2612.32274v1",
+              "status": "unresolved",
+              "reason": "HTTP None",
+              "verification_error": true
+            }
+          ],
+          "10.48550/arxiv.2612.21335": [
+            "",
+            {
+              "source": "Official arXiv Atom metadata",
+              "basis": "arxiv_first_submitted",
+              "field": "published",
+              "requested_id": "2612.21335v1",
+              "source_url": "https://export.arxiv.org/api/query?id_list=2612.21335v1",
+              "version_url": "https://arxiv.org/abs/2612.21335v1",
+              "status": "unresolved",
+              "reason": "arXiv verification budget or provider pause"
+            }
+          ],
+          "10.48550/arxiv.2612.32368": [
+            "",
+            {
+              "source": "Official arXiv Atom metadata",
+              "basis": "arxiv_first_submitted",
+              "field": "published",
+              "requested_id": "2612.32368v1",
+              "source_url": "https://export.arxiv.org/api/query?id_list=2612.32368v1",
+              "version_url": "https://arxiv.org/abs/2612.32368v1",
+              "status": "unresolved",
+              "reason": "arXiv verification budget or provider pause"
+            }
+          ],
+          "10.48550/arxiv.2612.31018": [
+            "",
+            {
+              "source": "Official arXiv Atom metadata",
+              "basis": "arxiv_first_submitted",
+              "field": "published",
+              "requested_id": "2612.31018v1",
+              "source_url": "https://export.arxiv.org/api/query?id_list=2612.31018v1",
+              "version_url": "https://arxiv.org/abs/2612.31018v1",
+              "status": "unresolved",
+              "reason": "arXiv verification budget or provider pause"
+            }
           ]
         }
       },
-      "publication_date_quarantine_records": 1786,
+      "publication_date_quarantine_records": 1882,
       "editorial_feeds": {
         "schema_version": 1,
-        "checked_on": "2026-12-25",
+        "checked_on": "2026-12-26",
         "publication_window": {
           "from": "2026-12-14",
           "to": "2026-12-20",
@@ -132207,7 +135998,7 @@
               "method": "publisher_feed",
               "feed_id": "conversation-ai",
               "feed_url": "https://theconversation.com/topics/artificial-intelligence-ai-90/articles.atom",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T20:16:45.808769+00:00"
             }
           },
@@ -132226,7 +136017,7 @@
               "method": "publisher_feed",
               "feed_id": "verge",
               "feed_url": "https://www.theverge.com/rss/index.xml",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-18T14:58:30.417526+00:00"
             }
           },
@@ -132245,7 +136036,7 @@
               "method": "publisher_feed",
               "feed_id": "guardian-ai",
               "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
             }
           },
@@ -132264,7 +136055,7 @@
               "method": "publisher_feed",
               "feed_id": "guardian-ai",
               "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-17T18:58:45.509623+00:00"
             }
           },
@@ -132283,7 +136074,7 @@
               "method": "publisher_feed",
               "feed_id": "guardian-ai",
               "feed_url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
             }
           },
@@ -132302,7 +136093,7 @@
               "method": "publisher_feed",
               "feed_id": "guardian-opinion",
               "feed_url": "https://www.theguardian.com/commentisfree/rss",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
             }
           },
@@ -132321,7 +136112,7 @@
               "method": "publisher_feed",
               "feed_id": "guardian-opinion",
               "feed_url": "https://www.theguardian.com/commentisfree/rss",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
             }
           },
@@ -132340,7 +136131,7 @@
               "method": "publisher_feed",
               "feed_id": "nieman-lab",
               "feed_url": "https://www.niemanlab.org/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-14T15:04:41.718812+00:00"
             }
           },
@@ -132359,7 +136150,7 @@
               "method": "publisher_feed",
               "feed_id": "nieman-lab",
               "feed_url": "https://www.niemanlab.org/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T03:41:21.409567+00:00"
             }
           },
@@ -132378,7 +136169,7 @@
               "method": "publisher_feed",
               "feed_id": "nieman-lab",
               "feed_url": "https://www.niemanlab.org/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
             }
           },
@@ -132397,7 +136188,7 @@
               "method": "publisher_feed",
               "feed_id": "nieman-lab",
               "feed_url": "https://www.niemanlab.org/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
             }
           },
@@ -132416,7 +136207,7 @@
               "method": "publisher_feed",
               "feed_id": "nieman-lab",
               "feed_url": "https://www.niemanlab.org/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-18T23:38:14.411772+00:00"
             }
           },
@@ -132435,7 +136226,7 @@
               "method": "publisher_feed",
               "feed_id": "eff",
               "feed_url": "https://www.eff.org/rss/updates.xml",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-17T23:35:04.720774+00:00"
             }
           },
@@ -132454,7 +136245,7 @@
               "method": "publisher_feed",
               "feed_id": "mit-tech-review",
               "feed_url": "https://www.technologyreview.com/feed/",
-              "checked_at": "2026-12-25",
+              "checked_at": "2026-12-26",
               "metadata_snapshot_observed_at": "2026-12-16T18:53:41.037791+00:00"
             }
           }
@@ -132764,8 +136555,6 @@
     "last_seven_days": 2,
     "nonacademic_added": 0,
     "nonacademic_total": 93,
-    "editorial_selections_added": 0,
-    "product_examples": 4,
     "reading_eligible_count": 145,
     "companion_count": 1,
     "full_text_count": 109,
