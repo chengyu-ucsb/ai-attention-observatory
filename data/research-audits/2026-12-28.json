@@ -6,19 +6,20 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-25T23:15:41Z",
-  "status": "friday_source_checks_staged_for_sunday_closeout",
+  "checked_at": "2026-12-27T23:02:19Z",
+  "status": "sunday_prepublication_audit_window_open",
   "current_packet": {
-    "observed_main": "e81c338b704a60baa6407503a5719d5269198756",
+    "observed_main": "409e6e1d986212c22fccf1be1b11de4d6830529c",
     "namespace": "data/weekly-preparation/2026-12-21",
-    "observation_at": "2026-12-25T17:43:34.991323+00:00",
+    "observation_at": "2026-12-27T02:33:35.286626+00:00",
     "phase": "preparing",
     "status": "partial",
-    "items_total": 44,
-    "scholarly": 39,
-    "nonacademic": 5,
+    "items_total": 51,
+    "scholarly": 43,
+    "nonacademic": 8,
     "explicit_item_genres": 0,
-    "quarantine_count": 14,
+    "nonacademic_source_type_count": 8,
+    "quarantine_count": 19,
     "configured_queries": [
       {
         "day": "2026-12-21",
@@ -44,25 +45,35 @@
         "day": "2026-12-25",
         "completed": 7,
         "pending": 25
+      },
+      {
+        "day": "2026-12-26",
+        "completed": 7,
+        "pending": 25
+      },
+      {
+        "day": "2026-12-27",
+        "completed": 5,
+        "pending": 27
       }
     ],
     "acquisition": {
-      "checked_at": "2026-12-25T18:35:18.342186+00:00",
-      "selected_records": 44,
+      "checked_at": "2026-12-27T03:25:52.183567+00:00",
+      "selected_records": 51,
       "attempted_records": 12,
       "attempted_stages": 12,
-      "completed_records": 10,
-      "pending_records": 34,
-      "deferred_retry_records": 9,
+      "completed_records": 13,
+      "pending_records": 38,
+      "deferred_retry_records": 14,
       "statuses": {
         "access_blocked": 3,
         "full_document_retrieved_not_reviewed": 2,
-        "partial_full_text_not_reviewed": 1,
-        "pending": 2,
-        "pending_routes": 23,
-        "rate_limited": 8,
-        "source_unavailable": 4,
-        "temporarily_unavailable": 1
+        "partial_full_text_not_reviewed": 3,
+        "pending": 4,
+        "pending_routes": 20,
+        "rate_limited": 9,
+        "source_unavailable": 5,
+        "temporarily_unavailable": 5
       },
       "excluded": {},
       "duplicate_records": 0,
@@ -72,39 +83,37 @@
       "time_budget_seconds": 480,
       "item_time_budget_seconds": 60,
       "max_candidates_per_provider_stage": 8,
-      "active_provider_pauses": {
-        "provider:CORE": "2026-12-25T19:35:23.136445+00:00"
-      },
+      "active_provider_pauses": {},
       "scope": "Selected previous-week records only; not comprehensive web coverage.",
       "model_used": false,
       "publication_or_review_performed": false
     },
     "reading_receipts": {
-      "observation_at": "2026-12-25T18:35:31.256237+00:00",
-      "records": 44,
+      "observation_at": "2026-12-27T03:27:48.663212+00:00",
+      "records": 51,
       "review_run": {
-        "attempted": 1,
-        "documents_retrieved": 1,
-        "partial_inputs": 0,
+        "attempted": 2,
+        "documents_retrieved": 2,
+        "partial_inputs": 1,
         "summaries_completed": 0,
-        "failed": 1,
+        "failed": 2,
         "failure_reasons": {
-          "copied_source_passage": 1
+          "copied_source_passage": 2
         },
         "failure_stages": {
-          "synthesis": 1
+          "synthesis": 2
         },
         "article_accounts": 0,
         "evidence_only_readings": 0,
         "source_text_saved": false,
         "skipped_no_model": false,
         "selection": {
-          "considered": 3,
-          "eligible": 1,
+          "considered": 5,
+          "eligible": 2,
           "deferred_by_limit": 0,
           "skipped": {
             "unverified_venue": 1,
-            "retry_cooldown": 1
+            "retry_cooldown": 2
           }
         }
       },
@@ -112,47 +121,50 @@
         "10.3389/fpsyg.2026.1988576",
         "10.3389/fpubh.2026.2007928"
       ],
-      "machine_hold": "The receipt records a copied_source_passage synthesis failure, one venue verification skip, and one retry cooldown. The receipt does not name the failed item. Independent publisher checks for both full-document records are staged in this audit. The original machine hold is still recorded."
+      "partial_routes": [
+        "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+        "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+        "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet"
+      ],
+      "machine_hold": "Two saved synthesis holds for copied source passages. The latest rolling pass skipped four records in cooldown and one with unverified venue. Exact failed IDs are not identified in the aggregate receipt. Both publisher full-document records have independent source comparisons in this audit. The three EFF partial routes were independently screened from their original pages and are not used in the edition."
     },
+    "public_current_window_count": 0,
     "eligible_for_publication_from_staging": false,
     "current_week_coverage": {
       "checked_academic": 7,
-      "checked_nonacademic": 8,
-      "source": "Independent source-checked audit candidates. Intake, current-input validation and art checks still determine public eligibility."
+      "checked_nonacademic": 9,
+      "public_current_window": 0,
+      "source": "Independent article checks and fully read commentary. The open week has no final reading receipt. These checks remain ahead of public intake and art validation."
     }
   },
   "job_review": {
     "latest_deployment": {
-      "run_id": 51862050265,
-      "job_id": 160339730067,
+      "run_id": 52175020929,
+      "job_id": 161338839048,
       "conclusion": "success",
-      "head_sha": "8c247aa68c9ddc7efc9df710729657d8ae61c45e",
-      "live_verification_step": "success"
+      "live_edition": "2026-12-21",
+      "permalink": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html"
     },
     "workflow_outcomes": [
       {
-        "id": 51835530457,
-        "note": "Rolling preparation passed. Capture and model stages skipped in this invocation."
+        "id": 52184187958,
+        "note": "Current-week preparation found no due readings: four on cooldown and one with unverified venue. No model run or checkpoint reset."
       },
       {
-        "id": 51841062113,
-        "note": "Bounded acquisition saved its metadata receipts."
+        "id": 52157502683,
+        "note": "Acquisition invocation checked the prior closed Dec. 14–20 window."
       },
       {
-        "id": 51836110676,
-        "note": "Historical deepen job retrieved no article text for two attempts. This is separate from the current-week copied-passage receipt."
+        "id": 52162655470,
+        "note": "Closed-week finalization run skipped real acquisition and model work. It did not finalize the open Dec. 21–27 packet."
       },
       {
-        "id": 51844647357,
-        "note": "This invocation addressed the prior closed week, starting Dec. 14. The saved final reading had a changed library input and the model and final-input stages skipped. No current-week final reading inferred."
+        "id": 52173948504,
+        "note": "Composition skipped after prior week’s exact library input changed. It did not generate the Dec. 28 issue."
       },
       {
-        "id": 51853861933,
-        "note": "Weekly workflow passed with composition and deployment skipped while the window remained open."
-      },
-      {
-        "id": 51854206714,
-        "note": "Deadline-check invocation passed with the release window steps skipped before Monday."
+        "id": 52174307275,
+        "note": "Deadline workflow found the already-published Dec. 21 compact issue."
       }
     ],
     "recent_failures": [
@@ -391,6 +403,68 @@
         "after:2026-12-20 before:2026-12-26 chatbot agency loneliness human attention research site:acm.org OR site:nature.com"
       ],
       "outcome": "Search returned older workplace studies, including duplicate versions of Shifting Work Patterns with Generative AI. No additional in-window human-outcome preprint was verified."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-27",
+      "queries": [
+        "AI human attention concentration judgment distraction after:2026-12-25 before:2026-12-28",
+        "AI agents work human checking interruptions multitasking after:2026-12-25 before:2026-12-28",
+        "generative AI cognition memory learning academic field experiment after:2026-12-25 before:2026-12-28 site:frontiersin.org OR site:nature.com OR site:link.springer.com OR site:arxiv.org",
+        "AI tutoring attention classroom after:2026-12-25 before:2026-12-28 site:edweek.org OR site:hechingerreport.org OR site:chalkbeat.org OR site:insidehighered.com OR site:edsurge.com",
+        "AI decision agency attention after:2026-12-25 before:2026-12-28 site:theguardian.com OR site:reuters.com OR site:apnews.com OR site:bbc.com OR site:npr.org",
+        "AI delegation autonomy attention after:2026-12-25 before:2026-12-28 site:techpolicy.press OR site:theconversation.com OR site:brookings.edu OR site:eff.org OR site:404media.co OR site:wired.com"
+      ],
+      "outcome": "Weekend broad and outlet searches surfaced earlier Education Week alternatives and the already-read Hechinger feature. Brookings agent governance was Oct. 12. No newly verified weekend academic work in the initial results."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-27",
+      "queries": [
+        "\"10.25304/rlt.v34.4068\" ChatGPT NotebookLM",
+        "\"10.31234/mmhk5\" Sycophancy Trap PsyArXiv",
+        "\"If AI is so good, why is no one using it\" Eduardo Porter",
+        "\"10.1108/jarhe-04-2026-0703\" Human-centered agency",
+        "\"10.30574/ijsra.2026.21.3.2173\" cognitive offloading",
+        "\"10.1080/2331186x.2026.2710458\" Metacognition full text",
+        "AI learning judgment \"December 26, 2026\" OR \"December 27, 2026\" study AI assistants cognitive"
+      ],
+      "outcome": "Original Guardian Dec. 26 column read and traced to OECD. Publisher DOI routes for the classroom action study and PsyArXiv were unavailable. The Cogent result remained third-party metadata."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-27",
+      "queries": [
+        "\"From content generation to classroom conversation\" site:journal.alt.ac.uk OR site:researchinlearningtechnology.net OR site:research.vu.nl",
+        "\"The Sycophancy Trap: How LLMs Amplify Cognitive Biases\" osf",
+        "\"Cognitive Offloading or Cognitive Growth\" \"analytical abilities\" IJSRA",
+        "\"Teachers as reflective regulators of cognition\" \"December\"",
+        "\"How AI agents shape experts’ judgment calls\" Anthropic date",
+        "\"AI\" \"December 27, 2026\" student attention AI chatbot education opinion OR analysis"
+      ],
+      "outcome": "Anthropic judgment-calls study is October background. Followed the classroom article’s author institution and searched PsyArXiv and IJSRA, with full source or exact date still unverified."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-27",
+      "queries": [
+        "A Critical Review of Critical Thinking in HCI Research About AI PDF",
+        "10.1080/09297049.2026.2744732 PDF",
+        "From content generation to classroom conversation 4068 PDF",
+        "Cognitive offloading or cognitive growth 2173 ijsra"
+      ],
+      "outcome": "Found the exact HCI review’s open publisher PDF and KU version-of-record metadata. The attention-task publisher result did not yield a complete checked reading. The VU record gives 2026 without the day."
+    },
+    {
+      "method": "web system3",
+      "searched_on": "2026-12-27",
+      "queries": [
+        "site:journal.alt.ac.uk \"4068\" Ghorbani Blankesteijn",
+        "site:journal.alt.ac.uk \"From content generation to classroom conversation\"",
+        "\"4068-Article Text-26125-1-10-20261223\"",
+        "\"10.31234/mmhk5\" \"sycophancy\" PsyArXiv"
+      ],
+      "outcome": "No independent original day for the VU classroom article. The document filename suggests Dec. 23 but indexing gives Dec. 26; a filename is not publication evidence. Brookings publication is Oct. 12."
     }
   ],
   "candidates": [
@@ -581,7 +655,8 @@
       "title": "Detecting metacognition as mediator between engagement with LLMs and reflection of LLMs’ usage in Chinese EFL writing",
       "publication_date": "2026-12-22 (packet metadata; publisher check pending)",
       "in_packet": true,
-      "disposition": "unread_original"
+      "disposition": "unread_original",
+      "note": "The publisher full URL still did not open. The Dec. 22 third-party date is insufficient to verify the reading."
     },
     {
       "canonical_id": "https://cbnewsletters.chalkbeat.org/p/newsletter-title-e7178b5f493532d6",
@@ -798,6 +873,89 @@
         ]
       },
       "art_concept": "A meeting table with place cards for people and a small device at one seat."
+    },
+    {
+      "canonical_id": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "title": "If AI is so good, why is no one using it?",
+      "publication_date": "2026-12-26",
+      "genre": "economics opinion",
+      "in_packet": true,
+      "disposition": "source_checked_staged_for_closeout",
+      "shelf_line": "Who checks AI’s work at work?",
+      "account": "Eduardo Porter argues that individual tasks may get faster while firms still need people to verify AI output and reorganize the work around it. He uses the contrast between occasional assistance and workers’ main duties to explain why speed alone is an incomplete picture. The OECD report he cites says about one in five employed respondents used AI for the core of their work. This is reported use in a survey, not directly observed attention, time savings or a test of why workers hesitate. Porter treats verification, organizational change and trust as possible explanations.",
+      "source_comparison": {
+        "result": "checked_against_publisher",
+        "comparison": "The original Guardian timestamp is Dec. 26; Dec. 27 is the modification day. Independently checked the one-in-five claim against OECD Economic Outlook §2 and Figure 2.7. Other productivity claims in the column are not used.",
+        "locators": [
+          "The Guardian byline and opening",
+          "The paragraphs on complementary tasks and verifying agent output",
+          "OECD Economic Outlook, Figure 2.7"
+        ],
+        "lineage": [
+          {
+            "url": "https://doi.org/10.1787/7d1b78b8-en",
+            "original_publication_date": "2026-12-04",
+            "status": "Underlying OECD report, contextual and outside this edition window."
+          }
+        ]
+      }
+    },
+    {
+      "canonical_id": "10.25304/rlt.v34.4068",
+      "title": "From content generation to classroom conversation",
+      "url": "https://research.vu.nl/en/publications/from-content-generation-to-classroom-conversation-orchestrating-c/",
+      "disposition": "first_publication_date_and_full_text_unresolved",
+      "note": "The VU repository identifies a final publisher PDF and describes an action-research course, but an exact publication day and complete accessible text were not verified. The file name and metadata date differ.",
+      "in_packet": true
+    },
+    {
+      "canonical_id": "10.31234/mmhk5",
+      "title": "The Sycophancy Trap",
+      "url": "https://osf.io/preprints/psyarxiv/mmhk5",
+      "disposition": "original_preprint_identity_and_full_text_unverified",
+      "note": "The packet stores both a versioned and unversioned DOI. Treat as one lead. The original OSF route did not expose a verifiable version date or full manuscript, and the venue remains unverified.",
+      "in_packet": true
+    },
+    {
+      "canonical_id": "10.30574/ijsra.2026.21.3.2173",
+      "title": "Cognitive offloading or cognitive growth?",
+      "url": "https://doi.org/10.30574/ijsra.2026.21.3.2173",
+      "disposition": "publisher_full_text_and_venue_unverified",
+      "note": "The issue listing and registry are not enough to verify the article’s method, exact original day or venue standard.",
+      "in_packet": true
+    },
+    {
+      "canonical_id": "10.1108/jarhe-04-2026-0703",
+      "title": "Human-centered agency in the age of AI",
+      "url": "https://doi.org/10.1108/jarhe-04-2026-0703",
+      "disposition": "original_full_text_unverified",
+      "note": "Registry and publisher index were located. Do not treat index/abstract metadata as an original reading.",
+      "in_packet": true
+    },
+    {
+      "canonical_id": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+      "in_packet": true,
+      "genre": "policy organization retrospective",
+      "disposition": "original_checked_lower_priority",
+      "note": "The original focuses on wider privacy or internet rights advocacy. It supplies no specific observation or sustained argument about human attention with AI."
+    },
+    {
+      "canonical_id": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+      "in_packet": true,
+      "genre": "policy organization retrospective",
+      "disposition": "original_checked_lower_priority",
+      "note": "The original focuses on wider privacy or internet rights advocacy. It supplies no specific observation or sustained argument about human attention with AI."
+    },
+    {
+      "canonical_id": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
+      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
+      "in_packet": true,
+      "genre": "policy organization retrospective",
+      "disposition": "original_checked_lower_priority",
+      "note": "The original includes a short discussion of AI access to messages and app-level permissions, which supports an agency question. It surveys the organization’s past advocacy without observed attention outcomes. Retain as context for delegation rather than using it as a separate reading for this edition."
     }
   ],
   "emerging_questions": [
@@ -807,17 +965,15 @@
     "What changes when evidence is an unaided vocabulary test, a project scored with assistance available, or a learner’s expectation that knowledge will last?",
     "When agents run tasks in parallel, who tracks their state and gives feedback as their outputs arrive?",
     "When adaptive practice shows a difference on a timed test, does it carry over to sustained attention or school performance?",
-    "What changes when students hand over a judgment rather than use AI for a discrete task?"
+    "What changes when students hand over a judgment rather than use AI for a discrete task?",
+    "When firms delegate secondary tasks, who validates what the agent produces before it reaches a core workflow?"
   ],
   "draft_structure": {
     "status": "staged_not_published",
     "sections": [
-      "Assisted project grades, perceived durability and demonstrated unaided vocabulary",
-      "What people still need to read, notice and justify in assessment or interviews",
-      "Who decides which tools appear first in school search",
-      "The supervisor’s attention budget: concurrent agents and the feedback they still need",
-      "Short-term task performance, sustained attention and independent learning",
-      "What students learn to verify when AI output sounds plausible"
+      "Adaptive practice and independent learning. Start with the distinction between a backward-digit task, sustained attention and school performance. Use the self-report results only for the beliefs they capture.",
+      "The work of checking. Pair the founder’s account of managing concurrent agents with economic commentary on verification and complementary work, keeping personal estimates and survey prevalence separate.",
+      "What students are taught to verify. Use the Hechinger classroom example and source-checked work on oral explanation, judgment and search controls where the public gate passes."
     ]
   },
   "operations": {
@@ -867,6 +1023,11 @@
           "10.1080/09297049.2026.2744732",
           "10.1080/10447318.2026.2722522"
         ]
+      },
+      "sunday_check": {
+        "archive_id": "10.1080/10447318.2026.2722522",
+        "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/10447318.2026.2722522?needAccess=true",
+        "state": "Checked the exact publisher review and the existing evidence chart. Text and chart are being updated together."
       }
     }
   },
@@ -891,7 +1052,16 @@
       "11:30"
     ],
     "monday_deadline": "12:00 Eastern, Dec. 28",
-    "nominal_margin": "09:17 plus the 60-minute synthesis and 20-minute deploy/verify budget ends 10:37, 53 minutes before the 11:30 target, assuming timely job start and current input. Prior-week delays are a risk, not proof this week will miss."
+    "nominal_margin": "09:17 plus the 60-minute synthesis and 20-minute deploy/verify budget ends 10:37, 53 minutes before the 11:30 target, assuming timely job start and current input. Prior-week delays are a risk, not proof this week will miss.",
+    "checked_workflows": [
+      "refresh.yml",
+      "finalize-weekly-readings.yml",
+      "weekly-edition.yml",
+      "release-check.yml"
+    ],
+    "window_closes": "Sunday 7 p.m. Eastern / Monday 00:00 UTC",
+    "observed_current_input_state": "Sunday audit before close. Current publication-window records: zero in the public shelf and zero accepted machine accounts in the rolling receipt. Existing verified prior issue remains live.",
+    "risk": "Admission and source receipts are the dependencies to check after close. A checked packet and approved assets prepared on the same repository give a bounded manual recovery route. The 9:17 a.m. retry leaves 53 minutes to the 11:30 target after the documented 80 minutes of composition/deployment work."
   },
   "remaining_work": [
     "Finish both UTC weekend days and Sunday’s closeout audit. Recheck provider windows and defer unchanged restricted paths.",
@@ -1010,6 +1180,171 @@
           {
             "id": 51844647357,
             "note": "Final-reader invocation passed with its model step skipped."
+          },
+          {
+            "id": 51853861933,
+            "note": "Weekly workflow passed with composition and deployment skipped while the window remained open."
+          },
+          {
+            "id": 51854206714,
+            "note": "Deadline-check invocation passed with the release window steps skipped before Monday."
+          }
+        ],
+        "recent_failures": [
+          {
+            "id": 50816234978,
+            "note": "Previously recorded Chromium-only archive Lab check; no observed impact on edition."
+          },
+          {
+            "id": 50815532995,
+            "note": "Dec. 21 Pages failure before required art was approved. Later deployment and live gate passed."
+          },
+          {
+            "id": 50815153287,
+            "note": "Earlier Dec. 21 Pages failure; last-week audit records subsequent repair."
+          }
+        ]
+      }
+    },
+    {
+      "checked_at": "2026-12-25T23:15:41Z",
+      "current_packet": {
+        "observed_main": "e81c338b704a60baa6407503a5719d5269198756",
+        "namespace": "data/weekly-preparation/2026-12-21",
+        "observation_at": "2026-12-25T17:43:34.991323+00:00",
+        "phase": "preparing",
+        "status": "partial",
+        "items_total": 44,
+        "scholarly": 39,
+        "nonacademic": 5,
+        "explicit_item_genres": 0,
+        "quarantine_count": 14,
+        "configured_queries": [
+          {
+            "day": "2026-12-21",
+            "completed": 10,
+            "pending": 22
+          },
+          {
+            "day": "2026-12-22",
+            "completed": 9,
+            "pending": 23
+          },
+          {
+            "day": "2026-12-23",
+            "completed": 9,
+            "pending": 23
+          },
+          {
+            "day": "2026-12-24",
+            "completed": 9,
+            "pending": 23
+          },
+          {
+            "day": "2026-12-25",
+            "completed": 7,
+            "pending": 25
+          }
+        ],
+        "acquisition": {
+          "checked_at": "2026-12-25T18:35:18.342186+00:00",
+          "selected_records": 44,
+          "attempted_records": 12,
+          "attempted_stages": 12,
+          "completed_records": 10,
+          "pending_records": 34,
+          "deferred_retry_records": 9,
+          "statuses": {
+            "access_blocked": 3,
+            "full_document_retrieved_not_reviewed": 2,
+            "partial_full_text_not_reviewed": 1,
+            "pending": 2,
+            "pending_routes": 23,
+            "rate_limited": 8,
+            "source_unavailable": 4,
+            "temporarily_unavailable": 1
+          },
+          "excluded": {},
+          "duplicate_records": 0,
+          "stop_reason": "record_limit",
+          "known_sources_only": false,
+          "limit": 12,
+          "time_budget_seconds": 480,
+          "item_time_budget_seconds": 60,
+          "max_candidates_per_provider_stage": 8,
+          "active_provider_pauses": {
+            "provider:CORE": "2026-12-25T19:35:23.136445+00:00"
+          },
+          "scope": "Selected previous-week records only; not comprehensive web coverage.",
+          "model_used": false,
+          "publication_or_review_performed": false
+        },
+        "reading_receipts": {
+          "observation_at": "2026-12-25T18:35:31.256237+00:00",
+          "records": 44,
+          "review_run": {
+            "attempted": 1,
+            "documents_retrieved": 1,
+            "partial_inputs": 0,
+            "summaries_completed": 0,
+            "failed": 1,
+            "failure_reasons": {
+              "copied_source_passage": 1
+            },
+            "failure_stages": {
+              "synthesis": 1
+            },
+            "article_accounts": 0,
+            "evidence_only_readings": 0,
+            "source_text_saved": false,
+            "skipped_no_model": false,
+            "selection": {
+              "considered": 3,
+              "eligible": 1,
+              "deferred_by_limit": 0,
+              "skipped": {
+                "unverified_venue": 1,
+                "retry_cooldown": 1
+              }
+            }
+          },
+          "full_document_ids": [
+            "10.3389/fpsyg.2026.1988576",
+            "10.3389/fpubh.2026.2007928"
+          ],
+          "machine_hold": "The receipt records a copied_source_passage synthesis failure, one venue verification skip, and one retry cooldown. The receipt does not name the failed item. Independent publisher checks for both full-document records are staged in this audit. The original machine hold is still recorded."
+        },
+        "eligible_for_publication_from_staging": false,
+        "current_week_coverage": {
+          "checked_academic": 7,
+          "checked_nonacademic": 8,
+          "source": "Independent source-checked audit candidates. Intake, current-input validation and art checks still determine public eligibility."
+        }
+      },
+      "job_review": {
+        "latest_deployment": {
+          "run_id": 51862050265,
+          "job_id": 160339730067,
+          "conclusion": "success",
+          "head_sha": "8c247aa68c9ddc7efc9df710729657d8ae61c45e",
+          "live_verification_step": "success"
+        },
+        "workflow_outcomes": [
+          {
+            "id": 51835530457,
+            "note": "Rolling preparation passed. Capture and model stages skipped in this invocation."
+          },
+          {
+            "id": 51841062113,
+            "note": "Bounded acquisition saved its metadata receipts."
+          },
+          {
+            "id": 51836110676,
+            "note": "Historical deepen job retrieved no article text for two attempts. This is separate from the current-week copied-passage receipt."
+          },
+          {
+            "id": 51844647357,
+            "note": "This invocation addressed the prior closed week, starting Dec. 14. The saved final reading had a changed library input and the model and final-input stages skipped. No current-week final reading inferred."
           },
           {
             "id": 51853861933,
