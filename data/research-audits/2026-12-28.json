@@ -6,8 +6,8 @@
     "timezone": "UTC",
     "window_closed": false
   },
-  "checked_at": "2026-12-27T23:02:19Z",
-  "status": "sunday_prepublication_audit_window_open",
+  "checked_at": "2026-12-27T23:06:58Z",
+  "status": "sunday_prepublication_audit_and_manual_recovery_staged",
   "current_packet": {
     "observed_main": "409e6e1d986212c22fccf1be1b11de4d6830529c",
     "namespace": "data/weekly-preparation/2026-12-21",
@@ -139,11 +139,11 @@
   },
   "job_review": {
     "latest_deployment": {
-      "run_id": 52175020929,
-      "job_id": 161338839048,
+      "run_id": 52185178355,
+      "job_id": 161371704820,
       "conclusion": "success",
-      "live_edition": "2026-12-21",
-      "permalink": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-21.html"
+      "head_sha": "1667fdb1e3c5059b30eaf02935e016b07700053e",
+      "live_prior_edition_verification": "success"
     },
     "workflow_outcomes": [
       {
@@ -986,7 +986,8 @@
     "art": {
       "pending_on_main_at_observation": [],
       "status": "Source-grounded briefs staged here. No new reading released or approval claimed. Check the queue and active assignments when eligible records are admitted, including separately published companions.",
-      "friday_status": "Five source-based briefs are staged in this audit. The commissioned-art registry was checked. No approvals or eligible public additions were claimed for these open-window drafts. Recheck assignments before commissioning, and verify both files and the live reader before admitting any new source."
+      "friday_status": "Five source-based briefs are staged in this audit. The commissioned-art registry was checked. No approvals or eligible public additions were claimed for these open-window drafts. Recheck assignments before commissioning, and verify both files and the live reader before admitting any new source.",
+      "sunday_status": "Main’s commissioning list was empty before closeout. Four independent OpenAI cover and thumbnail pairs were visually inspected at 1200 × 800 and 320 × 213, signed with the exact repository review command and verified in the remote staging commit. Fresh deployment and reader checks follow admission."
     },
     "archive_review": {
       "priority_unresolved": [
@@ -994,7 +995,8 @@
       ],
       "source_checked_and_committed": [
         "10.1016/j.compedu.2025.105448",
-        "10.1038/s41598-026-77337-4"
+        "10.1038/s41598-026-77337-4",
+        "10.1080/10447318.2026.2722522"
       ],
       "commit": "e90279ea378bc6c1c264fab9a53d2df9b2710c6e",
       "deployment_run": 51460337323,
@@ -1027,8 +1029,56 @@
       "sunday_check": {
         "archive_id": "10.1080/10447318.2026.2722522",
         "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/10447318.2026.2722522?needAccess=true",
-        "state": "Checked the exact publisher review and the existing evidence chart. Text and chart are being updated together."
+        "state": "Verified live",
+        "commit": "1667fdb1e3c5059b30eaf02935e016b07700053e",
+        "deployment_run": 52185178355,
+        "deployment_job": 161371704820,
+        "live_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/#paper/10.1080%2F10447318.2026.2722522",
+        "publication_verification": "Opened the deployed reader after a successful Pages job. Verified the full-article badge, 80 of 652 studies, separate measurement counts and claims, absence of a quality rating or pooled estimate, original cover, and the retained 49/29/10 chart and publisher PDF link.",
+        "next_archive_ids": [
+          "10.1002/jcal.70367",
+          "10.1080/09297049.2026.2744732",
+          "10.3389/feduc.2025.1697554"
+        ]
       }
+    },
+    "sunday_intake": {
+      "branch": "prep/2026-12-28-source-checks",
+      "commit": "b1dd9dfb21826293e93c37c2076602244c9e785a",
+      "url": "https://github.com/chengyu-ucsb/ai-attention-observatory/commit/b1dd9dfb21826293e93c37c2076602244c9e785a",
+      "publication_state": "unmerged_until_after_window_close",
+      "academic_note_ids": [
+        "10.3389/fpubh.2026.2007928",
+        "10.3389/fpsyg.2026.2045175",
+        "10.3389/fpsyg.2026.1988576"
+      ],
+      "approved_prospective_art": [
+        {
+          "canonical_id": "doi:10.3389/fpubh.2026.2007928",
+          "cover": "assets/editorial-covers/adaptive-hint-paper-practice-dec28.webp",
+          "thumbnail": "assets/editorial-covers/adaptive-hint-paper-practice-dec28-320.webp",
+          "review_sha256": "1714958581410a07cf6ded98f767fc8552e4989316cbd04c13224ef8330ed9dc"
+        },
+        {
+          "canonical_id": "url:https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+          "cover": "assets/editorial-covers/bhasin-agent-review-desk-dec28.webp",
+          "thumbnail": "assets/editorial-covers/bhasin-agent-review-desk-dec28-320.webp",
+          "review_sha256": "61f617c00cc267f1368825837ee4aef2beb7ed1cad510f774003c39ce47f051b"
+        },
+        {
+          "canonical_id": "url:https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+          "cover": "assets/editorial-covers/hechinger-classroom-training-dec28.webp",
+          "thumbnail": "assets/editorial-covers/hechinger-classroom-training-dec28-320.webp",
+          "review_sha256": "de86a8240dc739d9617e9f9fa2c78ec577a4a2c5cec9f8c26691deb50c75929b"
+        },
+        {
+          "canonical_id": "doi:10.3389/fpsyg.2026.2045175",
+          "cover": "assets/editorial-covers/student-reliance-study-desk-dec28.webp",
+          "thumbnail": "assets/editorial-covers/student-reliance-study-desk-dec28-320.webp",
+          "review_sha256": "3d5421af058cc4226b5801c0aca9ab1e558de5d71260a7869080ec6e60d7a82b"
+        }
+      ],
+      "evidence_handoff": "After midnight UTC, compare the staged change with current main and apply any missing source-checked entries through their existing registers. Preserve any current approved artwork if a duplicate appeared in the meantime. The branch contains three checked academic notes, four manual commentary intake entries, reviewed cover/thumbnail pairs for four records, and verified genre labels. Three readings have no artwork in this commit and remain subject to the commission queue. Confirm the exact closed-window input, current public eligibility and each new reader after deployment. This branch has no issue content and does not activate itself."
     }
   },
   "schedule_readiness": {
@@ -1061,14 +1111,15 @@
     ],
     "window_closes": "Sunday 7 p.m. Eastern / Monday 00:00 UTC",
     "observed_current_input_state": "Sunday audit before close. Current publication-window records: zero in the public shelf and zero accepted machine accounts in the rolling receipt. Existing verified prior issue remains live.",
-    "risk": "Admission and source receipts are the dependencies to check after close. A checked packet and approved assets prepared on the same repository give a bounded manual recovery route. The 9:17 a.m. retry leaves 53 minutes to the 11:30 target after the documented 80 minutes of composition/deployment work."
+    "risk": "Admission and source receipts are the dependencies to check after close. A checked packet and approved assets prepared on the same repository give a bounded manual recovery route. The 9:17 a.m. retry leaves 53 minutes to the 11:30 target after the documented 80 minutes of composition/deployment work.",
+    "monday_supervision_next": "2026-12-28T08:00:00-05:00"
   },
   "remaining_work": [
-    "Finish both UTC weekend days and Sunday’s closeout audit. Recheck provider windows and defer unchanged restricted paths.",
-    "At final assembly, reconcile these independent source checks with the exact current input and publication dates. Do not use a held model draft.",
-    "Check commission ownership and approvals against each newly eligible canonical ID. Admit only when both approved images and live reader checks pass.",
-    "If the Monday machine run cannot complete, use the documented source-checked fallback and the same issue identity. Verify the permanent issue, RSS and JSON.",
-    "Resolve the Dec. 21/Dec. 19 co-publication discrepancy and monitor lawfully accessible copies of the Emerald, Cogent and SAGE candidates."
+    "At closeout, preserve successful rolling metadata and source checks. Apply missing staged editorial inputs once the publication window has closed, using current main and the recorded staging commit. The staging commit is not automatically merged.",
+    "Keep the two copied-passage holds. Prefer the independent full-article accounts. Verify each exact source and the current closed-window input before synthesis.",
+    "Allow source screening and signed art to determine the public set. Commission any remaining eligible records through the existing queue, preserve approved work and inspect the deployed readings.",
+    "Run the scheduled publication or the documented manual recovery only after Monday Eastern. Check the permanent page, RSS and JSON against the saved synthesis.",
+    "Date and access holds for the VU/ALT study, joint Hechinger policy report, Cogent, Emerald and PsyArXiv remain in the coverage record."
   ],
   "previous_observations": [
     {
