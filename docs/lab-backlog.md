@@ -154,6 +154,24 @@ Status: needs a concrete use case before implementation.
 - No backend, account, analytics or automatic saving. Do not collect typed personal
   information merely to create a richer demo.
 
+## December 2026 change record
+
+### December 7 · Keep the disclosure comparison steady
+
+- The Assistance Dial announces which editing disclosure is showing, exposes the
+  human-editor choice as a pressed or unpressed button, and keeps the chosen
+  disclosure when visitors change the level of help. Starting another scenario
+  or resetting the Lab restores the original AI disclosure. The excerpt, answer
+  choices and evidence limits are unchanged.
+- The December 7 brief distinguishes correct work with help from later
+  performance without it. The existing fictional speed-versus-retention
+  question already teaches that distinction, so this release improves access
+  to an existing contrast instead of adding a duplicate scenario. Revisit the
+  source-order prototype after native zoom and screen-reader checks.
+- Regression checks cover the toggle state, keyboard focus, help changes and
+  scenario/reset behavior. Browser and Pages checks determine release status.
+  Automated accessibility-tree checks do not replace a real screen reader.
+
 ## November 2026 change record
 
 ### November 23 · Matched editing disclosures
