@@ -217,3 +217,33 @@ the deployed payload and layout, not just a green local build.
 Keep the queue, decisions, source provenance, component code and operational
 checkpoints in the existing GitHub repository. Preserve article URLs, edition
 identities and feed contents. No paid inference service is required.
+
+
+## Weekly edition delivery
+
+Article graphics and weekly pages use the same accepted visual specification.
+The publication manifest carries only the current edition's matched source
+identities and required visual receipts. The weekly overview shows a checked
+comparison immediately; each theme shows its accepted figures before the
+longer explanation. The permanent edition renders those same checked values
+as accessible HTML. The canonical issue prose, source membership and RSS
+identity remain unchanged.
+
+The visual queue prioritizes sources cited by the featured published edition,
+then other available work. A newer discovery does not displace an unfinished
+comparison required by the reading people are seeing. A prose decision remains
+a valid outcome; this is not a quota for graphics.
+
+A successful visual test is a review checkpoint, not a completed publication.
+Resume the existing review branch before starting another batch. Import its
+current regenerated projections, reconcile the current source receipts,
+complete the merge and verify the actual Pages deployment and live reading.
+The hosted check now exercises the weekly overview, every theme containing an
+accepted figure, and the permanent edition at 320, 390 and 1280 pixels. It also
+checks that the takeaway text is visible without turning cards.
+
+When recovering projections from job logs, the bounded allowlist includes the
+generated artwork state, headline queue and source-quality audit alongside the
+public projections. Unexpected paths still require inspecting the artifact;
+never add unreviewed source inputs to the allowlist. Keep evidence-visual
+publication distinct from cover-image approval and source-reading acceptance.

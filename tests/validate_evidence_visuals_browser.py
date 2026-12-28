@@ -105,6 +105,73 @@ def check_figure(page, figure, visual):
     page.emulate_media(media='screen')
 
 
+def check_weekly_figures(page, url, public, screenshots=None):
+    """An accepted source visual must actually reach both weekly reading surfaces."""
+    issue = data('public-featured-issue')
+    if issue.get('status') != 'published':
+        return
+    manifest = json.loads((ROOT / 'data/reader-manifest.json').read_text())
+    accepted = manifest.get('evidence_visuals', {})
+    expected = {}
+    for key, row in accepted.items():
+        identity = canonical_identity(row)
+        assert identity in public, f'Edition visual is outside the published library: {key}'
+        assert visual_digest(row['visual']) == visual_digest(public[identity]['visual']), f'Duplicate or stale edition visual: {key}'
+        expected[key] = row['visual']
+    page.goto(url.rstrip('/') + '/#issue')
+    expect(page.locator('#issue-section')).to_have_attribute('data-active-section', 'overview')
+    cards = page.locator('#issue-takeaways .takeaway-card')
+    expect(cards).to_have_count(len(issue.get('signals', [])))
+    if cards.count():
+        expect(cards.first.locator('.takeaway-summary')).to_be_visible()
+        expect(cards.locator('.flip-toggle')).to_have_count(0)
+    featured = next((key for signal in issue.get('signals', [])
+                     for key in signal.get('source_ids', []) if key in expected), None)
+    overview = page.locator('#issue-map .reviewed-evidence')
+    if featured:
+        expect(overview).to_have_count(1)
+        expect(overview).to_be_visible()
+        check_figure(page, overview, expected[featured])
+        if screenshots:
+            screenshots.mkdir(parents=True, exist_ok=True)
+            overview.screenshot(path=screenshots / f'weekly-overview-{page.viewport_size["width"]}.png')
+    else:
+        expect(overview).to_have_count(0)
+    if issue.get('signals'):
+        page.locator('#issue-section [data-section="themes"]').click()
+    for index, signal in enumerate(issue.get('signals', [])):
+        page.locator(f'#issue-theme [data-section="{index}"]').click()
+        panel = page.locator('#issue-signals > .issue-signal:visible')
+        keys = [key for key in signal.get('source_ids', []) if key in expected]
+        expect(panel.locator('.reviewed-evidence')).to_have_count(len(keys))
+        for key in keys:
+            figure = panel.locator(f'.reviewed-evidence[data-visual-id="{expected[key]["id"]}"]')
+            expect(figure).to_be_visible()
+            check_figure(page, figure, expected[key])
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('weekly', index)
+    if not expected:
+        return
+    page.goto(url.rstrip('/') + '/issues/' + issue['edition_date'] + '.html')
+    for key, visual in expected.items():
+        figures = page.locator(f'[data-visual-id="{visual["id"]}"]')
+        assert figures.count(), f'Accepted visual missing from permanent edition: {visual["id"]}'
+        # Edition navigation may hide later themes; their complete text must remain present.
+        for figure in figures.all():
+            expect(figure).to_contain_text(visual['title'])
+            expect(figure).to_contain_text(visual['description'])
+            expect(figure).to_contain_text(visual['caption'])
+            if visual['kind'] == 'reviewed_comparison':
+                for row in visual['rows']:
+                    for value in row:
+                        expect(figure).to_contain_text(value)
+            elif visual['kind'] == 'reviewed_sequence':
+                for step in visual['steps']:
+                    expect(figure).to_contain_text(step['detail'])
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'permanent edition overflow'
+    if screenshots:
+        page.screenshot(path=screenshots / f'weekly-permanent-{page.viewport_size["width"]}.png', full_page=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', help='PR base commit for validating new decisions and capturing changed figures')
@@ -152,6 +219,7 @@ def main():
                 else:
                     expect(figure).to_have_count(0)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (key, width)
+            check_weekly_figures(page, args.url or local_url, public, args.screenshots)
             assert not errors, errors
             print(f'{width}px: checked {len(targets)} public readings. Changed decisions: {sorted(changed)}')
             page.close()

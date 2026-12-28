@@ -533,19 +533,19 @@ function setupIssueLayers(issue){
  const host=$("#issue-navigation");if(!host)return;
  const deck=$("#issue-takeaways");deck.replaceChildren();
  for(const [i,signal] of (issue.signals||[]).entries()){
-  const card=make("article","takeaway-card"),front=make("div","takeaway-face"),back=make("div","takeaway-face takeaway-back");back.hidden=true;
-  add(front,make("span","eyebrow","0"+(i+1)+" / "+signal.short),uiIcon(["focus","switch","network"][i%3],"takeaway-symbol"),make("h3","",signal.title));
-  const bullets=make("ul","takeaway-statements");bullets.append(make("li","",textSentences(signal.text)[0]||signal.text));
-  add(back,make("span","eyebrow","KEY STATEMENT"),bullets);
-  const turn=btn("Turn card",()=>{const flipped=back.hidden;front.hidden=flipped;back.hidden=!flipped;card.classList.toggle("is-flipped",flipped);turn.setAttribute("aria-pressed",String(flipped));turn.textContent=flipped?"Back to theme":"Turn card";},"flip-toggle");turn.setAttribute("aria-pressed","false");
+  const card=make("article","takeaway-card takeaway-open"),front=make("div","takeaway-face");
+  add(front,make("span","eyebrow",String(i+1).padStart(2,"0")+" / "+signal.short),make("h3","",signal.title),
+   make("p","takeaway-summary",textSentences(signal.text)[0]||signal.text));
   const read=btn("Read the discussion",()=>{issueMenu.choose("themes");issueThemeMenu.choose(String(i));issueThemeMenu.nav.scrollIntoView({block:"start"});issueThemeMenu.focusActive();},"quiet-link");
-  add(card,front,back,add(make("div","takeaway-actions"),turn,read));deck.append(card);
+  add(card,front,add(make("div","takeaway-actions"),read));deck.append(card);
  }
  const intro=layerDisclosure($(".issue-letter"),"The big picture")||$(".issue-letter");
  layerDisclosure($("#issue-history"),"Publication history");
  const shelf=$(".issue-reading-shelf > details");if(shelf){const summary=shelf.querySelector("summary");summary?.remove();shelf.replaceWith(...shelf.childNodes);}
  let map=$("#issue-map");if(!map){map=make("div","issue-concept-map");map.id="issue-map";$("#issue-takeaways").before(map);}
- map.replaceChildren(make("span","map-center","One edition · "+(issue.signals||[]).length+" connected themes"),make("span","map-caption","A reading map"));
+ map.className="issue-evidence-overview";map.replaceChildren();map.hidden=true;
+ const featured=(issue.signals||[]).map(signal=>issueEvidence(signal,issue,1)).find(Boolean);
+ if(featured){add(map,make("p","eyebrow","Evidence at a glance"),featured);map.hidden=false;}
  host.replaceChildren();
  issueMenu=sectionMenu(host,[
   {key:"overview",label:"At a glance",note:"The week's main ideas",nodes:[$("#issue-overview"),intro]},
@@ -635,6 +635,24 @@ function evidenceTags(sources){
  for(const label of labels)wrap.append(make("span","",label));
  return wrap;
 }
+// Edition figures use the same source-bound record and renderer as the article.
+// The publication manifest carries them so they do not depend on the archive index.
+function issueEvidence(section,issue=S.issue||{},limit=Infinity){
+ const sources=new Map((issue.sources||[]).map(source=>[source.id,source]));
+ const accepted=S.manifest?.edition_id===issue.edition_date?S.manifest.evidence_visuals||{}:{};
+ const figures=[];
+ for(const key of section.source_ids||[]){
+  if(figures.length>=limit)break;
+  const source=sources.get(key),row=accepted[key]||record(key);
+  if(!source||!row||id(row)!==key||row.title!==source.title)continue;
+  const figure=reviewedEvidenceArtwork(row);if(!figure)continue;
+  figure.dataset.visualId=row.visual.id;figure.dataset.sourceId=key;
+  figures.push(add(make("div","issue-evidence-item"),figure,
+   link("Read the study and its limits","#paper/"+encodeURIComponent(key),"issue-evidence-reading")));
+ }
+ if(!figures.length)return null;
+ return add(make("div","rv-artwork issue-evidence"),...figures);
+}
 function renderIssue(){
  const issue=S.issue||{},published=issue.status==="published";
  const edition=issue.edition_date||"";
@@ -656,7 +674,7 @@ function renderIssue(){
    add(tile,mark,make("span","weekly-signal-no",String(i+1).padStart(2,"0")+" / IN THIS ISSUE"),make("h4","",sig.short),make("span","weekly-signal-arrow","Read the connection"));strips.append(tile);
    const panel=make("article","issue-signal"),header=make("div","issue-signal-header");
    add(header,uiIcon(["focus","switch","network"][i%3],"issue-signal-icon"),make("span","issue-signal-no","THREAD "+String(i+1).padStart(2,"0")));
-   add(panel,header,make("h3","",sig.title),evidenceTags((issue.sources||[]).filter(source=>(sig.source_ids||[]).includes(source.id))),compactIssueReading(sig,"Evidence, differences & limits",issue),
+   add(panel,header,make("h3","",sig.title),evidenceTags((issue.sources||[]).filter(source=>(sig.source_ids||[]).includes(source.id))),issueEvidence(sig,issue),compactIssueReading(sig,"Evidence, differences & limits",issue),
        make("span","issue-cited-label","READINGS BEHIND THIS SIGNAL"),
        issueRefs(sig.source_ids));
    main.append(panel);
