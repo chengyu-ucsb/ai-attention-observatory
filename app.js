@@ -544,8 +544,8 @@ function setupIssueLayers(issue){
  const shelf=$(".issue-reading-shelf > details");if(shelf){const summary=shelf.querySelector("summary");summary?.remove();shelf.replaceWith(...shelf.childNodes);}
  let map=$("#issue-map");if(!map){map=make("div","issue-concept-map");map.id="issue-map";$("#issue-takeaways").before(map);}
  map.className="issue-evidence-overview";map.replaceChildren();map.hidden=true;
- let featured=null;
- for(const signal of issue.signals||[]){featured=issueEvidence(signal,issue,1);if(featured)break;}
+ let featured=issueVisualPlan(issue)?issueEvidence({},issue,Infinity,"overview"):null;
+ if(!issueVisualPlan(issue))for(const signal of issue.signals||[]){featured=issueEvidence(signal,issue,1);if(featured)break;}
  if(featured){add(map,make("p","eyebrow","Evidence at a glance"),featured);map.hidden=false;}
  host.replaceChildren();
  issueMenu=sectionMenu(host,[
@@ -636,17 +636,70 @@ function evidenceTags(sources){
  for(const label of labels)wrap.append(make("span","",label));
  return wrap;
 }
-// Edition figures use the same source-bound record and renderer as the article.
-// The publication manifest carries them so they do not depend on the archive index.
-function issueEvidence(section,issue=S.issue||{},limit=Infinity){
+// Article figures keep their own receipts; editions choose the visuals that explain
+// the week's question. An explicit selection never falls back to unrelated charts.
+function issueVisualPlan(issue=S.issue||{}){
+ return S.manifest&&S.manifest.edition_id===issue.edition_date?S.manifest.edition_visuals||null:null;
+}
+function weeklyEvidenceArtwork(row,issue){
+ const spec=row.visual||{},links=row.source_links||[],sources=spec.sources||[];
+ const text=(value,max=600)=>typeof value==="string"&&value.trim().length>0&&value.length<=max;
+ const ids=new Set((issue.sources||[]).map(source=>source.id));
+ if(row.kind!=="weekly_synthesis"||spec.kind!=="weekly_comparison"||
+    !/^[a-z][a-z0-9-]{0,59}$/.test(spec.id||"")||
+    !["title","description","caption"].every(key=>text(spec[key]))||
+    spec.review?.kind!=="source-checked-editorial"||spec.review?.status!=="accepted"||
+    !/^[a-f0-9]{64}$/.test(spec.review?.payload_sha256||"")||
+    !Array.isArray(spec.headers)||spec.headers.length<2||spec.headers.length>4||!spec.headers.every(v=>text(v,100))||
+    !Array.isArray(spec.rows)||spec.rows.length<2||spec.rows.length>6||
+    !spec.rows.every(r=>Array.isArray(r)&&r.length===spec.headers.length&&r.every(v=>text(v,300)))||
+    !Array.isArray(sources)||sources.length<2||sources.length>12||!sources.every(s=>s&&typeof s==="object")||new Set(sources.map(s=>s.id)).size!==sources.length||
+    !sources.every(s=>ids.has(s.id)&&/^[a-f0-9]{64}$/.test(s.reading_sha256||"")&&text(s.locator)&&text(s.attribution))||
+    !Array.isArray(links)||links.length!==sources.length||
+    !links.every((s,i)=>s&&s.id===sources[i].id&&httpsSourceUrl(s.url)&&s.attribution===sources[i].attribution&&s.locator===sources[i].locator)||
+    !Array.isArray(spec.row_source_ids)||spec.row_source_ids.length!==spec.rows.length||
+    !spec.row_source_ids.every(keys=>Array.isArray(keys)&&keys.length&&keys.every(key=>sources.some(s=>s.id===key)))||
+    new Set(spec.row_source_ids.flat()).size!==sources.length||"chart" in spec)return null;
+ const figure=make("figure","article-concept-art article-data-visual evidence-graphic reviewed-evidence weekly-synthesis-visual");
+ figure.dataset.visualId=spec.id;figure.dataset.weeklyVisual="true";
+ add(figure,make("p","evidence-kind-label","Across this week’s readings"),make("h3","figure-insight-title",spec.title),make("p","figure-intro",spec.description));
+ const table=evidenceTable(spec),numbers=new Map(links.map((s,i)=>[s.id,i+1]));
+ Array.from(table.querySelectorAll("tbody tr")).forEach((tr,i)=>{
+  const label=tr.querySelector("th"),value=make("span","weekly-cell-value",label.textContent);
+  label.replaceChildren(value,make("span","weekly-row-sources","Sources "+spec.row_source_ids[i].map(key=>numbers.get(key)).join(", ")));
+ });
+ figure.append(table);
+ const caption=make("figcaption","concept-note"),list=make("ol","weekly-visual-sources");
+ caption.append(make("p","",spec.caption));
+ for(const source of links){
+  const item=make("li"),original=link(source.attribution,source.url,"rv-secondary-link");
+  original.title=source.title+" · "+source.locator;
+  item.append(original);list.append(item);
+ }
+ add(caption,list);figure.append(caption);return figure;
+}
+function issueEvidence(section,issue=S.issue||{},limit=Infinity,location=null){
  const sources=new Map((issue.sources||[]).map(source=>[source.id,source]));
  const accepted=S.manifest?.edition_id===issue.edition_date?S.manifest.evidence_visuals||{}:{};
+ const plan=issueVisualPlan(issue);
+ if(!location){
+  const signal=(issue.signals||[]).indexOf(section),supplement=(issue.supplements||[]).indexOf(section);
+  if(signal>=0)location="signal-"+(signal+1);
+  else if(supplement>=0)location="edition-supplement-"+(supplement+1);
+ }
+ const keys=plan?(location==="overview"?plan.overview||[]:plan.sections?.[location]||[]):section.source_ids||[];
  const figures=[],seen=new Set();
- for(const key of section.source_ids||[]){
+ for(const key of keys){
   if(figures.length>=limit)break;
   if(seen.has(key))continue;seen.add(key);
-  const source=sources.get(key),row=accepted[key]||record(key);
-  if(!source||!row||id(row)!==key||row.title!==source.title)continue;
+  const row=plan?plan.visuals?.[key]:accepted[key]||record(key);
+  if(!row)continue;
+  if(row.kind==="weekly_synthesis"){
+   const figure=weeklyEvidenceArtwork(row,issue);if(figure)figures.push(add(make("div","issue-evidence-item"),figure));
+   continue;
+  }
+  const source=sources.get(key);
+  if(!source||id(row)!==key||row.title!==source.title)continue;
   const figure=reviewedEvidenceArtwork(row);if(!figure)continue;
   figure.dataset.visualId=row.visual.id;figure.dataset.sourceId=key;
   figures.push(add(make("div","issue-evidence-item"),figure,

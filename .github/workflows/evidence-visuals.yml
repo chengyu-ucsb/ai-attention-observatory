@@ -7,6 +7,11 @@ on:
       - 'styles.css'
       - 'assets/article-layers.css'
       - 'data/reviewed-visuals.json'
+      - 'data/issue-editorial.json'
+      - 'data/approved-issues/**'
+      - 'data/public-issue.json'
+      - 'data/public-featured-issue.json'
+      - 'data/issue-feed.json'
       - 'data/visual-work-state.json'
       - 'data/editorial-weekly.json'
       - 'data/public-weekly.json'
@@ -20,9 +25,13 @@ on:
       - 'scripts/build_public.py'
       - 'scripts/build_issue.py'
       - 'scripts/build_reader.py'
+      - 'scripts/reader_issue.py'
+      - 'scripts/verify_publication.py'
       - 'scripts/build_newsletter.py'
       - 'scripts/edition_visuals.py'
       - 'tests/test_edition_visuals.py'
+      - 'tests/test_publication_verification.py'
+      - 'tests/test_synthesis_revision.py'
       - 'tests/test_visual_work_queue.py'
       - 'tests/validate_article_ui.cjs'
       - 'tests/validate_weekly_issue.cjs'
@@ -60,6 +69,8 @@ jobs:
           python -m unittest discover -s tests -p test_evidence_visual_types.py
           python -m unittest discover -s tests -p test_visual_work_queue.py
           python -m unittest discover -s tests -p test_edition_visuals.py
+          python -m unittest discover -s tests -p test_publication_verification.py
+          python -m unittest discover -s tests -p test_synthesis_revision.py
           python -m unittest discover -s tests -p test_reader_export.py
           python -m unittest discover -s tests -p test_newsletter_feed.py
           node tests/validate_article_ui.cjs
@@ -78,7 +89,8 @@ jobs:
       - name: Collect regenerated tracked files
         run: |
           mkdir -p "$RUNNER_TEMP/visual-review/projection"
-          git diff --name-only --diff-filter=M -z -- data |
+          # Retain generated edition/feed bytes as well as article projections.
+          git diff --name-only --diff-filter=M -z -- data issue-feed.xml newsletter.html issues/ |
             while IFS= read -r -d '' changed; do
               cp --parents "$changed" "$RUNNER_TEMP/visual-review/projection"
             done
@@ -104,6 +116,8 @@ jobs:
           allowed = {
               'data/editorial-weekly.json', 'data/public-weekly.json',
               'data/public-library.json', 'data/reading-review.json',
+              'data/public-issue.json', 'data/public-featured-issue.json',
+              'data/issue-feed.json',
               'data/article-art-state.json', 'data/headline-review-queue.json',
               'data/source-quality-audit.json',
               'data/visual-work-queue.json',

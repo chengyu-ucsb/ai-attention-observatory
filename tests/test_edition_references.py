@@ -157,7 +157,9 @@ class ReferenceSelectionTests(unittest.TestCase):
         schema = model.create_chat_completion.call_args_list[1].kwargs['response_format']['schema']
         self.assertEqual(set(schema['properties']['evidence']['required']), {'S1', 'S2'})
         self.assertNotIn('S2-A01', schema['properties']['evidence']['properties']['S1']['enum'])
-        self.assertEqual(set(schema['properties']['source_notes']['required']), {'S1', 'S2'})
+        self.assertNotIn('source_notes', schema['properties'])
+        self.assertIn('paragraphs', schema['properties'])
+        self.assertEqual(set(schema['properties']['citations']['required']), {'S1', 'S2'})
         self.assertTrue(all(anchor['quote'] for section in result['signals'] for anchor in section['evidence']))
         self.assertEqual([c['key'] for c in result['tension']['citations']], ['S1'])
         self.assertEqual({a['key'] for a in result['tension']['evidence']}, {'S1'})

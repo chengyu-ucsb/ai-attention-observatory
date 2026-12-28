@@ -8,6 +8,10 @@ from __future__ import annotations
 
 from copy import deepcopy
 import html
+import json
+import re
+from hashlib import sha256
+from original_readings import publication_digest
 
 from build_visuals import (REVIEWED_KINDS, reviewed_visual, safe_source_url,
                            valid_visual_structure, visual_digest)
@@ -85,6 +89,199 @@ def edition_evidence_visuals(issue, records):
         if page is not None:
             selected[identity] = page
     return selected
+
+
+WEEKLY_FIELDS = ('id', 'kind', 'title', 'description', 'headers', 'rows', 'caption',
+                 'row_source_ids', 'sources')
+WEEKLY_SOURCE_FIELDS = ('id', 'reading_sha256', 'locator', 'attribution')
+
+
+def weekly_visual_digest(spec):
+    """Bind the editorial display and all source receipts, excluding review notes."""
+    return sha256(json.dumps({k: v for k, v in spec.items() if k != 'review'},
+                            ensure_ascii=False, sort_keys=True,
+                            separators=(',', ':')).encode()).hexdigest()
+
+
+def weekly_reading_digest(record):
+    """Use the same reading identity as the reviewed-edition correction boundary."""
+    note = record.get('original_reading')
+    if note:
+        return publication_digest(note)
+    return sha256(json.dumps(record.get('reading'), ensure_ascii=False,
+                             sort_keys=True).encode()).hexdigest()
+
+
+def valid_weekly_visual_structure(spec):
+    """A qualitative, attributed comparison; never a pooled scale or effect chart."""
+    def text(value, maximum=600):
+        return isinstance(value, str) and bool(value.strip()) and len(value) <= maximum
+    if not isinstance(spec, dict) or set(spec) != set(WEEKLY_FIELDS) | {'review'}:
+        return False
+    if (spec.get('kind') != 'weekly_comparison'
+            or not re.fullmatch(r'[a-z][a-z0-9-]{0,59}', str(spec.get('id', '')))
+            or not all(text(spec.get(key)) for key in ('title', 'description', 'caption'))):
+        return False
+    headers, rows = spec.get('headers'), spec.get('rows')
+    if (not isinstance(headers, list) or not 2 <= len(headers) <= 4
+            or not all(text(value, 100) for value in headers)
+            or not isinstance(rows, list) or not 2 <= len(rows) <= 6
+            or not all(isinstance(row, list) and len(row) == len(headers)
+                       and all(text(value, 300) for value in row) for row in rows)):
+        return False
+    sources = spec.get('sources')
+    if (not isinstance(sources, list) or not 2 <= len(sources) <= 12
+            or not all(isinstance(source, dict) and set(source) == set(WEEKLY_SOURCE_FIELDS)
+                       and all(text(source.get(key)) for key in ('id', 'locator', 'attribution'))
+                       and isinstance(source.get('reading_sha256'), str)
+                       and re.fullmatch(r'[0-9a-f]{64}', source['reading_sha256'])
+                       for source in sources)):
+        return False
+    ids = {source['id'] for source in sources}
+    bindings = spec.get('row_source_ids')
+    if (len(ids) != len(sources) or not isinstance(bindings, list) or len(bindings) != len(rows)
+            or not all(isinstance(keys, list) and keys and all(isinstance(key, str) for key in keys)
+                       and len(keys) == len(set(keys)) and set(keys) <= ids for keys in bindings)
+            or set(key for keys in bindings for key in keys) != ids):
+        return False
+    review = spec.get('review') or {}
+    return (isinstance(review, dict) and review.get('kind') == 'source-checked-editorial'
+            and review.get('status') == 'accepted'
+            and review.get('payload_sha256') == weekly_visual_digest(spec))
+
+
+def weekly_visual_record(spec, issue, records):
+    """A changed, ambiguous or withdrawn reading withdraws the weekly comparison."""
+    if not valid_weekly_visual_structure(spec):
+        return None
+    shelf = {source.get('id'): source for source in issue.get('sources', [])}
+    by_id = {}
+    for record in records or []:
+        by_id.setdefault(record.get('doi') or record.get('url'), []).append(record)
+    links = []
+    for source in spec['sources']:
+        identity = source['id']
+        matches = by_id.get(identity, [])
+        if identity not in shelf or len(matches) != 1:
+            return None
+        record = matches[0]
+        reading = record.get('reading') or {}
+        if (record.get('title') != shelf[identity].get('title')
+                or reading.get('level') in (None, 'citation_only')
+                or weekly_reading_digest(record) != source['reading_sha256']):
+            return None
+        original = (record.get('original_reading') or {}).get('source') or {}
+        url = original.get('url') or reading.get('source_url') or shelf[identity].get('source_url') or shelf[identity].get('url')
+        if not safe_source_url(url):
+            return None
+        links.append({'id': identity, 'url': url, 'title': record['title'],
+                      'attribution': source['attribution'], 'locator': source['locator']})
+    public = pick(spec, WEEKLY_FIELDS)
+    public['review'] = pick(spec['review'], ('kind', 'status', 'payload_sha256'))
+    return {'kind': 'weekly_synthesis', 'visual': public, 'source_links': links}
+
+
+def edition_visual_plan(issue, records, *, evidence=None):
+    """Separate a newsletter's editorial visual choices from its article figures.
+
+    Old editions keep their published selection behavior. An explicit plan never
+    falls back to unrelated article figures when a chosen comparison is held.
+    """
+    article = edition_evidence_visuals(issue, records) if evidence is None else evidence
+    sections = [('signal-' + str(index), section)
+                for index, section in enumerate(issue.get('signals', []), 1)]
+    sections += [('edition-supplement-' + str(index), section)
+                 for index, section in enumerate(issue.get('supplements', []), 1)]
+    selection = issue.get('visual_selection')
+    if issue.get('status') != 'published':
+        return {'version': 1, 'mode': 'editorial' if selection is not None else 'article_legacy',
+                'overview': [], 'sections': {name: [] for name, _ in sections}, 'visuals': {}, 'held': []}
+    if selection is None:
+        grouped = {name: list(dict.fromkeys(key for key in section.get('source_ids', [])
+                                           if key in article)) for name, section in sections}
+        first = next((keys[0] for keys in grouped.values() if keys), None)
+        return {'version': 1, 'mode': 'article_legacy', 'overview': [first] if first else [],
+                'sections': grouped, 'visuals': article, 'held': []}
+    if (not isinstance(selection, dict) or not {'version', 'overview', 'sections', 'visuals'} <= set(selection)
+            or set(selection) - {'version', 'overview', 'sections', 'visuals', 'review'}
+            or selection.get('version') != 1 or not isinstance(selection.get('sections'), dict)
+            or set(selection['sections']) != {name for name, _ in sections}
+            or not isinstance(selection.get('visuals'), list)):
+        raise ValueError('Invalid weekly visual selection contract')
+    decision = selection.get('review')
+    if 'review' in selection and (not isinstance(decision, dict)
+            or set(decision) != {'status', 'rationale'}
+            or decision.get('status') not in ('needs_review', 'accepted')
+            or not isinstance(decision.get('rationale'), str)
+            or not decision['rationale'].strip() or len(decision['rationale']) > 1000):
+        raise ValueError('Weekly visual choice needs a review status and specific rationale')
+    selection_holds = ([{'id': 'weekly:selection', 'reason': 'editorial_selection_review_pending'}]
+                       if decision and decision['status'] == 'needs_review' else [])
+    known = {source.get('id') for source in issue.get('sources', [])}
+    declared = set()
+    accepted = dict(article)
+    for spec in selection['visuals']:
+        if not isinstance(spec, dict) or not isinstance(spec.get('id'), str):
+            raise ValueError('Weekly comparison requires a stable visual ID')
+        key = 'weekly:' + spec['id']
+        if key in declared or key in known:
+            raise ValueError('Duplicate weekly visual ID')
+        declared.add(key)
+        projected = weekly_visual_record(spec, issue, records)
+        if projected is not None:
+            accepted[key] = projected
+    known |= declared
+    choices = [selection.get('overview')] + list(selection['sections'].values())
+    if not all(isinstance(keys, list) and len(keys) <= 3
+               and all(isinstance(key, str) and key in known for key in keys)
+               and len(keys) == len(set(keys)) for keys in choices):
+        raise ValueError('Weekly visual selection names an unknown or duplicate figure')
+    used = set(key for keys in choices for key in keys)
+    if declared - used:
+        raise ValueError('Weekly visual selection contains an unused comparison')
+    return {'version': 1, 'mode': 'editorial',
+            'overview': [key for key in selection['overview'] if key in accepted],
+            'sections': {name: [key for key in keys if key in accepted]
+                         for name, keys in selection['sections'].items()},
+            'visuals': {key: accepted[key] for key in sorted(used) if key in accepted},
+            'held': selection_holds + [{'id': key, 'reason': ('weekly_comparison_requires_source_or_display_review'
+                                          if key in declared else 'selected_article_figure_requires_review')}
+                     for key in sorted(used - accepted.keys())]}
+
+
+def render_weekly_visual(record):
+    spec = record.get('visual') or {}
+    links = record.get('source_links') or []
+    if (record.get('kind') != 'weekly_synthesis' or not valid_weekly_visual_structure(spec)
+            or {source.get('id') for source in links} != {source['id'] for source in spec['sources']}
+            or not all(safe_source_url(source.get('url')) for source in links)):
+        return ''
+    numbered = {source['id']: index for index, source in enumerate(links, 1)}
+    head = ''.join('<th scope="col">' + esc(value) + '</th>' for value in spec['headers'])
+    rows = []
+    for row, keys in zip(spec['rows'], spec['row_source_ids']):
+        references = ', '.join(str(numbered[key]) for key in keys)
+        cells = '<th scope="row"><span class="weekly-cell-value">' + esc(row[0]) + '</span><span class="weekly-row-sources">Sources ' + references + '</span></th>'
+        cells += ''.join('<td data-label="' + esc(label) + '">' + esc(value) + '</td>'
+                         for label, value in zip(spec['headers'][1:], row[1:]))
+        rows.append('<tr>' + cells + '</tr>')
+    sources = ''.join('<li><a href="' + esc(source['url']) + '" title="'
+                      + esc(source['title'] + ' · ' + source['locator'])
+                      + '">' + esc(source['attribution']) + '</a></li>' for source in links)
+    return ('<figure class="edition-evidence weekly-synthesis-visual" data-visual-id="' + esc(spec['id'])
+            + '" data-weekly-visual="true"><p class="edition-evidence-kind">Across this week’s readings</p><h3>'
+            + esc(spec['title']) + '</h3><p class="edition-evidence-intro">' + esc(spec['description'])
+            + '</p><div class="edition-evidence-table"><table><thead><tr>' + head
+            + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div><figcaption><p>'
+            + esc(spec['caption']) + '</p><ol class="weekly-visual-sources">' + sources
+            + '</ol></figcaption></figure>')
+
+
+def plan_visual_html(plan, location):
+    keys = plan.get('overview', []) if location == 'overview' else plan.get('sections', {}).get(location, [])
+    return ''.join(render_weekly_visual(plan['visuals'][key])
+                   if plan['visuals'][key].get('kind') == 'weekly_synthesis'
+                   else render_evidence_visual(plan['visuals'][key]) for key in keys)
 
 
 def esc(value):
@@ -210,6 +407,8 @@ EVIDENCE_STYLE = '''
 .edition-evidence-fill{display:block;height:100%;background:#b6001c}.edition-evidence-fill.series-2{background:#65585d}
 .edition-evidence-value{font:600 var(--type-body)/1.4 var(--font-interface);font-variant-numeric:tabular-nums}
 .edition-evidence-scale{font-size:var(--type-small);margin:16px 0 0}
+.weekly-row-sources{display:block;margin-top:8px;font-weight:400;font-size:var(--type-small);color:#65585d}
+.weekly-visual-sources{padding-left:24px;margin:12px 0 0}.weekly-visual-sources li{margin:8px 0}
 .edition-evidence-values{margin:14px 0 0}.edition-evidence-values summary{padding-bottom:0}
 @media(max-width:600px){
  .edition-evidence{padding:18px 14px;margin-inline:0}

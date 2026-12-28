@@ -9,7 +9,8 @@ from email.utils import format_datetime
 from reading_headlines import genre_label, reader_genre, reader_headline
 from build_issue import citation_url, validate_issue_citations, validate_section_citations
 from build_reader import encoded
-from edition_visuals import EVIDENCE_STYLE, edition_evidence_visuals, section_evidence_visuals
+from edition_visuals import (EVIDENCE_STYLE, edition_evidence_visuals, section_evidence_visuals,
+                            edition_visual_plan, plan_visual_html)
 from reader_issue import feed_snapshot
 from hashlib import sha256
 import html
@@ -394,12 +395,12 @@ def source_layer(issue,ids,key):
     return ('<details class="source-links" data-edition-layer="'+esc(key)+'"><summary>Sources behind this theme · '+str(len(ids))+'</summary>'
             +source_links(issue,ids)+'</details>')
 
-def signal_cards(issue, evidence=None):
-    return ''.join('<section class="signal edition-panel" id="signal-'+str(i)+'" data-edition-panel tabindex="-1">'+section_label('Theme '+str(i).zfill(2))+'<h2>'+esc(s['title'])+'</h2>'+section_evidence_visuals(s,evidence)+render_text(s['text'],issue,s)+source_layer(issue,s.get('source_ids',[]),'signal-'+str(i)+'-sources')+'</section>' for i,s in enumerate(issue.get('signals',[]),1))
+def signal_cards(issue, evidence=None, plan=None):
+    return ''.join('<section class="signal edition-panel" id="signal-'+str(i)+'" data-edition-panel tabindex="-1">'+section_label('Theme '+str(i).zfill(2))+'<h2>'+esc(s['title'])+'</h2>'+(plan_visual_html(plan,'signal-'+str(i)) if plan is not None else section_evidence_visuals(s,evidence))+render_text(s['text'],issue,s)+source_layer(issue,s.get('source_ids',[]),'signal-'+str(i)+'-sources')+'</section>' for i,s in enumerate(issue.get('signals',[]),1))
 
-def supplement_cards(issue, evidence=None):
+def supplement_cards(issue, evidence=None, plan=None):
     return ''.join('<section class="signal supplementary-analysis edition-panel" id="edition-supplement-'+str(i)+'" data-edition-panel tabindex="-1"><h2>'+esc(section['title'])+'</h2>'
-        +section_evidence_visuals(section,evidence)+render_text(section['text'],issue,section)
+        + (plan_visual_html(plan,'edition-supplement-'+str(i)) if plan is not None else section_evidence_visuals(section,evidence))+render_text(section['text'],issue,section)
         +source_layer(issue,section.get('source_ids',[]),'supplement-'+str(i)+'-sources')+'</section>'
         for i,section in enumerate(issue.get('supplements',[]),1))
 
@@ -442,8 +443,11 @@ def render_issue(issue, asset_prefix="", *, evidence_records=None):
         return top_html({'subject':'The Attention Brief · Ideas about AI and attention'},asset_prefix)+'<h1>A place for ideas about attention.</h1><p>Explore the research library while new editions are published.</p></main></body></html>'
     validate_issue_citations(issue)
     evidence=edition_evidence_visuals(issue,evidence_records)
-    return (top_html(issue,asset_prefix,extra_style=EVIDENCE_STYLE if evidence else '')+opening(issue)+overview(issue)+'<div class="edition-layout">'
-            +reader_controls(issue)+'<div class="edition-reading">'+signal_cards(issue,evidence)+supplement_cards(issue,evidence)+question_and_try(issue)+bottom(issue))
+    plan=edition_visual_plan(issue,evidence_records,evidence=evidence)
+    lead = ('<section class="edition-weekly-overview" aria-label="Across this week’s readings">'
+            + plan_visual_html(plan,'overview') + '</section>') if plan['mode']=='editorial' and plan['overview'] else ''
+    return (top_html(issue,asset_prefix,extra_style=EVIDENCE_STYLE if plan['visuals'] else '')+opening(issue)+overview(issue)+lead+'<div class="edition-layout">'
+            +reader_controls(issue)+'<div class="edition-reading">'+signal_cards(issue,evidence,plan)+supplement_cards(issue,evidence,plan)+question_and_try(issue)+bottom(issue))
 
 def render_index(issues):
     links = []

@@ -55,19 +55,124 @@ def with_evidence_options(sources):
     return [{**source, 'evidence_options': source_options(source)} for source in sources]
 
 
+def integrated_paragraph_schema(sources, *, maximum_paragraphs=3):
+    """Every public sentence retains its factual or interpretive source scope."""
+    keys = [source['key'] for source in sources]
+    sentence = strict_object({
+        'text': prose_words(5, 45),
+        'kind': {'type': 'string', 'enum': ['evidence', 'synthesis', 'question']},
+        'keys': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(keys)),
+                 'uniqueItems': True, 'items': {'type': 'string', 'enum': keys}},
+    })
+    return {'type': 'array', 'minItems': 1, 'maxItems': maximum_paragraphs,
+            'items': strict_object({'sentences': {
+                'type': 'array', 'minItems': 2, 'maxItems': 6, 'items': sentence}})}
+
+
+def plan_response_schema(sources):
+    prose = QUALITATIVE_PROSE
+    keys = [source['key'] for source in sources]
+    theme = strict_object({
+        'short': prose, 'title': prose,
+        'question': prose_words(6, 35),
+        'relationship': {'type': 'string', 'enum': ['complement', 'qualify', 'challenge', 'distinguish', 'focused']},
+        'editorial_value': prose_words(10, 45),
+        'comparison_boundary': prose_words(8, 45),
+        'keys': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(keys)),
+                 'uniqueItems': True, 'items': {'type': 'string', 'enum': keys}},
+        'source_roles': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(keys)),
+            'items': strict_object({'key': {'type': 'string', 'enum': keys},
+                                    'role': prose_words(8, 30)})},
+    })
+    return strict_object({'themes': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': theme}})
+
+
 def section_response_schema(sources):
-    # Formatting and attribution are software responsibilities. Keep numbers
-    # out of this short qualitative synthesis instead of making the model
-    # spend a correction attempt on an unneeded author/year citation.
+    # Source notes stay in the evidence packet. Public paragraphs follow the
+    # comparison, with explicit sentence bindings instead of source-by-source blocks.
     prose = QUALITATIVE_PROSE
     return strict_object({
         'short': prose,
         'title': prose,
-        'source_notes': strict_object({source['key']: prose_words(40, 90) for source in sources}),
-        'comparison': prose_words(35, 70),
+        'paragraphs': integrated_paragraph_schema(sources),
+        'citations': strict_object({source['key']: prose for source in sources}),
         'evidence': strict_object({source['key']: {'type': 'string', 'enum': list(source_options(source))}
                                    for source in sources}),
     })
+
+
+def validate_claim_bindings(section, allowed_keys=None):
+    """Reject missing, altered or partial mappings before any source review."""
+    bindings = section.get('claim_bindings')
+    if not isinstance(bindings, list) or not bindings:
+        raise ValueError('Integrated prose needs an explicit binding for every sentence')
+    texts, used = [], set()
+    for binding in bindings:
+        if not isinstance(binding, dict) or set(binding) != {'text', 'kind', 'keys'}:
+            raise ValueError('Each claim binding needs text, kind and source keys')
+        text, kind, keys = binding['text'], binding['kind'], binding['keys']
+        if not isinstance(text, str) or len(text.split()) < 5:
+            raise ValueError('Each bound sentence needs substantive text')
+        if re.search(r'\bS\d+\b', text):
+            raise ValueError('Source keys belong in bindings, not public prose')
+        if kind not in ('evidence', 'synthesis', 'question'):
+            raise ValueError('Distinguish source evidence, editorial synthesis and questions')
+        if (not isinstance(keys, list) or not 1 <= len(keys) <= 3
+                or any(not isinstance(key, str) for key in keys) or len(set(keys)) != len(keys)):
+            raise ValueError('Claim source keys must be distinct and explicit')
+        if kind == 'evidence' and len(keys) != 1:
+            raise ValueError('Bind a source-specific factual sentence to exactly one source')
+        if allowed_keys is not None and not set(keys) <= set(allowed_keys):
+            raise ValueError('A claim refers to an ineligible source')
+        texts.append(text); used.update(keys)
+    if ' '.join(' '.join(texts).split()) != ' '.join(section.get('text', '').split()):
+        raise ValueError('Claim bindings must cover the complete public text in order')
+    return used
+
+
+def resolve_integrated_paragraphs(section, sources, *, require_all=True):
+    """Flatten authored paragraphs without adding claims or source introductions."""
+    result = dict(section)
+    if any(name in result for name in ('text', 'source_notes', 'comparison', 'claim_bindings')):
+        raise ValueError('Do not mix integrated paragraphs with legacy prose fields')
+    paragraphs = result.pop('paragraphs')
+    if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 3:
+        raise ValueError('Use one to three integrated paragraphs')
+    texts, bindings = [], []
+    for paragraph in paragraphs:
+        if not isinstance(paragraph, dict) or set(paragraph) != {'sentences'}:
+            raise ValueError('Each paragraph needs its ordered sentences')
+        sentences = paragraph['sentences']
+        if not isinstance(sentences, list) or not 2 <= len(sentences) <= 6:
+            raise ValueError('Develop a paragraph with two to six bound sentences')
+        current = []
+        for sentence in sentences:
+            if not isinstance(sentence, dict) or not isinstance(sentence.get('text'), str):
+                raise ValueError('Each sentence needs its text and explicit source scope')
+            binding = {**sentence, 'text': normalize_digits(sentence['text'].strip())}
+            bindings.append(binding); current.append(binding['text'])
+        texts.append(' '.join(current))
+    result['text'] = '\n\n'.join(texts)
+    result['claim_bindings'] = bindings
+    allowed = [source['key'] for source in sources]
+    used = validate_claim_bindings(result, allowed)
+    if require_all and used != set(allowed):
+        raise ValueError('Every selected source must contribute to the public comparison')
+    citations = result.get('citations')
+    if isinstance(citations, dict):
+        exact_keys(citations, used, 'Integrated citations')
+        citations = [{'key': key, 'text': phrase} for key, phrase in citations.items()]
+    if (not isinstance(citations, list) or any(not isinstance(c, dict) for c in citations)
+            or {c.get('key') for c in citations} != used
+            or len(citations) != len(used)
+            or any(not isinstance(c.get('text'), str) or not c['text'].strip() for c in citations)):
+        raise ValueError('Link each contributing source with an explicit citation span')
+    for citation in citations:
+        if not any(citation['text'] in binding['text'] and citation['key'] in binding['keys']
+                   for binding in bindings):
+            raise ValueError('Citation span must identify a claim bound to that same source')
+    result['citations'] = citations
+    return result
 
 
 def depth_label(source):
@@ -110,6 +215,8 @@ def resolve_section_references(section, sources):
     """
     result = dict(section)
     keys = [source['key'] for source in sources]
+    if 'paragraphs' in result:
+        result = resolve_integrated_paragraphs(result, sources)
     notes = result.get('source_notes')
     if notes is not None:
         if not isinstance(notes, dict) or 'text' in result or 'citations' in result:
@@ -180,6 +287,11 @@ def source_claims(draft, source):
         if source['key'] not in {a['key'] for a in section['evidence']}:
             continue
         text = section.get('text', '')
+        if 'claim_bindings' in section:
+            validate_claim_bindings(section, {a['key'] for a in section['evidence']})
+            claims.extend(binding['text'] for binding in section['claim_bindings']
+                          if source['key'] in binding['keys'])
+            continue
         citations = [c for c in section.get('citations', []) if c.get('text')]
         own = [c['text'] for c in citations if c.get('key') == source['key']
                or c.get('source') == source['title']]
@@ -208,6 +320,9 @@ def review_response_schema(draft, packet, criteria):
     return strict_object({
         'review_protocol': {'type': 'integer', 'enum': [2]},
         'decision': {'type': 'string', 'enum': ['pass', 'revise']},
+        'revision_targets': {'type': 'array', 'uniqueItems': True,
+            'items': {'type': 'string', 'enum': ['frame'] +
+                      ['theme:' + str(i + 1) for i in range(len(draft.get('signals', [])))]}},
         'checks': strict_object({criterion: strict_object({
             'pass': {'type': 'boolean'}, 'reason': reason_schema(),
             'example_id': {'type': 'string', 'enum': passages},
@@ -252,15 +367,17 @@ def frame_response_schema(sources):
     prose = QUALITATIVE_PROSE
     return strict_object({
         'headline': prose_words(5, 15), 'deck': prose_words(20, 45), 'letter': prose_words(75, 120),
-        'tension': strict_object({'title': prose,
-            'source_notes': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(sources)),
+        'tension': strict_object({
+            'title': prose,
+            'paragraphs': integrated_paragraph_schema(sources, maximum_paragraphs=2),
+            'citations': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(sources)),
                 'items': strict_object({'key': {'type': 'string', 'enum': [s['key'] for s in sources]},
-                                        'note': prose_words(28, 40)})},
-            'question': prose_words(42, 60)}),
+                                       'text': prose})},
+        }),
         'experiment': strict_object({'title': prose_words(3, 12), 'text': prose_words(20, 50)}),
-        'closer':prose_words(10, 35),
-        'glossary':{'type':'array', 'maxItems':5,
-                    'items':strict_object({'term':prose,'definition':prose})},
+        'closer': prose_words(10, 35),
+        'glossary': {'type': 'array', 'maxItems': 5,
+                    'items': strict_object({'term': prose, 'definition': prose})},
     })
 
 
@@ -269,6 +386,9 @@ def resolve_frame_references(frame, sources):
     from copy import deepcopy
     result = deepcopy(frame)
     tension = result.get('tension', {})
+    if 'paragraphs' in tension:
+        result['tension'] = resolve_integrated_paragraphs(tension, sources, require_all=False)
+        return result
     labels = source_labels(sources)
     if 'source_notes' in tension:
         notes = tension.pop('source_notes')

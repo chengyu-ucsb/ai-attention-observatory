@@ -14,6 +14,7 @@ from validate_observatory_browser import ROOT, server
 sys.path.insert(0, str(ROOT / 'scripts'))
 from article_art import canonical_identity
 from build_visuals import REVIEWED_KINDS, visual_digest
+from edition_visuals import edition_visual_plan
 
 
 def data(name, ref=None):
@@ -105,19 +106,85 @@ def check_figure(page, figure, visual):
     page.emulate_media(media='screen')
 
 
+def check_synthesis_figure(page, figure, record, *, permanent=False):
+    visual = record['visual']
+    expect(figure.locator('h3')).to_have_text(visual['title'])
+    expect(figure.locator('.edition-evidence-intro' if permanent else '.figure-intro')).to_have_text(visual['description'])
+    expect(figure.locator('figcaption > p')).to_have_text(visual['caption'])
+    expect(figure.locator('.weekly-visual-sources a')).to_have_text(
+        [source['attribution'] for source in record['source_links']])
+    for index, source in enumerate(record['source_links']):
+        expect(figure.locator('.weekly-visual-sources a').nth(index)).to_have_attribute('href', source['url'])
+        expect(figure.locator('.weekly-visual-sources a').nth(index)).to_have_attribute(
+            'title', source['title'] + ' · ' + source['locator'])
+    table = figure.locator('table')
+    expect(table).to_be_visible()
+    expect(table.locator('thead th')).to_have_text(visual['headers'])
+    expect(table.locator('tbody tr')).to_have_count(len(visual['rows']))
+    numbers = {source['id']: index for index, source in enumerate(visual['sources'], 1)}
+    for index, row in enumerate(visual['rows']):
+        cells = table.locator('tbody tr').nth(index)
+        expect(cells.locator('.weekly-cell-value')).to_have_text(row[0])
+        expect(cells.locator('td')).to_have_text(row[1:])
+        references = 'Sources ' + ', '.join(str(numbers[key]) for key in visual['row_source_ids'][index])
+        expect(cells.locator('.weekly-row-sources')).to_have_text(references)
+    assert figure.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), ('weekly comparison overflow', visual['id'])
+    page.emulate_media(media='print')
+    expect(table).to_be_visible()
+    page.emulate_media(media='screen')
+
+
+def check_static_figure(page, figure, record):
+    visual = record['visual']
+    if record.get('kind') == 'weekly_synthesis':
+        check_synthesis_figure(page, figure, record, permanent=True)
+        return
+    expect(figure.locator('h3')).to_have_text(visual['title'])
+    expect(figure.locator('.edition-evidence-intro')).to_have_text(visual['description'])
+    expect(figure.locator('figcaption')).to_contain_text(visual['caption'])
+    expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
+    if visual['kind'] == 'reviewed_comparison':
+        if visual.get('chart'):
+            values = [value for row in visual['rows'] for value in row[1:]]
+            expect(figure.locator('.edition-evidence-value')).to_have_text(values)
+            figure.locator('.edition-evidence-values summary').press('Enter')
+        if visual.get('layout') == 'cards' and not visual.get('chart'):
+            cards = figure.locator('.edition-evidence-card')
+            expect(cards).to_have_count(len(visual['rows']))
+            for index, row in enumerate(visual['rows']):
+                expect(cards.nth(index).locator('h4')).to_have_text(row[0])
+                expect(cards.nth(index).locator('dd')).to_have_text(row[1:])
+        else:
+            table = figure.locator('table')
+            expect(table).to_be_visible()
+            expect(table.locator('thead th')).to_have_text(visual['headers'])
+            expect(table.locator('tbody tr')).to_have_count(len(visual['rows']))
+            for index, row in enumerate(visual['rows']):
+                expect(table.locator('tbody tr').nth(index).locator('th, td')).to_have_text(row)
+    elif visual['kind'] == 'reviewed_sequence':
+        expect(figure.locator('.edition-evidence-steps h4')).to_have_text([step['title'] for step in visual['steps']])
+        expect(figure.locator('.edition-evidence-steps p')).to_have_text([step['detail'] for step in visual['steps']])
+    else:
+        expect(figure.locator('.edition-evidence-definitions dt')).to_have_text([node['title'] for node in visual['nodes']])
+        expect(figure.locator('.edition-evidence-definitions dd')).to_have_text([node['detail'] for node in visual['nodes']])
+        for edge in visual['edges']:
+            expect(figure.locator('table')).to_contain_text(edge['label'])
+    assert figure.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), ('permanent figure overflow', visual['id'])
+
+
 def check_weekly_figures(page, url, public, screenshots=None):
-    """An accepted source visual must actually reach both weekly reading surfaces."""
+    """Check the intended weekly selection independently of article-figure coverage."""
     issue = data('public-featured-issue')
     if issue.get('status') != 'published':
         return
     manifest = json.loads((ROOT / 'data/reader-manifest.json').read_text())
-    accepted = manifest.get('evidence_visuals', {})
-    expected = {}
-    for key, row in accepted.items():
+    for key, row in manifest.get('evidence_visuals', {}).items():
         identity = canonical_identity(row)
-        assert identity in public, f'Edition visual is outside the published library: {key}'
-        assert visual_digest(row['visual']) == visual_digest(public[identity]['visual']), f'Duplicate or stale edition visual: {key}'
-        expected[key] = row['visual']
+        assert identity in public, f'Edition article visual is outside the published library: {key}'
+        assert visual_digest(row['visual']) == visual_digest(public[identity]['visual']), f'Stale article receipt: {key}'
+    plan = edition_visual_plan(issue, list(public.values()))
+    assert manifest.get('edition_visuals') == plan, 'Weekly selection does not match source-bound editorial choices'
+    expected = plan['visuals']
     page.goto(url.rstrip('/') + '/#issue')
     expect(page.locator('#issue-section')).to_have_attribute('data-active-section', 'overview')
     cards = page.locator('#issue-takeaways .takeaway-card')
@@ -125,29 +192,35 @@ def check_weekly_figures(page, url, public, screenshots=None):
     if cards.count():
         expect(cards.first.locator('.takeaway-summary')).to_be_visible()
         expect(cards.locator('.flip-toggle')).to_have_count(0)
-    featured = next((key for signal in issue.get('signals', [])
-                     for key in signal.get('source_ids', []) if key in expected), None)
     overview = page.locator('#issue-map .reviewed-evidence')
-    if featured:
-        expect(overview).to_have_count(1)
-        expect(overview).to_be_visible()
-        check_figure(page, overview, expected[featured])
+    expect(overview).to_have_count(len(plan['overview']))
+    for key in plan['overview']:
+        record = expected[key]
+        figure = overview.filter(has=page.locator('h3', has_text=record['visual']['title']))
+        expect(figure).to_be_visible()
+        if record.get('kind') == 'weekly_synthesis':
+            check_synthesis_figure(page, figure, record)
+        else:
+            check_figure(page, figure, record['visual'])
         if screenshots:
             screenshots.mkdir(parents=True, exist_ok=True)
-            overview.screenshot(path=screenshots / f'weekly-overview-{page.viewport_size["width"]}.png')
-    else:
-        expect(overview).to_have_count(0)
+            name = hashlib.sha256(key.encode()).hexdigest()[:12]
+            figure.screenshot(path=screenshots / f'weekly-overview-{name}-{page.viewport_size["width"]}.png')
     if issue.get('signals'):
         page.locator('#issue-section [data-section="themes"]').click()
     for index, signal in enumerate(issue.get('signals', [])):
         page.locator(f'#issue-theme [data-section="{index}"]').click()
         panel = page.locator('#issue-signals > .issue-signal:visible')
-        keys = [key for key in signal.get('source_ids', []) if key in expected]
+        keys = plan['sections']['signal-' + str(index + 1)]
         expect(panel.locator('.reviewed-evidence')).to_have_count(len(keys))
         for key in keys:
-            figure = panel.locator(f'.reviewed-evidence[data-visual-id="{expected[key]["id"]}"]')
+            record = expected[key]
+            figure = panel.locator(f'.reviewed-evidence[data-visual-id="{record["visual"]["id"]}"]')
             expect(figure).to_be_visible()
-            check_figure(page, figure, expected[key])
+            if record.get('kind') == 'weekly_synthesis':
+                check_synthesis_figure(page, figure, record)
+            else:
+                check_figure(page, figure, record['visual'])
             if screenshots:
                 name = hashlib.sha256(key.encode()).hexdigest()[:12]
                 figure.screenshot(path=screenshots / f'weekly-theme-{index + 1}-{name}-{page.viewport_size["width"]}.png')
@@ -155,59 +228,36 @@ def check_weekly_figures(page, url, public, screenshots=None):
     if not expected:
         return
     page.goto(url.rstrip('/') + '/issues/' + issue['edition_date'] + '.html')
-    sections = [('signal-' + str(index), section)
-                for index, section in enumerate(issue.get('signals', []), 1)]
-    sections += [('edition-supplement-' + str(index), section)
-                 for index, section in enumerate(issue.get('supplements', []), 1)]
-    for panel_id, section in sections:
+    lead = page.locator('.edition-weekly-overview .edition-evidence')
+    keys = plan['overview'] if plan['mode'] == 'editorial' else []
+    expect(lead).to_have_count(len(keys))
+    for key in keys:
+        record = expected[key]
+        figure = lead.filter(has=page.locator('h3', has_text=record['visual']['title']))
+        expect(figure).to_be_visible()
+        check_static_figure(page, figure, record)
+        if screenshots:
+            name = hashlib.sha256(key.encode()).hexdigest()[:12]
+            figure.screenshot(path=screenshots / f'weekly-permanent-overview-{name}-{page.viewport_size["width"]}.png')
+    for panel_id, keys in plan['sections'].items():
         page.locator(f'#edition-section [data-edition-target="{panel_id}"]').press('Enter')
         panel = page.locator('#' + panel_id)
         expect(panel).to_be_visible()
         expect(page.locator('#edition-section')).to_have_attribute('data-active-section', panel_id)
-        keys = list(dict.fromkeys(key for key in section.get('source_ids', []) if key in expected))
         expect(panel.locator('.edition-evidence')).to_have_count(len(keys))
         for key in keys:
-            visual = expected[key]
-            figure = panel.locator(f'[data-visual-id="{visual["id"]}"]')
+            record = expected[key]
+            figure = panel.locator(f'[data-visual-id="{record["visual"]["id"]}"]')
             expect(figure).to_be_visible()
-            expect(figure.locator('h3')).to_have_text(visual['title'])
-            expect(figure.locator('.edition-evidence-intro')).to_have_text(visual['description'])
-            expect(figure.locator('figcaption')).to_contain_text(visual['caption'])
-            expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
-            if visual['kind'] == 'reviewed_comparison':
-                if visual.get('chart'):
-                    values = [value for row in visual['rows'] for value in row[1:]]
-                    expect(figure.locator('.edition-evidence-value')).to_have_text(values)
-                    figure.locator('.edition-evidence-values summary').press('Enter')
-                if visual.get('layout') == 'cards' and not visual.get('chart'):
-                    cards = figure.locator('.edition-evidence-card')
-                    expect(cards).to_have_count(len(visual['rows']))
-                    for index, row in enumerate(visual['rows']):
-                        expect(cards.nth(index).locator('h4')).to_have_text(row[0])
-                        expect(cards.nth(index).locator('dd')).to_have_text(row[1:])
-                else:
-                    table = figure.locator('table')
-                    expect(table).to_be_visible()
-                    expect(table.locator('thead th')).to_have_text(visual['headers'])
-                    expect(table.locator('tbody tr')).to_have_count(len(visual['rows']))
-                    for index, row in enumerate(visual['rows']):
-                        expect(table.locator('tbody tr').nth(index).locator('th, td')).to_have_text(row)
-            elif visual['kind'] == 'reviewed_sequence':
-                expect(figure.locator('.edition-evidence-steps h4')).to_have_text([step['title'] for step in visual['steps']])
-                expect(figure.locator('.edition-evidence-steps p')).to_have_text([step['detail'] for step in visual['steps']])
-            else:
-                expect(figure.locator('.edition-evidence-definitions dt')).to_have_text([node['title'] for node in visual['nodes']])
-                expect(figure.locator('.edition-evidence-definitions dd')).to_have_text([node['detail'] for node in visual['nodes']])
-                for edge in visual['edges']:
-                    expect(figure.locator('table')).to_contain_text(edge['label'])
-            assert figure.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), ('permanent figure overflow', visual['id'])
+            check_static_figure(page, figure, record)
             if screenshots:
                 name = hashlib.sha256(key.encode()).hexdigest()[:12]
                 figure.screenshot(path=screenshots / f'weekly-permanent-{panel_id}-{name}-{page.viewport_size["width"]}.png')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('permanent edition overflow', panel_id)
     if screenshots:
-        if sections:
-            page.locator(f'#edition-section [data-edition-target="{sections[0][0]}"]').click()
+        if plan['sections']:
+            first = next(iter(plan['sections']))
+            page.locator(f'#edition-section [data-edition-target="{first}"]').click()
         page.screenshot(path=screenshots / f'weekly-permanent-{page.viewport_size["width"]}.png', full_page=True)
 
 

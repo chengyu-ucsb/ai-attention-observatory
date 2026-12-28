@@ -14,7 +14,8 @@ import re
 import xml.etree.ElementTree as ET
 from build_reader import encoded
 from build_newsletter import ATOM, CONTENT, json_feed, rss_item
-from edition_visuals import edition_evidence_visuals, public_visual_record, render_evidence_visual
+from edition_visuals import (edition_evidence_visuals, edition_visual_plan, public_visual_record,
+                            render_evidence_visual, render_weekly_visual)
 
 BASE='https://chengyu-ucsb.github.io/ai-attention-observatory/'
 
@@ -33,6 +34,7 @@ def evidence_expectations(issue, root):
     root = Path(root)
     sources = issue.get('sources') or []
     evidence = {}
+    records = []
     if sources:
         path = root / 'data/public-library.json'
         if not path.is_file():
@@ -46,20 +48,22 @@ def evidence_expectations(issue, root):
         if missing:
             raise ValueError('evidence_verification_source_missing_or_ambiguous: ' + ', '.join(map(str, missing)))
         evidence = edition_evidence_visuals(issue, records)
+    plan = edition_visual_plan(issue, records, evidence=evidence)
     assets = {}
-    if evidence:
+    if evidence or plan['visuals']:
         for name in ('app.js', 'styles.css'):
             path = root / name
             if not path.is_file():
                 raise ValueError('evidence_verification_renderer_missing: ' + name)
             assets[name] = sha256(path.read_bytes()).hexdigest()
-    return {'evidence_visuals': evidence, 'evidence_renderer_sha256': assets}
+    return {'evidence_visuals': evidence, 'edition_visuals': plan,
+            'evidence_renderer_sha256': assets}
 
 
 def evidence_digest(expected):
     """A repair identity separate from the unchanged source and edition hashes."""
     return sha256(encoded({key: expected.get(key, {}) for key in
-                           ('evidence_visuals', 'evidence_renderer_sha256')})).hexdigest()
+                           ('evidence_visuals', 'edition_visuals', 'evidence_renderer_sha256')})).hexdigest()
 
 
 class EvidencePage(HTMLParser):
@@ -78,15 +82,26 @@ class EvidencePage(HTMLParser):
             self.assets.append(attrs['href'])
 
 
-def check_evidence_html(content, issue, evidence, surface):
+def check_evidence_html(content, issue, evidence, surface, plan=None):
     fragments = Counter()
-    for section in issue.get('signals', []) + issue.get('supplements', []):
-        for identity in dict.fromkeys(section.get('source_ids', [])):
-            if identity in evidence:
-                fragment = render_evidence_visual(evidence[identity])
-                if not fragment:
-                    raise ValueError('invalid_expected_evidence_visual: ' + identity)
-                fragments[fragment] += 1
+    if plan is None:
+        choices = [[identity for identity in dict.fromkeys(section.get('source_ids', []))
+                    if identity in evidence]
+                   for section in issue.get('signals', []) + issue.get('supplements', [])]
+        visuals = evidence
+    else:
+        choices = list(plan['sections'].values())
+        if plan['mode'] == 'editorial':
+            choices = [plan['overview']] + choices
+        visuals = plan['visuals']
+    for keys in choices:
+        for identity in keys:
+            record = visuals[identity]
+            fragment = (render_weekly_visual(record) if record.get('kind') == 'weekly_synthesis'
+                        else render_evidence_visual(record))
+            if not fragment:
+                raise ValueError('invalid_expected_evidence_visual: ' + identity)
+            fragments[fragment] += 1
     parsed = EvidencePage()
     parsed.feed(content)
     if parsed.figures != sum(fragments.values()):
@@ -94,7 +109,6 @@ def check_evidence_html(content, issue, evidence, surface):
     if any(content.count(fragment) != count for fragment, count in fragments.items()):
         raise LiveContentMismatch(surface + '_evidence_content_mismatch')
     return sum(fragments.values())
-
 
 def immutable_reader_json(path, folder, base, reader):
     match = re.fullmatch(r'data/reader/' + folder + r'/([0-9a-f]{64})[.]json', str(path))
@@ -113,23 +127,40 @@ def verify_evidence(expected, live, issue, permanent_html, base, reader):
         raise ValueError('unrecognized_evidence_manifest')
     if actual != evidence:
         raise LiveContentMismatch('deployed_evidence_manifest_mismatch')
-    figure_count = check_evidence_html(permanent_html, issue, evidence, 'permanent_edition')
-    if evidence:
+    plan = expected.get('edition_visuals')
+    if plan is not None and plan.get('held'):
+        raise ValueError('unresolved_weekly_visual_selection: ' + ', '.join(
+            entry['id'] for entry in plan['held']))
+    if plan is not None and live.get('edition_visuals') != plan:
+        raise LiveContentMismatch('deployed_weekly_visual_selection_mismatch')
+    figure_count = check_evidence_html(permanent_html, issue, evidence, 'permanent_edition', plan)
+    weekly_sources = {}
+    if plan is not None:
+        for record in plan['visuals'].values():
+            if record.get('kind') == 'weekly_synthesis':
+                for source in record['source_links']:
+                    weekly_sources[source['id']] = source
+    if evidence or (plan is not None and plan['visuals']):
         preview = reader(urljoin(base, 'newsletter.html')).decode('utf-8')
-        check_evidence_html(preview, issue, evidence, 'newsletter')
+        check_evidence_html(preview, issue, evidence, 'newsletter', plan)
 
         cards = immutable_reader_json(live['index_url'], 'indexes', base, reader)
         if not isinstance(cards, list) or any(not isinstance(card, dict) for card in cards):
             raise ValueError('unrecognized_live_reader_index')
-        for identity, record in evidence.items():
+        for identity in set(evidence) | set(weekly_sources):
             matches = [card for card in cards if (card.get('doi') or card.get('url')) == identity]
             if len(matches) != 1:
                 raise LiveContentMismatch('live_evidence_article_missing: ' + identity)
             page = immutable_reader_json(matches[0].get('article_payload'), 'articles', base, reader)
-            if not isinstance(page, dict) or not isinstance(page.get('visual'), dict):
-                raise LiveContentMismatch('live_evidence_article_visual_missing: ' + identity)
-            if public_visual_record(page, page['visual']) != record:
-                raise LiveContentMismatch('live_evidence_article_mismatch: ' + identity)
+            if not isinstance(page, dict) or (page.get('doi') or page.get('url')) != identity:
+                raise LiveContentMismatch('live_evidence_article_identity_mismatch: ' + identity)
+            if identity in evidence:
+                if not isinstance(page.get('visual'), dict):
+                    raise LiveContentMismatch('live_evidence_article_visual_missing: ' + identity)
+                if public_visual_record(page, page['visual']) != evidence[identity]:
+                    raise LiveContentMismatch('live_evidence_article_mismatch: ' + identity)
+            if identity in weekly_sources and page.get('title') != weekly_sources[identity]['title']:
+                raise LiveContentMismatch('live_weekly_source_title_mismatch: ' + identity)
 
     assets = expected.get('evidence_renderer_sha256', {})
     if assets:
@@ -143,8 +174,11 @@ def verify_evidence(expected, live, issue, permanent_html, base, reader):
                 raise LiveContentMismatch('live_evidence_renderer_not_loaded: ' + name)
             if sha256(reader(matches[0])).hexdigest() != digest:
                 raise LiveContentMismatch('live_evidence_renderer_mismatch: ' + name)
-    return {'evidence_status': 'accepted_visuals_verified' if evidence else 'no_accepted_visuals',
-            'evidence_visuals_verified': len(evidence), 'evidence_figures_verified': figure_count,
+    selected = plan['visuals'] if plan is not None else evidence
+    return {'evidence_status': 'accepted_visuals_verified' if selected else 'no_accepted_visuals',
+            'evidence_visuals_verified': len(selected), 'evidence_figures_verified': figure_count,
+            'evidence_article_visuals_verified': len(evidence),
+            'evidence_weekly_sources_verified': len(weekly_sources),
             'evidence_sha256': evidence_digest(expected)}
 
 

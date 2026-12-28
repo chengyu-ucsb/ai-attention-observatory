@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from build_newsletter import json_feed, rss_item
 from build_reader import encoded
 from check_release_deadline import check, recover
+from edition_visuals import edition_visual_plan
 from verify_publication import BASE
 
 
@@ -27,7 +28,9 @@ class ReleaseDeadlineTests(unittest.TestCase):
         (folder/'2026-11-23.json').write_text(json.dumps(issue))
         digest=sha256(encoded(issue)).hexdigest()
         url=BASE+'issues/2026-11-23.html'
-        manifest={'edition_id':'2026-11-23','edition_sha256':digest,'reader_sha256':digest,'issue':issue,'index_url':'data/reader/index.json'}
+        manifest={'edition_id':'2026-11-23','edition_sha256':digest,'reader_sha256':digest,'issue':issue,'index_url':'data/reader/index.json',
+                  'evidence_visuals': {}, 'edition_visuals': edition_visual_plan(issue, []),
+                  'evidence_renderer_sha256': {}}
         rss=ET.fromstring('<rss><channel/></rss>')
         rss.find('channel').append(rss_item(issue))
         responses={BASE+'data/reader-manifest.json':encoded(manifest),
@@ -45,6 +48,18 @@ class ReleaseDeadlineTests(unittest.TestCase):
             self.assertEqual(result['deadline'],'2026-11-23T12:00:00-05:00')
             responses[BASE+'data/issue-feed.json']=encoded({'items':[]})
             self.assertEqual(check(root,self.now,responses.__getitem__)['status'], 'live_content_mismatch')
+
+    def test_missing_weekly_plan_is_a_mismatch_even_for_a_prose_edition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, responses = self.fixture(tmp)
+            manifest = json.loads(responses[BASE+'data/reader-manifest.json'])
+            del manifest['edition_visuals']
+            responses[BASE+'data/reader-manifest.json'] = encoded(manifest)
+            result = check(root, self.now, responses.__getitem__)
+            self.assertFalse(result['ready'])
+            self.assertEqual(result['status'], 'live_content_mismatch')
+            self.assertEqual(result['reason'], 'deployed_weekly_visual_selection_mismatch')
+            self.assertIn('recovery_key', result)
 
     def test_coverage_is_failure_even_when_marked_published(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -94,13 +109,17 @@ class ReleaseDeadlineTests(unittest.TestCase):
             dispatch = Mock()
             # Simulate a dispatch taking one poll to become visible in Actions.
             pauses = 0
+            elapsed = 0
             def advance(seconds):
-                nonlocal pauses
+                nonlocal pauses, elapsed
                 pauses += 1
+                elapsed += seconds
                 if pauses == 2:
                     responses[BASE+'issue-feed.xml'] = original
             self.assertTrue(recover(stale, read=read, runs=lambda date: [],
-                                    dispatch=dispatch, pause=advance)['ready'])
+                                    dispatch=dispatch, pause=advance,
+                                    clock=lambda: elapsed)['ready'])
+            self.assertEqual(pauses, 2)
             dispatch.assert_called_once_with(stale['recovery_key'])
 
     def test_existing_deployment_and_prior_recovery_are_not_dispatched_again(self):
