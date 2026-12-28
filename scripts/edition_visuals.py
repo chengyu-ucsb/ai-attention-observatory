@@ -195,18 +195,28 @@ def edition_visual_plan(issue, records, *, evidence=None):
     selection = issue.get('visual_selection')
     if issue.get('status') != 'published':
         return {'version': 1, 'mode': 'editorial' if selection is not None else 'article_legacy',
-                'overview': [], 'sections': {name: [] for name, _ in sections}, 'visuals': {}}
+                'overview': [], 'sections': {name: [] for name, _ in sections}, 'visuals': {}, 'held': []}
     if selection is None:
         grouped = {name: list(dict.fromkeys(key for key in section.get('source_ids', [])
                                            if key in article)) for name, section in sections}
         first = next((keys[0] for keys in grouped.values() if keys), None)
         return {'version': 1, 'mode': 'article_legacy', 'overview': [first] if first else [],
-                'sections': grouped, 'visuals': article}
-    if (not isinstance(selection, dict) or set(selection) != {'version', 'overview', 'sections', 'visuals'}
+                'sections': grouped, 'visuals': article, 'held': []}
+    if (not isinstance(selection, dict) or not {'version', 'overview', 'sections', 'visuals'} <= set(selection)
+            or set(selection) - {'version', 'overview', 'sections', 'visuals', 'review'}
             or selection.get('version') != 1 or not isinstance(selection.get('sections'), dict)
             or set(selection['sections']) != {name for name, _ in sections}
             or not isinstance(selection.get('visuals'), list)):
         raise ValueError('Invalid weekly visual selection contract')
+    decision = selection.get('review')
+    if 'review' in selection and (not isinstance(decision, dict)
+            or set(decision) != {'status', 'rationale'}
+            or decision.get('status') not in ('needs_review', 'accepted')
+            or not isinstance(decision.get('rationale'), str)
+            or not decision['rationale'].strip() or len(decision['rationale']) > 1000):
+        raise ValueError('Weekly visual choice needs a review status and specific rationale')
+    selection_holds = ([{'id': 'weekly:selection', 'reason': 'editorial_selection_review_pending'}]
+                       if decision and decision['status'] == 'needs_review' else [])
     known = {source.get('id') for source in issue.get('sources', [])}
     declared = set()
     accepted = dict(article)
@@ -233,7 +243,10 @@ def edition_visual_plan(issue, records, *, evidence=None):
             'overview': [key for key in selection['overview'] if key in accepted],
             'sections': {name: [key for key in keys if key in accepted]
                          for name, keys in selection['sections'].items()},
-            'visuals': {key: accepted[key] for key in sorted(used) if key in accepted}}
+            'visuals': {key: accepted[key] for key in sorted(used) if key in accepted},
+            'held': selection_holds + [{'id': key, 'reason': ('weekly_comparison_requires_source_or_display_review'
+                                          if key in declared else 'selected_article_figure_requires_review')}
+                     for key in sorted(used - accepted.keys())]}
 
 
 def render_weekly_visual(record):

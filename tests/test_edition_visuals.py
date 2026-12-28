@@ -261,6 +261,8 @@ class WeeklySynthesisVisualTests(unittest.TestCase):
                 plan = edition_visual_plan(issue, records)
                 self.assertEqual(plan['overview'], [])
                 self.assertEqual(plan['visuals'], {})
+                self.assertEqual(plan['held'][0]['id'], 'weekly:retained-work')
+                self.assertIn('requires_source_or_display_review', plan['held'][0]['reason'])
                 self.assertNotIn('<figure', plan_visual_html(plan, 'overview'))
                 self.assertNotIn('data-visual-id=', build_newsletter.render_issue(issue, evidence_records=records))
 
@@ -289,7 +291,25 @@ class WeeklySynthesisVisualTests(unittest.TestCase):
         self.issue['visual_selection'].update(overview=[], visuals=[])
         plan = edition_visual_plan(self.issue, self.records)
         self.assertEqual(plan['visuals'], {})
+        self.assertEqual(plan['held'], [])
         self.assertNotIn('data-visual-id=', build_newsletter.render_issue(self.issue, evidence_records=self.records))
+
+    def test_new_empty_selection_requires_its_editorial_decision(self):
+        self.weekly_fixture()
+        self.issue['visual_selection'].update(overview=[], visuals=[], review={
+            'status': 'needs_review', 'rationale': 'Choose the visual that explains the weekly question.'})
+        pending = edition_visual_plan(self.issue, self.records)
+        self.assertEqual(pending['visuals'], {})
+        self.assertEqual(pending['held'], [{'id': 'weekly:selection',
+                                           'reason': 'editorial_selection_review_pending'}])
+        self.issue['visual_selection']['review'] = {
+            'status': 'accepted', 'rationale': 'The distinction is clearer in the two concise paragraphs.'}
+        accepted = edition_visual_plan(self.issue, self.records)
+        self.assertEqual(accepted['visuals'], {})
+        self.assertEqual(accepted['held'], [])
+        self.issue['visual_selection']['review']['rationale'] = ''
+        with self.assertRaisesRegex(ValueError, 'rationale'):
+            edition_visual_plan(self.issue, self.records)
 
     def test_editor_can_choose_an_article_figure_for_a_specific_theme(self):
         self.weekly_fixture()

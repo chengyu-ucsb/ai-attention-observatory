@@ -229,6 +229,7 @@ class PublicationVerificationTests(unittest.TestCase):
                   'reading': {'level': 'curated', 'source_url': 'https://example.org/checked-account',
                               'findings': 'The checked account describes a different question.'}}
         records = [self.record, second]
+        self.weekly_records = records
         self.issue['sources'].append({'id': second['url'], 'title': second['title'],
                                       'url': second['url'], 'kind': 'nonacademic'})
         self.issue['signals'][0]['source_ids'].append(second['url'])
@@ -291,6 +292,47 @@ class PublicationVerificationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'evidence_content_mismatch'):
                 self.verify()
             self.pages[self.url] = original
+
+
+    def test_withdrawn_intended_weekly_comparison_is_not_completed_prose(self):
+        self.weekly_fixture()
+        changed = deepcopy(self.weekly_records)
+        changed[1]['reading']['findings'] = 'A corrected account requires another visual review.'
+        held = edition_visual_plan(self.issue, changed)
+        self.assertEqual(held['overview'], [])
+        self.assertEqual(held['held'][0]['id'], 'weekly:weekly-question')
+        self.manifest['edition_visuals'] = held
+        self.pages[BASE + 'data/reader-manifest.json'] = encoded(self.manifest)
+        self.pages[self.url] = self.pages[self.url].replace(self.weekly_figure.encode(), b'')
+        self.pages[BASE + 'newsletter.html'] = self.pages[self.url]
+        with self.assertRaisesRegex(ValueError, 'unresolved_weekly_visual_selection'):
+            self.verify()
+        # Restoring the checked reading restores the intended figure and completion.
+        self.weekly_fixture()
+        self.assertEqual(self.verify()['evidence_weekly_sources_verified'], 2)
+
+
+    def test_new_unreviewed_empty_selection_cannot_be_reported_complete(self):
+        self.weekly_fixture()
+        self.issue['visual_selection'].update(overview=[], visuals=[], review={
+            'status': 'needs_review', 'rationale': 'The weekly visual choice has not been made.'})
+        pending = edition_visual_plan(self.issue, self.weekly_records)
+        self.assertEqual(pending['held'][0]['id'], 'weekly:selection')
+        # Exercise the live evidence boundary independently of changed edition metadata.
+        from verify_publication import verify_evidence
+        expected = {'evidence_visuals': self.manifest['evidence_visuals'], 'edition_visuals': pending}
+        live = dict(self.manifest, edition_visuals=pending)
+        with self.assertRaisesRegex(ValueError, 'unresolved_weekly_visual_selection'):
+            verify_evidence(expected, live, self.issue, '', BASE, self.pages.__getitem__)
+        self.issue['visual_selection']['review'] = {
+            'status': 'accepted', 'rationale': 'The shared question is fully explained in concise prose.'}
+        accepted = edition_visual_plan(self.issue, self.weekly_records)
+        expected['edition_visuals'] = accepted
+        live['edition_visuals'] = accepted
+        self.pages[BASE + 'newsletter.html'] = b''
+        result = verify_evidence(expected, live, self.issue, '', BASE, self.pages.__getitem__)
+        self.assertEqual(result['evidence_visuals_verified'], 0)
+        self.assertEqual(result['evidence_article_visuals_verified'], 1)
 
 
 if __name__ == '__main__':

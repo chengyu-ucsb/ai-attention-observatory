@@ -263,6 +263,12 @@ The approved issue may carry a `visual_selection` object:
 - `overview`: zero to three selected keys.
 - `sections`: every current `signal-N` and `edition-supplement-N`, mapped to
   zero to three selected keys. Empty arrays are a valid prose choice.
+- Optional `review`: `{status: needs_review | accepted, rationale: ...}` records
+  the edition-level visual choice. New automatically composed editions start
+  with an empty selection marked `needs_review`; that is a pending decision,
+  not a prose approval. A source-grounded editorial choice changes the status
+  to `accepted` with a specific rationale, even when prose is the best choice.
+  Existing explicitly reviewed editions remain compatible without this field.
 - `visuals`: the checked weekly comparison specifications. Article figures are
   selected by their existing source ID; a weekly comparison is selected by
   `weekly:` followed by its stable visual ID.
@@ -293,7 +299,11 @@ These hashes bind an actual editorial check; they are not a substitute for one.
 `edition_visual_plan()` resolves the approved choice against the freshly
 screened public library. A changed, missing, ambiguous or withdrawn reading,
 wrong source title or changed display withdraws the comparison. An explicit
-selection never falls back to unrelated article charts. Unknown selected keys,
+selection never falls back to unrelated article charts. A held selected key and
+its reason remain in the plan, and release verification reports an unresolved
+selection rather than calling its absence a completed prose choice. Re-review
+and bind the corrected source, or explicitly record a new editorial choice.
+Unknown selected keys,
 duplicate keys and unused weekly specifications fail validation. The checked
 record stays in the issue for a deliberate re-review rather than being
 silently replaced by another illustration.

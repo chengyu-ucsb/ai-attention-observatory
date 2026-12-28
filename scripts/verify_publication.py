@@ -128,6 +128,9 @@ def verify_evidence(expected, live, issue, permanent_html, base, reader):
     if actual != evidence:
         raise LiveContentMismatch('deployed_evidence_manifest_mismatch')
     plan = expected.get('edition_visuals')
+    if plan is not None and plan.get('held'):
+        raise ValueError('unresolved_weekly_visual_selection: ' + ', '.join(
+            entry['id'] for entry in plan['held']))
     if plan is not None and live.get('edition_visuals') != plan:
         raise LiveContentMismatch('deployed_weekly_visual_selection_mismatch')
     figure_count = check_evidence_html(permanent_html, issue, evidence, 'permanent_edition', plan)
