@@ -496,13 +496,28 @@
       "stage": "Monday original-date follow-up",
       "type": "publisher_disambiguation",
       "query": "\"人工智能支持下生成式学习的心理机制\" \"2026-12-23\" 苏佳佳 网络首发",
-      "outcome": "Confirmed publisher’s December 23 release and separate January 15 issue date. The paper proposes a conceptual model; article-level quality review remains."
+      "outcome": "The Chinese publisher site shows a Dec. 23 release and separate Jan. 15 issue date. Monday's English issue record gives an earlier Nov. 6 publisher date for the same DOI. Both are preserved in the candidate review."
     },
     {
       "stage": "Monday late evidence checks",
       "type": "citation_followup",
       "query": "Porter’s linked OECD occupational usage figure and primary studies linked by the schools policy report",
       "outcome": "Checked OECD Economic Outlook Figure 2.7 and survey scope against the author’s claim. CEPR and Wharton studies predate the edition window and are background. Reopened the original EFF policy articles after identifying the copied-passage holds. Their central subjects are digital rights and privacy."
+    },
+    {
+      "method": "Web search, publisher records and final article at the VU Research Portal",
+      "searched_on": "2026-12-28",
+      "queries": [
+        "Research in Learning Technology journal Association for Learning Technology peer review double anonymous DOAJ 2045-6409 policies",
+        "\"10.25304/rlt.v34.4068\" \"23 December 2026\"",
+        "\"10.3724/SP.J.1042.2027.0137\" \"2026-11-06\" Su Ye",
+        "after:2026-12-20 before:2026-12-28 AI classroom generated summaries discussion teacher attention checking site:edweek.org OR site:edsurge.com OR site:hechingerreport.org",
+        "\"10.1080/2331186x.2026.2710458\" metacognition full text PDF repository December 2026",
+        "after:2026-12-20 before:2026-12-28 university ChatGPT classroom teacher AI attention students questioning study",
+        "after:2026-12-20 before:2026-12-28 Education Week AI students work attention classroom teacher",
+        "after:2026-12-20 before:2026-12-28 generative AI oversight human attention effort drafting verification Tech Policy Press MIT Technology Review Wired 404 Media"
+      ],
+      "outcome": "Read the December classroom paper from the university’s authorized copy of the final publisher PDF. Verified its original printed date and how instructors changed the NotebookLM activity. The journal’s society confirms peer review. Found an earlier conflicting publisher date for the Su and Ye conceptual article. The Cogent search found a Dec. 22 index entry and references but no verifiable full article. Education Week returned November 2026 and older examples. Other outlet and academic searches returned out-of-window or nonqualifying results."
     }
   ],
   "candidates": [
@@ -871,14 +886,16 @@
       "canonical_id": "10.3724/SP.J.1042.2027.0137",
       "title": "Psychological mechanisms of AI-supported generative learning",
       "url": "https://journal.psych.ac.cn/xlkxjz/EN/10.3724/SP.J.1042.2027.0137",
-      "publication_date": "2026-12-23",
-      "disposition": "publisher_release_day_resolved_conceptual_review_pending",
-      "note": "Publisher labels conflict: Published Dec. 23, 2026 and Online Jan. 15, 2027. Keep out of this week unless the original online date is established.",
+      "publication_date": null,
+      "disposition": "original_publication_conflict_prior_release_evidence",
+      "note": "The publisher’s Chinese DOI page gives Dec. 23, while the English issue record of the same DOI and authors gives Nov. 6. Both give Jan. 15, 2027 in a separate Online field. The earlier publisher evidence prevents treating this as a new Dec. 21–27 publication. The paper proposes a model and reports no empirical test.",
       "date_evidence": {
-        "url": "https://journal.psych.ac.cn/xlkxjz/CN/10.3724/SP.J.1042.2027.0137",
-        "publisher_release_day": "2026-12-23",
-        "future_issue_date": "2027-01-15",
-        "decision": "Publisher labels release day separately from issue date. The article is a proposed framework based on an integrative review. No empirical test of the model is presented. Leave outside the accepted set until article-level and venue review."
+        "chinese_publisher_url": "https://journal.psych.ac.cn/xlkxjz/CN/10.3724/SP.J.1042.2027.0137",
+        "chinese_publisher_listed_publication_day": "2026-12-23",
+        "english_publisher_url": "https://journal.psych.ac.cn/xlkxjz/EN/Y2027/V35/I1/137",
+        "english_publisher_listed_publication_day": "2026-11-06",
+        "issue_online_day": "2027-01-15",
+        "decision": "Hold from this week until publisher provenance reconciles both publication fields."
       }
     },
     {
@@ -956,9 +973,33 @@
       "canonical_id": "10.25304/rlt.v34.4068",
       "title": "From content generation to classroom conversation",
       "url": "https://research.vu.nl/en/publications/from-content-generation-to-classroom-conversation-orchestrating-c/",
-      "disposition": "first_publication_date_and_full_text_unresolved",
-      "note": "The VU repository identifies a final publisher PDF and describes an action-research course, but an exact publication day and complete accessible text were not verified. The file name and metadata date differ.",
-      "in_packet": true
+      "disposition": "source_checked_intake_staged_date_correction_pending",
+      "note": "Checked the publisher’s final PDF at the authors’ university, including original methods, findings and limits. The publisher title page gives Dec. 23; the preparation packet carries Dec. 26 from Crossref. Dec. 23 is the earliest precise publisher publication event verified for this DOI. Original classroom observations and their design limits are now in the checked-notes register. The public record needs corrected date provenance and approved article art before inclusion.",
+      "in_packet": true,
+      "publication_date": "2026-12-23",
+      "date_evidence": {
+        "publisher_version_url": "https://research.vu.nl/ws/portalfiles/portal/536505337/4068-Article_Text-26125-1-10-20261223.pdf",
+        "publisher_title_page": "PDF page 2 including the repository cover",
+        "publisher_publication_day": "2026-12-23",
+        "crossref_dates": {
+          "published_online": "2026-12-26",
+          "published": "2026-12-26",
+          "issued": "2026-12-26"
+        }
+      },
+      "genre": "qualitative classroom action research",
+      "venue_evidence": "https://www.alt.ac.uk/research-learning-technology",
+      "evidence_compare": {
+        "locators": [
+          "Publisher title page (PDF p. 2 including VU cover)",
+          "Methods and course setting (PDF p. 7)",
+          "Reflection and adaptations (PDF p. 11)",
+          "Results on summaries, discussions and pacing (PDF pp. 13, 15, 17)"
+        ],
+        "comparison": "Both activities were used in one class. ChatGPT summaries were prepared before teaching; NotebookLM drove a shared Q&A. Some exchanges prompted students to discuss or challenge answers, while long exchanges crowded out other course work. The change to a 15-minute segment was an instructor response, with no controlled comparison or measured attention effect.",
+        "sample": "35 students over 11 sessions. The paper gives no contributor denominator for the voluntary feedback."
+      },
+      "art": "No matching commissioning receipt or open pull request was found. Verify metadata and source eligibility before public admission. The checked notes support a prospective cover."
     },
     {
       "canonical_id": "10.31234/mmhk5",
@@ -1017,7 +1058,8 @@
     "When agents run tasks in parallel, who tracks their state and gives feedback as their outputs arrive?",
     "When adaptive practice shows a difference on a timed test, does it carry over to sustained attention or school performance?",
     "What changes when students hand over a judgment rather than use AI for a discrete task?",
-    "When firms delegate secondary tasks, who validates what the agent produces before it reaches a core workflow?"
+    "When firms delegate secondary tasks, who validates what the agent produces before it reaches a core workflow?",
+    "What happens to classroom attention when the teacher must decide whether to explain, shorten or stop an AI-led discussion?"
   ],
   "draft_structure": {
     "status": "staged_not_published",
@@ -1177,7 +1219,8 @@
   },
   "remaining_work": [
     "The Atlantic governance analysis and Guardian workplace-adoption column are source-checked and recorded in the commissioning queue. Each needs an approved original cover and separate thumbnail before admission.",
-    "Relevant candidates with unresolved original dates or inaccessible originals remain in the candidate log. Provider backlogs and incomplete configured query cursors do not establish a thin publication week."
+    "Relevant candidates with unresolved original dates or inaccessible originals remain in the candidate log. Provider backlogs and incomplete configured query cursors do not establish a thin publication week.",
+    "Correct the classroom study’s indexed date using the evidence recorded here and verify the source admission before cover approval. The separate Su and Ye publisher dates remain unresolved. Keep both out of public issue additions while those checks are pending."
   ],
   "previous_observations": [
     {
@@ -1852,6 +1895,27 @@
     "outstanding_commissions": {
       "url:https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/": "needs_original",
       "url:https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy": "needs_original"
+    },
+    "followup_verification": {
+      "checked_at": "2026-12-28T14:09:42Z",
+      "workflow_run": 52307081189,
+      "workflow_job": 161778199783,
+      "pages_verified_at": "2026-12-28T14:02:31.5903027Z",
+      "edition_format": "full",
+      "source_count": 6,
+      "archive_sha256": "edd0b1ff31f8efcbd7d05219b1d5db5d96fff51b6a056f2830b87a2be811f1c7",
+      "checks": [
+        "Permanent HTML, RSS and JSON matched the same approved full edition and permanent identifier.",
+        "Opened the adaptive mathematics reading and the workplace agent-management commentary. Rechecked the unchanged source outcomes, sample limits and attribution against the originals."
+      ],
+      "newest_final_reading_receipt": {
+        "completed_at": "2026-12-28T14:02:36.556495+00:00",
+        "status": "completed_with_review_failures",
+        "approved": false,
+        "full_documents_acquired": 3,
+        "machine_checked_full_readings": 0
+      },
+      "issue_revision": "No revision needed for the checked six-source release. The classroom study offers useful additional context about how teachers manage a live AI activity and is staged separately pending metadata and art review."
     }
   }
 }
