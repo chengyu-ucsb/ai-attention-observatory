@@ -34,7 +34,10 @@ still gain an interpretation or useful distinction from the edition.
   substantial themes according to the evidence; do not fill three containers
   or create new source pairings just to vary the combinations. A short edition
   can develop one strong comparison. Other eligible sources remain in the
-  complete linked shelf without being forced into the argument.
+  complete linked shelf without being forced into the argument. Selecting two
+  sources for one argument does not mark a larger, fully prepared source shelf
+  as partial coverage. The compact contingency still records actual held work
+  or a small available packet, not a short editorial choice.
 - **Keep source notes internal.** The evidence packet retains source-specific
   findings, interpretation, methods and limitations. It supplies authors,
   original URLs and reading depth. Public paragraphs are organized around the

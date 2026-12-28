@@ -392,8 +392,8 @@ def validate(draft, packet):
             resolve_inline_citations(section, [lookup[k] for k in keys])
         section['sources'] = [lookup[k]['title'] for k in sorted(keys)]
         cited.update(keys)
-    if len(cited) < (2 if compact else 3):
-        raise ValueError('Edition needs at least two distinct sources in compact mode and three in full mode')
+    if len(cited) < 2:
+        raise ValueError('The editorial argument needs at least two distinct sources; the complete shelf is retained separately')
     frame_text = ' '.join(draft[k] for k in ('headline', 'deck', 'letter', 'closer'))
     if 'experiment' in draft:
         activity = draft['experiment']
@@ -406,7 +406,7 @@ def validate(draft, packet):
     reject_preprint_overclaims(frame_text, packet)
     validate_title(draft['headline'], packet)
     public = ' '.join([frame_text] + [s['text'] for s in sections])
-    if not (260 if compact else 400) <= len(public.split()) <= 1600:
+    if not 260 <= len(public.split()) <= 1600:
         raise ValueError('Edition length is outside its format budget')
     # No invented quantitative claims in the uncited introduction/conclusion.
     if re.search(r'\d', frame_text):
@@ -790,11 +790,14 @@ PLANNED QUESTION AND SOURCE ROLES: ''' + json.dumps(theme, ensure_ascii=False, s
         raise HeldStage('Some sections are held; checked sections are saved for the publication cutoff')
     if not signals or len({a['key'] for s in signals for a in s['evidence']}) < 2:
         raise HeldStage('Insufficient checked material for an edition; completed sections remain saved')
+    # Narrative selection is not research coverage. The caller keeps the full
+    # weekly packet and build_issue retains its complete source shelf.
+    available_source_count = len(packet)
     # Only retained material may inform the opening and final fidelity review.
     used = {a['key'] for s in signals for a in s['evidence']}
     packet = [p for p in packet if p['key'] in used]
     disclosure = source_disclosure(packet)
-    edition_format = 'compact' if len(packet) < 3 or (compact and held) else 'full'
+    edition_format = 'compact' if compact and (held or available_source_count < 3) else 'full'
 
 
     def check_frame(frame):

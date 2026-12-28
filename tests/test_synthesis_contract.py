@@ -122,7 +122,9 @@ class SynthesisContractTests(unittest.TestCase):
             {'choices': [{'message': {'content': json.dumps(v)}}]} for v in (plan, section, frame)]
         got = composer.draft_in_stages(model, packet, {}, review_sections=False)
         self.assertEqual(len(got['signals']), 1)
-        self.assertEqual(got['edition_format'], 'compact')
+        self.assertEqual(got['edition_format'], 'full')
+        self.assertEqual(len(packet), 4)  # Narrative selection does not shrink the source shelf.
+        self.assertEqual({a['key'] for a in got['signals'][0]['evidence']}, {'S1', 'S2'})
         self.assertEqual(model.create_chat_completion.call_count, 3)
         self.assertIn('one to four', model.create_chat_completion.call_args_list[0].kwargs['messages'][1]['content'])
 
@@ -136,7 +138,9 @@ class SynthesisContractTests(unittest.TestCase):
             composer.validate_editorial_review(review, draft, packet)
         review.update(decision='revise', revision_targets=['theme:1'],
                       issues=['Theme 1: explain what comparing the outcomes adds beyond the two article accounts.'])
-        composer.validate_editorial_review(review, draft, packet)
+        resolved = refs.resolve_review_references(review, draft, packet, composer.REVIEW_CRITERIA)
+        self.assertEqual(resolved['revision_targets'], ['theme:1'])
+        composer.validate_editorial_review(resolved, draft, packet)
         review['revision_targets'] = ['theme:99']
         with self.assertRaisesRegex(ValueError, 'actual theme'):
             composer.validate_editorial_review(review, draft, packet)
