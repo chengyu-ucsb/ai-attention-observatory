@@ -3,12 +3,16 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build_newsletter import ATOM, CONTENT, json_feed, rss_item
-from build_reader import encoded
-from verify_publication import verify, BASE
+from build_reader import article, encoded
+from build_visuals import reviewed_visuals
+from edition_visuals import edition_evidence_visuals, render_evidence_visual
+from reader_issue import feed_snapshot
+from verify_publication import verify, evidence_expectations, BASE
 
 
 class PublicationVerificationTests(unittest.TestCase):
@@ -23,8 +27,9 @@ class PublicationVerificationTests(unittest.TestCase):
 
     def publish_fixture(self):
         digest = sha256(encoded(self.issue)).hexdigest()
-        self.manifest = {'edition_id': self.issue['edition_date'], 'issue': self.issue,
-                         'edition_sha256': digest, 'reader_sha256': digest,
+        published = feed_snapshot(self.issue)
+        self.manifest = {'edition_id': self.issue['edition_date'], 'issue': published,
+                         'edition_sha256': digest, 'reader_sha256': sha256(encoded(published)).hexdigest(),
                          'index_url': 'data/reader/indexes/a.json'}
         self.feed = ET.fromstring('<rss><channel/></rss>')
         self.feed.find('channel').append(rss_item(self.issue))
@@ -95,6 +100,125 @@ class PublicationVerificationTests(unittest.TestCase):
         self.json_feed['items'][0]['url'] = legacy
         with self.assertRaisesRegex(ValueError, 'feed_content_mismatch'):
             self.verify()
+
+
+    def visual_fixture(self):
+        visual = deepcopy(reviewed_visuals()[0])
+        source = visual['source']
+        self.record = {'kind': 'scholarly', 'doi': visual['doi'],
+                       'url': 'https://doi.org/' + visual['doi'], 'title': 'A checked study',
+                       'reading': {'level': 'full_text', 'original_summary': True,
+                                   'original_summary_id': visual['reading_id'],
+                                   **{'source_' + key: source[key] for key in ('url', 'version', 'sha256')}},
+                       'visual': visual}
+        self.issue['sources'] = [{'id': self.record['doi'], 'title': self.record['title'],
+                                 'url': self.record['url'], 'kind': 'scholarly'}]
+        self.issue['signals'] = [{'title': 'A checked result', 'text': 'The result and its limits.',
+                                 'source_ids': [self.record['doi']]}]
+        self.publish_fixture()
+        evidence = edition_evidence_visuals(self.issue, [self.record])
+        self.assertEqual(len(evidence), 1)
+        self.manifest['evidence_visuals'] = evidence
+        self.figure = render_evidence_visual(evidence[self.record['doi']])
+        self.pages[self.url] += self.figure.encode()
+        self.pages[BASE + 'newsletter.html'] = self.pages[self.url]
+        self.publish_article(article(self.record))
+
+    def publish_article(self, page):
+        raw = encoded(page)
+        path = 'data/reader/articles/' + sha256(raw).hexdigest() + '.json'
+        self.pages[BASE + path] = raw
+        cards = encoded([{'doi': self.record['doi'], 'article_payload': path}])
+        index = 'data/reader/indexes/' + sha256(cards).hexdigest() + '.json'
+        self.pages[BASE + index] = cards
+        self.manifest['index_url'] = index
+        self.pages[BASE + 'data/reader-manifest.json'] = encoded(self.manifest)
+
+    def test_accepted_visual_is_verified_across_manifest_static_pages_and_article(self):
+        self.visual_fixture()
+        edition_hash = self.manifest['edition_sha256']
+        result = self.verify()
+        self.assertEqual(result['evidence_status'], 'accepted_visuals_verified')
+        self.assertEqual(result['evidence_visuals_verified'], 1)
+        self.assertEqual(result['evidence_figures_verified'], 1)
+        self.assertEqual(result['edition_sha256'], edition_hash)
+        self.assertEqual(len(result['evidence_sha256']), 64)
+
+    def test_same_edition_cannot_hide_a_missing_or_changed_visual_manifest(self):
+        self.visual_fixture()
+        for value in ({}, deepcopy(self.manifest['evidence_visuals'])):
+            if value:
+                value[self.record['doi']]['visual']['rows'][0][-1] = 'An old value'
+            stale = dict(self.manifest, evidence_visuals=value)
+            self.pages[BASE + 'data/reader-manifest.json'] = encoded(stale)
+            with self.assertRaisesRegex(ValueError, 'evidence_manifest_mismatch'):
+                self.verify()
+
+    def test_static_pages_require_the_figure_and_exact_values_under_current_metadata(self):
+        self.visual_fixture()
+        for url in (self.url, BASE + 'newsletter.html'):
+            original = self.pages[url]
+            for fragment in ('', self.figure.replace('</td>', ' stale</td>', 1)):
+                with self.subTest(url=url, missing=not fragment):
+                    self.pages[url] = original.replace(self.figure.encode(), fragment.encode())
+                    with self.assertRaisesRegex(ValueError, 'evidence_(count|content)_mismatch'):
+                        self.verify()
+            self.pages[url] = original
+
+    def test_new_immutable_article_cannot_silently_drop_an_accepted_visual(self):
+        self.visual_fixture()
+        stale = article(self.record)
+        stale['visual'] = {'kind': 'illustration_only'}
+        # Even self-consistent immutable paths do not prove the expected visual survived.
+        self.publish_article(stale)
+        with self.assertRaisesRegex(ValueError, 'evidence_article_mismatch'):
+            self.verify()
+
+    def test_renderer_must_be_current_and_loaded_by_the_live_index(self):
+        self.visual_fixture()
+        assets = {'app.js': b'current weekly renderer', 'styles.css': b'current evidence styles'}
+        self.manifest['evidence_renderer_sha256'] = {
+            name: sha256(raw).hexdigest() for name, raw in assets.items()}
+        self.pages[BASE] = b'<script src="app.js?v=current"></script><link rel="stylesheet" href="styles.css?v=current">'
+        for name, raw in assets.items():
+            self.pages[BASE + name + '?v=current'] = raw
+        self.assertEqual(self.verify()['status'], 'live_verified')
+        self.pages[BASE + 'app.js?v=current'] = b'older renderer without weekly figures'
+        with self.assertRaisesRegex(ValueError, 'evidence_renderer_mismatch'):
+            self.verify()
+        self.pages[BASE] = b'<script src="old-app.js"></script>'
+        with self.assertRaisesRegex(ValueError, 'evidence_renderer_not_loaded'):
+            self.verify()
+
+    def test_zero_accepted_visuals_does_not_become_a_publication_quota(self):
+        self.issue['sources'] = [{'id': 'https://example.org/report', 'title': 'A reported account',
+                                 'url': 'https://example.org/report', 'kind': 'nonacademic'}]
+        self.publish_fixture()
+        self.assertEqual(self.verify()['evidence_status'], 'no_accepted_visuals')
+        self.assertEqual(self.verify()['evidence_visuals_verified'], 0)
+
+    def test_expected_evidence_requires_current_records_but_allows_source_bound_withdrawal(self):
+        self.visual_fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            with self.assertRaisesRegex(ValueError, 'library_missing'):
+                evidence_expectations(self.issue, root)
+            path = root / 'data/public-library.json'
+            path.write_text('[]')
+            with self.assertRaisesRegex(ValueError, 'source_missing_or_ambiguous'):
+                evidence_expectations(self.issue, root)
+            path.write_text(encoded([self.record]).decode())
+            for name in ('app.js', 'styles.css'):
+                (root / name).write_text('current renderer')
+            expected = evidence_expectations(self.issue, root)
+            self.assertEqual(expected['evidence_visuals'], self.manifest['evidence_visuals'])
+            stale = deepcopy(self.record)
+            stale['reading']['source_sha256'] = '0' * 64
+            path.write_text(encoded([stale]).decode())
+            withdrawn = evidence_expectations(self.issue, root)
+            self.assertEqual(withdrawn['evidence_visuals'], {})
+            self.assertEqual(withdrawn['evidence_renderer_sha256'], {})
 
 
 if __name__ == '__main__':

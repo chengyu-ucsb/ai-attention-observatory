@@ -6,7 +6,7 @@ import re
 import sys
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,5 +150,51 @@ class ReleaseDeadlineTests(unittest.TestCase):
         self.assertIn("cron: '17 14,18 * * 1'",prep)
         self.assertNotIn("cron: '17 6,18 * * *'",prep)
 
+
+    def test_accepted_visual_omission_is_a_recoverable_mismatch_not_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, responses = self.fixture(tmp)
+            expected = {'evidence_visuals': {'10.9999/checked': {'visual': {'id': 'checked-result'}}},
+                        'evidence_renderer_sha256': {}}
+            with patch('check_release_deadline.evidence_expectations', return_value=expected):
+                result = check(root, self.now, responses.__getitem__)
+            self.assertFalse(result['ready'])
+            self.assertEqual(result['status'], 'live_content_mismatch')
+            self.assertEqual(result['reason'], 'deployed_evidence_manifest_mismatch')
+            self.assertIn('recovery_key', result)
+
+    def test_same_edition_gets_a_distinct_recovery_key_for_a_later_evidence_revision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, responses = self.fixture(tmp)
+            keys = []
+            for revision in ('first-accepted-visual', 'rechecked-visual'):
+                expected = {'evidence_visuals': {'10.9999/checked': {'visual': {'id': revision}}},
+                            'evidence_renderer_sha256': {}}
+                with patch('check_release_deadline.evidence_expectations', return_value=expected):
+                    keys.append(check(root, self.now, responses.__getitem__)['recovery_key'])
+            self.assertNotEqual(*keys)
+
+    def test_missing_visual_inputs_do_not_look_like_an_empty_accepted_set(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, responses = self.fixture(tmp)
+            path = root / 'data/approved-issues/2026-11-23.json'
+            issue = json.loads(path.read_text())
+            issue['sources'] = [{'id': 'https://example.org/report', 'title': 'A reported account'}]
+            path.write_text(json.dumps(issue))
+            result = check(root, self.now, responses.__getitem__)
+            self.assertEqual(result['status'], 'live_verification_failed')
+            self.assertIn('evidence_verification_library_missing', result['reason'])
+            self.assertNotIn('recovery_key', result)
+            (root / 'data/public-library.json').write_text('[]')
+            result = check(root, self.now, responses.__getitem__)
+            self.assertIn('source_missing_or_ambiguous', result['reason'])
+
+    def test_prose_only_release_stays_ready_and_reports_visual_state_separately(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, responses = self.fixture(tmp)
+            result = check(root, self.now, responses.__getitem__)
+            self.assertTrue(result['ready'])
+            self.assertEqual(result['evidence_status'], 'no_accepted_visuals')
+            self.assertEqual(result['evidence_visuals_verified'], 0)
 
 if __name__=='__main__':unittest.main()

@@ -10,7 +10,8 @@ import time
 
 from build_reader import encoded
 from reader_issue import feed_snapshot
-from verify_publication import BASE, LiveContentMismatch, fetch, verify
+from verify_publication import (BASE, LiveContentMismatch, evidence_digest,
+                                evidence_expectations, fetch, verify)
 from worker_schedule import publication_target
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,21 +36,23 @@ def check(root=ROOT, now=None, reader=fetch):
             or issue.get('edition_format', 'full') not in ('full', 'compact')):
         return dict(result, status='unpublished_or_wrong_edition')
     try:
+        evidence = evidence_expectations(issue, root)
         manifest = json.loads(reader(BASE + 'data/reader-manifest.json'))
         expected = {'edition_id': edition,
                     'edition_sha256': sha256(encoded(issue)).hexdigest(),
                     'reader_sha256': sha256(encoded(feed_snapshot(issue))).hexdigest(),
-                    'index_url': manifest.get('index_url')}
+                    'index_url': manifest.get('index_url'), **evidence}
         verified = verify(expected, reader=reader, approved_issue=issue)
     except LiveContentMismatch as error:
         return dict(result, status='live_content_mismatch', reason=str(error),
-                    recovery_key=edition + '-' + expected['edition_sha256'])
+                    recovery_key=edition + '-' + expected['edition_sha256'] + '-' + evidence_digest(expected))
     except Exception as error:
         return dict(result, status='live_verification_failed',
                     reason=type(error).__name__ + ': ' + str(error)[:240])
     return dict(result, ready=True, status='live_synthesis_verified',
                 permanent_url=verified['permanent_url'],
-                edition_sha256=verified['edition_sha256'])
+                edition_sha256=verified['edition_sha256'],
+                **{key: value for key, value in verified.items() if key.startswith('evidence_')})
 
 
 def pages_runs(edition):
