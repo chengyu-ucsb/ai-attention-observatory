@@ -1,0 +1,192 @@
+"""Edition evidence must stay bound to the published source and current article."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+import build_newsletter
+import build_reader
+from build_visuals import reviewed_visuals, visual_digest
+from edition_visuals import edition_evidence_visuals, render_evidence_visual, section_evidence_visuals
+
+
+class EditionEvidenceVisualTests(unittest.TestCase):
+    def setUp(self):
+        self.visual = deepcopy(reviewed_visuals()[0])
+        source = self.visual['source']
+        self.record = {
+            'kind': 'scholarly', 'doi': self.visual['doi'],
+            'url': 'https://doi.org/' + self.visual['doi'], 'title': 'A checked study',
+            'reading': {
+                'level': 'full_text', 'original_summary': True,
+                'original_summary_id': self.visual['reading_id'],
+                **{'source_' + key: source[key] for key in ('url', 'version', 'sha256')},
+                'review_scope': 'PRIVATE_REVIEW_NOTE',
+            },
+            'analysis': {'results': 'PRIVATE_ARTICLE_BODY'},
+            'original_reading': {'evidence': 'PRIVATE_OPERATIONAL_RECEIPT'},
+            'visual': self.visual,
+        }
+        self.identity = self.record['doi']
+        self.issue = {
+            'status': 'published', 'edition_date': '2026-12-28', 'number': '11',
+            'subject': 'The Attention Brief — A checked comparison',
+            'headline': 'A checked comparison', 'deck': 'Follow the comparison.',
+            'letter': 'Read the findings with their limits.', 'source_count': 1,
+            'sources': [{'id': self.identity, 'title': self.record['title'],
+                         'url': self.record['url'], 'kind': 'scholarly'}],
+            'signals': [{'short': 'The comparison', 'title': 'What differed',
+                         'text': 'The original theme paragraph remains intact.',
+                         'source_ids': [self.identity]}],
+            'tension': {'title': 'What remains uncertain', 'text': 'The design has limits.',
+                        'source_ids': []},
+            'experiment': {'title': 'Reflect', 'text': 'Consider one task.', 'caution': 'A reflection.'},
+            'closer': 'Check the original source.',
+        }
+
+    def selected(self):
+        return edition_evidence_visuals(self.issue, [self.record])
+
+    def test_export_keeps_display_and_bindings_without_internal_notes(self):
+        chosen = self.selected()
+        self.assertEqual(list(chosen), [self.identity])
+        page = chosen[self.identity]
+        self.assertEqual(page['visual']['rows'], self.visual['rows'])
+        self.assertEqual(page['visual']['source'], self.visual['source'])
+        self.assertEqual(page['reading']['source_sha256'], self.record['reading']['source_sha256'])
+        self.assertEqual(set(page['visual']['review']), {'kind', 'status', 'payload_sha256'})
+        self.assertNotIn('PRIVATE_', json.dumps(chosen))
+        self.assertNotIn('scope', page['visual']['review'])
+        self.assertNotIn('analysis', page)
+        self.assertNotIn('original_reading', page)
+
+    def test_stale_receipt_wrong_title_and_other_identity_cannot_inherit_figure(self):
+        for location, key, value in [
+                ('reading', 'source_sha256', '0' * 64),
+                ('reading', 'original_summary_id', 'different-reading'),
+                ('record', 'title', 'A different study'),
+                ('record', 'doi', '10.9999/other-study')]:
+            changed = deepcopy(self.record)
+            target = changed if location == 'record' else changed[location]
+            target[key] = value
+            with self.subTest(key=key):
+                self.assertEqual(edition_evidence_visuals(self.issue, [changed]), {})
+        self.assertEqual(edition_evidence_visuals(self.issue, [self.record, self.record]), {})
+        draft = deepcopy(self.issue)
+        draft['status'] = 'awaiting_publication'
+        self.assertEqual(edition_evidence_visuals(draft, [self.record]), {})
+
+    def test_changed_public_payload_and_unapproved_data_fail_closed(self):
+        changed = deepcopy(self.record)
+        changed['visual']['rows'][0][-1] = 'An unsupported finding'
+        self.assertEqual(edition_evidence_visuals(self.issue, [changed]), {})
+        changed = deepcopy(self.record)
+        changed['visual'] = {'kind': 'illustration_only', 'reason': 'reviewed_visual_requires_recheck'}
+        self.assertEqual(edition_evidence_visuals(self.issue, [changed]), {})
+        private = deepcopy(self.visual)
+        private['source']['private_note'] = 'PRIVATE_SOURCE_NOTE'
+        private['review']['payload_sha256'] = visual_digest(private)
+        changed = deepcopy(self.record)
+        changed['visual'] = private
+        with patch('build_visuals.reviewed_visuals', return_value=[private]):
+            self.assertEqual(edition_evidence_visuals(self.issue, [changed]), {})
+
+    def test_static_figure_precedes_theme_copy_and_preserves_attribution(self):
+        page = build_newsletter.render_issue(self.issue, evidence_records=[self.record])
+        self.assertIn('data-visual-id="' + self.visual['id'] + '"', page)
+        self.assertLess(page.index('<figure class="edition-evidence"'),
+                        page.index(self.issue['signals'][0]['text']))
+        self.assertIn(self.visual['source']['url'], page)
+        self.assertIn(build_newsletter.esc(self.visual['caption']), page)
+        for row in self.visual['rows']:
+            for value in row:
+                self.assertIn(build_newsletter.esc(value), page)
+        self.assertNotIn('PRIVATE_', page)
+        self.assertIn("show(panels[0].id)", page)
+        self.assertEqual(page.count('data-visual-id="' + self.visual['id'] + '"'), 1)
+
+    def test_presentation_does_not_change_issue_feed_or_history_rendering(self):
+        before = deepcopy(self.issue)
+        original_page = build_newsletter.render_issue(self.issue)
+        original_feed = build_newsletter.rss_content(self.issue)
+        digest = build_reader.sha256(build_reader.encoded(self.issue)).hexdigest()
+        build_newsletter.render_issue(self.issue, evidence_records=[self.record])
+        self.assertEqual(self.issue, before)
+        self.assertEqual(build_newsletter.rss_content(self.issue), original_feed)
+        self.assertEqual(build_newsletter.render_issue(self.issue), original_page)
+        self.assertNotIn('<figure class="edition-evidence"', original_page)
+        self.assertIn('content="' + digest + '"', original_page)
+
+    def test_reader_manifest_carries_same_figure_without_touching_edition_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / 'data'
+            data.mkdir()
+            for name, value in [('public-library', [self.record]),
+                                ('public-featured-issue', self.issue),
+                                ('public-weekly', {'run': {}, 'items': []})]:
+                (data / (name + '.json')).write_text(json.dumps(value))
+            build_reader.build(root)
+            manifest = json.loads((data / 'reader-manifest.json').read_text())
+            self.assertEqual(manifest['evidence_visuals'], self.selected())
+            self.assertEqual(manifest['issue'], build_reader.feed_snapshot(self.issue))
+            self.assertEqual(manifest['edition_sha256'],
+                             build_reader.sha256(build_reader.encoded(self.issue)).hexdigest())
+            self.assertNotIn('PRIVATE_', json.dumps(manifest))
+
+    def test_bars_keep_exact_values_scale_and_accessible_table(self):
+        visual = deepcopy(self.visual)
+        visual.update(headers=['Task', 'First group', 'Second group'],
+                      rows=[['First task', '5.20', '4.70'], ['Second task', '7.10', '6.30']],
+                      chart={'kind': 'grouped_bar', 'maximum': 10, 'unit': 'points out of 10'})
+        visual['review']['payload_sha256'] = visual_digest(visual)
+        self.record['visual'] = visual
+        with patch('build_visuals.reviewed_visuals', return_value=[visual]):
+            selected = self.selected()
+        markup = render_evidence_visual(selected[self.identity])
+        self.assertIn('width:52.0000%', markup)
+        self.assertIn('Scale: 0–10 points out of 10', markup)
+        self.assertIn('>5.20</strong>', markup)
+        self.assertIn('>5.20</td>', markup)
+        self.assertIn('Read exact values', markup)
+        self.assertIn('<table>', markup)
+
+    def test_procedure_and_proposal_keep_distinct_labels_and_all_relationships(self):
+        visual = deepcopy(self.visual)
+        for key in ('headers', 'rows', 'chart', 'layout'):
+            visual.pop(key, None)
+        visual.update(kind='reviewed_sequence', basis='study_procedure', steps=[
+            {'id': 'practice', 'title': 'Practice', 'detail': 'Complete the assigned task.'},
+            {'id': 'test', 'title': 'Test', 'detail': 'Complete the later assessment.'}])
+        visual['review']['payload_sha256'] = visual_digest(visual)
+        self.record['visual'] = visual
+        with patch('build_visuals.reviewed_visuals', return_value=[visual]):
+            markup = section_evidence_visuals(self.issue['signals'][0], self.selected())
+        self.assertIn('Study procedure', markup)
+        self.assertIn('<ol class="edition-evidence-steps">', markup)
+        self.assertIn('Complete the later assessment.', markup)
+        visual.pop('steps')
+        visual.update(kind='reviewed_model', basis='proposed_model', nodes=[
+            {'id': 'inspect', 'title': 'Inspect', 'detail': 'Inspect the plan.'},
+            {'id': 'check', 'title': 'Check', 'detail': 'Check its evidence.'},
+            {'id': 'revise', 'title': 'Revise', 'detail': 'Revisit the plan.'}], edges=[
+            {'from': 'inspect', 'to': 'check', 'label': 'Identify a question'},
+            {'from': 'check', 'to': 'revise', 'label': 'Use the evidence'}])
+        visual['review']['payload_sha256'] = visual_digest(visual)
+        with patch('build_visuals.reviewed_visuals', return_value=[visual]):
+            markup = section_evidence_visuals(self.issue['signals'][0], self.selected())
+        self.assertIn('Proposed relationships', markup)
+        self.assertIn('Proposed connection', markup)
+        self.assertIn('Identify a question', markup)
+        self.assertIn('Use the evidence', markup)
+        self.assertNotIn('<svg', markup)
+
+
+if __name__ == '__main__':
+    unittest.main()
