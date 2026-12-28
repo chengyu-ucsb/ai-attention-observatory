@@ -154,6 +154,29 @@ Status: needs a concrete use case before implementation.
 - No backend, account, analytics or automatic saving. Do not collect typed personal
   information merely to create a richer demo.
 
+## December 2026 change record
+
+### December 28 · Keep the disclosure comparison steady
+
+- The Assistance Dial announces which editing disclosure is showing, exposes the
+  human-editor choice as a pressed or unpressed button, and keeps the chosen
+  disclosure when visitors change the level of help. Starting another scenario
+  or resetting the Lab restores the original AI disclosure. The excerpt, answer
+  choices and evidence limits are unchanged.
+- The December 7 brief distinguishes correct work with help from later
+  performance without it. The existing fictional speed-versus-retention
+  question already teaches that distinction, so this release improves access
+  to an existing contrast instead of adding a duplicate scenario. Revisit the
+  source-order prototype after native zoom and screen-reader checks.
+- December 21 issue #10 separates perceived empowerment from demonstrated
+  learning. A future activity can let visitors compare confidence in a choice
+  with their ability to explain it without help. Keep it fictional, optional,
+  and local to the visit; do not report this as a measured learning effect.
+- The December 28 issue asks what AI leaves people doing after an answer: checking, revising and retaining judgment. The existing matched-disclosure scenario lets visitors keep the evidence fixed while changing its provenance and the amount of help. This makes those choices independently inspectable; it is not a measurement of learning or attention. The separate weekly synthesis and article visuals are maintained by the editorial pipeline.
+- Regression checks cover the toggle state, keyboard focus, help changes and
+  scenario/reset behavior. Browser and Pages checks determine release status.
+  Automated accessibility-tree checks do not replace a real screen reader.
+
 ## November 2026 change record
 
 ### November 23 · Matched editing disclosures
