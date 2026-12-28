@@ -11,6 +11,7 @@ from original_readings import public_record, publication_digest, apply as apply_
 from checked_reading_types import record_context, RECORD_FIELDS
 from collection_window import window_metadata,previous_week,weekly_eligible
 from edition_schedule import canonical_edition_date, edition_release_open
+from visual_work_queue import write_work_queue
 ROOT=pathlib.Path(__file__).resolve().parents[1];DATA=ROOT/"data"
 def source_id(x):return x.get("id") or (x.get("doi") or "").lower() or x.get("url") or x.get("title")
 def find(needle,items):
@@ -309,6 +310,11 @@ def build(edition_date=None, use_published_sources=False, reviewed_correction=Fa
  if featured is None:
   featured={"status":"none","headline":"","deck":"","signals":[],"sources":[],"source_count":0}
  (DATA/"public-featured-issue.json").write_text(json.dumps(featured,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ # Source builds precede issue selection. Reorder the same checked register
+ # now so a newly published edition does not wait for another full rebuild.
+ # Pending visuals remain work items, never publication prerequisites.
+ if (DATA/"reading-review.json").is_file():
+  write_work_queue(DATA)
  print(json.dumps({"issue_date":issue_date,"status":schema["status"],"sources_in_shelf":len(items),"themes":len(schema.get("signals",[]))}))
  return schema
 if __name__=="__main__":

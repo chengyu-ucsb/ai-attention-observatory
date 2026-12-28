@@ -133,7 +133,7 @@ def build_work_queue(review_report: dict, registry: dict | None = None,
     """Return a deterministic worker packet from an already rebuilt register.
 
     Published and held candidates have separate batches. Within each, current
-    weekly records come first, then stale registered visuals, then newer source
+    edition records come first, then stale registered visuals, then newer source
     dates, with the canonical ID breaking ties. A registered visual cannot
     override a current needs_review or text_only assessment.
     """
@@ -214,18 +214,55 @@ def build_work_queue(review_report: dict, registry: dict | None = None,
     return packet
 
 
+def edition_priority_ids(data_dir: Path | str, fallback_ids=None) -> set[str]:
+    """Prefer the visible edition's cited sources; never change admission.
+
+    A draft or coverage notice does not replace the priority of a source-backed
+    published edition. Explicit IDs are the fresh rolling-discovery fallback
+    used while build_public has not yet written public-weekly.json.
+    """
+    data_dir = Path(data_dir)
+    featured_path = data_dir / "public-featured-issue.json"
+    featured = json.loads(featured_path.read_text()) if featured_path.is_file() else {}
+    if (isinstance(featured, dict) and featured.get("status") == "published"
+            and featured.get("edition_format") != "coverage"):
+        identities = {}
+        for source in featured.get("sources", []):
+            if not isinstance(source, dict) or not isinstance(source.get("id"), str):
+                continue
+            identity = source["id"]
+            if identity.startswith("doi:") or re.fullmatch(r"10\.\d{4,9}/\S+", identity, re.I):
+                identities[identity] = canonical_identity({"doi": identity})
+            elif identity.startswith(("https://", "http://", "url:https://", "url:http://")):
+                identities[identity] = canonical_identity({"url": identity.removeprefix("url:")})
+        cited = set()
+        sections = featured.get("signals", []) + featured.get("supplements", []) + [featured.get("tension", {})]
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            references = list(section.get("source_ids") or [])
+            references.extend(citation.get("source_id") for citation in section.get("citations", [])
+                              if isinstance(citation, dict))
+            cited.update(identities[identity] for identity in references
+                         if isinstance(identity, str) and identity in identities)
+        if cited:
+            return cited
+    if fallback_ids is not None:
+        return set(fallback_ids)
+    weekly_path = data_dir / "public-weekly.json"
+    weekly = json.loads(weekly_path.read_text()) if weekly_path.is_file() else {}
+    return {canonical_identity(record) for record in weekly.get("items", [])}
+
+
 def write_work_queue(data_dir: Path | str, review_report: dict | None = None,
                      weekly_ids=None, limit: int = DEFAULT_LIMIT, as_of=None) -> dict:
-    """Refresh the repository-owned worker input; do not write source decisions."""
+    """Refresh worker input; explicit weekly_ids are a rolling-source fallback."""
     data_dir = Path(data_dir)
     if review_report is None:
         review_report = json.loads((data_dir / "reading-review.json").read_text())
     registry_path = data_dir / "reviewed-visuals.json"
     registry = json.loads(registry_path.read_text()) if registry_path.is_file() else None
-    if weekly_ids is None:
-        weekly_path = data_dir / "public-weekly.json"
-        weekly = json.loads(weekly_path.read_text()) if weekly_path.is_file() else {}
-        weekly_ids = [canonical_identity(record) for record in weekly.get("items", [])]
+    weekly_ids = edition_priority_ids(data_dir, weekly_ids)
     state_path = data_dir / "visual-work-state.json"
     state = json.loads(state_path.read_text()) if state_path.is_file() else None
     packet = build_work_queue(review_report, registry, weekly_ids, limit, state, as_of)
@@ -293,12 +330,9 @@ def main(argv=None) -> int:
         report = json.loads((args.data_dir / "reading-review.json").read_text())
         registry_path = args.data_dir / "reviewed-visuals.json"
         registry = json.loads(registry_path.read_text()) if registry_path.is_file() else None
-        weekly_path = args.data_dir / "public-weekly.json"
-        weekly = json.loads(weekly_path.read_text()) if weekly_path.is_file() else {}
         state_path = args.data_dir / "visual-work-state.json"
         state = json.loads(state_path.read_text()) if state_path.is_file() else None
-        packet = build_work_queue(report, registry,
-                                  [canonical_identity(record) for record in weekly.get("items", [])],
+        packet = build_work_queue(report, registry, edition_priority_ids(args.data_dir),
                                   args.limit, state)
     # The persisted audit includes all article statuses. Workers receive only
     # counts, bounded work, and deferrals; --limit must not dump the full corpus.
