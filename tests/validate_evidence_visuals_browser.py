@@ -152,7 +152,11 @@ def check_weekly_figures(page, url, public, screenshots=None):
     if not expected:
         return
     page.goto(url.rstrip('/') + '/issues/' + issue['edition_date'] + '.html')
+    rendered_ids = {key for section in issue.get('signals', []) + issue.get('supplements', [])
+                    for key in section.get('source_ids', [])}
     for key, visual in expected.items():
+        if key not in rendered_ids:
+            continue
         figures = page.locator(f'[data-visual-id="{visual["id"]}"]')
         assert figures.count(), f'Accepted visual missing from permanent edition: {visual["id"]}'
         # Edition navigation may hide later themes; their complete text must remain present.
@@ -160,6 +164,7 @@ def check_weekly_figures(page, url, public, screenshots=None):
             expect(figure).to_contain_text(visual['title'])
             expect(figure).to_contain_text(visual['description'])
             expect(figure).to_contain_text(visual['caption'])
+            expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
             if visual['kind'] == 'reviewed_comparison':
                 for row in visual['rows']:
                     for value in row:

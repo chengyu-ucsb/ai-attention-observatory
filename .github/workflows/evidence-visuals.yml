@@ -39,6 +39,7 @@ jobs:
       - name: Rebuild the reviewed articles and queue
         run: |
           python scripts/build_public.py
+          python scripts/build_issue.py
           python scripts/build_reader.py
           python scripts/build_newsletter.py
           python scripts/visual_work_queue.py --limit 4

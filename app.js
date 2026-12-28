@@ -544,7 +544,8 @@ function setupIssueLayers(issue){
  const shelf=$(".issue-reading-shelf > details");if(shelf){const summary=shelf.querySelector("summary");summary?.remove();shelf.replaceWith(...shelf.childNodes);}
  let map=$("#issue-map");if(!map){map=make("div","issue-concept-map");map.id="issue-map";$("#issue-takeaways").before(map);}
  map.className="issue-evidence-overview";map.replaceChildren();map.hidden=true;
- const featured=(issue.signals||[]).map(signal=>issueEvidence(signal,issue,1)).find(Boolean);
+ let featured=null;
+ for(const signal of issue.signals||[]){featured=issueEvidence(signal,issue,1);if(featured)break;}
  if(featured){add(map,make("p","eyebrow","Evidence at a glance"),featured);map.hidden=false;}
  host.replaceChildren();
  issueMenu=sectionMenu(host,[
@@ -640,15 +641,16 @@ function evidenceTags(sources){
 function issueEvidence(section,issue=S.issue||{},limit=Infinity){
  const sources=new Map((issue.sources||[]).map(source=>[source.id,source]));
  const accepted=S.manifest?.edition_id===issue.edition_date?S.manifest.evidence_visuals||{}:{};
- const figures=[];
+ const figures=[],seen=new Set();
  for(const key of section.source_ids||[]){
   if(figures.length>=limit)break;
+  if(seen.has(key))continue;seen.add(key);
   const source=sources.get(key),row=accepted[key]||record(key);
   if(!source||!row||id(row)!==key||row.title!==source.title)continue;
   const figure=reviewedEvidenceArtwork(row);if(!figure)continue;
   figure.dataset.visualId=row.visual.id;figure.dataset.sourceId=key;
   figures.push(add(make("div","issue-evidence-item"),figure,
-   link("Read the study and its limits","#paper/"+encodeURIComponent(key),"issue-evidence-reading")));
+   link("Read the full explanation","#paper/"+encodeURIComponent(key),"issue-evidence-reading")));
  }
  if(!figures.length)return null;
  return add(make("div","rv-artwork issue-evidence"),...figures);
@@ -682,7 +684,7 @@ function renderIssue(){
  const supplements=$("#issue-supplements");supplements.replaceChildren();supplements.hidden=!published||!(issue.supplements||[]).length;
  for(const section of published?issue.supplements||[]:[]){
    const panel=make("article","issue-signal");
-   add(panel,make("h2","",section.title),compactIssueReading(section,"Read the additional analysis",issue),issueRefs(section.source_ids));
+   add(panel,make("h2","",section.title),issueEvidence(section,issue),compactIssueReading(section,"Read the additional analysis",issue),issueRefs(section.source_ids));
    supplements.append(panel);
  }
  const history=$("#issue-history"),historyBody=$("#issue-history-body");historyBody.replaceChildren();
@@ -710,6 +712,7 @@ function renderIssue(){
  for(const [i,src] of (issue.sources||[]).entries())shelf.append(issueSourceShelfItem(src,i));
  renderEditionCards();
  setupIssueLayers(issue);
+ disconnectEvidenceModels();
 }
 function issueSourceShelfItem(src,index){
  const item=make("div","issue-shelf-item"),current=editionReading(src),presented=editionPresentation(src);
@@ -1072,10 +1075,11 @@ function reviewedEvidenceStructure(spec){
  return true;
 }
 let evidenceViewCounter=0;
-const evidenceModelObservers=new Set();
-function disconnectEvidenceModels(){
- for(const observer of evidenceModelObservers)observer.disconnect();
- evidenceModelObservers.clear();
+const evidenceModelObservers=new Map();
+function disconnectEvidenceModels(root=null){
+ for(const [observer,stage] of evidenceModelObservers){
+  if(!stage.isConnected||(root&&root.contains(stage))){observer.disconnect();evidenceModelObservers.delete(observer);}
+ }
 }
 function evidenceTable(spec){
  const table=make("table","matrix-table reviewed-comparison-table");
@@ -1246,7 +1250,7 @@ function evidenceModel(spec){
  companion.append(relations);add(model,map,companion);select(spec.nodes[0].id);updateGeometry();
  if(typeof ResizeObserver==="function"){
   const observer=new ResizeObserver(()=>{if(stage.isConnected)updateGeometry();});
-  evidenceModelObservers.add(observer);observer.observe(stage);for(const button of buttons)observer.observe(button);
+  evidenceModelObservers.set(observer,stage);observer.observe(stage);for(const button of buttons)observer.observe(button);
  }
  return model;
 }
@@ -1514,7 +1518,7 @@ function articleSections(main,layout,body,side,analysis,evidence,sections){
 }
 
 function showPaper(x){
- disconnectEvidenceModels();
+ disconnectEvidenceModels($("#paper-content"));
  const root=$("#paper-content");
  root.replaceChildren();
  if(!x){root.append(make("div","empty-state","We couldn’t find a reading for this link."));return;}
@@ -1797,8 +1801,8 @@ async function ensureLibrary(){
  return libraryPromise;
 }
 async function openPaper(key,focusHeading=false){
- disconnectEvidenceModels();
  const hash=location.hash,root=$("#paper-content");
+ disconnectEvidenceModels(root);
  root.replaceChildren(make("p","empty-state","Loading the reading…"));
  try{
   await ensureLibrary();let found=record(key);
