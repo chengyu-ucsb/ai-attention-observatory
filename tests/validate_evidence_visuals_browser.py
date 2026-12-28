@@ -148,32 +148,66 @@ def check_weekly_figures(page, url, public, screenshots=None):
             figure = panel.locator(f'.reviewed-evidence[data-visual-id="{expected[key]["id"]}"]')
             expect(figure).to_be_visible()
             check_figure(page, figure, expected[key])
+            if screenshots:
+                name = hashlib.sha256(key.encode()).hexdigest()[:12]
+                figure.screenshot(path=screenshots / f'weekly-theme-{index + 1}-{name}-{page.viewport_size["width"]}.png')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('weekly', index)
     if not expected:
         return
     page.goto(url.rstrip('/') + '/issues/' + issue['edition_date'] + '.html')
-    rendered_ids = {key for section in issue.get('signals', []) + issue.get('supplements', [])
-                    for key in section.get('source_ids', [])}
-    for key, visual in expected.items():
-        if key not in rendered_ids:
-            continue
-        figures = page.locator(f'[data-visual-id="{visual["id"]}"]')
-        assert figures.count(), f'Accepted visual missing from permanent edition: {visual["id"]}'
-        # Edition navigation may hide later themes; their complete text must remain present.
-        for figure in figures.all():
-            expect(figure).to_contain_text(visual['title'])
-            expect(figure).to_contain_text(visual['description'])
-            expect(figure).to_contain_text(visual['caption'])
+    sections = [('signal-' + str(index), section)
+                for index, section in enumerate(issue.get('signals', []), 1)]
+    sections += [('edition-supplement-' + str(index), section)
+                 for index, section in enumerate(issue.get('supplements', []), 1)]
+    for panel_id, section in sections:
+        page.locator(f'#edition-section [data-edition-target="{panel_id}"]').press('Enter')
+        panel = page.locator('#' + panel_id)
+        expect(panel).to_be_visible()
+        expect(page.locator('#edition-section')).to_have_attribute('data-active-section', panel_id)
+        keys = list(dict.fromkeys(key for key in section.get('source_ids', []) if key in expected))
+        expect(panel.locator('.edition-evidence')).to_have_count(len(keys))
+        for key in keys:
+            visual = expected[key]
+            figure = panel.locator(f'[data-visual-id="{visual["id"]}"]')
+            expect(figure).to_be_visible()
+            expect(figure.locator('h3')).to_have_text(visual['title'])
+            expect(figure.locator('.edition-evidence-intro')).to_have_text(visual['description'])
+            expect(figure.locator('figcaption')).to_contain_text(visual['caption'])
             expect(figure.locator('figcaption a')).to_have_attribute('href', visual['source']['url'])
             if visual['kind'] == 'reviewed_comparison':
-                for row in visual['rows']:
-                    for value in row:
-                        expect(figure).to_contain_text(value)
+                if visual.get('chart'):
+                    values = [value for row in visual['rows'] for value in row[1:]]
+                    expect(figure.locator('.edition-evidence-value')).to_have_text(values)
+                    figure.locator('.edition-evidence-values summary').press('Enter')
+                if visual.get('layout') == 'cards' and not visual.get('chart'):
+                    cards = figure.locator('.edition-evidence-card')
+                    expect(cards).to_have_count(len(visual['rows']))
+                    for index, row in enumerate(visual['rows']):
+                        expect(cards.nth(index).locator('h4')).to_have_text(row[0])
+                        expect(cards.nth(index).locator('dd')).to_have_text(row[1:])
+                else:
+                    table = figure.locator('table')
+                    expect(table).to_be_visible()
+                    expect(table.locator('thead th')).to_have_text(visual['headers'])
+                    expect(table.locator('tbody tr')).to_have_count(len(visual['rows']))
+                    for index, row in enumerate(visual['rows']):
+                        expect(table.locator('tbody tr').nth(index).locator('th, td')).to_have_text(row)
             elif visual['kind'] == 'reviewed_sequence':
-                for step in visual['steps']:
-                    expect(figure).to_contain_text(step['detail'])
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'permanent edition overflow'
+                expect(figure.locator('.edition-evidence-steps h4')).to_have_text([step['title'] for step in visual['steps']])
+                expect(figure.locator('.edition-evidence-steps p')).to_have_text([step['detail'] for step in visual['steps']])
+            else:
+                expect(figure.locator('.edition-evidence-definitions dt')).to_have_text([node['title'] for node in visual['nodes']])
+                expect(figure.locator('.edition-evidence-definitions dd')).to_have_text([node['detail'] for node in visual['nodes']])
+                for edge in visual['edges']:
+                    expect(figure.locator('table')).to_contain_text(edge['label'])
+            assert figure.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), ('permanent figure overflow', visual['id'])
+            if screenshots:
+                name = hashlib.sha256(key.encode()).hexdigest()[:12]
+                figure.screenshot(path=screenshots / f'weekly-permanent-{panel_id}-{name}-{page.viewport_size["width"]}.png')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('permanent edition overflow', panel_id)
     if screenshots:
+        if sections:
+            page.locator(f'#edition-section [data-edition-target="{sections[0][0]}"]').click()
         page.screenshot(path=screenshots / f'weekly-permanent-{page.viewport_size["width"]}.png', full_page=True)
 
 
