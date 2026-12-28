@@ -4,10 +4,10 @@
     "start": "2026-12-21",
     "end": "2026-12-27",
     "timezone": "UTC",
-    "window_closed": false
+    "window_closed": true
   },
   "checked_at": "2026-12-27T23:07:45Z",
-  "status": "sunday_prepublication_audit_and_manual_recovery_staged",
+  "status": "monday_manual_recovery_started",
   "current_packet": {
     "observed_main": "409e6e1d986212c22fccf1be1b11de4d6830529c",
     "namespace": "data/weekly-preparation/2026-12-21",
@@ -465,6 +465,26 @@
         "\"10.31234/mmhk5\" \"sycophancy\" PsyArXiv"
       ],
       "outcome": "No independent original day for the VU classroom article. The document filename suggests Dec. 23 but indexing gives Dec. 26; a filename is not publication evidence. Brookings publication is Oct. 12."
+    },
+    {
+      "method": "web system2",
+      "searched_on": "2026-12-28",
+      "queries": [
+        "\"10.25304/rlt.v34.4068\" Ghorbani Blankesteijn published PDF original date",
+        "\"10.1080/2331186x.2026.2710458\" academic writing university repository full text",
+        "AI human judgment attention learning after:2026-12-20 before:2026-12-28 site:edweek.org OR site:chalkbeat.org OR site:insidehighered.com",
+        "AI agents human review cognition work after:2026-12-20 before:2026-12-28 site:arstechnica.com OR site:technologyreview.com OR site:techpolicy.press"
+      ],
+      "outcome": "The VU author institution confirmed the title but did not settle exact first-publication day. The Cogent lead still returned registry metadata without the original. Outlet alternatives returned older examples. Dec. 28 items are outside this window."
+    },
+    {
+      "method": "web system2 and original publisher",
+      "searched_on": "2026-12-28",
+      "queries": [
+        "\"10.2196/105426\" JMIR",
+        "\"10.3389/fsufs.2026.2053286\" human AI attention"
+      ],
+      "outcome": "The JMIR review’s December journal article has a June 24 original preprint, explicitly linked by the journal. Two of 18 studies examined conversational-AI experiences and most used AI to analyze posts. Carry as background instead of counting as new attention evidence. The Frontiers food systems paper uses province-level production and resilience indicators, with no observed human attention."
     }
   ],
   "candidates": [
@@ -1514,6 +1534,140 @@
           "format": "Policy & analysis",
           "source_type": "analysis"
         }
+      }
+    ]
+  },
+  "monday_release": {
+    "observed_at": "2026-12-28T13:00:13Z",
+    "publication_window": {
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "timezone": "UTC"
+    },
+    "overnight_final_reading": {
+      "workflow_run": 52289769150,
+      "receipt": "2026-12-28T11:59:07.899986+00:00",
+      "acquisition": {
+        "checked_at": "2026-12-28T11:57:18.900587+00:00",
+        "selected_records": 62,
+        "attempted_records": 12,
+        "attempted_stages": 12,
+        "completed_records": 18,
+        "pending_records": 44,
+        "deferred_retry_records": 25,
+        "statuses": {
+          "access_blocked": 5,
+          "full_document_retrieved_not_reviewed": 4,
+          "partial_full_text_not_reviewed": 3,
+          "pending_routes": 19,
+          "rate_limited": 17,
+          "source_unavailable": 6,
+          "temporarily_unavailable": 8
+        },
+        "excluded": {},
+        "duplicate_records": 0,
+        "stop_reason": "record_limit",
+        "known_sources_only": false,
+        "limit": 12,
+        "time_budget_seconds": 480,
+        "item_time_budget_seconds": 60,
+        "max_candidates_per_provider_stage": 8,
+        "active_provider_pauses": {
+          "provider:CORE": "2026-12-28T12:57:30.706182+00:00"
+        },
+        "scope": "Selected previous-week records only; not comprehensive web coverage.",
+        "model_used": false,
+        "publication_or_review_performed": false
+      },
+      "review": {
+        "attempted": 0,
+        "documents_retrieved": 0,
+        "partial_inputs": 0,
+        "summaries_completed": 0,
+        "failed": 0,
+        "failure_reasons": {},
+        "failure_stages": {},
+        "article_accounts": 0,
+        "evidence_only_readings": 0,
+        "source_text_saved": false,
+        "skipped_no_model": false,
+        "selection": {
+          "considered": 7,
+          "eligible": 0,
+          "deferred_by_limit": 0,
+          "skipped": {
+            "unverified_venue": 3,
+            "retry_cooldown": 4
+          }
+        }
+      },
+      "applied": 0
+    },
+    "composition": {
+      "workflow_run": 52290666176,
+      "conclusion": "success_with_composition_skipped",
+      "reason": "awaiting_substantive_sources",
+      "eligible_at_check": 0
+    },
+    "repair": {
+      "intake_commit": "9814e2e2c1418006f71df36bf32cad35ce2f39f9",
+      "headlines_commit": "aeb9295d578b2931f9d672d6fc57d9a0e5781d66",
+      "notes": "Applied the staged source-checked intake on current main after the source window closed. Kept the original model holds and accepted illustration receipts intact."
+    },
+    "independent_checks": [
+      {
+        "source_id": "10.3389/fpubh.2026.2007928",
+        "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2007928/full",
+        "original_day": "2026-12-22",
+        "genre": "retrospective observational research",
+        "result": "checked_against_publisher",
+        "comparison": "Table 3 confirms 176 per group and a baseline digit span of 5.21 versus 5.18. Table 5 gives week 8, 16 and second-semester means and corrected week-16 tests. Table 10 gives the signed sensitivity interval, −0.01 to 0.43, despite a lost minus sign in prose. Observe cognitive-task performance separately from school survey outcomes and session logs.",
+        "locators": [
+          "Methods §§2.1–2.4, Tables 1–3",
+          "Results §§3.2–3.5, Tables 4–6",
+          "Sensitivity analysis Table 10"
+        ]
+      },
+      {
+        "source_id": "10.3389/fpsyg.2026.2045175",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2045175/full",
+        "original_day": "2026-12-24",
+        "genre": "cross-sectional survey research",
+        "result": "checked_against_publisher",
+        "comparison": "These are two subscales measured within the same participants. Table 2 gives means 3.31 versus 2.82 for functional and cognitive reliance. Table 3 gives the positive direct associations of 0.170 and 0.257 respectively and the contrast interval for the total association, 0.036 to 0.255. The fitted paths do not establish time order.",
+        "locators": [
+          "Methods §§3.1–3.2",
+          "Results §§4.1–4.2, Tables 2–3",
+          "Discussion, limitations"
+        ]
+      },
+      {
+        "source_id": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+        "url": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+        "original_day": "2026-12-24",
+        "genre": "first-person workplace commentary, as told to a reporter",
+        "result": "checked_against_publisher",
+        "comparison": "The publishing timestamp is Dec. 24 UTC. The claim about speed applies to some mockups, while the additional weekly hours are her estimate of overall workload. Retain both attributed claims.",
+        "locators": [
+          "Publisher date and byline",
+          "My role is now managing agents",
+          "I can get work done that used to take weeks",
+          "Agents can work all night. I can't."
+        ]
+      },
+      {
+        "source_id": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+        "url": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+        "original_day": "2026-12-22",
+        "genre": "reported education feature",
+        "result": "checked_against_publisher",
+        "comparison": "The publisher gives Dec. 22 as the initial date and Dec. 24 as the update. The 36 refers to teachers in a district initiative. The homework and test example is one teacher’s report, with no denominator for either class or district outcomes. The Vermont initiative is curriculum context, not a separate new study.",
+        "locators": [
+          "Publisher byline and republication date",
+          "Vermont training-data exercise",
+          "Teacher account of homework and test",
+          "Student AP Chemistry and study-aid accounts"
+        ]
       }
     ]
   }
