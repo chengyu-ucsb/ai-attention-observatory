@@ -10,11 +10,17 @@ on:
     paths:
       - 'scripts/check_release_deadline.py'
       - 'tests/test_release_deadline.py'
+      - 'scripts/verify_publication.py'
+      - 'scripts/edition_visuals.py'
+      - 'tests/test_publication_verification.py'
       - '.github/workflows/release-check.yml'
   pull_request:
     paths:
       - 'scripts/check_release_deadline.py'
       - 'tests/test_release_deadline.py'
+      - 'scripts/verify_publication.py'
+      - 'scripts/edition_visuals.py'
+      - 'tests/test_publication_verification.py'
       - '.github/workflows/release-check.yml'
   workflow_dispatch:
 permissions:
@@ -32,7 +38,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Check release-deadline behavior offline
-        run: python -m unittest discover -s tests -p 'test_release_deadline.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_release_deadline.py' -v
+          python -m unittest discover -s tests -p 'test_publication_verification.py' -v
   release:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -49,4 +57,6 @@ jobs:
       - name: Verify live synthesis and recover a confirmed stale deployment
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/check_release_deadline.py --recover
+        run: |
+          python scripts/build_public.py
+          python scripts/check_release_deadline.py --recover
