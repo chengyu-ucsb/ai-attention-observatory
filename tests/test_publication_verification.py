@@ -10,7 +10,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build_newsletter import ATOM, CONTENT, json_feed, rss_item
 from build_reader import article, encoded
 from build_visuals import reviewed_visuals
-from edition_visuals import edition_evidence_visuals, render_evidence_visual
+from edition_visuals import (edition_evidence_visuals, render_evidence_visual, edition_visual_plan,
+                            weekly_visual_digest, weekly_reading_digest, render_weekly_visual)
 from reader_issue import feed_snapshot
 from verify_publication import verify, evidence_expectations, BASE
 
@@ -219,6 +220,77 @@ class PublicationVerificationTests(unittest.TestCase):
             withdrawn = evidence_expectations(self.issue, root)
             self.assertEqual(withdrawn['evidence_visuals'], {})
             self.assertEqual(withdrawn['evidence_renderer_sha256'], {})
+
+
+    def weekly_fixture(self):
+        self.visual_fixture()
+        second = {'kind': 'nonacademic', 'url': 'https://example.org/checked-account',
+                  'title': 'A checked reported account',
+                  'reading': {'level': 'curated', 'source_url': 'https://example.org/checked-account',
+                              'findings': 'The checked account describes a different question.'}}
+        records = [self.record, second]
+        self.issue['sources'].append({'id': second['url'], 'title': second['title'],
+                                      'url': second['url'], 'kind': 'nonacademic'})
+        self.issue['signals'][0]['source_ids'].append(second['url'])
+        spec = {'id': 'weekly-question', 'kind': 'weekly_comparison',
+                'title': 'Which outcomes can these sources speak to?',
+                'description': 'Different evidence informs different questions.',
+                'headers': ['Question', 'Contribution', 'Limit'],
+                'rows': [['Performance', 'A checked study.', 'A specific task.'],
+                         ['Experience', 'A reported account.', 'A personal recollection.']],
+                'caption': 'An editorial comparison, not a pooled effect.',
+                'row_source_ids': [[self.record['doi']], [second['url']]],
+                'sources': [{'id': row.get('doi') or row['url'], 'reading_sha256': weekly_reading_digest(row),
+                             'locator': 'Findings and limits.', 'attribution': row['title']} for row in records]}
+        spec['review'] = {'kind': 'source-checked-editorial', 'status': 'accepted',
+                          'payload_sha256': weekly_visual_digest(spec)}
+        self.issue['visual_selection'] = {'version': 1, 'overview': ['weekly:weekly-question'],
+                                          'sections': {'signal-1': []}, 'visuals': [spec]}
+        self.publish_fixture()
+        self.manifest['evidence_visuals'] = edition_evidence_visuals(self.issue, records)
+        plan = edition_visual_plan(self.issue, records)
+        self.manifest['edition_visuals'] = plan
+        self.weekly_figure = render_weekly_visual(plan['visuals']['weekly:weekly-question'])
+        self.pages[self.url] += self.weekly_figure.encode()
+        self.pages[BASE + 'newsletter.html'] = self.pages[self.url]
+        cards = []
+        for record in records:
+            raw = encoded(article(record))
+            path = 'data/reader/articles/' + sha256(raw).hexdigest() + '.json'
+            self.pages[BASE + path] = raw
+            cards.append({'doi': record.get('doi'), 'url': record['url'], 'article_payload': path})
+        raw = encoded(cards)
+        path = 'data/reader/indexes/' + sha256(raw).hexdigest() + '.json'
+        self.pages[BASE + path] = raw
+        self.manifest['index_url'] = path
+        self.pages[BASE + 'data/reader-manifest.json'] = encoded(self.manifest)
+
+    def test_weekly_selection_and_all_bound_readings_are_verified_separately(self):
+        self.weekly_fixture()
+        result = self.verify()
+        self.assertEqual(result['evidence_visuals_verified'], 1)
+        self.assertEqual(result['evidence_figures_verified'], 1)
+        self.assertEqual(result['evidence_article_visuals_verified'], 1)
+        self.assertEqual(result['evidence_weekly_sources_verified'], 2)
+        self.assertNotIn(self.figure, self.pages[self.url].decode())
+
+    def test_missing_weekly_plan_cannot_pass_because_article_visuals_exist(self):
+        self.weekly_fixture()
+        stale = deepcopy(self.manifest)
+        stale.pop('edition_visuals')
+        self.pages[BASE + 'data/reader-manifest.json'] = encoded(stale)
+        with self.assertRaisesRegex(ValueError, 'weekly_visual_selection_mismatch'):
+            self.verify()
+
+    def test_weekly_cells_and_source_links_must_match_the_checked_comparison(self):
+        self.weekly_fixture()
+        for replacement in ('A different conclusion.', 'https://example.org/other'):
+            original = self.pages[self.url]
+            old = b'A specific task.' if replacement.startswith('A ') else b'https://example.org/checked-account'
+            self.pages[self.url] = original.replace(old, replacement.encode())
+            with self.assertRaisesRegex(ValueError, 'evidence_content_mismatch'):
+                self.verify()
+            self.pages[self.url] = original
 
 
 if __name__ == '__main__':

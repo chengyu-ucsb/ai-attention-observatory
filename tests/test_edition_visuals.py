@@ -13,7 +13,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build_newsletter
 import build_reader
 from build_visuals import reviewed_visuals, visual_digest
-from edition_visuals import edition_evidence_visuals, render_evidence_visual, section_evidence_visuals
+from edition_visuals import (edition_evidence_visuals, render_evidence_visual, section_evidence_visuals,
+                            edition_visual_plan, weekly_reading_digest, weekly_visual_digest,
+                            render_weekly_visual, plan_visual_html)
 
 
 class EditionEvidenceVisualTests(unittest.TestCase):
@@ -186,6 +188,140 @@ class EditionEvidenceVisualTests(unittest.TestCase):
         self.assertIn('Identify a question', markup)
         self.assertIn('Use the evidence', markup)
         self.assertNotIn('<svg', markup)
+
+
+class WeeklySynthesisVisualTests(unittest.TestCase):
+    setUp = EditionEvidenceVisualTests.setUp
+
+    def weekly_fixture(self):
+        self.record.pop('original_reading', None)
+        other = deepcopy(self.record)
+        other.update(doi='10.9999/second-source', url='https://example.org/second-source',
+                     title='A second checked source')
+        other.pop('visual')
+        other['reading']['source_url'] = other['url']
+        self.records = [self.record, other]
+        self.issue['sources'].append({'id': other['doi'], 'title': other['title'],
+                                      'url': other['url'], 'kind': 'scholarly'})
+        self.issue['signals'][0]['source_ids'].append(other['doi'])
+        self.spec = {
+            'id': 'retained-work', 'kind': 'weekly_comparison',
+            'title': 'What does the comparison help us distinguish?',
+            'description': 'These readings ask different questions about assistance.',
+            'headers': ['Question', 'Evidence contributed', 'What remains open'],
+            'rows': [['What was performed?', 'A checked performance account.', 'A wider effect is untested.'],
+                     ['What was reported?', 'A checked report of experience.', 'Performance was not observed.']],
+            'caption': 'An editorial comparison of distinct evidence; no pooled effect is estimated.',
+            'row_source_ids': [[self.identity], [other['doi']]],
+            'sources': [{'id': row['doi'], 'reading_sha256': weekly_reading_digest(row),
+                         'locator': 'The checked findings and limitations.',
+                         'attribution': row['title']} for row in self.records],
+        }
+        self.spec['review'] = {'kind': 'source-checked-editorial', 'status': 'accepted',
+                               'payload_sha256': weekly_visual_digest(self.spec),
+                               'scope': 'PRIVATE_EDITORIAL_CHECK'}
+        self.issue['visual_selection'] = {
+            'version': 1, 'overview': ['weekly:retained-work'],
+            'sections': {'signal-1': []}, 'visuals': [self.spec]}
+        return self.records
+
+    def test_explicit_weekly_selection_does_not_repeat_article_figures(self):
+        self.weekly_fixture()
+        plan = edition_visual_plan(self.issue, self.records)
+        self.assertEqual(plan['mode'], 'editorial')
+        self.assertEqual(plan['overview'], ['weekly:retained-work'])
+        self.assertEqual(plan['sections']['signal-1'], [])
+        self.assertEqual(list(plan['visuals']), ['weekly:retained-work'])
+        page = build_newsletter.render_issue(self.issue, evidence_records=self.records)
+        self.assertEqual(page.count('data-visual-id="retained-work"'), 1)
+        self.assertNotIn('data-visual-id="' + self.visual['id'] + '"', page)
+        self.assertLess(page.index('data-visual-id="retained-work"'), page.index('id="signal-1"'))
+        self.assertIn('Across this week’s readings', page)
+        self.assertIn('Sources 1', page)
+        self.assertIn('https://example.org/second-source', page)
+        self.assertNotIn('PRIVATE_', page)
+        self.assertNotIn('PRIVATE_', json.dumps(plan))
+        # Article publication keeps its own accepted figure.
+        self.assertIn(self.identity, edition_evidence_visuals(self.issue, self.records))
+
+    def test_changed_reading_or_display_withdraws_weekly_visual_without_fallback(self):
+        self.weekly_fixture()
+        for kind in ('reading', 'display', 'title', 'ambiguous'):
+            records = deepcopy(self.records)
+            issue = deepcopy(self.issue)
+            if kind == 'reading':
+                records[1]['reading']['findings'] = 'A newly corrected finding.'
+            elif kind == 'display':
+                issue['visual_selection']['visuals'][0]['rows'][0][-1] = 'An unsupported certainty.'
+            elif kind == 'title':
+                records[1]['title'] = 'A different publication'
+            else:
+                records.append(records[1])
+            with self.subTest(kind=kind):
+                plan = edition_visual_plan(issue, records)
+                self.assertEqual(plan['overview'], [])
+                self.assertEqual(plan['visuals'], {})
+                self.assertNotIn('<figure', plan_visual_html(plan, 'overview'))
+                self.assertNotIn('data-visual-id=', build_newsletter.render_issue(issue, evidence_records=records))
+
+    def test_row_attribution_and_source_membership_are_required(self):
+        self.weekly_fixture()
+        cases = []
+        for field, value in [('row_source_ids', [[self.identity], [self.identity]]),
+                             ('chart', {'kind': 'bar', 'maximum': 100}),
+                             ('kind', 'reviewed_comparison')]:
+            changed = deepcopy(self.issue)
+            spec = changed['visual_selection']['visuals'][0]
+            spec[field] = value
+            spec['review']['payload_sha256'] = weekly_visual_digest(spec)
+            cases.append(changed)
+        changed = deepcopy(self.issue)
+        changed['sources'] = changed['sources'][:1]
+        cases.append(changed)
+        for issue in cases:
+            self.assertEqual(edition_visual_plan(issue, self.records)['visuals'], {})
+
+    def test_unknown_selection_is_rejected_and_explicit_prose_is_valid(self):
+        self.weekly_fixture()
+        self.issue['visual_selection']['overview'] = ['weekly:typo']
+        with self.assertRaisesRegex(ValueError, 'unknown'):
+            edition_visual_plan(self.issue, self.records)
+        self.issue['visual_selection'].update(overview=[], visuals=[])
+        plan = edition_visual_plan(self.issue, self.records)
+        self.assertEqual(plan['visuals'], {})
+        self.assertNotIn('data-visual-id=', build_newsletter.render_issue(self.issue, evidence_records=self.records))
+
+    def test_editor_can_choose_an_article_figure_for_a_specific_theme(self):
+        self.weekly_fixture()
+        self.issue['visual_selection']['sections']['signal-1'] = [self.identity]
+        plan = edition_visual_plan(self.issue, self.records)
+        self.assertEqual(plan['sections']['signal-1'], [self.identity])
+        page = build_newsletter.render_issue(self.issue, evidence_records=self.records)
+        self.assertEqual(page.count('data-visual-id="' + self.visual['id'] + '"'), 1)
+        self.assertEqual(page.count('data-visual-id="retained-work"'), 1)
+
+    def test_legacy_editions_keep_existing_article_selection(self):
+        plan = edition_visual_plan(self.issue, [self.record])
+        self.assertEqual(plan['mode'], 'article_legacy')
+        self.assertEqual(plan['overview'], [self.identity])
+        self.assertEqual(plan['sections'], {'signal-1': [self.identity]})
+
+    def test_manifest_keeps_weekly_selection_and_article_receipts_separate(self):
+        self.weekly_fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / 'data'
+            data.mkdir()
+            for name, value in [('public-library', self.records),
+                                ('public-featured-issue', self.issue),
+                                ('public-weekly', {'run': {}, 'items': []})]:
+                (data / (name + '.json')).write_text(json.dumps(value))
+            build_reader.build(root)
+            manifest = json.loads((data / 'reader-manifest.json').read_text())
+            self.assertEqual(list(manifest['evidence_visuals']), [self.identity])
+            self.assertEqual(list(manifest['edition_visuals']['visuals']), ['weekly:retained-work'])
+            self.assertEqual(manifest['edition_sha256'],
+                             build_reader.sha256(build_reader.encoded(self.issue)).hexdigest())
 
 
 if __name__ == '__main__':

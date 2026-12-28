@@ -221,13 +221,13 @@ identities and feed contents. No paid inference service is required.
 
 ## Weekly edition delivery
 
-Article graphics and weekly pages use the same accepted visual specification.
-The publication manifest carries only the current edition's matched source
-identities and required visual receipts. The weekly overview shows a checked
-comparison immediately; each theme shows its accepted figures before the
-longer explanation. The permanent edition renders those same checked values
-as accessible HTML. The canonical issue prose, source membership and RSS
-identity remain unchanged.
+Article figures keep their own source-bound specifications. A weekly edition
+makes a separate editorial choice about which visual explains its shared
+question. Existing editions without an explicit selection keep their accepted
+article figures. Editions with `visual_selection` show only those chosen
+figures, including a source-bound comparison across readings when useful.
+The same selected content reaches the weekly view and permanent edition as
+accessible HTML. Article pages retain their full study-specific figures.
 
 The visual queue prioritizes sources cited by the featured published edition,
 then other available work. A newer discovery does not displace an unfinished
@@ -247,3 +247,62 @@ generated artwork state, headline queue and source-quality audit alongside the
 public projections. Unexpected paths still require inspecting the artifact;
 never add unreviewed source inputs to the allowlist. Keep evidence-visual
 publication distinct from cover-image approval and source-reading acceptance.
+
+
+## Choose the weekly visual after the editorial argument
+
+An article explains its own source; an edition explains what becomes clearer,
+more complicated or newly worth asking when sources are read together. Reuse
+verified facts and display components, but choose the newsletter's visual for
+its own question. Do not automatically make the first article chart the lead.
+Do not put unlike effect estimates, scores or recalled hours on a common scale.
+
+The approved issue may carry a `visual_selection` object:
+
+- `version: 1`.
+- `overview`: zero to three selected keys.
+- `sections`: every current `signal-N` and `edition-supplement-N`, mapped to
+  zero to three selected keys. Empty arrays are a valid prose choice.
+- `visuals`: the checked weekly comparison specifications. Article figures are
+  selected by their existing source ID; a weekly comparison is selected by
+  `weekly:` followed by its stable visual ID.
+
+A `weekly_comparison` contains a question/title, short description, two to four
+headers, two to six qualitative rows, a caption explaining the comparison's
+scope, and `row_source_ids` identifying each row's evidence. Its `sources`
+list supplies exact edition source IDs, their `reading_sha256`, the passage
+locator, and a recognizable attribution. Every declared source must be used
+and every row must have support. The record must include at least two sources.
+There is no shared numeric scale, chart specification or inferred pooled effect.
+
+The editorial check must ask what readers understand from this comparison
+beyond the individual articles. Keep empirical results, reported experiences,
+conceptual proposals and editorial interpretation distinct. Explain the limit
+that changes the conclusion; do not reduce every row to generic caution.
+
+A checked specification records `review.kind: source-checked-editorial`,
+`review.status: accepted` and `review.payload_sha256`. The weekly display digest
+is SHA-256 of all specification fields except `review`, serialized as sorted
+UTF-8 JSON with `ensure_ascii=False` and compact comma/colon separators,
+without a trailing newline. Source reading digests use the existing reviewed
+correction rule: `original_readings.publication_digest(original_reading)` when
+present, otherwise SHA-256 of `json.dumps(reading, sort_keys=True,
+ensure_ascii=False)` with its default separators and no trailing newline.
+These hashes bind an actual editorial check; they are not a substitute for one.
+
+`edition_visual_plan()` resolves the approved choice against the freshly
+screened public library. A changed, missing, ambiguous or withdrawn reading,
+wrong source title or changed display withdraws the comparison. An explicit
+selection never falls back to unrelated article charts. Unknown selected keys,
+duplicate keys and unused weekly specifications fail validation. The checked
+record stays in the issue for a deliberate re-review rather than being
+silently replaced by another illustration.
+
+The reader manifest keeps two separate projections: `evidence_visuals` retains
+the article receipts, while `edition_visuals` carries the intended weekly
+locations and selected figures. Publication verification checks both: exact
+weekly content and source links on the permanent page/newsletter, the selected
+manifest, immutable source reading payloads, and the article figures that should
+still be available on their own pages. Browser checks inspect the weekly
+comparison at desktop and narrow widths, including its row attributions,
+source links, printed table and absence of accidental article-chart repetition.
