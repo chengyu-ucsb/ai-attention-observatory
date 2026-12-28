@@ -639,7 +639,7 @@ function evidenceTags(sources){
 // Article figures keep their own receipts; editions choose the visuals that explain
 // the week's question. An explicit selection never falls back to unrelated charts.
 function issueVisualPlan(issue=S.issue||{}){
- return S.manifest?.edition_id===issue.edition_date?S.manifest.edition_visuals||null:null;
+ return S.manifest&&S.manifest.edition_id===issue.edition_date?S.manifest.edition_visuals||null:null;
 }
 function weeklyEvidenceArtwork(row,issue){
  const spec=row.visual||{},links=row.source_links||[],sources=spec.sources||[];
