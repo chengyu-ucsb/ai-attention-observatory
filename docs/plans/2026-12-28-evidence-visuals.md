@@ -52,4 +52,44 @@ A failed or delayed stage remains a saved checkpoint. Do not call it delivered, 
 
 ## Release verification
 
-Final combined-run, deployment and live-inspection results will be recorded after completion. The audit and repair work remain in the authoritative GitHub project.
+The combined change merged through [PR #142](https://github.com/chengyu-ucsb/ai-attention-observatory/pull/142) as `fc32e39251c62bb2f6dfa1a0e750de886428618f`. PR #140 is also closed and merged; its source work is included.
+
+### Checks and live result
+
+- The final combined head `a785b571c2092310f5ed578d7316f15634cef66d` passed the [evidence and visual check](https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/52348582315), with no regenerated-data differences. The check covered 90 public readings and weekly/permanent figures at 320, 390 and 1280 pixels.
+- The [full application suite](https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/52348582323) passed 1,535 Python tests and the Node reading/weekly checks.
+- [Chromium, Firefox and WebKit browser checks](https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/52348582345) passed at desktop, tablet and narrow phone widths. Twenty-four screenshots of current overview, theme and permanent-edition figures were reviewed for complete labels, values, sources, caveats and layout.
+- [Pages run 52350153186](https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/52350153186) deployed successfully on December 28 at 17:47 UTC. Its post-deployment verifier returned `live_verified`, `accepted_visuals_verified`, three distinct accepted visuals and three permanent-edition figures.
+- The independent [Monday release check](https://github.com/chengyu-ucsb/ai-attention-observatory/actions/runs/52350153245) also succeeded and returned `live_synthesis_verified` with the same evidence digest.
+- Manual inspection of the public weekly overview and its three illustrated themes confirmed the figures were present and their headings visible. The current permanent edition and the December 7 archive were also opened and inspected; the older edition's comparison chart rendered with values, scale, caveat and source.
+- The live verifier additionally checked the immutable article payloads and loaded renderer assets against the expected repository inputs.
+
+The current edition has a recorded decision for all six sources: three accepted figures and three prose decisions. Across the published reading register, 85 readings have ready visuals, 68 have prose decisions, and four older readings still await visual review. Those four are remaining backlog, not completed work.
+
+Verified edition SHA-256: `edd0b1ff31f8efcbd7d05219b1d5db5d96fff51b6a056f2830b87a2be811f1c7`.
+Verified evidence SHA-256: `2e4f2cb61513a36d51d8fa95b3d437c00c2ec9e2b2704cc6ad12850e4bc2943b`.
+
+### Saved archive matches the deployment
+
+[Commit 673808ed](https://github.com/chengyu-ucsb/ai-attention-observatory/commit/673808ed2cd708e132c6f3e517a34d49f47d9162) saved the exact deployed `newsletter.html` and 11 canonical approved edition HTML files back to main. The Pages artifact was read in memory; no local files were created. Its ZIP digest matched GitHub's artifact digest, all 12 saved Git blob IDs matched hashes calculated from the deployed bytes, and each edition's embedded hash matched its approved JSON. The remaining 1,058 repository blobs, including history pages, aliases and the archive index, were unchanged.
+
+Artifact: `github-pages`, ID `18073645994`, from run `52350153186`.
+Artifact ZIP SHA-256: `450afaab784bb2fdc861242dad49bb039e9c9d1201d620fbe5551cdae1f37976`.
+
+| Canonical edition | Distinct explanatory visuals now rendered |
+| --- | ---: |
+| October 19 | 1 |
+| October 26 | 2 |
+| November 2 | 4 |
+| November 9 | 3 |
+| November 16 | 7 |
+| November 23 | 7 |
+| November 30 | 3 |
+| December 7 | 4 |
+| December 14 | 1 |
+| December 21 | 1 |
+| December 28 | 3 |
+
+These are the regenerated archive's current counts, not a claim about what each edition showed on its original publication date. Across the 11 canonical editions there are 36 distinct visual IDs and 37 figure occurrences; one November 2 visual appears in two themes.
+
+The existing evidence-visual and release-supervisor task prompts were updated in cloud storage and read back successfully. Both remain enabled on their existing schedules. Their completion rules now require merger, successful deployment and live verification. The authoritative source, generated archive and audit remain in this GitHub project; the public site is its verified deployment.
