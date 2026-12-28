@@ -8,7 +8,26 @@ on:
       - 'assets/article-layers.css'
       - 'data/reviewed-visuals.json'
       - 'data/visual-work-state.json'
+      - 'data/editorial-weekly.json'
+      - 'data/public-weekly.json'
+      - 'data/public-library.json'
+      - 'data/reading-review.json'
+      - 'data/visual-work-queue.json'
+      - 'data/article-art-state.json'
+      - 'data/headline-review-queue.json'
+      - 'data/source-quality-audit.json'
       - 'scripts/build_visuals.py'
+      - 'scripts/build_public.py'
+      - 'scripts/build_issue.py'
+      - 'scripts/build_reader.py'
+      - 'scripts/build_newsletter.py'
+      - 'scripts/edition_visuals.py'
+      - 'tests/test_edition_visuals.py'
+      - 'tests/test_visual_work_queue.py'
+      - 'tests/validate_article_ui.cjs'
+      - 'tests/validate_weekly_issue.cjs'
+      - 'tests/test_reader_export.py'
+      - 'tests/test_newsletter_feed.py'
       - 'scripts/visual_work_queue.py'
       - 'tests/validate_evidence_visuals_browser.py'
       - '.github/workflows/evidence-visuals.yml'
@@ -33,12 +52,18 @@ jobs:
       - name: Rebuild the reviewed articles and queue
         run: |
           python scripts/build_public.py
+          python scripts/build_issue.py
           python scripts/build_reader.py
+          python scripts/build_newsletter.py
           python scripts/visual_work_queue.py --limit 4
           python -m unittest discover -s tests -p test_reviewed_visuals.py
           python -m unittest discover -s tests -p test_evidence_visual_types.py
           python -m unittest discover -s tests -p test_visual_work_queue.py
+          python -m unittest discover -s tests -p test_edition_visuals.py
+          python -m unittest discover -s tests -p test_reader_export.py
+          python -m unittest discover -s tests -p test_newsletter_feed.py
           node tests/validate_article_ui.cjs
+          node tests/validate_weekly_issue.cjs
       - name: Install Chromium
         run: |
           python -m pip install 'playwright==1.64.1'
@@ -79,6 +104,8 @@ jobs:
           allowed = {
               'data/editorial-weekly.json', 'data/public-weekly.json',
               'data/public-library.json', 'data/reading-review.json',
+              'data/article-art-state.json', 'data/headline-review-queue.json',
+              'data/source-quality-audit.json',
               'data/visual-work-queue.json',
           }
           changed = set(git('diff', '--name-only', 'HEAD', '--', 'data').splitlines())

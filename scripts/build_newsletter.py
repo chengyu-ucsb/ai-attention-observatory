@@ -9,6 +9,7 @@ from email.utils import format_datetime
 from reading_headlines import genre_label, reader_genre, reader_headline
 from build_issue import citation_url, validate_issue_citations, validate_section_citations
 from build_reader import encoded
+from edition_visuals import EVIDENCE_STYLE, edition_evidence_visuals, section_evidence_visuals
 from reader_issue import feed_snapshot
 from hashlib import sha256
 import html
@@ -268,12 +269,12 @@ def source_shelf(issue, disclosure=True):
                 + heading + '</summary>' + sections + '</details>')
     return '<h2>' + heading + '</h2>' + sections
 
-def top_html(issue, asset_prefix=""):
+def top_html(issue, asset_prefix="", *, extra_style=""):
     """Load the shared type system relative to this page, including archives."""
     snapshot = ('<meta name="observatory-edition-sha256" content="'+sha256(encoded(issue)).hexdigest()+'">') if issue.get('status')=='published' else ''
     canonical=('<link rel="canonical" href="'+BASE+'issues/'+esc(issue['edition_date'])+'.html">') if issue.get('status')=='published' else ''
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="theme-color" content="#E00122">'+snapshot+canonical+'<title>'+esc(brief_title(issue['subject']))+'</title><link rel="stylesheet" href="'+esc(asset_prefix)+'assets/typography.css"><style>'+STYLE+'</style></head><body>'
+            '<meta name="theme-color" content="#E00122">'+snapshot+canonical+'<title>'+esc(brief_title(issue['subject']))+'</title><link rel="stylesheet" href="'+esc(asset_prefix)+'assets/typography.css"><style>'+STYLE+extra_style+'</style></head><body>'
             '<header><div class="shell nav"><a class="brand" href="'+BASE+'">AI &amp; ATTENTION</a><a href="'+BASE+'issues/">The Weekly Brief</a></div></header><main class="shell">')
 
 def section_label(label):
@@ -393,12 +394,12 @@ def source_layer(issue,ids,key):
     return ('<details class="source-links" data-edition-layer="'+esc(key)+'"><summary>Sources behind this theme · '+str(len(ids))+'</summary>'
             +source_links(issue,ids)+'</details>')
 
-def signal_cards(issue):
-    return ''.join('<section class="signal edition-panel" id="signal-'+str(i)+'" data-edition-panel tabindex="-1">'+section_label('Theme '+str(i).zfill(2))+'<h2>'+esc(s['title'])+'</h2>'+render_text(s['text'],issue,s)+source_layer(issue,s.get('source_ids',[]),'signal-'+str(i)+'-sources')+'</section>' for i,s in enumerate(issue.get('signals',[]),1))
+def signal_cards(issue, evidence=None):
+    return ''.join('<section class="signal edition-panel" id="signal-'+str(i)+'" data-edition-panel tabindex="-1">'+section_label('Theme '+str(i).zfill(2))+'<h2>'+esc(s['title'])+'</h2>'+section_evidence_visuals(s,evidence)+render_text(s['text'],issue,s)+source_layer(issue,s.get('source_ids',[]),'signal-'+str(i)+'-sources')+'</section>' for i,s in enumerate(issue.get('signals',[]),1))
 
-def supplement_cards(issue):
+def supplement_cards(issue, evidence=None):
     return ''.join('<section class="signal supplementary-analysis edition-panel" id="edition-supplement-'+str(i)+'" data-edition-panel tabindex="-1"><h2>'+esc(section['title'])+'</h2>'
-        +render_text(section['text'],issue,section)
+        +section_evidence_visuals(section,evidence)+render_text(section['text'],issue,section)
         +source_layer(issue,section.get('source_ids',[]),'supplement-'+str(i)+'-sources')+'</section>'
         for i,section in enumerate(issue.get('supplements',[]),1))
 
@@ -436,12 +437,13 @@ def bottom(issue):
             '<p><a href="'+BASE+'issues/">Past editions</a> · <a href="'+FEED+'">Weekly RSS</a> · <a href="https://chengyufang.org/">About the editor</a></p>'
             '</div></footer>'+READER_SCRIPT+'</body></html>')
 
-def render_issue(issue, asset_prefix=""):
+def render_issue(issue, asset_prefix="", *, evidence_records=None):
     if issue.get('status')!='published':
         return top_html({'subject':'The Attention Brief · Ideas about AI and attention'},asset_prefix)+'<h1>A place for ideas about attention.</h1><p>Explore the research library while new editions are published.</p></main></body></html>'
     validate_issue_citations(issue)
-    return (top_html(issue,asset_prefix)+opening(issue)+overview(issue)+'<div class="edition-layout">'
-            +reader_controls(issue)+'<div class="edition-reading">'+signal_cards(issue)+supplement_cards(issue)+question_and_try(issue)+bottom(issue))
+    evidence=edition_evidence_visuals(issue,evidence_records)
+    return (top_html(issue,asset_prefix,extra_style=EVIDENCE_STYLE if evidence else '')+opening(issue)+overview(issue)+'<div class="edition-layout">'
+            +reader_controls(issue)+'<div class="edition-reading">'+signal_cards(issue,evidence)+supplement_cards(issue,evidence)+question_and_try(issue)+bottom(issue))
 
 def render_index(issues):
     links = []
@@ -591,11 +593,13 @@ def build():
             if file.stem!=issue["edition_date"]:raise ValueError("Edition path and identity disagree")
             issues.append(issue)
     newest=issues[0] if issues else current
-    (ROOT/"newsletter.html").write_text(render_issue(newest),encoding="utf-8")
+    library=DATA/"public-library.json"
+    evidence_records=json.loads(library.read_text()) if library.is_file() else []
+    (ROOT/"newsletter.html").write_text(render_issue(newest,evidence_records=evidence_records),encoding="utf-8")
     folder=ROOT/"issues"
     folder.mkdir(parents=True,exist_ok=True)
     for issue in issues:
-        (folder/(issue["edition_date"]+".html")).write_text(render_issue(issue,asset_prefix="../"),encoding="utf-8")
+        (folder/(issue["edition_date"]+".html")).write_text(render_issue(issue,asset_prefix="../",evidence_records=evidence_records),encoding="utf-8")
     (folder/"index.html").write_text(render_index(issues),encoding="utf-8")
     build_history_pages(folder,issues)
     count=build_rss(issues)

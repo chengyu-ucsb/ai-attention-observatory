@@ -263,8 +263,9 @@ def build():
                                  for field in ("summary", "visual")},
                      "articles": dict(sorted(reading_reviews.items()))}
     (DATA / "reading-review.json").write_text(json.dumps(review_report, ensure_ascii=False, indent=2) + "\n")
-    # The same source-aware assessment feeds the recurring visual editor.
-    # Rebuild from this exact projection; an old queue never admits a source.
+    # Prefer citations in the published featured edition. The fresh rolling
+    # IDs are a fallback because public-weekly is written below this call.
+    # The queue only orders this exact review register; it never admits a source.
     write_work_queue(DATA, review_report=review_report, weekly_ids=weekly_ids)
     (DATA/"source-quality-audit.json").write_text(json.dumps({
         "version":1,

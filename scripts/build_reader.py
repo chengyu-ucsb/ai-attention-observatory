@@ -14,6 +14,7 @@ from reading_headlines import reader_genre, reader_headline
 from reader_issue import feed_snapshot
 from article_art import canonical_identity, validated_override
 from article_art_queue import review_fingerprint
+from edition_visuals import edition_evidence_visuals
 
 ROOT = Path(__file__).resolve().parents[1]
 CARD_FIELDS = ('title', 'display_headline', 'authors', 'published', 'venue', 'doi', 'url', 'kind',
@@ -164,7 +165,9 @@ def build(root=ROOT, *, pages_data=None):
             row = current.get(key) or source
             source_labels[key] = {'display_headline': reader_headline(row), 'reader_genre': reader_genre(row)}
     published = feed_snapshot(issue)
-    manifest = {'schema_version': 1, 'source_labels': source_labels, 'edition_id': issue.get('edition_date'),
+    manifest = {'schema_version': 1, 'source_labels': source_labels,
+                'evidence_visuals': edition_evidence_visuals(issue, records),
+                'edition_id': issue.get('edition_date'),
                 'edition_sha256': sha256(encoded(issue)).hexdigest(), 'issue': published,
                 'reader_sha256': sha256(encoded(published)).hexdigest(),
                 'index_url': index_url,

@@ -68,3 +68,29 @@ queue delays and source changes that can invalidate a draft.
 These schedules are saved in GitHub and ChatGPT Automations. Exact start times
 remain subject to the scheduling services; successful on-time operation must
 be verified from the real Monday runs, not inferred from configuration or tests.
+
+
+## Evidence-visual signoff
+
+The existing Monday release supervisor owns the complete reading experience.
+Check source fidelity, cover approval and explanatory visuals as separate
+outcomes. A live text edition does not establish that a useful comparison has
+reached the reader.
+
+For each cited source, inspect the existing reading-review decision. A checked
+figure must reach its relevant weekly theme and the permanent edition; a
+current, source-bound decision that prose is clearer is an acceptable outcome.
+Prioritize this issue's unfinished comparisons before unrelated new discoveries.
+Do not invent a graphic or admit a held source to satisfy a checklist.
+
+Before starting another visual batch, resume the open review change. A passing
+test means pending publication until regenerated projections are reconciled,
+the change is merged, Pages finishes and the live article and edition are
+inspected. Record the commit, deployment and observed result together in the
+existing repository record. Preserve a useful source-checked edition when a
+visual is genuinely blocked, while recording the unresolved presentation work.
+
+The evidence job checks both article and edition figures at 320, 390 and
+1280 pixels. Static archive rendering consumes the same accepted source-bound
+specification as the interactive reader. A mismatch or stale receipt withholds
+the figure and reopens its review; it never silently reuses an older claim.

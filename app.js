@@ -533,19 +533,20 @@ function setupIssueLayers(issue){
  const host=$("#issue-navigation");if(!host)return;
  const deck=$("#issue-takeaways");deck.replaceChildren();
  for(const [i,signal] of (issue.signals||[]).entries()){
-  const card=make("article","takeaway-card"),front=make("div","takeaway-face"),back=make("div","takeaway-face takeaway-back");back.hidden=true;
-  add(front,make("span","eyebrow","0"+(i+1)+" / "+signal.short),uiIcon(["focus","switch","network"][i%3],"takeaway-symbol"),make("h3","",signal.title));
-  const bullets=make("ul","takeaway-statements");bullets.append(make("li","",textSentences(signal.text)[0]||signal.text));
-  add(back,make("span","eyebrow","KEY STATEMENT"),bullets);
-  const turn=btn("Turn card",()=>{const flipped=back.hidden;front.hidden=flipped;back.hidden=!flipped;card.classList.toggle("is-flipped",flipped);turn.setAttribute("aria-pressed",String(flipped));turn.textContent=flipped?"Back to theme":"Turn card";},"flip-toggle");turn.setAttribute("aria-pressed","false");
+  const card=make("article","takeaway-card takeaway-open"),front=make("div","takeaway-face");
+  add(front,make("span","eyebrow",String(i+1).padStart(2,"0")+" / "+signal.short),make("h3","",signal.title),
+   make("p","takeaway-summary",textSentences(signal.text)[0]||signal.text));
   const read=btn("Read the discussion",()=>{issueMenu.choose("themes");issueThemeMenu.choose(String(i));issueThemeMenu.nav.scrollIntoView({block:"start"});issueThemeMenu.focusActive();},"quiet-link");
-  add(card,front,back,add(make("div","takeaway-actions"),turn,read));deck.append(card);
+  add(card,front,add(make("div","takeaway-actions"),read));deck.append(card);
  }
  const intro=layerDisclosure($(".issue-letter"),"The big picture")||$(".issue-letter");
  layerDisclosure($("#issue-history"),"Publication history");
  const shelf=$(".issue-reading-shelf > details");if(shelf){const summary=shelf.querySelector("summary");summary?.remove();shelf.replaceWith(...shelf.childNodes);}
  let map=$("#issue-map");if(!map){map=make("div","issue-concept-map");map.id="issue-map";$("#issue-takeaways").before(map);}
- map.replaceChildren(make("span","map-center","One edition · "+(issue.signals||[]).length+" connected themes"),make("span","map-caption","A reading map"));
+ map.className="issue-evidence-overview";map.replaceChildren();map.hidden=true;
+ let featured=null;
+ for(const signal of issue.signals||[]){featured=issueEvidence(signal,issue,1);if(featured)break;}
+ if(featured){add(map,make("p","eyebrow","Evidence at a glance"),featured);map.hidden=false;}
  host.replaceChildren();
  issueMenu=sectionMenu(host,[
   {key:"overview",label:"At a glance",note:"The week's main ideas",nodes:[$("#issue-overview"),intro]},
@@ -635,6 +636,25 @@ function evidenceTags(sources){
  for(const label of labels)wrap.append(make("span","",label));
  return wrap;
 }
+// Edition figures use the same source-bound record and renderer as the article.
+// The publication manifest carries them so they do not depend on the archive index.
+function issueEvidence(section,issue=S.issue||{},limit=Infinity){
+ const sources=new Map((issue.sources||[]).map(source=>[source.id,source]));
+ const accepted=S.manifest?.edition_id===issue.edition_date?S.manifest.evidence_visuals||{}:{};
+ const figures=[],seen=new Set();
+ for(const key of section.source_ids||[]){
+  if(figures.length>=limit)break;
+  if(seen.has(key))continue;seen.add(key);
+  const source=sources.get(key),row=accepted[key]||record(key);
+  if(!source||!row||id(row)!==key||row.title!==source.title)continue;
+  const figure=reviewedEvidenceArtwork(row);if(!figure)continue;
+  figure.dataset.visualId=row.visual.id;figure.dataset.sourceId=key;
+  figures.push(add(make("div","issue-evidence-item"),figure,
+   link("Read the full explanation","#paper/"+encodeURIComponent(key),"issue-evidence-reading")));
+ }
+ if(!figures.length)return null;
+ return add(make("div","rv-artwork issue-evidence"),...figures);
+}
 function renderIssue(){
  const issue=S.issue||{},published=issue.status==="published";
  const edition=issue.edition_date||"";
@@ -656,7 +676,7 @@ function renderIssue(){
    add(tile,mark,make("span","weekly-signal-no",String(i+1).padStart(2,"0")+" / IN THIS ISSUE"),make("h4","",sig.short),make("span","weekly-signal-arrow","Read the connection"));strips.append(tile);
    const panel=make("article","issue-signal"),header=make("div","issue-signal-header");
    add(header,uiIcon(["focus","switch","network"][i%3],"issue-signal-icon"),make("span","issue-signal-no","THREAD "+String(i+1).padStart(2,"0")));
-   add(panel,header,make("h3","",sig.title),evidenceTags((issue.sources||[]).filter(source=>(sig.source_ids||[]).includes(source.id))),compactIssueReading(sig,"Evidence, differences & limits",issue),
+   add(panel,header,make("h3","",sig.title),evidenceTags((issue.sources||[]).filter(source=>(sig.source_ids||[]).includes(source.id))),issueEvidence(sig,issue),compactIssueReading(sig,"Evidence, differences & limits",issue),
        make("span","issue-cited-label","READINGS BEHIND THIS SIGNAL"),
        issueRefs(sig.source_ids));
    main.append(panel);
@@ -664,7 +684,7 @@ function renderIssue(){
  const supplements=$("#issue-supplements");supplements.replaceChildren();supplements.hidden=!published||!(issue.supplements||[]).length;
  for(const section of published?issue.supplements||[]:[]){
    const panel=make("article","issue-signal");
-   add(panel,make("h2","",section.title),compactIssueReading(section,"Read the additional analysis",issue),issueRefs(section.source_ids));
+   add(panel,make("h2","",section.title),issueEvidence(section,issue),compactIssueReading(section,"Read the additional analysis",issue),issueRefs(section.source_ids));
    supplements.append(panel);
  }
  const history=$("#issue-history"),historyBody=$("#issue-history-body");historyBody.replaceChildren();
@@ -692,6 +712,7 @@ function renderIssue(){
  for(const [i,src] of (issue.sources||[]).entries())shelf.append(issueSourceShelfItem(src,i));
  renderEditionCards();
  setupIssueLayers(issue);
+ disconnectEvidenceModels();
 }
 function issueSourceShelfItem(src,index){
  const item=make("div","issue-shelf-item"),current=editionReading(src),presented=editionPresentation(src);
@@ -1054,10 +1075,11 @@ function reviewedEvidenceStructure(spec){
  return true;
 }
 let evidenceViewCounter=0;
-const evidenceModelObservers=new Set();
-function disconnectEvidenceModels(){
- for(const observer of evidenceModelObservers)observer.disconnect();
- evidenceModelObservers.clear();
+const evidenceModelObservers=new Map();
+function disconnectEvidenceModels(root=null){
+ for(const [observer,stage] of evidenceModelObservers){
+  if(!stage.isConnected||(root&&root.contains(stage))){observer.disconnect();evidenceModelObservers.delete(observer);}
+ }
 }
 function evidenceTable(spec){
  const table=make("table","matrix-table reviewed-comparison-table");
@@ -1228,7 +1250,7 @@ function evidenceModel(spec){
  companion.append(relations);add(model,map,companion);select(spec.nodes[0].id);updateGeometry();
  if(typeof ResizeObserver==="function"){
   const observer=new ResizeObserver(()=>{if(stage.isConnected)updateGeometry();});
-  evidenceModelObservers.add(observer);observer.observe(stage);for(const button of buttons)observer.observe(button);
+  evidenceModelObservers.set(observer,stage);observer.observe(stage);for(const button of buttons)observer.observe(button);
  }
  return model;
 }
@@ -1496,7 +1518,7 @@ function articleSections(main,layout,body,side,analysis,evidence,sections){
 }
 
 function showPaper(x){
- disconnectEvidenceModels();
+ disconnectEvidenceModels($("#paper-content"));
  const root=$("#paper-content");
  root.replaceChildren();
  if(!x){root.append(make("div","empty-state","We couldn’t find a reading for this link."));return;}
@@ -1621,7 +1643,7 @@ function showPaper(x){
   }else if(reviewedAccount){
    const account=make("div","rv-longform rv-study-account");
    paragraph(account,conceptual?"How the authors developed the framework":review?"What the authors reviewed":"How the study worked",r.methods);
-   if(!conceptual)paragraph(account,review?"What the studies showed":"What the researchers observed",r.findings);
+   paragraph(account,conceptual?"The central argument":review?"What the studies showed":"What the researchers observed",r.findings);
    paragraph(account,conceptual?"What the framework proposes":"How the authors interpret it",r.interpretation);
    paragraph(account,conceptual?"What still needs testing":review?"Limits of the evidence":"What the design leaves open",r.limitations);
    body.append(account);
@@ -1779,8 +1801,8 @@ async function ensureLibrary(){
  return libraryPromise;
 }
 async function openPaper(key,focusHeading=false){
- disconnectEvidenceModels();
  const hash=location.hash,root=$("#paper-content");
+ disconnectEvidenceModels(root);
  root.replaceChildren(make("p","empty-state","Loading the reading…"));
  try{
   await ensureLibrary();let found=record(key);

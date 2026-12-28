@@ -27,10 +27,14 @@ class Element{
  replaceChildren(...els){for(const child of this.children)child.parentNode=null;this.children=[];this.textContent="";this.append(...els)}
  setAttribute(k,v){this.attributes[k]=v}
  getAttribute(k){return this.attributes[k]??null}
+ contains(other){for(let node=other;node;node=node.parentNode)if(node===this)return true;return false}
+ get isConnected(){for(let node=this;node;node=node.parentNode)if(node.tag==="#document")return true;return false}
  addEventListener(_name,_callback){}
 }
 const paperContainer=new Element("div");
 const libraryContainer=new Element("div"),libraryCount=new Element("div"),backlogContainer=new Element("div");
+const issueContainer=new Element("div"),mockDocument=new Element("#document");
+mockDocument.append(paperContainer,libraryContainer,libraryCount,backlogContainer,issueContainer);
 const inputs={"#search":{value:""},"#scope-filter":{value:"all"},"#topic-filter":{value:""},"#depth-filter":{value:"readable"},"#type-filter":{value:""}};
 const doc={createElement:tag=>new Element(tag),createElementNS:(_ns,tag)=>new Element(tag),querySelector:q=>q==="#paper-content"?paperContainer:q==="#library-results"?libraryContainer:q==="#library-count"?libraryCount:q==="#backlog-coverage"?backlogContainer:inputs[q]||null};
 const prefix=app.slice(0,app.lastIndexOf('$("[data-route]").forEach('));
@@ -214,7 +218,6 @@ for(const record of visualRecords){
 const measuredModel=visualRecords.find(record=>record.visual.kind==="reviewed_model");
 if(measuredModel){
  const originalBounds=Element.prototype.getBoundingClientRect;
- const originalConnection=Object.getOwnPropertyDescriptor(Element.prototype,"isConnected");
  let mockNodeHeight=90;
  const rectangle=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
  Element.prototype.getBoundingClientRect=function(){
@@ -226,11 +229,11 @@ if(measuredModel){
   }
   return rectangle(0,0,0,0);
  };
- Object.defineProperty(Element.prototype,"isConnected",{get(){return true},configurable:true});
  const observers=[];
  ctx.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];this.disconnected=false;observers.push(this)}observe(node){this.observed.push(node)}disconnect(){this.disconnected=true}};
  ctx.selected=measuredModel;
  const modelFigure=vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx);
+ paperContainer.replaceChildren(modelFigure);
  const stage=match(modelFigure,"evidence-model-stage"),buttons=matching(modelFigure,"evidence-model-node");
  const paths=nodes(modelFigure).filter(node=>node.getAttribute("class")==="evidence-model-path");
  const outside=(point,box)=>point.x<box.left||point.x>box.right||point.y<box.top||point.y>box.bottom;
@@ -253,13 +256,20 @@ if(measuredModel){
  mockNodeHeight=120;observers[0].callback();assertEndpoints();
  assert.notEqual(paths[0].getAttribute("d"),initialPath,"Font/wrap changes must redraw connectors");
  assert(stage.getBoundingClientRect().height>initialHeight,"Taller labels need enough space inside the stage");
+ const weeklyFigure=vm.runInContext("TEST.reviewedEvidenceArtwork(selected)",ctx);
+ issueContainer.replaceChildren(weeklyFigure);
+ assert.equal(observers.length,2);
+ assert(paperContainer.contains(stage)&&!issueContainer.contains(stage),"Mock containment must distinguish reading surfaces");
  vm.runInContext("TEST.showPaper(selected)",ctx);
  assert(observers[0].disconnected,"Replacing a reading must disconnect its graph observer");
+ assert(!observers[1].disconnected,"Replacing an article must preserve the attached weekly model");
  vm.runInContext("TEST.disconnectEvidenceModels()",ctx);
- assert(observers.every(observer=>observer.disconnected),"Navigation cleanup must release every observer");
+ assert(observers.slice(1).every(observer=>!observer.disconnected),"Navigation must preserve observers for retained connected models");
+ paperContainer.replaceChildren();issueContainer.replaceChildren();
+ vm.runInContext("TEST.disconnectEvidenceModels()",ctx);
+ assert(observers.every(observer=>observer.disconnected),"Detached article and weekly models must release every observer");
  delete ctx.ResizeObserver;
  if(originalBounds)Element.prototype.getBoundingClientRect=originalBounds;else delete Element.prototype.getBoundingClientRect;
- if(originalConnection)Object.defineProperty(Element.prototype,"isConnected",originalConnection);else delete Element.prototype.isConnected;
 }
 for(const record of visualRecords.filter(record=>record.visual.kind==="reviewed_sequence")){
  const invalid=structuredClone(record);invalid.visual.steps[1].id=invalid.visual.steps[0].id;
@@ -367,6 +377,18 @@ ctx.selected=framework;vm.runInContext("TEST.showPaper(selected)",ctx);
 assert(match(paperContainer,"rv-study-account"));
 assert(!proseText(match(paperContainer,"rv-panel-overview")).includes("What the researchers observed"));
 assert(proseText(match(paperContainer,"rv-panel-overview")).includes("What the framework proposes"));
+// A checked conceptual argument remains visible even when stored in the shared findings field.
+const attentionFramework=db.find(row=>row.doi==="10.1007/s00146-025-02400-z");
+assert(attentionFramework?.reading?.findings,"Expected the checked attention framework account");
+ctx.selected=attentionFramework;vm.runInContext("TEST.showPaper(selected)",ctx);
+const frameworkAccount=match(paperContainer,"rv-study-account");
+assert(frameworkAccount&&!hiddenBySection(frameworkAccount),"The checked conceptual account must remain in Overview");
+assert(proseText(frameworkAccount).includes(attentionFramework.reading.findings.replace(/\s+/g," ").trim()),
+ "The conceptual argument must not be discarded because it occupies the shared findings field");
+assert(nodes(frameworkAccount).some(node=>node.tag==="h3"&&node.textContent==="The central argument"),
+ "Present the conceptual text as the central argument");
+assert(!proseText(frameworkAccount).includes("What the researchers observed"),
+ "A conceptual argument must not acquire an empirical-results heading");
 const unknown={...future,doi:"10.9999/unknown-2027",
  reading:{level:"abstract",digest:{idea:"What helps people manage attention?",status:"automatically_condensed_source_text",finding:"",finding_source:"none"}},
  visual:{kind:"illustration_only",reason:"insufficient_indexed_evidence"}};

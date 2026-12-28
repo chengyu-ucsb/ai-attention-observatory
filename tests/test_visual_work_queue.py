@@ -5,9 +5,12 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from visual_work_queue import build_work_queue, record_deferral, write_work_queue
+from visual_work_queue import build_work_queue, edition_priority_ids, record_deferral, write_work_queue
 
 
 def review(status="needs_review", *, published=True, date="2026-11-23",
@@ -116,6 +119,78 @@ class VisualWorkQueueTests(unittest.TestCase):
             self.assertEqual(write_work_queue(data, limit=1), packet)
             self.assertEqual(queue_path.read_bytes(), written)
             self.assertEqual(queue_path.stat().st_mtime_ns, modified)
+
+
+    def test_featured_citations_outrank_newer_discovery_without_admitting_held_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            report = {"articles": {
+                "doi:10.1234/featured": review(date="2026-12-22"),
+                "doi:10.1234/newer": review(date="2026-12-27"),
+                "doi:10.1234/uncited": review(date="2026-12-27"),
+                "doi:10.1234/held": review(published=False),
+            }}
+            (data / "reading-review.json").write_text(json.dumps(report))
+            original_report = (data / "reading-review.json").read_bytes()
+            (data / "public-weekly.json").write_text(json.dumps({"items": [{"doi": "10.1234/newer"}]}))
+            (data / "public-featured-issue.json").write_text(json.dumps({
+                "status": "published", "edition_format": "full",
+                "sources": [{"id": value} for value in
+                            ("10.1234/featured", "10.1234/held", "10.1234/uncited")],
+                "signals": [{"source_ids": ["10.1234/featured", "10.1234/held", "10.1234/unlisted"]}],
+            }))
+            # build_public supplies an explicit, freshly built rolling set.
+            packet = write_work_queue(data, weekly_ids={"doi:10.1234/newer"}, limit=1)
+            self.assertEqual([row["id"] for row in packet["next"]], ["doi:10.1234/featured"])
+            self.assertEqual([row["id"] for row in packet["held"]["next"]], ["doi:10.1234/held"])
+            self.assertFalse(packet["statuses"]["doi:10.1234/held"]["published"])
+            self.assertNotIn("doi:10.1234/unlisted", packet["statuses"])
+            self.assertEqual((data / "reading-review.json").read_bytes(), original_report)
+            # The CLI read path uses the same priority, without creating a decision.
+            from visual_work_queue import main
+            output = StringIO()
+            with redirect_stdout(output):
+                main(["--data-dir", str(data), "--limit", "1"])
+            self.assertEqual(json.loads(output.getvalue())["next"][0]["id"], "doi:10.1234/featured")
+
+    def test_draft_coverage_or_uncited_featured_payload_uses_rolling_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "public-weekly.json").write_text(json.dumps({"items": [{"doi": "10.1234/rolling"}]}))
+            for status, format_name, citations in (
+                    ("awaiting_publication", "full", ["10.1234/featured"]),
+                    ("published", "coverage", ["10.1234/featured"]),
+                    ("published", "full", ["10.1234/not-in-shelf"]),
+            ):
+                with self.subTest(status=status, format=format_name, citations=citations):
+                    (data / "public-featured-issue.json").write_text(json.dumps({
+                        "status": status, "edition_format": format_name,
+                        "sources": [{"id": "10.1234/featured"}],
+                        "signals": [{"source_ids": citations}],
+                    }))
+                    self.assertEqual(edition_priority_ids(data), {"doi:10.1234/rolling"})
+                    self.assertEqual(edition_priority_ids(data, {"doi:10.1234/fresh"}),
+                                     {"doi:10.1234/fresh"})
+
+    def test_featured_priority_keeps_current_source_deferrals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "reading-review.json").write_text(json.dumps({"articles": {
+                "doi:10.1234/featured": review(), "doi:10.1234/next": review(),
+            }}))
+            (data / "public-featured-issue.json").write_text(json.dumps({
+                "status": "published", "edition_format": "compact",
+                "sources": [{"id": "10.1234/featured"}],
+                "signals": [{"citations": [{"source_id": "10.1234/featured"}]}],
+            }))
+            record_deferral(data, "doi:10.1234/featured", "The original table is temporarily unavailable.",
+                            as_of="2026-12-28T12:00:00Z")
+            packet = write_work_queue(data, as_of="2026-12-28T13:00:00Z")
+            self.assertEqual([row["id"] for row in packet["next"]], ["doi:10.1234/next"])
+            self.assertEqual(packet["pending_total"], 2)
+            self.assertEqual(packet["deferred"][0]["id"], "doi:10.1234/featured")
+            self.assertEqual(packet["statuses"]["doi:10.1234/featured"],
+                             {"status": "needs_review", "published": True})
 
     def test_unavailable_first_candidates_do_not_starve_later_work(self):
         report = {"articles": {f"doi:{i}": review() for i in range(6)}}
