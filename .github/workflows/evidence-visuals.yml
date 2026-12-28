@@ -8,6 +8,14 @@ on:
       - 'assets/article-layers.css'
       - 'data/reviewed-visuals.json'
       - 'data/visual-work-state.json'
+      - 'data/editorial-weekly.json'
+      - 'data/public-weekly.json'
+      - 'data/public-library.json'
+      - 'data/reading-review.json'
+      - 'data/visual-work-queue.json'
+      - 'data/article-art-state.json'
+      - 'data/headline-review-queue.json'
+      - 'data/source-quality-audit.json'
       - 'scripts/build_visuals.py'
       - 'scripts/visual_work_queue.py'
       - 'tests/validate_evidence_visuals_browser.py'
@@ -80,6 +88,8 @@ jobs:
               'data/editorial-weekly.json', 'data/public-weekly.json',
               'data/public-library.json', 'data/reading-review.json',
               'data/visual-work-queue.json',
+              'data/article-art-state.json', 'data/headline-review-queue.json',
+              'data/source-quality-audit.json',
           }
           changed = set(git('diff', '--name-only', 'HEAD', '--', 'data').splitlines())
           if changed - allowed:
