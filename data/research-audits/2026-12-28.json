@@ -485,6 +485,18 @@
         "\"10.3389/fsufs.2026.2053286\" human AI attention"
       ],
       "outcome": "The JMIR review’s December journal article has a June 24 original preprint, explicitly linked by the journal. Two of 18 studies examined conversational-AI experiences and most used AI to analyze posts. Carry as background instead of counting as new attention evidence. The Frontiers food systems paper uses province-level production and resilience indicators, with no observed human attention."
+    },
+    {
+      "stage": "Monday original-date follow-up",
+      "type": "publisher_disambiguation",
+      "query": "\"Zoe Smith\" \"Ender Hayes\" Ariel Gilreath Neal Morton Hechinger December 21 2026",
+      "outcome": "Located complete publisher and credited editions. Inspected publisher date fields and followed reporting to prior research. No double-counting."
+    },
+    {
+      "stage": "Monday original-date follow-up",
+      "type": "publisher_disambiguation",
+      "query": "\"人工智能支持下生成式学习的心理机制\" \"2026-12-23\" 苏佳佳 网络首发",
+      "outcome": "Confirmed publisher’s December 23 release and separate January 15 issue date. The paper proposes a conceptual model; article-level quality review remains."
     }
   ],
   "candidates": [
@@ -834,21 +846,34 @@
       "canonical_id": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
       "title": "Schools are grappling with AI policies",
       "url": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
-      "publication_date": null,
-      "disposition": "first_publication_date_unresolved",
+      "publication_date": "2026-12-21",
+      "disposition": "source_checked_original_timestamp_confirmed_intake_staged",
       "note": "The full co-published report and its classroom examples are relevant. The Hechinger page shows Dec. 21 beside Dec. 19. The Seattle Times route is restricted and other partner links did not verify first publication. Keep the linked earlier district analysis separate from the reporting.",
       "source_comparison": {
-        "result": "article_read_date_unresolved",
-        "comparison": "The report’s local examples establish comparison across school settings. The Seattle’s Child copy shows a Dec. 21 update, which does not establish first publication. The linked CEMD report did not open in this session. No policy percentages appear in the prepared copy."
-      }
+        "result": "checked_against_publisher",
+        "comparison": "Original Hechinger article:published_time is 2026-12-21T06:00:00+00:00. Its separate updated display says December 19. The credited Atlanta Journal-Constitution edition also gives December 21. Seattle’s Child labels first publication to the month and updates to December 21. Followed the cited Chinese secondary-school study via CEPR Discussion Paper 21577 and the Wharton paper SSRN 6097646. Both precede this issue and are background.",
+        "locators": [
+          "Original Hechinger publisher article:published_time and time.entry-date.published",
+          "Decatur, Elma, Clover and Umatilla examples",
+          "Student and educator responses; cited studies"
+        ]
+      },
+      "shelf_line": "School AI rules change across classrooms",
+      "account": "A school can block a chatbot on its own laptop while a teacher allows some AI use on an assignment done at home. The reporters set that uneven access beside an open policy in Elma and Clover’s restrictions while it develops a formal policy. They also show students helping set boundaries rather than receiving every decision from administrators. A Decatur student says the rule can change from one classroom to the next. In Elma, students used AI to design logos and translate historical documents for a world history project. Two students in Umatilla helped draft rules that permit brainstorming and prohibit letting AI write essays. Interviews and site examples document policies and experiences. They do not measure student attention, effort or learning across the districts. Previously published research is context rather than a result of this reporting."
     },
     {
       "canonical_id": "10.3724/SP.J.1042.2027.0137",
       "title": "Psychological mechanisms of AI-supported generative learning",
       "url": "https://journal.psych.ac.cn/xlkxjz/EN/10.3724/SP.J.1042.2027.0137",
-      "publication_date": null,
-      "disposition": "first_publication_date_unresolved",
-      "note": "Publisher labels conflict: Published Dec. 23, 2026 and Online Jan. 15, 2027. Keep out of this week unless the original online date is established."
+      "publication_date": "2026-12-23",
+      "disposition": "publisher_release_day_resolved_conceptual_review_pending",
+      "note": "Publisher labels conflict: Published Dec. 23, 2026 and Online Jan. 15, 2027. Keep out of this week unless the original online date is established.",
+      "date_evidence": {
+        "url": "https://journal.psych.ac.cn/xlkxjz/CN/10.3724/SP.J.1042.2027.0137",
+        "publisher_release_day": "2026-12-23",
+        "future_issue_date": "2027-01-15",
+        "decision": "Publisher labels release day separately from issue date. The article is a proposed framework based on an integrative review. No empirical test of the model is presented. Leave outside the accepted set until article-level and venue review."
+      }
     },
     {
       "canonical_id": "https://humanclarityinstitute.com/benchmarks/ai-fatigue/",
@@ -1669,6 +1694,22 @@
           "Student AP Chemistry and study-aid accounts"
         ]
       }
-    ]
+    ],
+    "supplementary_policy_review": {
+      "original": "https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/",
+      "original_publication_at": "2026-12-21T06:00:00+00:00",
+      "updated_day_displayed": "2026-12-19",
+      "credited_replica": "https://www.ajc.com/education/2026/12/schools-struggle-artificial-intelligence/",
+      "readings": [
+        "https://cepr.org/publications/dp21577",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646",
+        "https://www.cemd.org/k-12-ai-policy-how-districts-are-navigating-guidance-practice-and-a-rapidly-changing-landscape/"
+      ],
+      "scope": "Earlier research is background. The newly checked report is distinct from Pappano’s Vermont classroom feature and remains staged until the current source shelf and Pages verify it.",
+      "art": {
+        "method": "openai_image_generation",
+        "sha256": "8e4f19c1d76316db00e3e0849eac27299de75804bff1c2587ee787610740d7b8"
+      }
+    }
   }
 }
