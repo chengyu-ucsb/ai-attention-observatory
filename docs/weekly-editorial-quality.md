@@ -64,6 +64,13 @@ still gain an interpretation or useful distinction from the edition.
   contributions or organize its argument. Reuse verified facts and accessible
   components while making the editorial choice separately. Unlike outcomes
   can share a labeled evidence matrix, not a misleading numerical axis.
+  Every newly auto-composed draft starts with explicit empty selections and
+  `visual_selection.review.status: needs_review`. This prevents automatic
+  reuse of article figures without pretending an editor chose prose. The
+  weekly visual task must save a source-grounded graphic or a reasoned prose
+  decision; release supervision checks that review before publication.
+  Existing approved/manual editions and older archives are unchanged by this
+  initialization. The compositor never approves factual graphics it generated.
 - **Review fidelity and added value separately.** The critic checks source
   identification, concrete detail, useful comparison, plain language and
   factual fidelity, then explicitly explains what the integrated section adds

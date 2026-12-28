@@ -453,8 +453,8 @@ Avoid numeric claims in the headline, deck, letter and closer. Return only JSON:
 {"key":"S2","quote":"another exact evidence phrase"}]}],
 "tension":{"title":"...","text":"...","evidence":[...]},"closer":"..."}
 Let the evidence determine the number of signals. Every signal and tension must cite its actual source keys, with exact evidence phrases supporting
-that section and explicit citations naming authors or a recognizable title. Use at least three
-distinct sources overall. A focused single-source theme is better than a forced comparison. Evidence phrases are internal audit data, not public quotations.
+that section and explicit citations naming authors or a recognizable title. Use at least two
+distinct sources in the argument, retaining other eligible readings in the complete source shelf. A focused single-source theme is better than a forced comparison. Evidence phrases are internal audit data, not public quotations.
 Use 500–850 words overall. Source packet:\n''' + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
@@ -610,6 +610,20 @@ def repair_feedback(error, repeated=False):
             'Do not merely append qualifications, and do not output placeholders.'
             + (' The same invalid candidate was returned again. Make a substantive correction '
                'instead of repeating it.' if repeated else ''))
+
+
+def pending_weekly_visual_selection(draft):
+    """A new argument needs its own checked visual or recorded prose choice."""
+    sections = {'signal-' + str(i + 1): [] for i in range(len(draft.get('signals', [])))}
+    sections.update({'edition-supplement-' + str(i + 1): []
+                     for i in range(len(draft.get('supplements', [])))})
+    return {
+        'version': 1, 'overview': [], 'sections': sections, 'visuals': [],
+        'review': {
+            'status': 'needs_review',
+            'rationale': 'The weekly argument needs an editorial choice of a useful source-grounded visual or a recorded prose decision.',
+        },
+    }
 
 
 def draft_in_stages(model, packet, audit, *, progress=None, compact=False, review_sections=True, recent_headlines=()):
@@ -888,6 +902,9 @@ ordinary language in the prose; do not add jargon just to define it. No digits.'
             signals[index] = candidate
         frame = generate('editorial frame', frame_instruction(), check_frame, 1800, schema,
                          correction='; '.join(review['issues']))
+    # Only newly composed drafts reach this point. Existing/manual editions
+    # are left alone by pending(); a model cannot approve its own graphic.
+    result['visual_selection'] = pending_weekly_visual_selection(result)
     audit['candidate'] = json.dumps(result, ensure_ascii=False, sort_keys=True)
     return result
 

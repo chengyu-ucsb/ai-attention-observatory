@@ -126,7 +126,25 @@ class SynthesisContractTests(unittest.TestCase):
         self.assertEqual(len(packet), 4)  # Narrative selection does not shrink the source shelf.
         self.assertEqual({a['key'] for a in got['signals'][0]['evidence']}, {'S1', 'S2'})
         self.assertEqual(model.create_chat_completion.call_count, 3)
+        selection = got['visual_selection']
+        self.assertEqual(selection['review']['status'], 'needs_review')
+        self.assertEqual(selection['overview'], [])
+        self.assertEqual(selection['sections'], {'signal-1': []})
+        self.assertEqual(selection['visuals'], [])
+        self.assertIn('editorial choice', selection['review']['rationale'])
         self.assertIn('one to four', model.create_chat_completion.call_args_list[0].kwargs['messages'][1]['content'])
+
+    def test_visual_review_default_tracks_actual_sections_without_mutating_older_copy(self):
+        old = {'signals': [{}, {}], 'supplements': [{}],
+               'visual_selection': {'version': 1, 'overview': ['reviewed-existing-visual']}}
+        before = copy.deepcopy(old)
+        selection = composer.pending_weekly_visual_selection(old)
+        self.assertEqual(old, before)
+        self.assertEqual(selection['sections'], {
+            'signal-1': [], 'signal-2': [], 'edition-supplement-1': []})
+        self.assertEqual(selection['review']['status'], 'needs_review')
+        self.assertEqual(selection['overview'], [])
+        self.assertEqual(selection['visuals'], [])
 
     def test_factual_pass_cannot_override_a_failed_added_value_review(self):
         fixture = test_editorial_quality_gate.EditorialQualityGateTests()
