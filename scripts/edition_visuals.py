@@ -265,9 +265,9 @@ def render_weekly_visual(record):
         cells += ''.join('<td data-label="' + esc(label) + '">' + esc(value) + '</td>'
                          for label, value in zip(spec['headers'][1:], row[1:]))
         rows.append('<tr>' + cells + '</tr>')
-    sources = ''.join('<li><a href="' + esc(source['url']) + '" title="' + esc(source['title'])
-                      + '">' + esc(source['attribution']) + '</a><span> · '
-                      + esc(source['locator']) + '</span></li>' for source in links)
+    sources = ''.join('<li><a href="' + esc(source['url']) + '" title="'
+                      + esc(source['title'] + ' · ' + source['locator'])
+                      + '">' + esc(source['attribution']) + '</a></li>' for source in links)
     return ('<figure class="edition-evidence weekly-synthesis-visual" data-visual-id="' + esc(spec['id'])
             + '" data-weekly-visual="true"><p class="edition-evidence-kind">Across this week’s readings</p><h3>'
             + esc(spec['title']) + '</h3><p class="edition-evidence-intro">' + esc(spec['description'])

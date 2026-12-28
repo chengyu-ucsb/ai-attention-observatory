@@ -672,9 +672,9 @@ function weeklyEvidenceArtwork(row,issue){
  const caption=make("figcaption","concept-note"),list=make("ol","weekly-visual-sources");
  caption.append(make("p","",spec.caption));
  for(const source of links){
-  const item=make("li");
-  add(item,link(source.attribution,source.url,"rv-secondary-link"),make("span",""," · "+source.locator));
-  list.append(item);
+  const item=make("li"),original=link(source.attribution,source.url,"rv-secondary-link");
+  original.title=source.title+" · "+source.locator;
+  item.append(original);list.append(item);
  }
  add(caption,list);figure.append(caption);return figure;
 }

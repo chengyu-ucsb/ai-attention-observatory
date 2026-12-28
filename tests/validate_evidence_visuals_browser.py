@@ -115,6 +115,8 @@ def check_synthesis_figure(page, figure, record, *, permanent=False):
         [source['attribution'] for source in record['source_links']])
     for index, source in enumerate(record['source_links']):
         expect(figure.locator('.weekly-visual-sources a').nth(index)).to_have_attribute('href', source['url'])
+        expect(figure.locator('.weekly-visual-sources a').nth(index)).to_have_attribute(
+            'title', source['title'] + ' · ' + source['locator'])
     table = figure.locator('table')
     expect(table).to_be_visible()
     expect(table.locator('thead th')).to_have_text(visual['headers'])

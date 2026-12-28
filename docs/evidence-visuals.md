@@ -316,3 +316,6 @@ manifest, immutable source reading payloads, and the article figures that should
 still be available on their own pages. Browser checks inspect the weekly
 comparison at desktop and narrow widths, including its row attributions,
 source links, printed table and absence of accidental article-chart repetition.
+The comparison shows compact attributed source links. Detailed section/table
+locators remain bound in the metadata and source-link titles, so the higher-level
+newsletter does not repeat the article pages' methods detail.
