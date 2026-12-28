@@ -36,6 +36,10 @@ on:
       - 'scripts/build_issue.py'
       - 'scripts/edition_schedule.py'
       - 'scripts/build_newsletter.py'
+      - 'scripts/edition_visuals.py'
+      - 'scripts/visual_work_queue.py'
+      - 'tests/test_edition_visuals.py'
+      - 'tests/test_visual_work_queue.py'
       - 'scripts/condense_readings.py'
       - 'scripts/editorial_readings.py'
       - 'data/issue-editorial.json'
@@ -178,7 +182,7 @@ jobs:
           touch _site/.nojekyll
       - uses: actions/configure-pages@v6.0.0
       - id: pages_artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
           retention-days: 1
