@@ -19,7 +19,8 @@ from original_readings import public_record
 from collection_window import previous_week, weekly_eligible, window_metadata
 from edition_references import (with_evidence_options, section_response_schema,
     resolve_section_references, draft_passages, review_response_schema,
-    resolve_review_references, frame_response_schema, resolve_frame_references, source_claims, normalize_digits)
+    resolve_review_references, frame_response_schema, resolve_frame_references, source_claims, normalize_digits,
+    plan_response_schema, validate_claim_bindings)
 from edition_progress import Progress, MemoryStore, HeldStage, policy_signature
 from edition_schedule import publication_cutoff, canonical_edition_date
 from observatory_store import fingerprint
@@ -103,7 +104,7 @@ def resolve_inline_citations(section, sources):
 
 
 REVIEW_CRITERIA = ('source_fidelity', 'source_identification', 'concrete_detail',
-                   'useful_comparison', 'plain_language')
+                   'useful_comparison', 'editorial_added_value', 'plain_language')
 
 
 def review_text(draft):
@@ -154,6 +155,14 @@ def validate_editorial_review(review, draft, packet):
     issues = review.get('issues', [])
     if not isinstance(issues, list) or any(not isinstance(x,str) or not x.strip() for x in issues):
         raise ValueError('Editorial review issues must be a list of concrete corrections')
+    if 'revision_targets' in review:
+        targets = review['revision_targets']
+        allowed = {'frame'} | {'theme:' + str(i + 1) for i in range(len(draft['signals']))}
+        if (not isinstance(targets, list) or any(not isinstance(t, str) for t in targets)
+                or len(set(targets)) != len(targets) or not set(targets) <= allowed):
+            raise ValueError('Revision targets must identify the frame or actual theme numbers')
+        if (review['decision'] == 'pass' and targets) or (review['decision'] == 'revise' and not targets):
+            raise ValueError('A revision must identify affected sections; a pass has no revision targets')
     passed = all(x['pass'] for x in checks) and all(x['supported'] for x in source_checks)
     if review['decision'] == 'pass' and (not passed or issues):
         raise ValueError('Editorial review cannot pass with unresolved issues')
@@ -180,7 +189,13 @@ def editorial_review(model, draft, packet, audit, progress, stage='final review'
         'limits are disclosed once in the source note. A focused single-source theme may explain '
         'why a finding matters without claiming cross-source agreement. For each comparison, '
         'check whether each cited source supports its part of the stated connection. A shared topic '
-        'alone does not support a shared outcome. For the reader activity, look for one concrete '
+        'alone does not support a shared outcome. For editorial_added_value, state exactly what '
+        'putting these sources together helps the reader understand beyond the article accounts, '
+        'and why the cited evidence supports that interpretation rather than a stronger conclusion. '
+        'A list of findings followed by a generic caveat, a shared AI topic, or the fact that sources '
+        'have limitations is not added value. A focused source may instead earn its place by '
+        'answering a specific timely question; explain that reason without manufacturing agreement. '
+        'For the reader activity, look for one concrete '
         'action taken from a checked example, and reject promises of a benefit. For plain_language, '
         'state the takeaway a first-time reader would draw from the quoted passage. Compare that '
         'takeaway to what the source counted, observed, asked people to report, or proposed. '
@@ -188,6 +203,8 @@ def editorial_review(model, draft, packet, audit, progress, stage='final review'
         'Request a concrete rewrite when a reader needs specialist vocabulary. Review glossary accuracy. '
         'Return decision pass or revise, each required criterion with pass, reason of at least '
         'eight words and example_id, and EVERY cited source with anchor_id, supported and reason. '
+        'For revise, revision_targets identifies frame or theme:N using the numbered signals. '
+        'Choose only the sections whose prose needs changing; a pass has no revision targets. '
         'Use review_protocol 2. Check all assigned source-specific claims, including every limitation. '
         'For shared passages, check the contribution attributed to this source and whether the '
         'connection respects its scope. Other sources may supply the other side of a comparison. '
@@ -358,8 +375,8 @@ def validate(draft, packet):
             raise ValueError('Missing or too short: ' + field)
     signals = draft.get('signals', [])
     compact = draft.get('edition_format') == 'compact'
-    if not (1 <= len(signals) <= 3 if compact else len(signals) == 3):
-        raise ValueError('Use one to three checked themes for a compact edition, or three for a full edition')
+    if not 1 <= len(signals) <= 4:
+        raise ValueError('Use one to four substantive themes, according to the available evidence')
     sections = signals + [draft.get('tension', {})]
     cited = set()
     for section in sections:
@@ -427,7 +444,7 @@ Use neutral headlines about observations or open questions, never skill enhancem
 Write original prose throughout, including caveats; never copy sixteen consecutive source words.
 Exact evidence phrases belong only in the internal evidence array.
 Name sources by authors or recognizable titles, with inline citations around those names. Explain technical terms in ordinary words.
-Write accessible, specific prose: an opening argument, three themes of 130–210 words
+Write accessible, specific prose: an opening argument, one to four themes of 110–210 words
 each, a tension of 80–120 words, and a closing research question. No raw HTML or Markdown.
 Avoid numeric claims in the headline, deck, letter and closer. Return only JSON:
 {"headline":"...", "deck":"30–60 words", "letter":"80–130 words",
@@ -435,7 +452,7 @@ Avoid numeric claims in the headline, deck, letter and closer. Return only JSON:
 "evidence":[{"key":"S1","quote":"exact 5–12 word phrase from evidence"},
 {"key":"S2","quote":"another exact evidence phrase"}]}],
 "tension":{"title":"...","text":"...","evidence":[...]},"closer":"..."}
-Return exactly three signals. Every signal and tension must cite its actual source keys, with exact evidence phrases supporting
+Let the evidence determine the number of signals. Every signal and tension must cite its actual source keys, with exact evidence phrases supporting
 that section and explicit citations naming authors or a recognizable title. Use at least three
 distinct sources overall. A focused single-source theme is better than a forced comparison. Evidence phrases are internal audit data, not public quotations.
 Use 500–850 words overall. Source packet:\n''' + json.dumps(packet, ensure_ascii=False, sort_keys=True)
@@ -534,8 +551,10 @@ def validate_section(section, sources, minimum_words=60, common_disclosure=None)
     """Use the same gates during repair and at the final publication boundary."""
     count = len(section.get('text', '').split())
     if count < minimum_words:
-        raise ValueError(f'Text has {count} words. Explain what people did, what was measured, what was found, and why the comparison matters.')
+        raise ValueError(f'Text has {count} words. Develop the reader question with the evidence needed to understand its comparison and boundary.')
     qualify_section(section, sources, common_disclosure=common_disclosure)
+    if 'claim_bindings' in section:
+        validate_claim_bindings(section, [source['key'] for source in sources])
     lookup = {p['key']: p for p in sources}
     anchors = section.get('evidence', [])
     if not lookup or {a.get('key') for a in anchors} != set(lookup):
@@ -594,7 +613,7 @@ def repair_feedback(error, repeated=False):
 
 
 def draft_in_stages(model, packet, audit, *, progress=None, compact=False, review_sections=True, recent_headlines=()):
-    """Keep each comparison's evidence separate to prevent cross-paper leakage."""
+    """Write question-led prose while binding every contribution to its source."""
     lookup = {p['key']: p for p in packet}
     disclosure = source_disclosure(packet)
     progress = progress or Progress(MemoryStore(), MODEL)
@@ -612,9 +631,9 @@ def draft_in_stages(model, packet, audit, *, progress=None, compact=False, revie
 
     def check_plan(plan):
         themes=plan.get('themes', [])
-        if len(themes)!=3: raise ValueError('Return exactly three themes')
+        if not 1 <= len(themes) <= 4: raise ValueError('Return one to four substantive themes')
         keys=set()
-        pairs=set()
+        questions=set()
         for t in themes:
             pair=t.get('keys', [])
             if not 1<=len(pair)<=3 or len(set(pair))!=len(pair) or not set(pair)<=lookup.keys():
@@ -625,17 +644,40 @@ def draft_in_stages(model, packet, audit, *, progress=None, compact=False, revie
             ai = r'\b(?:AI|ChatGPT|artificial intelligence|LLM|GenAI)\b'
             if re.search(ai, t['title'], re.I) and not any(re.search(ai, lookup[k]['title']+' '+lookup[k]['evidence'], re.I) for k in pair):
                 raise ValueError('Adjacent attention studies did not test AI. Correct the theme title for '+', '.join(pair))
-            pairs.add(tuple(sorted(pair))); keys.update(pair)
-        if len(keys)<min(3,len(packet)) or len(pairs)!=3: raise ValueError('Use distinct topics across the available sources')
+            if 'question' in t:
+                for name, minimum in (('question', 6), ('editorial_value', 10), ('comparison_boundary', 8)):
+                    if not isinstance(t.get(name), str) or len(t[name].split()) < minimum:
+                        raise ValueError('Plan the question, added value and comparison boundary before drafting')
+                if t.get('relationship') not in ('complement', 'qualify', 'challenge', 'distinguish', 'focused'):
+                    raise ValueError('Identify how the sources relate, or why a focused item earns its place')
+                if (len(pair) == 1) != (t['relationship'] == 'focused'):
+                    raise ValueError('Use focused only for a justified single-source section')
+                roles = t.get('source_roles')
+                if (not isinstance(roles, list) or len(roles) != len(pair)
+                        or any(not isinstance(role, dict) or not isinstance(role.get('role'), str)
+                               or len(role['role'].split()) < 8 for role in roles)
+                        or {role.get('key') for role in roles} != set(pair)):
+                    raise ValueError('Give each selected source its own role in the comparison')
+                question = normalize(t['question'])
+                if question in questions: raise ValueError('Do not repeat the same editorial question')
+                questions.add(question)
+            keys.update(pair)
+        if len(keys)<min(2,len(packet)): raise ValueError('Use the sources needed for a supported editorial connection')
 
     overview=[{k:p.get(k) for k in ('key','title','authors','kind','reader_genre','genre','attributed_to','level','research_type','preprint','review_scope')}
-              | {'evidence_preview':p['evidence'][:600],
+              | {'evidence_preview':evidence_excerpt(p['evidence'],1800),
                  'limitations_preview':'\n'.join(line for line in p['evidence'].splitlines()
                      if line.startswith(('limitations:', 'limitation:', 'qualification:')))[:1200]}
               for p in packet]
-    plan=generate('plan', '''Plan three comparisons for a weekly AI and attention editorial.
+    plan=generate('plan', '''Plan the editorial contribution before writing this week's prose.
+Choose one to four questions worth developing. Do not fill a fixed number of sections.
+For each question state the relationship (complement, qualify, challenge, distinguish,
+or focused), the understanding gained beyond the individual readings, each source's role,
+and the boundary preventing a stronger conclusion. A shared topic is not a relationship.
+Keep unrelated eligible readings in the source shelf; they need not enter the main argument.
 Let the week's findings, disagreements and emerging questions supply the theme names.
-Choose one to three sources per theme and at least three distinct sources overall when available.
+Choose one to three sources per theme and at least two distinct sources across the edition.
+The same sources can answer different questions; do not invent a new pairing to fill space.
 If only two sources are supplied, use both across focused and comparative sections.
 Pair sources only when their connection answers a concrete question. A focused single-source
 section is preferable to a strained comparison; unrelated material need not share one thesis.
@@ -649,15 +691,21 @@ Read the limitations as well as the finding preview. Keep unlike source types di
 Attribute news to the reporter, policy analysis to the analyst, and opinions to the speaker.
 A journal editorial may introduce research but does not itself supply new results. Adjacent attention research does not establish effects of AI.
 All sources must be originally published in the previous completed UTC week; do not add older context sources.
-Return {"themes":[{"short":"brief label","title":"specific comparison","keys":["S1","S2"]}, ...]}.
-Do not write the article yet.''' + angle_context + '\nSources:\n' + json.dumps(overview,ensure_ascii=False, sort_keys=True),check_plan,600)
+Return {"themes":[{"short":"brief label","title":"specific comparison","question":"reader question",
+"relationship":"distinguish","editorial_value":"what the reader understands by comparing these sources",
+"comparison_boundary":"what differs or remains uncertain","keys":["S1","S2"],
+"source_roles":[{"key":"S1","role":"this source contributes one part of the comparison"},
+{"key":"S2","role":"this source contributes another part of the comparison"}]}]}.
+Do not write the article yet.''' + angle_context + '\nSources:\n' + json.dumps(overview,ensure_ascii=False, sort_keys=True),
+        check_plan,1300,response_schema=plan_response_schema(packet))
 
     signals=[]
     held=[]
+    theme_jobs=[]
     for index, theme in enumerate(plan['themes']):
         pair=[lookup[k] for k in theme['keys']]
 
-        def check_section(section):
+        def check_section(section, pair=pair, theme=theme):
             resolved = resolve_section_references(section, pair)
             if 'source_notes' in section:
                 if len(pair) > 1 and re.search(r'\bboth (?:groups|populations|studies)|\ball (?:groups|populations|studies)\b', section.get('comparison', ''), re.I):
@@ -669,46 +717,53 @@ Do not write the article yet.''' + angle_context + '\nSources:\n' + json.dumps(o
                     if not set(re.findall(r'\b\d+(?:\.\d+)?\b', note)) <= set(
                             re.findall(r'\b\d+(?:\.\d+)?\b', source['evidence'])):
                         raise ValueError('Unsupported numeric claim in paragraph for ' + source['key'])
+            for binding in resolved.get('claim_bindings', []):
+                bound = [source for source in pair if source['key'] in binding['keys']]
+                validate_original_prose(binding['text'], bound)
+                for source in bound:
+                    validate_design_claims(binding['text'], source)
+                available = ' '.join(source['evidence'] for source in bound)
+                if not set(re.findall(r'\b\d+(?:\.\d+)?\b', binding['text'])) <= set(
+                        re.findall(r'\b\d+(?:\.\d+)?\b', available)):
+                    raise ValueError('Unsupported numeric claim in its assigned source scope')
             candidate = {**theme, **resolved}
             validate_section(candidate, pair, minimum_words=80, common_disclosure=disclosure)
             resolve_inline_citations(candidate, pair)
-            section['citations'] = candidate['citations']
-            section['evidence'] = candidate['evidence']
-            section['text'] = candidate['text']
-            section.pop('source_notes', None)
-            section.pop('comparison', None)
+            section.clear(); section.update(candidate)
 
-        instruction='''Write one theme for general readers, using only these source passages.
-Name the task, people, action or consequence behind each comparison. Keep internal review,
-extraction and snapshot notes out of reader prose.
-Return short (two to five words), title (five to twelve words), source_notes,
-comparison, and evidence. You may improve the planned heading; use an observation
-or an open question, never a claim of established learning gains.
-For EACH source, write one original paragraph of forty to sixty-five words:
-who did what, what the authors counted or asked, and the detail that helps a reader
-understand the result. Use an everyday action before any necessary technical term.
-Keep the unit and comparison clear, including who reported a feeling or belief. No author names, source keys, years, statistics or digits.
-Software adds source links and genre labels. Describe reported events, attributed arguments,
-and study results in their own terms. A news story about a paper does not conduct that study.
-Use ordinary terms: expected usefulness, expected ease, willingness to use,
-reported learning, persistence, and self-reported wellbeing. Avoid acronyms.
-For a cross-sectional survey use associated with, never influenced, caused,
-led to, or had an impact. A caveat at the end does not repair a causal claim.
-Reported low physical strain is not improved physical health. Distinguish total
-associations from residual direct associations. Do not invent absent controls,
-measurements or design details from omissions in the excerpts. If no limitation
-is supplied, say the available passages leave that question unresolved.
-Methods explain the design; Discussion gives the authors' interpretation.
-Do not turn either into measured Results. Keep every source's claims separate.
-The comparison is thirty-five to fifty words: a useful question or distinction
-arising from these paragraphs, with no extra factual claims or assumed consensus.
-Paraphrase the observations AND caveats. Never copy sixteen consecutive words.
-The evidence object chooses one supporting evidence_options ID for each source.
-Do not transcribe quotes. Return only the requested JSON fields.
-Planned theme: '''+theme['title']+'\nSources:\n'+json.dumps(with_evidence_options(pair),ensure_ascii=False, sort_keys=True)
+        instruction='''Write one theme for general readers around the planned question.
+The individual article pages already explain each source. Give this section its own
+contribution: what becomes clearer, more complicated or worth testing when the sources
+are read together? Include only the details needed to support that interpretation.
+Lead with the point, then weave the relevant evidence and boundary into developed paragraphs.
+Do not write a paragraph for each source or save the comparison for a final generic sentence.
+A focused single-source section should explain its particular importance this week.
+Write roughly one hundred and ten to two hundred words across one to three paragraphs.
+Each paragraph contains an ordered sentences array. Each sentence has text, kind and keys.
+Use kind evidence for a source-specific factual sentence with exactly one source key;
+kind synthesis for an editorial interpretation whose source contributions are explicitly
+identified; kind question for a proposed comparison or open question. Shared synthesis can
+bind several sources but must not invent agreement, an average effect or a causal link.
+Every sentence must be bound. The bindings are internal; never put source keys into prose.
+Public sentences should read naturally, without cycling through the sources in a fixed order.
+Use authors or recognizable descriptions where they help readers identify a source.
+citations maps every selected key to one exact, unique, nonoverlapping phrase in the public
+text that identifies that source. evidence maps each key to its real evidence_options ID.
+Do not transcribe quotes. Keep years, statistics and digits out of this short synthesis.
+Use everyday actions before specialist terms. Distinguish what people reported, performed
+without assistance, or proposed. Retain an abstract-only basis or reporting/opinion genre.
+News about a paper does not conduct the study. An attributed account is not a measured effect.
+For a cross-sectional survey use associated with, never caused, influenced or led to.
+Do not turn Methods or Discussion into measured Results. Do not infer an absent measurement
+from a missing excerpt. Preserve actual null or mixed findings and interpretation-changing
+limits, without repeating boilerplate or cataloguing methods unrelated to the comparison.
+A caveat cannot repair an overclaim; narrow the claim itself. Never copy sixteen consecutive
+source words. Return short, title, paragraphs, citations and evidence only.
+PLANNED QUESTION AND SOURCE ROLES: ''' + json.dumps(theme, ensure_ascii=False, sort_keys=True) + '\nSources:\n' + json.dumps(
+            with_evidence_options(pair), ensure_ascii=False, sort_keys=True)
         stage = 'theme ' + str(index+1)
         try:
-            section = generate(stage, instruction, check_section,
+            section = generate(stage, instruction, check_section, 1800,
                                response_schema=section_response_schema(pair))
             for assessment in range(2):
                 candidate = {**theme, **section}
@@ -720,9 +775,11 @@ Planned theme: '''+theme['title']+'\nSources:\n'+json.dumps(with_evidence_option
                     break
                 if assessment == 1:
                     raise HeldStage(stage + ': source-fidelity review still requires changes')
-                section = generate(stage, instruction, check_section,
+                section = generate(stage, instruction, check_section, 1800,
                     response_schema=section_response_schema(pair), correction='; '.join(review['issues']))
             signals.append(candidate)
+            theme_jobs.append({'theme': theme, 'pair': pair, 'instruction': instruction,
+                               'check': check_section, 'stage': stage})
         except HeldStage as exc:
             if 'time_budget' in str(exc):
                 audit['budget_deferred'] = True
@@ -731,13 +788,13 @@ Planned theme: '''+theme['title']+'\nSources:\n'+json.dumps(with_evidence_option
     audit['deferred_sections'] = held
     if held and not compact:
         raise HeldStage('Some sections are held; checked sections are saved for the publication cutoff')
-    if not signals or len({a['key'] for s in signals for a in s['evidence']}) < (2 if compact else 3):
+    if not signals or len({a['key'] for s in signals for a in s['evidence']}) < 2:
         raise HeldStage('Insufficient checked material for an edition; completed sections remain saved')
     # Only retained material may inform the opening and final fidelity review.
     used = {a['key'] for s in signals for a in s['evidence']}
     packet = [p for p in packet if p['key'] in used]
     disclosure = source_disclosure(packet)
-    edition_format = 'compact' if compact and (held or len(packet) < 3) else 'full'
+    edition_format = 'compact' if len(packet) < 3 or (compact and held) else 'full'
 
 
     def check_frame(frame):
@@ -746,22 +803,23 @@ Planned theme: '''+theme['title']+'\nSources:\n'+json.dumps(with_evidence_option
         for name, minimum in [('headline',5),('deck',20),('letter',70),('closer',10)]:
             if len(frame.get(name,'').split())<minimum: raise ValueError(f'{name} needs at least {minimum} words')
         if len(frame.get('tension',{}).get('text','').split())<70:
-            raise ValueError('Tension needs 80–110 words, framed as an unresolved question')
+            raise ValueError('Tension needs 70–110 words developing an unresolved question')
         candidate = {**frame, 'edition_format':edition_format, 'citation_schema_version':1, 'source_note':disclosure, 'signals':signals, 'tension':{
             **frame['tension'], 'evidence':[a for s in signals for a in s['evidence']
                 if a['key'] in {c.get('key') for c in frame['tension'].get('citations', [])}]}}
         validate(candidate, packet)
 
-    frame_instruction='''Write an opening and unresolved question connecting ONLY the supplied checked themes.
+    frame_prompt='''Write an opening and unresolved question connecting ONLY the supplied checked themes.
 Use ONLY the claims in these paragraphs; introduce no new factual claims or statistics.
 Keep concrete evidence limitations without repeating the common preprint/AI-review source note.
 The tension should propose a specific next comparison or decision; do not just say more research
 is needed or that the sources differ. Cite named sources where you use their observations.
-Select only the one to three sources whose specific observations motivate that question.
-In the tension, give each selected source key one note of twenty-eight to forty words
-summarizing its already-checked contribution. Keep the rest in their own themes. Then
-supply forty-two to sixty words proposing the unresolved comparison. Software adds named
-links and depth labels. No source keys, author names or publication titles in prose.
+Select only the one to three sources whose observations motivate that question.
+Write seventy to one hundred and ten words of integrated prose, using one or two paragraphs
+of source-bound sentences with the same text, kind and keys fields as the themes. Do not
+repeat each source's account. Explain what evidence or comparison would change the interpretation.
+Cite each selected source with an exact, unique, nonoverlapping phrase in the tension text.
+Bindings remain internal. Use recognizable source descriptions, never source keys in prose.
 Do not equate engagement, learning and sustained attention, or imply enhanced skills in a headline.
 Paraphrase all public prose, including caveats; never copy sixteen consecutive source words.
 The themes may mix studies and essays; do not call the whole collection studies.
@@ -777,16 +835,19 @@ Turn one example from a checked theme into a small activity the reader can try. 
 what to do and what to look for afterwards. Use fictional material if the task involves
 personal information. Offer a reflection, without promising a result or improved performance.
 Return {"headline":"at least five words", "deck":"30–45 words", "letter":"90–120 words",
-"tension":{"title":"an unresolved question", "source_notes":[{"key":"S1","note":"checked contribution"}],
-"question":"the proposed comparison; no new factual claims"},
+"tension":{"title":"an unresolved question",
+"paragraphs":[{"sentences":[{"text":"a source-grounded open question","kind":"question","keys":["S1"]}]}],
+"citations":[{"key":"S1","text":"exact source-identifying phrase in the tension"}]},
 "experiment":{"title":"the specific activity", "text":"20–50 words of practical instructions"},
 "closer":"one specific research question",
 "glossary":[{"term":"an actually used technical term","definition":"plain-language explanation"}]}.
 The glossary is optional: use zero to five terms a general reader may not know. Prefer
-ordinary language in the prose; do not add jargon just to define it. No digits.''' + angle_context + '\nComparisons:\n' + json.dumps(
-        [{'title':s['title'],'text':s['text'],
-          'citations':[{'key':c['key'],'text':c['text'].removesuffix(':')} for c in s['citations']]}
-         for s in signals],ensure_ascii=False, sort_keys=True)
+ordinary language in the prose; do not add jargon just to define it. No digits.''' + angle_context
+    def frame_instruction():
+        return frame_prompt + '\nComparisons:\n' + json.dumps(
+            [{'title':s['title'],'text':s['text'],
+              'citations':[{'key':c['key'],'text':c['text'].removesuffix(':')} for c in s['citations']]}
+             for s in signals],ensure_ascii=False, sort_keys=True)
     def assemble(frame):
         frame = deepcopy(frame)
         frame.update(signals=signals, citation_schema_version=1, source_note=disclosure,
@@ -796,7 +857,7 @@ ordinary language in the prose; do not add jargon just to define it. No digits.'
         return validate(frame, packet)
 
     schema = frame_response_schema(packet)
-    frame = generate('editorial frame', frame_instruction, check_frame, 1200, schema)
+    frame = generate('editorial frame', frame_instruction(), check_frame, 1800, schema)
     for assessment in range(2):
         result = assemble(frame)
         if not review_sections:
@@ -806,9 +867,23 @@ ordinary language in the prose; do not add jargon just to define it. No digits.'
             break
         if assessment == 1:
             raise HeldStage('Final review still requires changes; checked themes remain saved')
-        # Themes have already passed their own source reviews. Correct only the
-        # opening/tension. If the final review still objects, do not publish.
-        frame = generate('editorial frame', frame_instruction, check_frame, 1200, schema,
+        # The final critic may identify a synthesis problem inside a checked
+        # theme. Re-enter only that theme's existing bounded stage; changing its
+        # prose requires the same binding gates and a fresh source review.
+        targets = review.get('revision_targets', ['frame'])
+        for index, job in enumerate(theme_jobs):
+            if 'theme:' + str(index + 1) not in targets:
+                continue
+            revised = generate(job['stage'], job['instruction'], job['check'], 1800,
+                response_schema=section_response_schema(job['pair']),
+                correction='; '.join(review['issues']))
+            candidate = {**job['theme'], **revised}
+            mini = {'signals': [candidate], 'tension': {'evidence': []}, 'source_note': disclosure}
+            checked = editorial_review(model, mini, job['pair'], audit, progress, job['stage'] + ' revision review')
+            if checked['decision'] != 'pass':
+                raise HeldStage('Revised theme still requires source or editorial corrections')
+            signals[index] = candidate
+        frame = generate('editorial frame', frame_instruction(), check_frame, 1800, schema,
                          correction='; '.join(review['issues']))
     audit['candidate'] = json.dumps(result, ensure_ascii=False, sort_keys=True)
     return result
@@ -901,7 +976,9 @@ def compose(root=ROOT, model=None, today=None, *, store=None, now=None):
     (folder / (date + '.json')).write_text(json.dumps(audit, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     # Do not expose internal source quotations in the public payload.
     for section in draft['signals'] + [draft['tension']]:
-        section.pop('evidence', None)
+        for field in ('evidence', 'claim_bindings', 'keys', 'question', 'relationship',
+                      'editorial_value', 'comparison_boundary', 'source_roles'):
+            section.pop(field, None)
     drafts[date] = draft
     temporary = data / 'issue-editorial.tmp'
     temporary.write_text(json.dumps(drafts, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

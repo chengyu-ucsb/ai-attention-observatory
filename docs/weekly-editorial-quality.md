@@ -17,41 +17,76 @@ the authors' conclusion. The prototype's illustrated sign error is an example,
 not an accuracy estimate. The review requested and checked revisions before
 publication.
 
+## Article and weekly editorial roles
+
+An article page explains its source: the relevant design, findings or argument,
+examples, qualifications and a source-specific visual. The weekly edition
+explains what the available sources clarify, complicate or leave unresolved
+about a worthwhile reader question. A reader who has read every article should
+still gain an interpretation or useful distinction from the edition.
+
 ## Future composition
 
-- The evidence packet includes authors and actual source URLs. Per-field budgets
-  stop at sentence boundaries instead of severing a result or qualification.
-- Prompts ask who did what, what was measured, what was found and why a reader
-  should care. Source names and understandable descriptions precede jargon.
-- Each theme may use one to three sources. A single-source account is preferable
-  to a manufactured cross-paper claim. A full issue uses at least three sources;
-  a compact edition after Monday 7:00 a.m. Eastern uses at least two;
-  not every source must appear in the final research question.
-- Common preprint/review limits appear once in the source note. Material design
-  limits stay with the relevant claim; removing repeated boilerplate does not
-  relax the overclaim checks.
-- Modern issues use `citation_schema_version: 1`. Each signal and tension has
-  `citations` with an exact, unique text span and its source title. The compositor
-  accepts source keys internally, then resolves them to a stable source title.
-  The publication boundary checks source membership, URL safety, span ambiguity,
-  overlaps and completeness. Optional PDF pages and section locators identify
-  the passage. Older archive formats remain readable without invented links.
-- A separate-context AI critique checks fidelity, identifiable sources, concrete
-  detail, useful comparisons and plain language against the supplied notes. It
-  must cite specific draft passages and matching source evidence, not merely
-  say "pass." Each theme gets its own review and at most one correction, with
-  attempts and accepted work saved privately across runner restarts. A final
-  critique checks the assembled edition; it can request one framing correction
-  without rewriting accepted themes. Unresolved or malformed reviews withhold
-  publication. The audit keeps the candidate, model, draft hash and reviews.
+- **Plan the relationship before writing.** Name the question, how the sources
+  complement, qualify, challenge or distinguish one another, each source's role,
+  the understanding gained, and the boundary preventing a stronger conclusion.
+  A justified single-source observation is allowed. Choose one to four
+  substantial themes according to the evidence; do not fill three containers
+  or create new source pairings just to vary the combinations. A short edition
+  can develop one strong comparison. Other eligible sources remain in the
+  complete linked shelf without being forced into the argument.
+- **Keep source notes internal.** The evidence packet retains source-specific
+  findings, interpretation, methods and limitations. It supplies authors,
+  original URLs and reading depth. Public paragraphs are organized around the
+  editorial point, not a separate required account of every source. Use only
+  details that help the reader understand the comparison; the article provides
+  the fuller source account.
+- **Bind integrated prose precisely.** New drafts use ordered paragraphs of
+  sentences. Every sentence has its exact text, a kind (`evidence`,
+  `synthesis` or `question`), and explicit source keys. A factual evidence
+  sentence belongs to one source. A shared interpretation may name several
+  sources, but cannot turn different populations or outcomes into a pooled
+  finding. The resolver preserves the authored order and stores exact
+  `claim_bindings` for review. Missing, changed, foreign or partial bindings
+  fail. Public citation spans must remain exact, unique and nonoverlapping.
+  The published output keeps the existing text/citation contract; internal
+  bindings, evidence quotes and planning notes remain in the audit.
+- **Give the conclusion its own job.** Identify what is unresolved, what
+  evidence would change the interpretation, or what decision follows from the
+  distinction. Do not recap every source again. The opening and title describe
+  the question actually supported by the chosen sources; one account's speed
+  claim must not become a result attributed to the whole collection.
+- **Choose the weekly visual for the weekly question.** Article visuals explain
+  individual sources. An edition's lead visual should help compare the source
+  contributions or organize its argument. Reuse verified facts and accessible
+  components while making the editorial choice separately. Unlike outcomes
+  can share a labeled evidence matrix, not a misleading numerical axis.
+- **Review fidelity and added value separately.** The critic checks source
+  identification, concrete detail, useful comparison, plain language and
+  factual fidelity, then explicitly explains what the integrated section adds
+  beyond the article accounts and where that interpretation must stop.
+  Shared subject matter, consecutive summaries or a catalogue of caveats do
+  not establish added value. The critic must cite a real draft passage and
+  actual source evidence, not a generic approval phrase.
+- **Allow a bounded final correction.** Each theme is checked in its own
+  context. The final critic can identify the frame or a particular theme that
+  needs a synthesis edit. A changed theme re-enters its existing two-attempt
+  budget and must pass the same binding and factual gates plus a fresh source
+  review. Unaffected work is retained. Failed or malformed reviews withhold
+  publication; a final rewrite does not inherit the old prose's approval.
+- **Preserve the existing evidence safeguards.** Distinguish measured outcomes,
+  self-reports, proposals, reporting and opinion. Identify abstract-only claims.
+  Keep material design limits with their claims and common status disclosures
+  in the source note. The older paragraph-based draft formats remain readable
+  and retain conservative source checks.
 
-The writer and automated critic currently use the same local model in separate
-contexts. This is an additional check, not independent expertise. Deterministic
-regression tests verify orchestration, citation safety and failure behavior;
-they do **not** demonstrate reliable editorial judgment. A real unattended
-model-generated edition has not yet been evaluated with this new path. Inspect
-the next run and its actual prose before claiming improved automatic quality.
-Do not use a passing review receipt as proof that an underlying study is valid.
+The writer and automated critic use the same local model in separate contexts.
+This is an additional check, not independent expertise. Deterministic tests
+verify the protocol, source assignments, citation safety and failure behavior;
+they do not establish that an interpretation is insightful or a study is valid.
+The first unattended edition using this revised contract still needs inspection
+of its actual prose. A hand-reviewed current edition and passing protocol
+tests do not establish future automatic editorial quality.
 
 ## Citations and terms
 
