@@ -377,6 +377,18 @@ ctx.selected=framework;vm.runInContext("TEST.showPaper(selected)",ctx);
 assert(match(paperContainer,"rv-study-account"));
 assert(!proseText(match(paperContainer,"rv-panel-overview")).includes("What the researchers observed"));
 assert(proseText(match(paperContainer,"rv-panel-overview")).includes("What the framework proposes"));
+// A checked conceptual argument remains visible even when stored in the shared findings field.
+const attentionFramework=db.find(row=>row.doi==="10.1007/s00146-025-02400-z");
+assert(attentionFramework?.reading?.findings,"Expected the checked attention framework account");
+ctx.selected=attentionFramework;vm.runInContext("TEST.showPaper(selected)",ctx);
+const frameworkAccount=match(paperContainer,"rv-study-account");
+assert(frameworkAccount&&!hiddenBySection(frameworkAccount),"The checked conceptual account must remain in Overview");
+assert(proseText(frameworkAccount).includes(attentionFramework.reading.findings.replace(/\s+/g," ").trim()),
+ "The conceptual argument must not be discarded because it occupies the shared findings field");
+assert(nodes(frameworkAccount).some(node=>node.tag==="h3"&&node.textContent==="The central argument"),
+ "Present the conceptual text as the central argument");
+assert(!proseText(frameworkAccount).includes("What the researchers observed"),
+ "A conceptual argument must not acquire an empirical-results heading");
 const unknown={...future,doi:"10.9999/unknown-2027",
  reading:{level:"abstract",digest:{idea:"What helps people manage attention?",status:"automatically_condensed_source_text",finding:"",finding_source:"none"}},
  visual:{kind:"illustration_only",reason:"insufficient_indexed_evidence"}};
