@@ -6,8 +6,8 @@
     "timezone": "UTC",
     "window_closed": true
   },
-  "checked_at": "2026-12-27T23:07:45Z",
-  "status": "monday_manual_recovery_started",
+  "checked_at": "2026-12-28T13:42:35.6717755Z",
+  "status": "verified_full_edition_live",
   "current_packet": {
     "observed_main": "409e6e1d986212c22fccf1be1b11de4d6830529c",
     "namespace": "data/weekly-preparation/2026-12-21",
@@ -497,6 +497,12 @@
       "type": "publisher_disambiguation",
       "query": "\"人工智能支持下生成式学习的心理机制\" \"2026-12-23\" 苏佳佳 网络首发",
       "outcome": "Confirmed publisher’s December 23 release and separate January 15 issue date. The paper proposes a conceptual model; article-level quality review remains."
+    },
+    {
+      "stage": "Monday late evidence checks",
+      "type": "citation_followup",
+      "query": "Porter’s linked OECD occupational usage figure and primary studies linked by the schools policy report",
+      "outcome": "Checked OECD Economic Outlook Figure 2.7 and survey scope against the author’s claim. CEPR and Wharton studies predate the edition window and are background. Reopened the original EFF policy articles after identifying the copied-passage holds. Their central subjects are digital rights and privacy."
     }
   ],
   "candidates": [
@@ -1170,11 +1176,9 @@
     "monday_supervision_next": "2026-12-28T08:00:00-05:00"
   },
   "remaining_work": [
-    "At closeout, preserve successful rolling metadata and source checks. Apply missing staged editorial inputs once the publication window has closed, using current main and the recorded staging commit. The staging commit is not automatically merged.",
-    "Keep the two copied-passage holds. Prefer the independent full-article accounts. Verify each exact source and the current closed-window input before synthesis.",
-    "Allow source screening and signed art to determine the public set. Commission any remaining eligible records through the existing queue, preserve approved work and inspect the deployed readings.",
-    "Run the scheduled publication or the documented manual recovery only after Monday Eastern. Check the permanent page, RSS and JSON against the saved synthesis.",
-    "Date and access holds for the VU/ALT study, joint Hechinger policy report, Cogent, Emerald and PsyArXiv remain in the coverage record."
+    "The separate Hechinger school-policy report has a source-checked account and a signed original cover and thumbnail. Its bounded intake is under way. Check its live reader before marking the added reading complete.",
+    "The Atlantic analysis awaits original commissioned art. The Guardian workplace-adoption column has an expanded source-checked account and also needs commissioned art. Keep both out of new public readings pending approval.",
+    "Relevant candidates with unresolved original dates or inaccessible originals remain in the candidate log. Provider backlogs and incomplete configured query cursors do not establish a thin publication week."
   ],
   "previous_observations": [
     {
@@ -1637,7 +1641,9 @@
     "repair": {
       "intake_commit": "9814e2e2c1418006f71df36bf32cad35ce2f39f9",
       "headlines_commit": "aeb9295d578b2931f9d672d6fc57d9a0e5781d66",
-      "notes": "Applied the staged source-checked intake on current main after the source window closed. Kept the original model holds and accepted illustration receipts intact."
+      "notes": "Applied the staged source-checked intake on current main after the source window closed. Kept the original model holds and accepted illustration receipts intact.",
+      "closed_shelf_commit": "92bef615e68067371539b52e8fe78797d2a26531",
+      "bounded_recovery_job": 52300704111
     },
     "independent_checks": [
       {
@@ -1693,6 +1699,31 @@
           "Teacher account of homework and test",
           "Student AP Chemistry and study-aid accounts"
         ]
+      },
+      {
+        "source_id": "10.3389/fpsyg.2026.1979940",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1979940/full",
+        "original_day": "2026-12-23",
+        "genre": "three-wave observational research",
+        "result": "checked_against_publisher",
+        "comparison": "550 of 720 invited from 24 classes and four universities. Only the supervised 30-item vocabulary test was a performance measure. Reliance went with higher offloading and less checking. Offloading and checking related in opposite directions to the awareness rating. Awareness and vocabulary were measured at the same wave, and vocabulary change was not measured.",
+        "locators": [
+          "Methods §§4.1–4.4, Table 1",
+          "Table 3B, Table 5",
+          "Section 7"
+        ]
+      },
+      {
+        "source_id": "10.3389/fpsyg.2026.1988576",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988576/full",
+        "original_day": "2026-12-22",
+        "genre": "cross-sectional survey research",
+        "result": "checked_against_publisher",
+        "comparison": "602 respondents at six universities. With motivation in the model, the direct coefficients were 0.197 for behavioral participation and 0.260 for emotional investment. Cognitive effort had no clear direct association both before and after including motivation, B = 0.057 and 0.020. Later retention was not tested.",
+        "locators": [
+          "Methods §§3.1–3.2",
+          "Results §§4.7–4.8, Tables 5–8"
+        ]
       }
     ],
     "supplementary_policy_review": {
@@ -1709,7 +1740,94 @@
       "art": {
         "method": "openai_image_generation",
         "sha256": "8e4f19c1d76316db00e3e0849eac27299de75804bff1c2587ee787610740d7b8"
+      },
+      "checked_commit": "38ce84b876789f6457053cce0a237aedbb442fd0",
+      "art_commit": "82106f79733b701dc821c4f5dd6225d2e3a57252",
+      "intake_run": 52304335658
+    },
+    "publication_verification": {
+      "permanent_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-28.html",
+      "rss_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/issue-feed.xml",
+      "json_url": "https://chengyu-ucsb.github.io/ai-attention-observatory/data/issue-feed.json",
+      "verified_at": "2026-12-28T13:42:35.6717755Z",
+      "approval_commit": "a3ea019b40ee16f2013f09b182a76dc8d2650c49",
+      "editorial_commit": "37fbebee4421cd100c7337f1dae3f38c5cc5ec3e",
+      "workflow_run": 52304914487,
+      "workflow_job": 161765638690,
+      "archive_sha256": "edd0b1ff31f8efcbd7d05219b1d5db5d96fff51b6a056f2830b87a2be811f1c7",
+      "edition_id": "2026-12-28",
+      "edition_format": "full",
+      "source_count": 6,
+      "publication_window": {
+        "basis": "original publication date",
+        "from": "2026-12-21",
+        "inclusive": true,
+        "scope": "original_publication_date_previous_completed_week",
+        "timezone": "UTC",
+        "to": "2026-12-27"
+      },
+      "feed_identity": "https://chengyu-ucsb.github.io/ai-attention-observatory/issues/2026-12-28.html",
+      "first_verified_live_at": "2026-12-28T13:36:53.3185133Z",
+      "initial_deploy_run": 52304335610,
+      "archive_matches_actual_publication": true
+    },
+    "saved_holds": [
+      {
+        "id": "10.3389/fpsyg.2026.1988576",
+        "status": "copied_source_passage kept; exact publisher Methods and Tables 5–8 independently checked",
+        "outcome": "Used a separate editorial account. At one time point, 602 undergraduates reported participation and emotional and cognitive effort. Participation and emotional involvement were associated with perceived retention. Cognitive effort had no clear association before or after adding motivation. No later retention test."
+      },
+      {
+        "id": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+        "status": "copied_source_passage kept",
+        "outcome": "Read the original. A year-end advocacy review on consumer privacy practices, legislation and litigation. The closing reference to AI expands data collection; it does not make human attention or AI-mediated judgment a central question."
+      },
+      {
+        "id": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+        "status": "copied_source_passage kept",
+        "outcome": "Read the original. The central arguments concern access, age verification and political censorship. AI moderation and policing are mentioned within the review. No independent attention or AI-use findings were reported."
       }
+    ],
+    "recent_results": [
+      {
+        "run": 52301581319,
+        "outcome": "No composition because library.json changed after the recorded final-reading input."
+      },
+      {
+        "run": 52300556253,
+        "outcome": "Unrelated archive backfill could not rebase art allocation state. The recoverable output remains in artifact 18052004954. No repeat collection was started."
+      }
+    ],
+    "editorial_signoff": {
+      "full_text_research": 4,
+      "nonacademic_readings": 2,
+      "source_links_verified": 6,
+      "inline_claim_examples": [
+        "School groups and baseline, week 16 and later sensitivity; retained null sustained-attention and school measures.",
+        "Same-person functional and cognitive reliance associations and self-report limit.",
+        "Jinan self-report and absence of later performance tests.",
+        "Unaided vocabulary test, sample attrition, time-order limit.",
+        "Founder’s attributed account of quicker mockups alongside more personal work hours.",
+        "Training-materials classroom example and the difference between a teacher’s report and a measured outcome."
+      ],
+      "site_children": [
+        {
+          "id": "10.3389/fpubh.2026.2007928",
+          "title": "Adaptive practice and sustained attention"
+        },
+        {
+          "id": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+          "title": "Teaching students to question AI outputs"
+        }
+      ],
+      "art": "Visually inspected the six approved cover and thumbnail pairs. The research and commentary reader checks resolved original links and full size covers."
+    },
+    "supplementary_guardian_review": {
+      "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "checked_commit": "a94352427de9d81f09ff4ca493ad6325efdbefbf",
+      "report_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "evidence": "Chapter 2 and Figure 2.7. About 20% of employed respondents used AI for central tasks and about 50% for work. The entire survey covered more than 70,000 adults in 62 countries. The column's argument about verification remains attributed; it was not independently measured.",
+      "disposition": "Source-checked original account saved. Illustration required before public admission."
     }
   }
 }
