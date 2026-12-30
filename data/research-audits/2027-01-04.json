@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "edition_date": "2027-01-04",
+  "checked_on": "2026-12-30",
+  "checked_at": "2026-12-30T23:06:19Z",
+  "status": "open_window_wednesday_preparation",
+  "publication_window": {
+    "from": "2026-12-28",
+    "to": "2027-01-03",
+    "timezone": "UTC",
+    "window_closed": false
+  },
+  "snapshot_commit": "27783614c2dca3ae5cdf3699840f73a42a00e2d6",
+  "current_packet": {
+    "namespace": "data/weekly-preparation/2026-12-28",
+    "observation_at": "2026-12-30T18:27:01.955008+00:00",
+    "phase": "preparing",
+    "status": "partial",
+    "public_eligible": false,
+    "counts": {
+      "items": 52,
+      "scholarly": 45,
+      "journalism": 5,
+      "policy": 2,
+      "quarantined": 8
+    },
+    "receipt_blobs": {
+      "packet": "98c44ae67f4025342f7685fb1d23660727174cc8",
+      "acquisition": "05df9d4ba54412a3a1b787121da46fc1db0bc1fc",
+      "readings": "5055a6244c90291f65b5c5066fc485c36f0363ca"
+    },
+    "acquisition": {
+      "checked_at": "2026-12-30T18:47:05.623320+00:00",
+      "selected_records": 52,
+      "attempted_records": 12,
+      "attempted_stages": 12,
+      "completed_records": 4,
+      "pending_records": 48,
+      "deferred_retry_records": 2,
+      "statuses": {
+        "access_blocked": 3,
+        "partial_full_text_not_reviewed": 1,
+        "pending": 13,
+        "pending_routes": 33,
+        "rate_limited": 1,
+        "temporarily_unavailable": 1
+      },
+      "excluded": {},
+      "duplicate_records": 0,
+      "stop_reason": "record_limit",
+      "known_sources_only": false,
+      "limit": 12,
+      "time_budget_seconds": 480,
+      "item_time_budget_seconds": 60,
+      "max_candidates_per_provider_stage": 8,
+      "active_provider_pauses": {},
+      "scope": "Selected previous-week records only; not comprehensive web coverage.",
+      "model_used": false,
+      "publication_or_review_performed": false
+    },
+    "reading_run": {
+      "attempted": 0,
+      "documents_retrieved": 0,
+      "partial_inputs": 0,
+      "summaries_completed": 0,
+      "failed": 0,
+      "failure_reasons": {},
+      "failure_stages": {},
+      "article_accounts": 0,
+      "evidence_only_readings": 0,
+      "source_text_saved": false,
+      "skipped_no_model": false,
+      "selection": {
+        "considered": 1,
+        "eligible": 0,
+        "deferred_by_limit": 0,
+        "skipped": {
+          "retry_cooldown": 1
+        }
+      }
+    },
+    "model_hold": {
+      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us",
+      "status": "copied_source_passage",
+      "stage": "synthesis",
+      "next_at": "2026-12-31",
+      "editorial_disposition": "Independently read the original. Held prose remains held, and this broad year-end advocacy piece does not support the provisional synthesis."
+    },
+    "feed_scope": {
+      "source_ids": [
+        "conversation-ai",
+        "verge",
+        "ars-technology",
+        "tech-policy-press",
+        "guardian-ai",
+        "guardian-opinion",
+        "nieman-lab",
+        "nielsen-norman",
+        "eff",
+        "ai-now",
+        "mit-tech-review",
+        "the-markup"
+      ],
+      "status": "partial",
+      "coverage_limit": "Cached snapshots; no exhaustive outlet census. Independent searches documented below."
+    }
+  },
+  "job_review": [
+    {
+      "run": 52839151726,
+      "outcome": "Acquisition job succeeded as bounded work; its receipt records 48 pending and zero publication or review."
+    },
+    {
+      "run": 52843671365,
+      "outcome": "Final-reading job and reading step green. Queue continuation and verify skipped; the open current packet's own readings receipt recorded zero model attempts, with one cooldown."
+    },
+    {
+      "run": 52855781574,
+      "outcome": "Eligibility gate completed, but model install, composition, saving the issue and deploy all skipped. It is the Wednesday recovery slot and produced no January 4 edition."
+    },
+    {
+      "run": 52493817658,
+      "outcome": "Previous Pages attempt failed at actions/configure-pages. A newer Pages run succeeded Dec. 30 (52843671523). Leave the active Pages job alone."
+    },
+    {
+      "run": 52349221460,
+      "outcome": "Previous weekly refresh failed at commit/push and preserving closeout work. Current Wednesday preparation/acquisition receipts exist on main. Check the next actual late-index closeout and deployment independently."
+    }
+  ],
+  "schedule_readiness": {
+    "timezone": "America/New_York",
+    "week_closes": "2027-01-03 19:00",
+    "first_closeout": "Sunday 21:07",
+    "late_sweeps": [
+      "Monday 02:07",
+      "Monday 06:07"
+    ],
+    "final_source_reading": [
+      "Monday 03:27",
+      "Monday 06:27"
+    ],
+    "composition": [
+      "Monday 04:17",
+      "Monday 07:17",
+      "Monday 09:17"
+    ],
+    "release_verification": [
+      "Monday 08:45",
+      "Monday 10:45",
+      "Monday 11:30"
+    ],
+    "reader_deadline": "Monday 12:00",
+    "assessment": "The last morning composition slot starts 2h13 before the internal target and 2h43 before noon. Scheduling provides room, while delayed execution, source readiness and live deployment still require verification."
+  },
+  "searches": [
+    {
+      "method": "web search",
+      "stream": "open",
+      "query": "AI human attention overload checking judgment OR trust after:2026-12-27 before:2026-12-31",
+      "outcome": "Results mixed earlier work, in-window policy and brief commentary. Followed distinct leads on reasons to ask a tutor, control over search answers, and independence of human review."
+    },
+    {
+      "method": "web search",
+      "stream": "education",
+      "query": "AI tutoring learning checking after:2026-12-27 before:2026-12-31 site:edweek.org OR site:insidehighered.com OR site:edsurge.com OR site:chalkbeat.org OR site:hechingerreport.org",
+      "outcome": "Education Week reporting surfaced and was checked. Results from the other queried education outlets did not supply a source verified in this Wednesday pass."
+    },
+    {
+      "method": "web search",
+      "stream": "news",
+      "query": "AI cognitive effort attention chatbot work after:2026-12-27 before:2026-12-31 site:reuters.com OR site:apnews.com OR site:bbc.com OR site:npr.org OR site:theguardian.com",
+      "outcome": "Guardian podcast metadata and older reporting surfaced. These results provide neither direct transcripts nor evidence of complete outlet coverage."
+    },
+    {
+      "method": "web search",
+      "stream": "tech",
+      "query": "AI verification or human oversight work after:2026-12-27 before:2026-12-31 site:arstechnica.com OR site:404media.co OR site:wired.com OR site:technologyreview.com OR site:theverge.com",
+      "outcome": "Technology outlets surfaced a Sony privacy story and broader AI commentary; central relevance remains a separate check."
+    },
+    {
+      "method": "web search",
+      "stream": "policy",
+      "query": "AI attention agency oversight after:2026-12-27 before:2026-12-31 site:techpolicy.press OR site:eff.org OR site:brookings.edu OR site:theconversation.com",
+      "outcome": "Read EFF’s AI agenda directly from the publisher. Its attention-related search example points to an older, more focused piece."
+    },
+    {
+      "method": "web search",
+      "stream": "academic",
+      "query": "AI metacognition cognitive offloading human experiments after:2026-12-27 before:2026-12-31 site:arxiv.org OR site:osf.io OR site:link.springer.com OR site:nature.com OR site:frontiersin.org",
+      "outcome": "Scholar searches surfaced earlier and technical material. Direct Frontiers and arXiv checks below identified additional current leads."
+    },
+    {
+      "method": "web search",
+      "stream": "archive",
+      "query": "\"10.1002/jcal.70367\" Beyond Access full text performance motivation cognitive load Table",
+      "outcome": "Wiley DOI route did not expose the original full article; tertiary summaries were not used for signoff."
+    },
+    {
+      "method": "web search",
+      "stream": "source",
+      "query": "\"Improving human performance in deepfake detection\" \"10.1186/s41235-026-00758-2\"",
+      "outcome": "Springer original article page conflicts with the rolling discovery date."
+    },
+    {
+      "method": "web search",
+      "stream": "source",
+      "query": "\"10.1057/s41599-026-09016-8\" speaking teacher practice enjoyment",
+      "outcome": "Nature publisher original article page conflicts with the rolling discovery date."
+    },
+    {
+      "method": "web search",
+      "stream": "source",
+      "query": "\"10.1057/s41599-026-09477-x\" dependency students Nature",
+      "outcome": "Nature publisher records and an earlier preprint conflict with the rolling discovery date."
+    },
+    {
+      "method": "web search",
+      "stream": "hold",
+      "query": "site:eff.org \"Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us\"",
+      "outcome": "Exact search did not locate a match first; opening the publisher URL located the original EFF policy piece."
+    },
+    {
+      "method": "web search",
+      "query": "\"What Gifted Students Say About Using AI Tutors\" Education Week December 28 2026 study",
+      "outcome": "Verified publisher byline and date and followed its original research."
+    },
+    {
+      "method": "web search",
+      "query": "ChatGPT AI \"December 29, 2026\" learning work attention news opinion",
+      "outcome": "Agentic Evals surfaced a relevant review process. Its two opened primary items predate this issue."
+    },
+    {
+      "method": "web search",
+      "query": "AI \"December 30, 2026\" students cognitive human attention research",
+      "outcome": "PsyPost led to an older Hall and Hart experiment. A narrow arXiv follow-up later surfaced a new education-analysis lead."
+    },
+    {
+      "method": "web search",
+      "query": "\"10.1080/17501229.2026.2784990\"",
+      "outcome": "Exact query yielded no confirmed original publication in this pass."
+    },
+    {
+      "method": "web search",
+      "query": "\"10.1038/s41746-026-03374-y\" governing cognitive labor",
+      "outcome": "The Nature publisher's dated record conflicts with the current packet date."
+    },
+    {
+      "method": "web search",
+      "query": "\"10.1108/ijpdlm-04-2026-0180\" appropriate reliance",
+      "outcome": "An Emerald theoretical review lead remained unverified for date and scope in this pass."
+    },
+    {
+      "method": "web search",
+      "query": "\"10.31234/j89w8\" original",
+      "outcome": "Exact OSF alias search yielded no original publication date in this pass."
+    },
+    {
+      "method": "web search",
+      "query": "AI news attention \"December 30, 2026\" site:theguardian.com OR site:techpolicy.press OR site:404media.co OR site:arstechnica.com",
+      "outcome": "Publisher search did not establish a further date-verified, eligible account in this pass."
+    },
+    {
+      "method": "web search",
+      "query": "gen AI opinion attention verification \"December 29, 2026\" human",
+      "outcome": "Included related old and general results and did not establish additional source-checked evidence."
+    },
+    {
+      "method": "web search",
+      "query": "site:arxiv.org \"face recognition\" two person four eyes Bayreuth independent December 2026",
+      "outcome": "The current report points to a Dec. 26 arXiv v1 and a Dec. 29 revision. Kept first-version dating."
+    },
+    {
+      "method": "web search",
+      "query": "\"Victoria Fudge\" \"gifted\" dissertation generative ai tutor Sam Houston Fudge Fudge student voices",
+      "outcome": "The official conference identifies Fudge's earlier presentation. The SHSU research document link remained inaccessible."
+    },
+    {
+      "method": "web search",
+      "query": "\"109222\" \"109222\" \"Hall\" \"Hart\" \"October\" chatbot congenial published 2026",
+      "outcome": "The report is not evidence of new publication of the underlying study. Earlier discussion and the publisher preview were located."
+    },
+    {
+      "method": "web search",
+      "query": "site:arxiv.org \"December 2026\" AI human reliance behavior learning generative cognitive reflection after:2026-12-27 before:2026-12-31",
+      "outcome": "This search did not establish a separate eligible full reading."
+    },
+    {
+      "method": "web search",
+      "query": "generative AI \"December 29, 2026\" human trust randomized cognitive after:2026-12-27 before:2026-12-31",
+      "outcome": "Followed the December Agentic Evals analysis to its actual arXiv sources. Its dates do not transfer to those sources."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "\"Victoria Fudge\" AI tutoring seven gifted dissertation ISTELive 2026",
+      "outcome": "Verified conference history and the linked report; SHSU bitstream was not readable by the permitted route."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "\"10.1016/j.chb.2026.109222\" Hall Hart article full text preprint online first date enjoyment engagement",
+      "outcome": "Located Elsevier abstract and its Table 1 reference and found an earlier secondary discussion; direct Crossref lookup in this environment did not resolve the precise online date."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "educational psychology \"Dec 30, 2026\" arxiv ChatGPT thinking student AI experiment",
+      "outcome": "Found the calculator preprint and read Methods and Results for both studies and the limitations at arXiv."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "site:frontiersin.org \"December 2026\" \"30 December 2026\" generative AI self-efficacy cognition student study",
+      "outcome": "Found two publisher-posted abstracts awaiting final formatted articles. One concerns measured self-regulation and perceived agency; the other is a mini-review."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "\"10.1080/09297049.2026.2744732\" wait mind wandering full text cognitive attention",
+      "outcome": "Found the publisher record and PubMed, but could not open the necessary article body here."
+    },
+    {
+      "method": "web search and original-source checks",
+      "query": "\"10.1080/2331186X.2026.2780212\" \"AI enters the grammar of schooling\" pdf open manuscript La Pierre Mehta",
+      "outcome": "Found the original dated journal page and a secondary account. The full publisher page did not open through this route."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Is AI the new calculator? Gains with the tool and learning without it",
+      "id": "arxiv:2612.45142",
+      "url": "https://arxiv.org/abs/2612.45142v1",
+      "verified_full_text": "https://arxiv.org/html/2612.45142v1",
+      "submitted": "2026-12-28",
+      "publication_evidence": "arXiv v1 history; independent listing dated Dec. 30. Both are in the source week. Keep the exact intake date subject to the repository’s arXiv verifier.",
+      "genre": "scholarly preprint, meta-analysis and reanalysis",
+      "already_indexed": "absent from the observed rolling packet",
+      "disposition": "staged_for_verified_scholarly_intake_and_art"
+    },
+    {
+      "title": "What Gifted Students Say About Using AI Tutors for Advanced Courses",
+      "id": "url:https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12",
+      "url": "https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12",
+      "published": "2026-12-28",
+      "genre": "reported journalism",
+      "already_indexed": "absent from the observed rolling packet",
+      "disposition": "staged_manual_source_checked_journalism_and_awaits_art",
+      "reason": "The dated reporting raises distinct questions about learners' willingness to ask for help and ability to spot a mistake. The underlying research was presented before the issue window; it is linked as background and not counted as new research."
+    },
+    {
+      "id": "10.3389/feduc.2026.2043377",
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2043377/abstract",
+      "displayed_date": "2026-12-30",
+      "genre": "observational original research",
+      "already_indexed": false,
+      "disposition": "lead_pending_final_article_and_confirmed_first_publication",
+      "reason": "Publisher preview distinguishes association with perceived agency from the nonsignificant primary dependence estimates. Accepted and preview dates coincide. Need original full methods and final date evidence before inclusion."
+    },
+    {
+      "id": "10.3389/fpsyg.2026.2089799",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2089799/abstract",
+      "displayed_date": "2026-12-30",
+      "genre": "mini review",
+      "already_indexed": false,
+      "disposition": "lead_pending_final_article_and_confirmed_first_publication",
+      "reason": "Publisher preview describes a mini-review of 18 studies. Verify exactly which studies measured learning, rather than treating heterogeneous claims as a single effect."
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us",
+      "published": "2026-12-28",
+      "genre": "advocacy/policy",
+      "already_indexed": "rolling packet and reading receipt",
+      "disposition": "source_checked_outside_core_scope",
+      "reason": "Source advocates for public control over the terms of AI use, with examples in surveillance, speech, competition and rights. Its most direct attention example is an opt-out from search AI overviews, a separate Dec. 14 release. It supplies neither evidence of attention outcomes nor a central sustained argument about attention. Retain the copied_source_passage machine hold."
+    },
+    {
+      "url": "https://insight.agenticstandardmodel.ai/evals/2026-12-29/a1/",
+      "published": "2026-12-29",
+      "genre": "secondary analysis",
+      "already_indexed": "absent from the observed rolling packet",
+      "disposition": "source_lineage_checked_background",
+      "reason": "Useful lead on independent verification. The study of two reviewers seeing the same face ranking is arXiv:2612.42800 (v1 Dec. 26, revised Dec. 29). The risky-choice study is arXiv:2612.32006 (Dec. 19). The analysis date does not make either paper a new weekly research item.",
+      "related_urls": [
+        "https://arxiv.org/abs/2612.42800",
+        "https://arxiv.org/abs/2612.32006"
+      ]
+    },
+    {
+      "url": "https://www.psypost.org/the-ai-chatbots-people-enjoy-most-are-the-ones-that-ask-the-least-of-their-brains-study-finds/",
+      "published": "2026-12-30",
+      "genre": "reported journalism",
+      "already_indexed": "absent from the observed rolling packet",
+      "disposition": "source_lineage_checked_candidate_not_used",
+      "reason": "Nearly all evidence is from one Hall and Hart experiment whose article was discussed in National Affairs weeks earlier. Publisher preview confirms three assigned groups and self-report/transcript measures. Full results and precise online-first day remain unverified and the future volume is not the original-publication date.",
+      "related_urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563226003195",
+        "https://www.nationalaffairs.com/blog/detail/findings-a-daily-roundup/thinking"
+      ]
+    },
+    {
+      "url": "https://www.fastcompany.com/91655039/the-year-ai-denialism-finally-died",
+      "published": "2026-12-29",
+      "genre": "commentary",
+      "already_indexed": "absent from the observed rolling packet",
+      "disposition": "excluded_broad_retrospective",
+      "reason": "Heilweil argues that stylometric cues and readers' confidence have become unreliable. The essay illustrates this with earlier cases and does not advance a distinct, source-checked claim about attention."
+    },
+    {
+      "url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast",
+      "published": "2026-12-28",
+      "genre": "reported audio series",
+      "already_indexed": "rolling packet",
+      "disposition": "pending_original_series_lineage_and_readable_source",
+      "reason": "Treat three related episodes as a single editorial lead. Verify original release/replay and directly review the relevant episode or transcript before any use."
+    },
+    {
+      "url": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast",
+      "published": "2026-12-29",
+      "genre": "reported audio series",
+      "already_indexed": "rolling packet",
+      "disposition": "pending_original_series_lineage_and_readable_source",
+      "reason": "Treat three related episodes as a single editorial lead. Verify original release/replay and directly review the relevant episode or transcript before any use."
+    },
+    {
+      "url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast",
+      "published": "2026-12-30",
+      "genre": "reported audio series",
+      "already_indexed": "rolling packet",
+      "disposition": "pending_original_series_lineage_and_readable_source",
+      "reason": "Treat three related episodes as a single editorial lead. Verify original release/replay and directly review the relevant episode or transcript before any use."
+    },
+    {
+      "id": "10.1186/s41235-026-00758-2",
+      "url": "https://link.springer.com/article/10.1186/s41235-026-00758-2",
+      "packet_date": "2026-12-30",
+      "publisher_record_date": "2026-10-05",
+      "genre": "scholarly",
+      "already_indexed": "rolling packet",
+      "disposition": "exclude_from_edition_pending_date_reconciliation",
+      "reason": "Publisher publication day predates the UTC source week. The rolling receipt reproduces conflicting Crossref date fields. Keep original provider receipt for traceability."
+    },
+    {
+      "id": "10.1057/s41599-026-09016-8",
+      "url": "https://www.nature.com/articles/s41599-026-09016-8",
+      "packet_date": "2026-12-30",
+      "publisher_record_date": "2026-09-23",
+      "genre": "scholarly",
+      "already_indexed": "rolling packet",
+      "disposition": "exclude_from_edition_pending_date_reconciliation",
+      "reason": "Publisher publication day predates the UTC source week. The rolling receipt reproduces conflicting Crossref date fields. Keep original provider receipt for traceability."
+    },
+    {
+      "id": "10.1057/s41599-026-09477-x",
+      "url": "https://www.nature.com/articles/s41599-026-09477-x",
+      "packet_date": "2026-12-30",
+      "publisher_record_date": "2026-10-17",
+      "genre": "scholarly",
+      "already_indexed": "rolling packet",
+      "disposition": "exclude_from_edition_pending_date_reconciliation",
+      "reason": "Publisher publication day predates the UTC source week. The rolling receipt reproduces conflicting Crossref date fields. Keep original provider receipt for traceability."
+    },
+    {
+      "id": "10.1038/s41746-026-03374-y",
+      "url": "https://www.nature.com/articles/s41746-026-03374-y",
+      "packet_date": "2026-12-30",
+      "publisher_record_date": "2026-10-08",
+      "genre": "scholarly",
+      "already_indexed": "rolling packet",
+      "disposition": "exclude_from_edition_pending_date_reconciliation",
+      "reason": "Publisher publication day predates the UTC source week. The rolling receipt reproduces conflicting Crossref date fields. Keep original provider receipt for traceability."
+    }
+  ],
+  "source_comparison_ledger": [
+    {
+      "id": "arxiv:2612.45142",
+      "basis": "https://arxiv.org/html/2612.45142v1",
+      "locators": [
+        "Study 1 §§3.1–3.2",
+        "Study 2 §§4.1–4.2, Table 1",
+        "§5 Limitations"
+      ],
+      "question": "Do gains during AI-assisted practice survive when learners work alone?",
+      "design": "One author synthesized 39 randomized/quasi-experimental studies, then separately reanalyzed an existing study that placed 839 students in 44 Turkish high-school math classes (2,848 student sessions). Students were randomly placed into classes. Classes were assigned to three conditions using a balancing algorithm under scheduling constraints. Conditions were usual practice, unrestricted AI, or a prompted tutor that gave hints. Each session included practice and an immediate closed-book exam.",
+      "checked_comparison": "In the synthesis, AI-accessed outcomes improved (g=0.56); the unaided estimate was small and uncertain (g=0.08, 95% CI −0.11 to 0.26). In the math reanalysis practice gains versus control were g=0.50 and 1.21 for unrestricted AI and tutoring, respectively. Unaided estimates were −0.21 (95% CI −0.48 to 0.06) and −0.02 (−0.15 to 0.12). The tutor effect was not shown equivalent to zero within the stipulated margin. In exploratory logs, unrestricted users requested more answers, but answer-request share did not reliably predict unaided performance or overconfidence.",
+      "limit": "One school, four sessions, immediate testing and no measure of retention. The tutor also had access to worked solutions. Help seeking within conditions was self-selected and automated coding missed its agreement threshold. Keep this distinct from the synthesis's broader pool and its post hoc expansion.",
+      "status": "original_checked_staged"
+    },
+    {
+      "id": "url:https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12",
+      "basis": "https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12",
+      "locators": [
+        "Publisher byline and date",
+        "Opening and findings section on students' experience",
+        "Linked ISTELive 26 presenter and session"
+      ],
+      "question": "What does on-demand tutoring change about when students ask questions and how they verify answers?",
+      "design": "Alyson Klein reports educator Victoria Fudge’s interviews with seven students in grades 10–12 at a single rural, high-poverty high school. These were experiences reported by students, with no comparison group, baseline, or outcome test.",
+      "checked_comparison": "Learners in advanced virtual classes described getting clarifications without waiting for a teacher. One student preferred asking AI instead of raising a hand. Another used prior biology knowledge to notice and correct an incorrect answer. Some worried easy answers reduced their own effort or complicated how they thought about being gifted.",
+      "limit": "The report describes experience and judgment, not measured learning or prevalence. The underlying conference work was presented in summer 2026. The publisher-linked university manuscript was inaccessible through the available route; anchor claims to Klein’s reporting.",
+      "status": "original_journalism_checked_staged"
+    }
+  ],
+  "emerging_questions": [
+    "Which learning operations do students retain when a tutor speeds up access to answers?",
+    "How should a school distinguish immediate supported performance, unaided skill and willingness to seek help?",
+    "When does a second reviewer see independent evidence rather than the same suggestion? This remains a discovery thread and is not a claim about the selected studies."
+  ],
+  "draft_structure": {
+    "status": "conditional_on_closeout_source_and_art_checks",
+    "question": "When does AI make help easier to ask for, and what can people then do without it?",
+    "sections": [
+      {
+        "heading": "Separate access to help from learning without it",
+        "source_ids": [
+          "arxiv:2612.45142",
+          "url:https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12"
+        ],
+        "relationship": "The preprint compares practice with an unaided exam; the interviews describe why people take up help and what it takes to correct it. Use the comparison to define two evaluation questions for a school, retaining the distinct evidentiary roles.",
+        "claim_bindings": [
+          {
+            "source": "arxiv:2612.45142",
+            "locator": "Table 1 and §§4.2, 5",
+            "claim": "Practice gains did not establish an unaided gain in either AI arm."
+          },
+          {
+            "source": "url:https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12",
+            "locator": "Education Week account of the seven interviews",
+            "claim": "Participants reported convenient access to clarification alongside an example of verification that required existing knowledge."
+          }
+        ]
+      }
+    ],
+    "editorial_added_value": "Assessment and access may point in different directions. An AI program can lower the barrier to asking a question while a separate test remains necessary to learn what students can do on their own.",
+    "fidelity_check": "Keep interviews, assisted practice, immediate unaided performance and long-term transfer distinct. Do not infer that the reported concerns caused the experimental outcomes."
+  },
+  "visual_selection": {
+    "version": 1,
+    "overview": [],
+    "sections": {
+      "signal-1": []
+    },
+    "review": {
+      "status": "needs_review",
+      "rationale": "Provisional plan only. After closeout, consider a qualitative comparison of access to help, observed practice and unaided performance. Keep interview accounts and test outcomes as distinct evidence types. Use prose if the matrix would repeat a single section. No shared numerical axis."
+    },
+    "visuals": {}
+  },
+  "art_status": {
+    "checked_art_state_sha": "4ac1ea9a0987d760f3148370d3cca50d1057f1e4",
+    "canonical_ids_to_recheck": [
+      "https://arxiv.org/abs/2612.45142v1",
+      "https://www.edweek.org/technology/what-gifted-students-say-about-using-ai-tutors-for-advanced-courses/2026/12"
+    ],
+    "outcome": "The existing commissioning state showed no pending job for the two new leads. Upon intake, recheck the active queue and use the original cover/thumbnail review. Stage candidates only until both accepted assets exist; no asset approval recorded."
+  },
+  "remaining_work": [
+    "Reconcile the logged publisher date conflicts before these DOI candidates can support composition. Preserve original provider receipts.",
+    "At Friday discovery, recheck full articles for the two Frontiers leads, no-date academic leads and the Guardian series lineage; repeat broad searches for newly published work.",
+    "Artifact and provenance checks are pending for the staged reading candidates. No January 4 edition or visual approval is recorded. Verify actual Sunday closeout and Monday final reading after the full window."
+  ],
+  "archive_review": {
+    "attempted": [
+      "10.1002/jcal.70367",
+      "10.1080/09297049.2026.2744732",
+      "10.1080/2331186x.2026.2780212"
+    ],
+    "outcome": "The checked routes did not provide the evidence needed to replace those archive entries. No completion claimed."
+  }
+}
