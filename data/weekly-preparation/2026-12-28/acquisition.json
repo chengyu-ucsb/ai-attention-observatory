@@ -80,12 +80,12 @@
       "kind": "scholarly",
       "published": "2026-12-30",
       "source_url": "https://doi.org/10.1038/s41746-026-03244-7",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -96,38 +96,24 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable"
     },
     "dc1e248644e011f1fb7e7a37ea2ca3af13ae5b0d73c8c31c54f150c76e922603": {
       "fingerprint": "fc16d0e47d0d3d82686bfbfd67e21832dd64b2654047d84c61936c4a17a87fa6",
       "kind": "scholarly",
       "published": "2026-12-30",
       "source_url": "https://doi.org/10.1038/s41746-026-03251-8",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
-      "cursor": {
-        "known": 0,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
-    },
-    "a3a1304626e1f1780aae28d590454b56fe63461e24875a24585b75a836e2ee10": {
-      "fingerprint": "fa1bf41aaaf9e6b5ba10533892cc07aad1d4b84b8465b240eb40af8eea57390d",
-      "kind": "scholarly",
-      "published": "2026-12-30",
-      "source_url": "https://doi.org/10.1038/s41746-026-03374-y",
       "status": "pending_routes",
       "complete": false,
       "attempts": 1,
@@ -154,41 +140,7 @@
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
-      "last_outcome": "source_unavailable"
-    },
-    "97d7b0203ff0857116bd7a07bc585615b3cd8618363a38136a48cf742e01e602": {
-      "fingerprint": "6c40c3fa2c74f6535d4868e01fe04ed042554980fd13a01935f696ea4b9dee0b",
-      "kind": "scholarly",
-      "published": "2026-12-30",
-      "source_url": "https://doi.org/10.1057/s41599-026-09016-8",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 1,
-      "cursor": {
-        "known": 0,
-        "provider": 1,
-        "provider_tried": []
-      },
-      "tried_sources": [],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "no_exact_match",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "Europe PMC XML",
-          "candidates": 0
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-30T04:00:56.903895+00:00",
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
       "last_outcome": "source_unavailable"
     },
     "5371c4556b6a546b4a23b00183c718e0b469dc92651dbe99a9ed6da64843090b": {
@@ -278,30 +230,6 @@
       "kind": "scholarly",
       "published": "2026-12-30",
       "source_url": "https://doi.org/10.1057/s41599-026-09466-0",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
-      "cursor": {
-        "known": 0,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
-    },
-    "f3ecbf5603c1863749d6ea6e89305a03261fc58990b23eab70bd14c82ad77f83": {
-      "fingerprint": "a99f18732b5799732a5ea4c63f313b3c6400725b0610ebeb84e82baf87bacec1",
-      "kind": "scholarly",
-      "published": "2026-12-30",
-      "source_url": "https://doi.org/10.1057/s41599-026-09477-x",
       "status": "pending",
       "complete": false,
       "attempts": 0,
@@ -553,7 +481,7 @@
       "source_url": "https://doi.org/10.1108/ijpdlm-04-2026-0180",
       "status": "rate_limited",
       "complete": false,
-      "attempts": 3,
+      "attempts": 4,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -590,13 +518,28 @@
           "failure_url": "https://api.core.ac.uk/v3/search/works",
           "candidates": 0,
           "retry_after_seconds": 3600
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Semantic Scholar",
+          "candidates": 0
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-29T19:03:30.576551+00:00",
-      "last_outcome": "rate_limited",
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable",
       "provider_attempted_at": "2026-12-29T19:03:30.576551+00:00",
-      "next_retry_at": "2026-12-29T20:03:31.101823+00:00"
+      "next_retry_at": "2026-12-29T20:03:31.101823+00:00",
+      "provider_fallbacks": {
+        "3": {
+          "complete": true,
+          "tried_sources": [],
+          "status": "exhausted",
+          "attempted_at": "2026-12-31T04:22:41.954057+00:00"
+        }
+      }
     },
     "348218e95529f0ff153a3661791a7f7e79f433f0d5e73388fe12cce6b7adb13a": {
       "fingerprint": "2f885475a65d06bf6dee0aa35cecb99b0cb9b27e09d6224c6eee147c0adb19af",
@@ -714,6 +657,47 @@
       "source_url": "https://doi.org/10.1108/jocm-11-2025-0972",
       "status": "pending_routes",
       "complete": false,
+      "attempts": 2,
+      "cursor": {
+        "known": 0,
+        "provider": 2,
+        "provider_tried": []
+      },
+      "tried_sources": [],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [],
+        "known_sources_only": false,
+        "doi_lookup_permitted": true
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        },
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "OpenAIRE",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable"
+    },
+    "0967cb4b7f9ec26bb5a3225221f24ef3a7e65b21a8a44ec21fee1fc2a45b2c8c": {
+      "fingerprint": "7d24694ccf0b95eb6637f234c2a03901bde38ed4a071bd37439ce926e20af27c",
+      "kind": "scholarly",
+      "published": "2026-12-28",
+      "source_url": "https://doi.org/10.1108/lhtn-12-2026-0292",
+      "status": "pending_routes",
+      "complete": false,
       "attempts": 1,
       "cursor": {
         "known": 0,
@@ -738,32 +722,8 @@
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-29T02:45:50.740557+00:00",
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
       "last_outcome": "source_unavailable"
-    },
-    "0967cb4b7f9ec26bb5a3225221f24ef3a7e65b21a8a44ec21fee1fc2a45b2c8c": {
-      "fingerprint": "7d24694ccf0b95eb6637f234c2a03901bde38ed4a071bd37439ce926e20af27c",
-      "kind": "scholarly",
-      "published": "2026-12-28",
-      "source_url": "https://doi.org/10.1108/lhtn-12-2026-0292",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
-      "cursor": {
-        "known": 0,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
     },
     "c7e10675c65d791aa91b0c57c4e93b9519937f4d6d90909c234a63485710c283": {
       "fingerprint": "ff780b6fc84655c7a8b0a63d11bbd9d52e826d3e5354e0acc4e315755ffe7970",
@@ -804,40 +764,6 @@
       "kind": "scholarly",
       "published": "2026-12-30",
       "source_url": "https://doi.org/10.1186/s13634-026-01380-6",
-      "status": "pending_routes",
-      "complete": false,
-      "attempts": 1,
-      "cursor": {
-        "known": 0,
-        "provider": 1,
-        "provider_tried": []
-      },
-      "tried_sources": [],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [],
-        "known_sources_only": false,
-        "doi_lookup_permitted": true
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "no_exact_match",
-          "retryable": false,
-          "stage": "discovery",
-          "provider": "Europe PMC XML",
-          "candidates": 0
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
-      "last_outcome": "source_unavailable"
-    },
-    "d7094b12e89c3af2e8acb17a3ccc823d903975d7c8d6cd3bbf5f37c6fe5c246b": {
-      "fingerprint": "f151871bf0b6bb3c3a06e3559cae8d02f6caab2ee9319a45b1db5cd8f58e2789",
-      "kind": "scholarly",
-      "published": "2026-12-30",
-      "source_url": "https://doi.org/10.1186/s41235-026-00758-2",
       "status": "pending_routes",
       "complete": false,
       "attempts": 1,
@@ -1124,9 +1050,9 @@
       "kind": "scholarly",
       "published": "2026-12-28",
       "source_url": "https://doi.org/10.31234/osf.io/8yr92_v4",
-      "status": "pending_routes",
+      "status": "rate_limited",
       "complete": false,
-      "attempts": 2,
+      "attempts": 3,
       "cursor": {
         "known": 0,
         "provider": 2,
@@ -1154,11 +1080,22 @@
           "stage": "discovery",
           "provider": "OpenAIRE",
           "candidates": 0
+        },
+        {
+          "status": "http_429",
+          "retryable": true,
+          "stage": "discovery",
+          "provider": "CORE",
+          "failure_url": "https://api.core.ac.uk/v3/search/works/",
+          "candidates": 0,
+          "retry_after_seconds": 3600
         }
       ],
       "source_text_saved": false,
-      "last_attempt_at": "2026-12-29T19:03:30.576551+00:00",
-      "last_outcome": "source_unavailable"
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "rate_limited",
+      "provider_attempted_at": "2026-12-31T04:22:41.954057+00:00",
+      "next_retry_at": "2026-12-31T05:22:50.076430+00:00"
     },
     "a1aed21c6196292a3a82050053a5323c00978c8752b814dd219cb6900d23dda4": {
       "fingerprint": "b2af4b2b333b1228bd237e7f182443cd65b6bd813e33f14384bb6cce4417ed8b",
@@ -1199,12 +1136,12 @@
       "kind": "scholarly",
       "published": "2026-12-30",
       "source_url": "https://doi.org/10.33425/3066-1226.1193",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1215,8 +1152,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable"
     },
     "9cbf229315b13a04f1e3c2b2ee2f652d543044099ed98becb8b1cb8a0394dc53": {
       "fingerprint": "134500690ced732fb655f82f204794b41299f59a8a338a2aedc43c548638c287",
@@ -1257,12 +1204,12 @@
       "kind": "scholarly",
       "published": "2026-12-29",
       "source_url": "https://doi.org/10.4312/sm.21.2.202-229",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1273,8 +1220,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable"
     },
     "27fc401b9969e86eb4e49b2e484bf27b2d85ed9ddc906a6524c71f899e97c270": {
       "fingerprint": "a4b6fc9454b58fcb75e903e8df4b9f4413680e8692abc4165df1499f289fee72",
@@ -1353,12 +1310,12 @@
       "kind": "scholarly",
       "published": "2026-12-29",
       "source_url": "https://doi.org/10.64911/pzx46v30",
-      "status": "pending",
+      "status": "pending_routes",
       "complete": false,
-      "attempts": 0,
+      "attempts": 1,
       "cursor": {
         "known": 0,
-        "provider": 0,
+        "provider": 1,
         "provider_tried": []
       },
       "tried_sources": [],
@@ -1369,8 +1326,18 @@
         "doi_lookup_permitted": true
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "no_exact_match",
+          "retryable": false,
+          "stage": "discovery",
+          "provider": "Europe PMC XML",
+          "candidates": 0
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "source_unavailable"
     },
     "a0c3202f90577cad186942cecb40c44ccce37e217245c8d5b65272e83f54dff4": {
       "fingerprint": "03c09256b0b148c738790650df1be3332167441646020ba5b5bd95559e01446b",
@@ -1508,11 +1475,11 @@
       "last_attempt_at": "2026-12-29T19:03:30.576551+00:00",
       "last_outcome": "source_unavailable"
     },
-    "1460f9411e1f872663ab1c3a4ba174a7b3acdfea41353d6dbdb2e10c069577da": {
-      "fingerprint": "fc5f0745690d79b6886a436e6a8ad915992d80c7b5186e0f9c29bbaa8e7c87fd",
+    "7e6d2129e64d32754b5cdcaff6046abdeb2a4031cfc4586615cc685df149b076": {
+      "fingerprint": "d81d9b91cbf30f05859b7c3ea4b1323fbb1890a44a257064a808616b08ae942d",
       "kind": "nonacademic",
-      "published": "2026-12-29",
-      "source_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+      "published": "2026-12-30",
+      "source_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-and-building-future-2027",
       "status": "pending",
       "complete": false,
       "attempts": 0,
@@ -1525,7 +1492,7 @@
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
-          "7fee9687aa32444d30bcfb69f730522e126b61e688cfd2564bdf8289a5e44fc2"
+          "114c57e01c597c1a248302304c78805efa3ec50abd2522e90df671a8c9403cc8"
         ],
         "known_sources_only": false,
         "doi_lookup_permitted": false
@@ -1533,6 +1500,339 @@
       "excluded_related_or_outside_window_routes": 0,
       "diagnostics": [],
       "source_text_saved": false
+    },
+    "1460f9411e1f872663ab1c3a4ba174a7b3acdfea41353d6dbdb2e10c069577da": {
+      "fingerprint": "fc5f0745690d79b6886a436e6a8ad915992d80c7b5186e0f9c29bbaa8e7c87fd",
+      "kind": "nonacademic",
+      "published": "2026-12-29",
+      "source_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
+      "cursor": {
+        "known": 1,
+        "provider": 0,
+        "provider_tried": []
+      },
+      "tried_sources": [
+        "4b7b542f29605a2111efd6788ec47b5a7bb969ca8367e3faa15a7b8401b6400f"
+      ],
+      "plan": {
+        "provider_plan_version": 2,
+        "known_routes": [
+          "7fee9687aa32444d30bcfb69f730522e126b61e688cfd2564bdf8289a5e44fc2"
+        ],
+        "known_sources_only": false,
+        "doi_lookup_permitted": false
+      },
+      "excluded_related_or_outside_window_routes": 0,
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+          "final_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "document": {
+        "source_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 2,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 135,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 511,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 179,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 68,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 900,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 83,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 295,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 864,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 228,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 55,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 316,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 678,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 445,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 38,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 886,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 46,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 237,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 454,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 882,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 14,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 104,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 259,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 268,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 304,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 135
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 511
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 179
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 68
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 900
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 83
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 295
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 864
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 228
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 55
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 316
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 678
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 445
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 38
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 661
+              },
+              {
+                "unit": 15,
+                "start": 661,
+                "end": 690
+              }
+            ]
+          },
+          {
+            "chunk": "C0002",
+            "ranges": [
+              {
+                "unit": 15,
+                "start": 690,
+                "end": 886
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 46
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 237
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 454
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 882
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 14
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 104
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 259
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 268
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 304
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 8272,
+        "units_retrieved": 24,
+        "source_sha256": "581d2b8bde8158b455b2920bc5d7f244b7d0d0e7839de9ecb7e5e7fb7d911a5e",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+        "final_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one"
+      },
+      "last_outcome": "partial_full_text"
     },
     "7fa286fc9c063da2a73cbdaacc80b5f088f86816c043dc98342cfd0b2abbb4dc": {
       "fingerprint": "cce54f8343d74c530d33e881d3fb04db076257041eab4cec58fdee9f003cbbf1",
@@ -1727,152 +2027,22 @@
       },
       "last_outcome": "partial_full_text"
     },
-    "1be74aeabb9d5255a3cafef4f169f594173b843a1c366b61612399f077f77d2e": {
-      "fingerprint": "8cd8c3756451308dca978d6cd3d1f96ec8ae19c8bb27e130b2a5131a28c0f44f",
-      "kind": "nonacademic",
-      "published": "2026-12-28",
-      "source_url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast",
-      "status": "access_blocked",
-      "complete": true,
-      "attempts": 1,
-      "cursor": {
-        "known": 1,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [
-        "3f3aad3b8bcc73902c99e36e25af9243d85ff080e818c4a8a342ef327c1fbae1"
-      ],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [
-          "5f706723308ee674bf48e8442090262eb0df6abf6df2c8483ecba93360eaefa8"
-        ],
-        "known_sources_only": false,
-        "doi_lookup_permitted": false
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "access_challenge_not_article",
-          "retryable": false,
-          "stage": "article",
-          "provider": "original_article",
-          "url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast"
-        },
-        {
-          "status": "candidate_budget_exhausted",
-          "retryable": false,
-          "stage": "retrieval",
-          "candidates_attempted": 1
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-29T02:45:50.740557+00:00",
-      "last_outcome": "access_blocked"
-    },
-    "b04238e81c5613775d314e17574131946ad75587961baac0388bcb5b1a0804ad": {
-      "fingerprint": "2d9968b0085e6c230c9dcf9e510593040584347a34b3eee0e4db96fba3c95005",
-      "kind": "nonacademic",
-      "published": "2026-12-29",
-      "source_url": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast",
-      "status": "access_blocked",
-      "complete": true,
-      "attempts": 1,
-      "cursor": {
-        "known": 1,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [
-        "5ced40cace78fafd1a995f308d7370fca182c8e3a76d51f914d2a7e78519f8e6"
-      ],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [
-          "15d3611e43536a38a2531cf460982ed6fb1d7c5ddec6d4e59abea654c12805f1"
-        ],
-        "known_sources_only": false,
-        "doi_lookup_permitted": false
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "access_challenge_not_article",
-          "retryable": false,
-          "stage": "article",
-          "provider": "original_article",
-          "url": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast"
-        },
-        {
-          "status": "candidate_budget_exhausted",
-          "retryable": false,
-          "stage": "retrieval",
-          "candidates_attempted": 1
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
-      "last_outcome": "access_blocked"
-    },
-    "bd304fe7828b31d600deb204cb86c45339042f9abb0895b595c518c960a186dc": {
-      "fingerprint": "cf02f26a502ae95ee898f1d8f38e82d3dccee47d8f06fb96c12645ed4010b254",
-      "kind": "nonacademic",
-      "published": "2026-12-30",
-      "source_url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast",
-      "status": "access_blocked",
-      "complete": true,
-      "attempts": 1,
-      "cursor": {
-        "known": 1,
-        "provider": 0,
-        "provider_tried": []
-      },
-      "tried_sources": [
-        "7f4d41c69682a9b2f1530f4000d5352e6c31f2d7ea1d05982c230aca0ac496b8"
-      ],
-      "plan": {
-        "provider_plan_version": 2,
-        "known_routes": [
-          "541d5973d647acb31d563904b362c36908e57ea81596685dc81d8d8ed5f119ca"
-        ],
-        "known_sources_only": false,
-        "doi_lookup_permitted": false
-      },
-      "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [
-        {
-          "status": "access_challenge_not_article",
-          "retryable": false,
-          "stage": "article",
-          "provider": "original_article",
-          "url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast"
-        },
-        {
-          "status": "candidate_budget_exhausted",
-          "retryable": false,
-          "stage": "retrieval",
-          "candidates_attempted": 1
-        }
-      ],
-      "source_text_saved": false,
-      "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
-      "last_outcome": "access_blocked"
-    },
     "189c756591c191beb7a61cc8d5dc184d524989e73e6f5032bfe5a7051aeca6f4": {
       "fingerprint": "df9b9a94acfafe349834a58481d5ecf9519dd74fda24510e8ab17a94b7bd35ea",
       "kind": "nonacademic",
       "published": "2026-12-29",
       "source_url": "https://www.theguardian.com/us-news/2026/dec/29/in-the-wider-world-beyond-the-uk-1975-was-also-a-landmark-year",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "access_blocked",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "fa1851f0e146ad69191e8ec46bd3c54a28a476260987a8f28da88c1d437c1958"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -1882,23 +2052,41 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "access_challenge_not_article",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theguardian.com/us-news/2026/dec/29/in-the-wider-world-beyond-the-uk-1975-was-also-a-landmark-year"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "last_outcome": "access_blocked"
     },
     "1c70bf8e2ea5f46f7cc2562d87073512deca18805ccc680d469515d444fbb0a2": {
       "fingerprint": "4a1f748e317dd59d83fced7a0d3575c77d7204b415ef63788ede41ab0fe57499",
       "kind": "nonacademic",
       "published": "2026-12-29",
       "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "status": "pending",
-      "complete": false,
-      "attempts": 0,
+      "status": "partial_full_text_not_reviewed",
+      "complete": true,
+      "attempts": 1,
       "cursor": {
-        "known": 0,
+        "known": 1,
         "provider": 0,
         "provider_tried": []
       },
-      "tried_sources": [],
+      "tried_sources": [
+        "66aae004674e3c732ffc219f2912cf259660724d1c4321754bc1df8fab2c3059"
+      ],
       "plan": {
         "provider_plan_version": 2,
         "known_routes": [
@@ -1908,13 +2096,313 @@
         "doi_lookup_permitted": false
       },
       "excluded_related_or_outside_window_routes": 0,
-      "diagnostics": [],
-      "source_text_saved": false
+      "diagnostics": [
+        {
+          "status": "partial_full_text",
+          "retryable": false,
+          "stage": "article",
+          "provider": "original_article",
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+          "final_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+        },
+        {
+          "status": "candidate_budget_exhausted",
+          "retryable": false,
+          "stage": "retrieval",
+          "candidates_attempted": 1
+        }
+      ],
+      "source_text_saved": false,
+      "last_attempt_at": "2026-12-31T04:22:41.954057+00:00",
+      "document": {
+        "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+        "document_version": "unspecified",
+        "semantic_completeness": "not_verified",
+        "review_status": "not_reviewed",
+        "source_text_saved": false,
+        "redistribution_granted": false,
+        "all_retrieved_text_chunked": true,
+        "chunks_total": 1,
+        "units": [
+          {
+            "unit": 1,
+            "characters": 65,
+            "has_text": true
+          },
+          {
+            "unit": 2,
+            "characters": 90,
+            "has_text": true
+          },
+          {
+            "unit": 3,
+            "characters": 90,
+            "has_text": true
+          },
+          {
+            "unit": 4,
+            "characters": 18,
+            "has_text": true
+          },
+          {
+            "unit": 5,
+            "characters": 25,
+            "has_text": true
+          },
+          {
+            "unit": 6,
+            "characters": 37,
+            "has_text": true
+          },
+          {
+            "unit": 7,
+            "characters": 171,
+            "has_text": true
+          },
+          {
+            "unit": 8,
+            "characters": 502,
+            "has_text": true
+          },
+          {
+            "unit": 9,
+            "characters": 71,
+            "has_text": true
+          },
+          {
+            "unit": 10,
+            "characters": 212,
+            "has_text": true
+          },
+          {
+            "unit": 11,
+            "characters": 280,
+            "has_text": true
+          },
+          {
+            "unit": 12,
+            "characters": 312,
+            "has_text": true
+          },
+          {
+            "unit": 13,
+            "characters": 448,
+            "has_text": true
+          },
+          {
+            "unit": 14,
+            "characters": 122,
+            "has_text": true
+          },
+          {
+            "unit": 15,
+            "characters": 128,
+            "has_text": true
+          },
+          {
+            "unit": 16,
+            "characters": 15,
+            "has_text": true
+          },
+          {
+            "unit": 17,
+            "characters": 12,
+            "has_text": true
+          },
+          {
+            "unit": 18,
+            "characters": 12,
+            "has_text": true
+          },
+          {
+            "unit": 19,
+            "characters": 94,
+            "has_text": true
+          },
+          {
+            "unit": 20,
+            "characters": 70,
+            "has_text": true
+          },
+          {
+            "unit": 21,
+            "characters": 76,
+            "has_text": true
+          },
+          {
+            "unit": 22,
+            "characters": 65,
+            "has_text": true
+          },
+          {
+            "unit": 23,
+            "characters": 67,
+            "has_text": true
+          },
+          {
+            "unit": 24,
+            "characters": 23,
+            "has_text": true
+          },
+          {
+            "unit": 25,
+            "characters": 35,
+            "has_text": true
+          }
+        ],
+        "chunk_intervals": [
+          {
+            "chunk": "C0001",
+            "ranges": [
+              {
+                "unit": 1,
+                "start": 0,
+                "end": 65
+              },
+              {
+                "unit": 2,
+                "start": 0,
+                "end": 90
+              },
+              {
+                "unit": 3,
+                "start": 0,
+                "end": 90
+              },
+              {
+                "unit": 4,
+                "start": 0,
+                "end": 18
+              },
+              {
+                "unit": 5,
+                "start": 0,
+                "end": 25
+              },
+              {
+                "unit": 6,
+                "start": 0,
+                "end": 37
+              },
+              {
+                "unit": 7,
+                "start": 0,
+                "end": 171
+              },
+              {
+                "unit": 8,
+                "start": 0,
+                "end": 502
+              },
+              {
+                "unit": 9,
+                "start": 0,
+                "end": 71
+              },
+              {
+                "unit": 10,
+                "start": 0,
+                "end": 212
+              },
+              {
+                "unit": 11,
+                "start": 0,
+                "end": 280
+              },
+              {
+                "unit": 12,
+                "start": 0,
+                "end": 312
+              },
+              {
+                "unit": 13,
+                "start": 0,
+                "end": 448
+              },
+              {
+                "unit": 14,
+                "start": 0,
+                "end": 122
+              },
+              {
+                "unit": 15,
+                "start": 0,
+                "end": 128
+              },
+              {
+                "unit": 16,
+                "start": 0,
+                "end": 15
+              },
+              {
+                "unit": 17,
+                "start": 0,
+                "end": 12
+              },
+              {
+                "unit": 18,
+                "start": 0,
+                "end": 12
+              },
+              {
+                "unit": 19,
+                "start": 0,
+                "end": 94
+              },
+              {
+                "unit": 20,
+                "start": 0,
+                "end": 70
+              },
+              {
+                "unit": 21,
+                "start": 0,
+                "end": 76
+              },
+              {
+                "unit": 22,
+                "start": 0,
+                "end": 65
+              },
+              {
+                "unit": 23,
+                "start": 0,
+                "end": 67
+              },
+              {
+                "unit": 24,
+                "start": 0,
+                "end": 23
+              },
+              {
+                "unit": 25,
+                "start": 0,
+                "end": 35
+              }
+            ]
+          }
+        ],
+        "evidence_status": "partial_full_text",
+        "html_completeness": "not_verified",
+        "characters_retrieved": 3064,
+        "units_retrieved": 25,
+        "source_sha256": "da6d3531484c2e8fccd66cf64cfae96677c2af3a9c409c6d011284dc5bf6100e",
+        "html_extraction_version": "article-body-v3"
+      },
+      "document_evidence": {
+        "status": "partial_full_text",
+        "retryable": false,
+        "stage": "article",
+        "provider": "original_article",
+        "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+        "final_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+      },
+      "last_outcome": "partial_full_text"
     }
   },
-  "cursor": 48,
+  "cursor": 9,
   "provider_pauses": {
-    "provider:CORE": "2026-12-30T11:51:38.138287+00:00",
+    "provider:CORE": "2026-12-31T05:22:50.076430+00:00",
     "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
   },
   "access_controls": {
@@ -2086,32 +2574,362 @@
       "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality",
       "https://www.theguardian.com/technology/ng-interactive/2026/dec/15/prediction-markets-probability-ai-future",
       "https://www.theguardian.com/us-news/2026/dec/08/labor-union-issue-ai-regulation-report",
+      "https://www.theguardian.com/us-news/2026/dec/29/in-the-wider-world-beyond-the-uk-1975-was-also-a-landmark-year",
       "https://www.theguardian.com/wellness/2026/aug/07/biggest-wellness-trends-2026"
     ],
     "denied_providers": [],
     "provider_pauses": {
-      "provider:CORE": "2026-12-30T11:51:38.138287+00:00",
+      "provider:CORE": "2026-12-31T05:22:50.076430+00:00",
       "provider:Semantic Scholar": "2026-11-12T11:21:51.015865+00:00"
     }
   },
   "closed_windows": [],
-  "dispositions": [],
-  "input_fingerprint": "2918f5f197289809b2881c46762889cc9fa93aad9cdd3e574a28f722f3c73a9b",
-  "state_sha256": "cbf9b1234f6dff22137bd6cbbf2306a4e2be333f85cf7c1740f83bc3969aacd6",
+  "dispositions": [
+    {
+      "record_key": "a3a1304626e1f1780aae28d590454b56fe63461e24875a24585b75a836e2ee10",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "fa1bf41aaaf9e6b5ba10533892cc07aad1d4b84b8465b240eb40af8eea57390d",
+        "kind": "scholarly",
+        "published": "2026-12-30",
+        "source_url": "https://doi.org/10.1038/s41746-026-03374-y",
+        "status": "pending_routes",
+        "complete": false,
+        "attempts": 1,
+        "cursor": {
+          "known": 0,
+          "provider": 1,
+          "provider_tried": []
+        },
+        "tried_sources": [],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [],
+          "known_sources_only": false,
+          "doi_lookup_permitted": true
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "no_exact_match",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Europe PMC XML",
+            "candidates": 0
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
+        "last_outcome": "source_unavailable"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "97d7b0203ff0857116bd7a07bc585615b3cd8618363a38136a48cf742e01e602",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "6c40c3fa2c74f6535d4868e01fe04ed042554980fd13a01935f696ea4b9dee0b",
+        "kind": "scholarly",
+        "published": "2026-12-30",
+        "source_url": "https://doi.org/10.1057/s41599-026-09016-8",
+        "status": "pending_routes",
+        "complete": false,
+        "attempts": 1,
+        "cursor": {
+          "known": 0,
+          "provider": 1,
+          "provider_tried": []
+        },
+        "tried_sources": [],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [],
+          "known_sources_only": false,
+          "doi_lookup_permitted": true
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "no_exact_match",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Europe PMC XML",
+            "candidates": 0
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-30T04:00:56.903895+00:00",
+        "last_outcome": "source_unavailable"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "f3ecbf5603c1863749d6ea6e89305a03261fc58990b23eab70bd14c82ad77f83",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "a99f18732b5799732a5ea4c63f313b3c6400725b0610ebeb84e82baf87bacec1",
+        "kind": "scholarly",
+        "published": "2026-12-30",
+        "source_url": "https://doi.org/10.1057/s41599-026-09477-x",
+        "status": "pending",
+        "complete": false,
+        "attempts": 0,
+        "cursor": {
+          "known": 0,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [],
+          "known_sources_only": false,
+          "doi_lookup_permitted": true
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [],
+        "source_text_saved": false
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "d7094b12e89c3af2e8acb17a3ccc823d903975d7c8d6cd3bbf5f37c6fe5c246b",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "f151871bf0b6bb3c3a06e3559cae8d02f6caab2ee9319a45b1db5cd8f58e2789",
+        "kind": "scholarly",
+        "published": "2026-12-30",
+        "source_url": "https://doi.org/10.1186/s41235-026-00758-2",
+        "status": "pending_routes",
+        "complete": false,
+        "attempts": 1,
+        "cursor": {
+          "known": 0,
+          "provider": 1,
+          "provider_tried": []
+        },
+        "tried_sources": [],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [],
+          "known_sources_only": false,
+          "doi_lookup_permitted": true
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "no_exact_match",
+            "retryable": false,
+            "stage": "discovery",
+            "provider": "Europe PMC XML",
+            "candidates": 0
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
+        "last_outcome": "source_unavailable"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "1be74aeabb9d5255a3cafef4f169f594173b843a1c366b61612399f077f77d2e",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "8cd8c3756451308dca978d6cd3d1f96ec8ae19c8bb27e130b2a5131a28c0f44f",
+        "kind": "nonacademic",
+        "published": "2026-12-28",
+        "source_url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast",
+        "status": "access_blocked",
+        "complete": true,
+        "attempts": 1,
+        "cursor": {
+          "known": 1,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [
+          "3f3aad3b8bcc73902c99e36e25af9243d85ff080e818c4a8a342ef327c1fbae1"
+        ],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [
+            "5f706723308ee674bf48e8442090262eb0df6abf6df2c8483ecba93360eaefa8"
+          ],
+          "known_sources_only": false,
+          "doi_lookup_permitted": false
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "access_challenge_not_article",
+            "retryable": false,
+            "stage": "article",
+            "provider": "original_article",
+            "url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast"
+          },
+          {
+            "status": "candidate_budget_exhausted",
+            "retryable": false,
+            "stage": "retrieval",
+            "candidates_attempted": 1
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-29T02:45:50.740557+00:00",
+        "last_outcome": "access_blocked"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "b04238e81c5613775d314e17574131946ad75587961baac0388bcb5b1a0804ad",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "2d9968b0085e6c230c9dcf9e510593040584347a34b3eee0e4db96fba3c95005",
+        "kind": "nonacademic",
+        "published": "2026-12-29",
+        "source_url": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast",
+        "status": "access_blocked",
+        "complete": true,
+        "attempts": 1,
+        "cursor": {
+          "known": 1,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [
+          "5ced40cace78fafd1a995f308d7370fca182c8e3a76d51f914d2a7e78519f8e6"
+        ],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [
+            "15d3611e43536a38a2531cf460982ed6fb1d7c5ddec6d4e59abea654c12805f1"
+          ],
+          "known_sources_only": false,
+          "doi_lookup_permitted": false
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "access_challenge_not_article",
+            "retryable": false,
+            "stage": "article",
+            "provider": "original_article",
+            "url": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast"
+          },
+          {
+            "status": "candidate_budget_exhausted",
+            "retryable": false,
+            "stage": "retrieval",
+            "candidates_attempted": 1
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
+        "last_outcome": "access_blocked"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    },
+    {
+      "record_key": "bd304fe7828b31d600deb204cb86c45339042f9abb0895b595c518c960a186dc",
+      "publication_window": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "timezone": "UTC"
+      },
+      "record": {
+        "fingerprint": "cf02f26a502ae95ee898f1d8f38e82d3dccee47d8f06fb96c12645ed4010b254",
+        "kind": "nonacademic",
+        "published": "2026-12-30",
+        "source_url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast",
+        "status": "access_blocked",
+        "complete": true,
+        "attempts": 1,
+        "cursor": {
+          "known": 1,
+          "provider": 0,
+          "provider_tried": []
+        },
+        "tried_sources": [
+          "7f4d41c69682a9b2f1530f4000d5352e6c31f2d7ea1d05982c230aca0ac496b8"
+        ],
+        "plan": {
+          "provider_plan_version": 2,
+          "known_routes": [
+            "541d5973d647acb31d563904b362c36908e57ea81596685dc81d8d8ed5f119ca"
+          ],
+          "known_sources_only": false,
+          "doi_lookup_permitted": false
+        },
+        "excluded_related_or_outside_window_routes": 0,
+        "diagnostics": [
+          {
+            "status": "access_challenge_not_article",
+            "retryable": false,
+            "stage": "article",
+            "provider": "original_article",
+            "url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast"
+          },
+          {
+            "status": "candidate_budget_exhausted",
+            "retryable": false,
+            "stage": "retrieval",
+            "candidates_attempted": 1
+          }
+        ],
+        "source_text_saved": false,
+        "last_attempt_at": "2026-12-30T18:47:05.623320+00:00",
+        "last_outcome": "access_blocked"
+      },
+      "reason": "removed_from_input",
+      "observed_at": "2026-12-31T04:22:41.954057+00:00"
+    }
+  ],
+  "input_fingerprint": "655d4d537134b302d2dcdd3fa646b0b0a28076ef04569d0e6af4f0f2bacf5274",
+  "state_sha256": "1c9782d64de9e7419342baa93dcc0345262070c6055934319eb0d4494ccb1acb",
   "run": {
-    "checked_at": "2026-12-30T18:47:05.623320+00:00",
-    "selected_records": 52,
+    "checked_at": "2026-12-31T04:22:41.954057+00:00",
+    "selected_records": 46,
     "attempted_records": 12,
     "attempted_stages": 12,
     "completed_records": 4,
-    "pending_records": 48,
-    "deferred_retry_records": 2,
+    "pending_records": 42,
+    "deferred_retry_records": 3,
     "statuses": {
-      "access_blocked": 3,
-      "partial_full_text_not_reviewed": 1,
-      "pending": 13,
-      "pending_routes": 33,
-      "rate_limited": 1,
+      "access_blocked": 1,
+      "partial_full_text_not_reviewed": 3,
+      "pending": 4,
+      "pending_routes": 35,
+      "rate_limited": 2,
       "temporarily_unavailable": 1
     },
     "excluded": {},
@@ -2122,7 +2940,9 @@
     "time_budget_seconds": 480,
     "item_time_budget_seconds": 60,
     "max_candidates_per_provider_stage": 8,
-    "active_provider_pauses": {},
+    "active_provider_pauses": {
+      "provider:CORE": "2026-12-31T05:22:50.076430+00:00"
+    },
     "scope": "Selected previous-week records only; not comprehensive web coverage.",
     "model_used": false,
     "publication_or_review_performed": false
