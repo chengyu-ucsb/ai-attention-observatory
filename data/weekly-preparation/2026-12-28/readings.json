@@ -6,9 +6,9 @@
     "to": "2027-01-03",
     "timezone": "UTC"
   },
-  "observation_at": "2026-12-31T04:22:50.792414+00:00",
+  "observation_at": "2026-12-31T07:59:52.765245+00:00",
   "packet_sha256": "15ae3b2f917bcb6c197460729e98f1381b835b8d1a3f10464975c8e2eba4f385",
-  "acquisition_state_sha256": "1c9782d64de9e7419342baa93dcc0345262070c6055934319eb0d4494ccb1acb",
+  "acquisition_state_sha256": "8820092c604ae7da416343efd941ed788b93879a64907657ed03c28915a5b6e5",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -2849,8 +2849,8 @@
         "complete_reading_attempt": {
           "status": "copied_source_passage",
           "stage": "synthesis",
-          "last_at": "2026-12-29",
-          "next_at": "2026-12-31",
+          "last_at": "2026-12-31",
+          "next_at": "2027-01-02",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -2980,17 +2980,16 @@
     }
   },
   "review_run": {
-    "attempted": 2,
-    "documents_retrieved": 2,
-    "partial_inputs": 2,
+    "attempted": 1,
+    "documents_retrieved": 1,
+    "partial_inputs": 1,
     "summaries_completed": 0,
-    "failed": 2,
+    "failed": 1,
     "failure_reasons": {
-      "copied_source_passage": 1,
-      "claim_verification_failed": 1
+      "copied_source_passage": 1
     },
     "failure_stages": {
-      "synthesis": 2
+      "synthesis": 1
     },
     "article_accounts": 0,
     "evidence_only_readings": 0,
@@ -2998,10 +2997,12 @@
     "skipped_no_model": false,
     "selection": {
       "considered": 3,
-      "eligible": 3,
-      "deferred_by_limit": 1,
-      "skipped": {}
+      "eligible": 1,
+      "deferred_by_limit": 0,
+      "skipped": {
+        "retry_cooldown": 2
+      }
     }
   },
-  "metadata_sha256": "40a0068351b6eaafc1b83392197c1a44e8f4f786b28edc1a97962dc42cdb2c02"
+  "metadata_sha256": "1456ee1349e53a447978ad55e2410e90f43bb9f0d1641377b7298501da3c38f9"
 }
