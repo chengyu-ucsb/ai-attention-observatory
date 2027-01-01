@@ -216,6 +216,12 @@ class ReadingCompletenessTests(unittest.TestCase):
    lead=ABSTRACT_LEADS[key]
    row=indexed[key]
    digest=annotate(row)["reading"]["digest"]
+   if row.get("verified_article_review") and (row.get("editorial_digest") or {}).get("explain"):
+    checked_explanation=row["editorial_digest"]["explain"]
+    self.assertEqual(digest["explain"],checked_explanation)
+    self.assertNotIn(checked_explanation,row["abstract_text"])
+    self.assertEqual(digest["editorial_basis"],"publisher_full_article_paraphrased")
+    continue
    if digest.get("finding"):
     continue  # A later reading may identify a result.
    self.assertEqual(digest["explain"],lead)
