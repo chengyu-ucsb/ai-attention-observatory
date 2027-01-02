@@ -1,0 +1,16 @@
+name: Verify published archive illustrations
+on:
+  push:
+    branches: [art/prep-archive-20270102]
+    paths: ['.github/workflows/verify-live-archive-covers.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: commission-input
+          persist-credentials: false
+      - run: python commission-input/verify-live.py
