@@ -1,0 +1,21 @@
+name: Compare live and source art queues
+on:
+  push:
+    branches: [art/prep-archive-20270102]
+    paths: ['.github/workflows/check-commission-queue.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD
+          curl -fsSL --retry 3 "https://chengyu-ucsb.github.io/ai-attention-observatory/data/art-commissions.json?check=$GITHUB_RUN_ID" | jq -ce '.pending'
+          jq -c '.commissioning.pending' data/article-art-state.json
+          python scripts/build_public.py
+          jq -c '.commissioning.pending' data/article-art-state.json
