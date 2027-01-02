@@ -6,9 +6,9 @@
     "to": "2027-01-03",
     "timezone": "UTC"
   },
-  "observation_at": "2027-01-02T04:11:20.336064+00:00",
+  "observation_at": "2027-01-02T07:47:31.679887+00:00",
   "packet_sha256": "9bbc7aa00baea5cdf89ccd7eae885ff216073e10e59ac044692abe91641b9e3e",
-  "acquisition_state_sha256": "08bac6e85e79d556a3de26b24536b1b4280dff5f4e472db7c3ecb800e9489e96",
+  "acquisition_state_sha256": "f1e9ac685f2103ef891de306ae5ae5bb18c16d3f1674b42b5faa43a48a2ddc18",
   "public_eligible": false,
   "approved": false,
   "source_text_saved": false,
@@ -2920,8 +2920,8 @@
         "complete_reading_attempt": {
           "status": "copied_source_passage",
           "stage": "synthesis",
-          "last_at": "2026-12-31",
-          "next_at": "2027-01-02",
+          "last_at": "2027-01-02",
+          "next_at": "2027-01-04",
           "provider_diagnostics": [
             {
               "stage": "article",
@@ -3229,27 +3229,11 @@
         "metadata_observed_at": "2026-12-29T18:50:10.799716+00:00",
         "preparation_first_seen_at": "2026-12-29T18:50:10.799716+00:00",
         "complete_reading_attempt": {
-          "status": "copied_source_passage",
-          "stage": "synthesis",
-          "last_at": "2026-12-31",
-          "next_at": "2027-01-02",
-          "provider_diagnostics": [
-            {
-              "stage": "article",
-              "provider": "validated_acquisition_checkpoint",
-              "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-              "status": "partial_full_text",
-              "final_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-              "retryable": false
-            },
-            {
-              "stage": "handoff",
-              "provider": "validated_acquisition_checkpoint",
-              "status": "acquisition_receipt_revalidated",
-              "retryable": false,
-              "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
-            }
-          ]
+          "status": "acquisition_receipt_content_changed",
+          "stage": "retrieval",
+          "last_at": "2027-01-02",
+          "next_at": "2027-01-04",
+          "provider_diagnostics": []
         }
       },
       "acquisition_receipt_sha256": "8afa5059261f1d2cc61cba6514e93972f73eafc22113ef0cb36063df5a722d75"
@@ -3257,16 +3241,17 @@
   },
   "review_run": {
     "attempted": 2,
-    "documents_retrieved": 2,
+    "documents_retrieved": 1,
     "partial_inputs": 1,
     "summaries_completed": 0,
     "failed": 2,
     "failure_reasons": {
-      "unsupported_numeric_claim": 1,
-      "claim_verification_failed": 1
+      "copied_source_passage": 1,
+      "acquisition_receipt_content_changed": 1
     },
     "failure_stages": {
-      "synthesis": 2
+      "synthesis": 1,
+      "retrieval": 1
     },
     "article_accounts": 0,
     "evidence_only_readings": 0,
@@ -3274,12 +3259,12 @@
     "skipped_no_model": false,
     "selection": {
       "considered": 5,
-      "eligible": 4,
-      "deferred_by_limit": 2,
+      "eligible": 2,
+      "deferred_by_limit": 0,
       "skipped": {
-        "retry_cooldown": 1
+        "retry_cooldown": 3
       }
     }
   },
-  "metadata_sha256": "0ed11c0637c335903d20d4b358fb2ff7cc4910ab4b65df35dbf6e021855c9344"
+  "metadata_sha256": "5f678a5087fb3016258e1e15e87c7740b7b1a437600fd8c05a9e57b488b0c93e"
 }
