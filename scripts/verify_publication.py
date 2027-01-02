@@ -12,7 +12,8 @@ from urllib.request import Request,urlopen
 from urllib.parse import urljoin, urlsplit
 import re
 import xml.etree.ElementTree as ET
-from build_reader import encoded
+from build_reader import article, encoded
+from build_visuals import REVIEWED_KINDS
 from build_newsletter import ATOM, CONTENT, json_feed, rss_item
 from edition_visuals import (edition_evidence_visuals, edition_visual_plan, public_visual_record,
                             render_evidence_visual, render_weekly_visual)
@@ -26,7 +27,13 @@ class LiveContentMismatch(ValueError):
 
 def fetch(url):
     request=Request(url,headers={'Cache-Control':'no-cache','User-Agent':'ObservatoryPublicationVerifier/1.0'})
-    with urlopen(request,timeout=20) as response:return response.read(4_000_000)
+    # The compatibility export contains all screened readings in one request.
+    limit = 16_000_000 if urlsplit(url).path.endswith('/data/public-library.json') else 4_000_000
+    with urlopen(request,timeout=20) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError('publication_response_too_large')
+    return raw
 
 
 def evidence_expectations(issue, root):
@@ -120,6 +127,32 @@ def immutable_reader_json(path, folder, base, reader):
     return json.loads(raw)
 
 
+def verify_library(pages, cards, base, reader):
+    """Check the whole archive in one export and follow recent figures individually."""
+    raw = reader(urljoin(base, 'data/public-library.json'))
+    if raw != encoded(pages):
+        raise LiveContentMismatch('live_library_export_mismatch')
+    # Recompute each expected article URL from the screened page. This checks
+    # removals and prose decisions too, without fetching every page separately.
+    def key(row):
+        return row.get('doi') or row.get('url')
+
+    expected = Counter((key(page), 'data/reader/articles/' + sha256(encoded(page)).hexdigest()
+                        + '.json') for page in pages)
+    if expected != Counter((key(card), card.get('article_payload')) for card in cards):
+        raise LiveContentMismatch('live_library_article_links_mismatch')
+
+    figures = [page for page in pages if (page.get('visual') or {}).get('kind') in REVIEWED_KINDS]
+    figures.sort(key=lambda page: page['visual']['review'].get('checked_on', ''), reverse=True)
+    recent = figures[:12]
+    for page in recent:
+        path = 'data/reader/articles/' + sha256(encoded(page)).hexdigest() + '.json'
+        if immutable_reader_json(path, 'articles', base, reader) != page:
+            raise LiveContentMismatch('live_library_article_mismatch')
+    return {'library_pages_verified': len(pages), 'library_visuals_verified': len(figures),
+            'library_figures_opened': [page['visual']['id'] for page in recent]}
+
+
 def verify_evidence(expected, live, issue, permanent_html, base, reader):
     evidence = expected.get('evidence_visuals', {})
     actual = live.get('evidence_visuals', {})
@@ -140,13 +173,18 @@ def verify_evidence(expected, live, issue, permanent_html, base, reader):
             if record.get('kind') == 'weekly_synthesis':
                 for source in record['source_links']:
                     weekly_sources[source['id']] = source
-    if evidence or (plan is not None and plan['visuals']):
+    archive = {}
+    has_edition_visuals = evidence or (plan is not None and plan['visuals'])
+    if has_edition_visuals:
         preview = reader(urljoin(base, 'newsletter.html')).decode('utf-8')
         check_evidence_html(preview, issue, evidence, 'newsletter', plan)
 
+    if has_edition_visuals or 'library_pages' in expected:
         cards = immutable_reader_json(live['index_url'], 'indexes', base, reader)
         if not isinstance(cards, list) or any(not isinstance(card, dict) for card in cards):
             raise ValueError('unrecognized_live_reader_index')
+        if 'library_pages' in expected:
+            archive = verify_library(expected['library_pages'], cards, base, reader)
         for identity in set(evidence) | set(weekly_sources):
             matches = [card for card in cards if (card.get('doi') or card.get('url')) == identity]
             if len(matches) != 1:
@@ -179,7 +217,7 @@ def verify_evidence(expected, live, issue, permanent_html, base, reader):
             'evidence_visuals_verified': len(selected), 'evidence_figures_verified': figure_count,
             'evidence_article_visuals_verified': len(evidence),
             'evidence_weekly_sources_verified': len(weekly_sources),
-            'evidence_sha256': evidence_digest(expected)}
+            'evidence_sha256': evidence_digest(expected), **archive}
 
 
 def verify(expected,base=BASE,reader=fetch,*,approved_issue=None):
@@ -240,10 +278,15 @@ def main():
     root = Path(__file__).resolve().parents[1]
     approved = json.loads((root / 'data/approved-issues' / (expected['edition_id'] + '.json')).read_text())
     expected.update(evidence_expectations(approved, root))
+    # Only the actual deployment has a matching library snapshot. A deadline
+    # check may inspect an older edition while discovery is still running.
+    expected['library_pages'] = [article(row) for row in
+                                 json.loads((root / 'data/public-library.json').read_text())]
     for attempt in range(6):
         try:
             print(json.dumps(verify(expected,args.base_url,approved_issue=approved)));return
-        except Exception:
+        except Exception as exc:
+            print('Live verification attempt', attempt + 1, type(exc).__name__, str(exc)[:200])
             if attempt==5:raise SystemExit('Live publication could not be verified against the deployed artifact.')
             time.sleep(10)
 
