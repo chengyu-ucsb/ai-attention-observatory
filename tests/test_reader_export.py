@@ -10,6 +10,21 @@ import build_reader as reader
 
 
 class ReaderExportTests(unittest.TestCase):
+    def test_index_exposes_only_the_reviewed_format_and_never_a_decorative_cover(self):
+        for fields, expected in [
+                ({'kind': 'reviewed_comparison', 'chart': {'kind': 'grouped_bar'}}, 'chart'),
+                ({'kind': 'reviewed_comparison'}, 'table'),
+                ({'kind': 'reviewed_comparison', 'layout': 'cards'}, 'cards'),
+                ({'kind': 'reviewed_sequence'}, 'sequence'), ({'kind': 'reviewed_model'}, 'model'),
+                ({'kind': 'illustration_only'}, None), ({'kind': 'research_design'}, None)]:
+            with self.subTest(format=expected):
+                page = {'visual': dict(fields, review={'status': 'checked'})}
+                entry = reader.card(page, 'article.json')
+                self.assertEqual(entry.get('visual_format'), expected)
+                self.assertNotIn('visual', entry)
+                page['visual']['review']['status'] = 'pending'
+                self.assertNotIn('visual_format', reader.card(page, 'article.json'))
+
     def test_export_is_small_versioned_and_bound_to_published_edition(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); data = root / 'data'; data.mkdir()

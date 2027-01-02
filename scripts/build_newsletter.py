@@ -581,8 +581,12 @@ def build():
     current=json.loads((DATA/"public-issue.json").read_text())
     approved=DATA/"approved-issues"
     approved.mkdir(parents=True,exist_ok=True)
+    library=DATA/"public-library.json"
+    evidence_records=json.loads(library.read_text()) if library.is_file() else []
     if current.get("status")=="published":
         validate_issue_citations(current)
+        if edition_visual_plan(current,evidence_records)['held']:
+            raise ValueError("Weekly visual review required before archiving")
         if date.fromisoformat(current["edition_date"]).weekday()!=0:
             raise ValueError("New editions must use their canonical Monday; consolidate legacy dates before building")
         (approved/(current["edition_date"]+".json")).write_text(
@@ -597,8 +601,6 @@ def build():
             if file.stem!=issue["edition_date"]:raise ValueError("Edition path and identity disagree")
             issues.append(issue)
     newest=issues[0] if issues else current
-    library=DATA/"public-library.json"
-    evidence_records=json.loads(library.read_text()) if library.is_file() else []
     (ROOT/"newsletter.html").write_text(render_issue(newest,evidence_records=evidence_records),encoding="utf-8")
     folder=ROOT/"issues"
     folder.mkdir(parents=True,exist_ok=True)

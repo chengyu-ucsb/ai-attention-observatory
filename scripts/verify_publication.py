@@ -7,6 +7,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import os
 import time
 from urllib.request import Request,urlopen
 from urllib.parse import urljoin, urlsplit
@@ -270,6 +271,35 @@ def verify(expected,base=BASE,reader=fetch,*,approved_issue=None):
             'publication_window':live['issue'].get('publication_window'), **evidence_result}
 
 
+def review_counts(report):
+    """Keep tasks for live readings separate from unpublished intake."""
+    articles = report['articles']
+    published = [row for row in articles.values() if row['published']]
+    return {
+        'published': len(published),
+        'held': len(articles) - len(published),
+        'introductions_pending': sum(row['summary']['status'] == 'needs_review' for row in published),
+        'figures_pending': sum(row['visual']['status'] == 'needs_review' for row in published),
+        'prose': sum(row['visual']['status'] == 'text_only' for row in published),
+        'figures': sum(row['visual']['status'] == 'ready' for row in published),
+    }
+
+
+def report_delivery(result, counts):
+    print(json.dumps(dict(result, editorial_review=counts)))
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+            out.write(f"### Live reading library · {result['library_pages_verified']} pages verified\n\n"
+                      "| Published readings | Count |\n|---|---:|\n"
+                      f"| Reviewed figures | {counts['figures']} |\n"
+                      f"| Prose | {counts['prose']} |\n"
+                      f"| Visual review pending | {counts['figures_pending']} |\n"
+                      f"| Introductions to review | {counts['introductions_pending']} |\n\n"
+                      f"Another {counts['held']} candidates remain outside the published library. "
+                      "See `data/reading-review.json` for current reasons and `data/visual-work-queue.json` "
+                      "for the next visual reviews.\n")
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--manifest',type=Path,required=True)
@@ -282,13 +312,16 @@ def main():
     # check may inspect an older edition while discovery is still running.
     expected['library_pages'] = [article(row) for row in
                                  json.loads((root / 'data/public-library.json').read_text())]
+    counts = review_counts(json.loads((root / 'data/reading-review.json').read_text()))
     for attempt in range(6):
         try:
-            print(json.dumps(verify(expected,args.base_url,approved_issue=approved)));return
+            result = verify(expected, args.base_url, approved_issue=approved)
+            break
         except Exception as exc:
             print('Live verification attempt', attempt + 1, type(exc).__name__, str(exc)[:200])
             if attempt==5:raise SystemExit('Live publication could not be verified against the deployed artifact.')
             time.sleep(10)
+    report_delivery(result, counts)
 
 
 if __name__=='__main__':main()

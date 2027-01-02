@@ -145,6 +145,20 @@ class PublicationVerificationTests(unittest.TestCase):
         self.assertEqual(result['edition_sha256'], edition_hash)
         self.assertEqual(len(result['evidence_sha256']), 64)
 
+    def test_editorial_counts_separate_published_work_from_intake(self):
+        from verify_publication import review_counts
+        def row(published, summary, visual):
+            return dict(published=published, summary={'status': summary}, visual={'status': visual})
+        register = {'articles': {
+            'one': row(True, 'reviewed', 'ready'),
+            'two': row(True, 'needs_review', 'text_only'),
+            'three': row(True, 'prepared', 'needs_review'),
+            'four': row(False, 'needs_review', 'needs_review'),
+        }}
+        self.assertEqual(review_counts(register),
+                         dict(published=3, held=1, figures=1, prose=1,
+                              introductions_pending=1, figures_pending=1))
+
     def test_nonfeatured_article_and_prose_are_checked_without_an_issue_figure(self):
         self.visual_fixture()
         figure = article(self.record)

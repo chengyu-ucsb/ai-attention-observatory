@@ -12,6 +12,7 @@ from checked_reading_types import record_context, RECORD_FIELDS
 from collection_window import window_metadata,previous_week,weekly_eligible
 from edition_schedule import canonical_edition_date, edition_release_open
 from visual_work_queue import write_work_queue
+from edition_visuals import edition_visual_plan
 ROOT=pathlib.Path(__file__).resolve().parents[1];DATA=ROOT/"data"
 def source_id(x):return x.get("id") or (x.get("doi") or "").lower() or x.get("url") or x.get("title")
 def find(needle,items):
@@ -254,6 +255,7 @@ def build(edition_date=None, use_published_sources=False, reviewed_correction=Fa
   "status":"awaiting_publication",
   "note":"New source records have been indexed. The website's weekly synthesis has not yet passed publication checks."
  }
+ pending_schema=schema.copy()
  draft=drafts.get(issue_date)
  existing_archive=DATA/"approved-issues"/(issue_date+".json")
  if not edition_date and schema.get("publication_window") and existing_archive.exists():
@@ -289,6 +291,17 @@ def build(edition_date=None, use_published_sources=False, reviewed_correction=Fa
   schema.setdefault('first_published_date',schema['published_at'][:10])
   schema['updated_at']=stamp
   validate_issue_citations(schema)
+  if 'visual_selection' in schema:
+   # Resolve the actual published selection against the current articles.
+   # A pending draft must not replace the featured issue or its stable feeds.
+   library=DATA/"public-library.json"
+   records=json.loads(library.read_text()) if library.is_file() else []
+   holds=edition_visual_plan(schema,records)["held"]
+   if holds:
+    reasons=", ".join(h["reason"] for h in holds)
+    if edition_date:raise ValueError("Weekly visual review required before revision: "+reasons)
+    schema={**pending_schema,"note":"Weekly visual review required: "+reasons}
+    print(json.dumps({"edition_date":issue_date,"weekly_visual_review":holds}))
   if reviewed_correction:
    used={c["source_id"] for s in schema["signals"]+[schema["tension"]]+schema.get("supplements",[]) for c in s["citations"]}
    if added_ids-used:raise ValueError("Each reviewed addition must be cited in the corrected issue")

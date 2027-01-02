@@ -350,7 +350,7 @@ function extendTopicChoices(){
 }
 const libraryControls=[
  ["theme","topic-filter",""],["scope","scope-filter","all"],["type","type-filter",""],
- ["depth","depth-filter","readable"],["sort","library-sort","added"],["size","library-page-size","12"]
+ ["visual","visual-filter",""],["depth","depth-filter","readable"],["sort","library-sort","added"],["size","library-page-size","12"]
 ];
 function readLibraryRoute(raw){
  const params=new URLSearchParams(raw.split("?")[1]||"");
@@ -866,9 +866,20 @@ function renderBacklog(){
  add(root,top,rail);
 }
 const libraryPage={signature:"",number:0};
+const figureLabels={chart:"Chart",table:"Table",cards:"Comparison cards",sequence:"Process diagram",model:"Concept map"};
+function libraryFigure(row){
+ // Older compatibility exports contain the full article instead of a compact card.
+ if(Object.hasOwn(figureLabels,row.visual_format))return row.visual_format;
+ const v=row.visual;
+ if(v?.review?.status!=="checked"||!reviewedEvidenceStructure(v))return "";
+ if(v.kind==="reviewed_sequence")return "sequence";
+ if(v.kind==="reviewed_model")return "model";
+ return v.chart?"chart":v.layout==="cards"?"cards":"table";
+}
 function showLibrary(requestedPage){
+ const visual=$("#visual-filter")?.value||"";
  const q=$("#search").value.trim().toLowerCase(),t=$("#topic-filter").value,d=$("#depth-filter").value,k=$("#type-filter").value,scope=$("#scope-filter").value,order=$("#library-sort")?.value||"added";
- const xs=S.records.filter(x=>matchesSearch(x,q)&&(!t||(x.lane||"Unassigned")===t)&&matchesSourceType(x,k)&&(
+ const xs=S.records.filter(x=>(!visual||(visual==="all"?Boolean(libraryFigure(x)):libraryFigure(x)===visual))&&matchesSearch(x,q)&&(!t||(x.lane||"Unassigned")===t)&&matchesSourceType(x,k)&&(
    scope==="all"||(scope==="core"&&x.source_group==="AI-specific")||
    (scope==="adjacent"&&x.source_group==="Adjacent digital-attention evidence")||
    (scope==="historical"&&/^(Earlier|Historical)/.test(x.source_group||""))
@@ -877,12 +888,12 @@ function showLibrary(requestedPage){
  const context=$("#library-context");
  if(context){
   const scopeNames={core:"AI-specific sources",adjacent:"Digital attention",historical:"Earlier foundations",all:"All sources"};
-  context.textContent=[scopeNames[scope]||"All sources",t,d==="full_text"?"Full-text material":"",k?$("#type-filter").selectedOptions[0]?.textContent:""].filter(Boolean).join(" · ");
+  context.textContent=[scopeNames[scope]||"All sources",t,d==="full_text"?"Full-text material":"",k?$("#type-filter").selectedOptions[0]?.textContent:"",visual?$("#visual-filter").selectedOptions[0]?.textContent:""].filter(Boolean).join(" · ");
   $$("[data-library-theme]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.libraryTheme===t)));
  }
 
  const box=$("#library-results");box.replaceChildren();
- const pager=$("#library-pagination"),size=pager?Number($("#library-page-size").value)||12:Math.max(1,xs.length),signature=[q,t,d,k,scope,order,size].join("|");
+ const pager=$("#library-pagination"),size=pager?Number($("#library-page-size").value)||12:Math.max(1,xs.length),signature=[q,t,d,k,scope,visual,order,size].join("|");
  if(libraryPage.signature!==signature){libraryPage.signature=signature;libraryPage.number=0;}
  const pages=Math.max(1,Math.ceil(xs.length/size));libraryPage.number=Math.min(typeof requestedPage==="number"?requestedPage:libraryPage.number,pages-1);
  if(pager){pager.hidden=!xs.length;$("#library-page-status").textContent="Page "+(libraryPage.number+1)+" of "+pages+" · "+(xs.length?libraryPage.number*size+1:0)+"–"+Math.min(xs.length,(libraryPage.number+1)*size)+" of "+xs.length;
@@ -901,6 +912,8 @@ function showLibrary(requestedPage){
   h.append(btn(shortIdea(x),()=>goto("paper",id(x))));
   const attribution=sourceFamily(x)==="media"?mediaByline(x):"";
   const metadata=[attribution,x.venue,x.published?date(x.published):"",publicationContext(x)].filter(Boolean);
+  const format=libraryFigure(x);
+  if(format)foot.append(make("span","card-figure-label",figureLabels[format]));
   if(metadata.length)foot.append(make("span","card-source-meta",metadata.join(" · ")));
   if(/^(Earlier|Historical)/.test(x.source_group||""))foot.append(make("span","", "Earlier foundation"));
   add(body,make("span","card-type",readingKind(x)),h);
@@ -1913,7 +1926,7 @@ async function init(){
  }
 }
 $$("[data-route]").forEach(a=>a.onclick=e=>{e.preventDefault();goto(a.dataset.route)});
-["search","scope-filter","topic-filter","depth-filter","type-filter"].forEach(s=>$("#"+s).addEventListener(s==="search"?"input":"change",updateLibraryRoute));
+["search","scope-filter","topic-filter","depth-filter","type-filter","visual-filter"].forEach(s=>$("#"+s).addEventListener(s==="search"?"input":"change",updateLibraryRoute));
 $("#browse-editorial").addEventListener("click",e=>{e.preventDefault();goto("perspectives")});
 $("#field-search").addEventListener("submit",event=>{
  event.preventDefault();const query=$("#field-query").value.trim();
@@ -1927,7 +1940,7 @@ $("#library-sort").addEventListener("change",updateLibraryRoute);
 $("#library-page-size")?.addEventListener("change",updateLibraryRoute);
 for(const [selector,step] of [["#library-previous",-1],["#library-next",1]])$(selector)?.addEventListener("click",()=>{libraryPage.number=Math.max(0,libraryPage.number+step);updateLibraryRoute();$(".library-results-heading").scrollIntoView({block:"start"});$("#library-page-status").tabIndex=-1;$("#library-page-status").focus({preventScroll:true});});
 $("#library-reset").addEventListener("click",()=>{
- $("#search").value="";$("#scope-filter").value="all";$("#topic-filter").value="";$("#type-filter").value="";$("#depth-filter").value="readable";updateLibraryRoute();
+ $("#search").value="";$("#scope-filter").value="all";$("#topic-filter").value="";$("#type-filter").value="";$("#visual-filter").value="";$("#depth-filter").value="readable";updateLibraryRoute();
 });
 function closeNavigation(){
  $(".main-nav").classList.remove("is-open");$("#nav-toggle").setAttribute("aria-expanded","false");

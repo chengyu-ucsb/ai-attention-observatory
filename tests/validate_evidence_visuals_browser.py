@@ -1,5 +1,6 @@
 """Check the rebuilt public readings and the decisions introduced by a visual review."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -261,6 +262,39 @@ def check_weekly_figures(page, url, public, screenshots=None):
         page.screenshot(path=screenshots / f'weekly-permanent-{page.viewport_size["width"]}.png', full_page=True)
 
 
+def check_library_formats(page, url, public, screenshots):
+    """Filter the compact index, then open a matching figure, at every width."""
+    def category(row):
+        spec = row.get('visual') or {}
+        if spec.get('kind') == 'reviewed_comparison':
+            return 'chart' if spec.get('chart') else 'cards' if spec.get('layout') == 'cards' else 'table'
+        return {'reviewed_sequence': 'sequence', 'reviewed_model': 'model'}.get(spec.get('kind'))
+
+    formats = [category(r) for r in public.values() if not r.get('companion_to')]
+    page.goto(url.rstrip('/') + '/#library?visual=all')
+    control = page.locator('#visual-filter')
+    expect(control).to_have_value('all')
+    for kind in ('all', 'chart', 'table', 'cards', 'sequence', 'model'):
+        count = sum(bool(f) if kind == 'all' else f == kind for f in formats)
+        control.select_option(kind)
+        expect(page.locator('#library-count')).to_contain_text(f'{count} matching sources')
+        expect(page.locator('.library-story .card-figure-label')).to_have_count(min(count, 12))
+        assert f'visual={kind}' in page.url
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('library', kind)
+        if kind == 'chart' and screenshots:
+            screenshots.mkdir(parents=True, exist_ok=True)
+            page.locator('.library-discovery').screenshot(path=screenshots / f'filters-{page.viewport_size["width"]}.png')
+    if formats.count('model'):
+        page.locator('.library-story h3 button').first.press('Enter')
+        expect(page.locator('#paper-content .reviewed-evidence')).to_be_visible()
+        page.go_back()
+        expect(control).to_have_value('model')
+    page.locator('#library-reset').click()
+    expect(control).to_have_value('')
+    expect(page.locator('#library-count')).to_contain_text(f'{len(formats)} matching sources')
+    assert 'visual=' not in page.url
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', help='PR base commit for validating new decisions and capturing changed figures')
@@ -304,10 +338,18 @@ def main():
                         args.screenshots.mkdir(parents=True, exist_ok=True)
                         name = hashlib.sha256(key.encode()).hexdigest()[:12]
                         figure.screenshot(path=args.screenshots / f'{name}-{width}.png')
+                        # Keep narrow-screen review possible when a client cannot open
+                        # the full screenshot archive. Only public figures are included.
+                        if width == 390 and key in sorted(changed)[:6] and os.environ.get('GITHUB_ACTIONS'):
+                            frame = figure.screenshot(type='jpeg', quality=60)
+                            if len(frame) <= 100_000:
+                                print(f'DESIGN_REVIEW_IMAGE:{width}:{visual["id"]}:' +
+                                      base64.b64encode(frame).decode('ascii'), flush=True)
                     check_figure(page, figure, visual)
                 else:
                     expect(figure).to_have_count(0)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (key, width)
+            check_library_formats(page, args.url or local_url, public, args.screenshots)
             check_weekly_figures(page, args.url or local_url, public, args.screenshots)
             assert not errors, errors
             print(f'{width}px: checked {len(targets)} public readings. Changed decisions: {sorted(changed)}')

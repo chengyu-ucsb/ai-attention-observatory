@@ -13,7 +13,7 @@ import build_issue
 import build_newsletter
 from edition_schedule import canonical_edition_date
 from edition_references import QUALITATIVE_PROSE, section_response_schema, resolve_section_references, source_claims, normalize_digits, resolve_frame_references
-from compose_issue import validate_design_claims, pending, validate_editorial_review, REVIEW_CRITERIA
+from compose_issue import pending_weekly_visual_selection, validate_design_claims, pending, validate_editorial_review, REVIEW_CRITERIA
 
 
 class DeadlineTests(unittest.TestCase):
@@ -132,8 +132,31 @@ class DeadlineTests(unittest.TestCase):
             self.assertEqual(held['status'],'awaiting_publication')
             self.assertNotIn('signals',held)
             self.assertEqual(json.loads((folder/(coverage_date+'.json')).read_text()),coverage)
+            draft['visual_selection'] = pending_weekly_visual_selection(draft)
+            (data/'issue-editorial.json').write_text(json.dumps({coverage_date:draft}))
+            with patch.object(build_issue,'DATA',data),patch.object(build_issue,'public_record',side_effect=lambda x,**kwargs:x):
+                waiting = build_issue.build()
+            self.assertEqual(waiting['status'], 'awaiting_publication')
+            self.assertIn('editorial_selection_review_pending', waiting['note'])
+            self.assertNotIn('signals', waiting)
+            self.assertEqual(json.loads((data/'public-featured-issue.json').read_text()), coverage)
+            with patch.object(build_newsletter,'DATA',data),patch.object(build_newsletter,'ROOT',root):
+                build_newsletter.build()
+            self.assertEqual(json.loads((folder/(coverage_date+'.json')).read_text()), coverage)
+            before = json.loads((data/'issue-feed.json').read_text())['items'][0]
+            self.assertEqual(before['_observatory']['edition_format'], 'coverage')
+            draft['visual_selection']['review'] = {
+                'status':'accepted', 'rationale':'A prose comparison preserves the distinct tasks and measures.'}
+            (data/'issue-editorial.json').write_text(json.dumps({coverage_date:draft}))
             with patch.object(build_issue,'DATA',data),patch.object(build_issue,'public_record',side_effect=lambda x,**kwargs:x):
                 result=build_issue.build()
+            broken = copy.deepcopy(result)
+            broken['visual_selection']['review']['status'] = 'needs_review'
+            (data/'public-issue.json').write_text(json.dumps(broken))
+            with patch.object(build_newsletter,'DATA',data),patch.object(build_newsletter,'ROOT',root), self.assertRaisesRegex(ValueError, 'before archiving'):
+                build_newsletter.build()
+            self.assertEqual(json.loads((folder/(coverage_date+'.json')).read_text()), coverage)
+            (data/'public-issue.json').write_text(json.dumps(result))
             self.assertEqual(result['edition_date'],coverage_date)
             self.assertEqual(result['edition_format'],'full')
             self.assertEqual(result['published_at'],coverage['published_at'])

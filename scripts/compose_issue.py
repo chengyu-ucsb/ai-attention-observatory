@@ -300,7 +300,7 @@ def collection_week_start(today=None):
     return today - dt.timedelta(days=today.weekday())
 
 
-def pending(root=ROOT, today=None):
+def pending(root=ROOT, today=None, *, existing=None):
     data = root / 'data'
     weekly = json.loads((data / 'public-weekly.json').read_text(encoding='utf-8'))
     editorial_path = data / 'editorial-weekly.json'
@@ -337,8 +337,15 @@ def pending(root=ROOT, today=None):
         return (all(declared.get(key) == expected_window[key] for key in ('from', 'to', 'timezone'))
                 and all(declared.get(key) == window[key] for key in ('from', 'to', 'timezone')))
 
-    if any(same_window(issue_date, issue) and issue.get('edition_format') != 'coverage' for issue_date, issue in drafts.items()):
-        return None
+    for issue_date, issue in drafts.items():
+        if same_window(issue_date, issue) and issue.get('edition_format') != 'coverage':
+            # Retain the existing draft without mistaking a pending visual
+            # decision for a published issue or running inference twice.
+            if existing is not None:
+                review = (issue.get('visual_selection') or {}).get('review') or {}
+                if review.get('status') == 'needs_review':
+                    existing.update(status='awaiting_visual_review', edition_date=issue_date)
+            return None
     recent_headlines = []
     for path in (data / 'approved-issues').glob('????-??-??.json'):
         issue = json.loads(path.read_text(encoding='utf-8'))
@@ -931,7 +938,7 @@ class LazyModel:
 def compose(root=ROOT, model=None, today=None, *, store=None, now=None):
     weekly = pending(root, today=today)
     if weekly is None:
-        print('Current edition already exists; no inference or rewrite.')
+        print('A draft or edition already exists for this week. No inference or rewrite.')
         return False
     date = canonical_edition_date(root, weekly['run']['date'],
                                   publication_window=weekly['run'].get('publication_window'))
@@ -1009,9 +1016,10 @@ def compose(root=ROOT, model=None, today=None, *, store=None, now=None):
 
 def readiness(root=ROOT, today=None, *, store=None, now=None):
     """Preflight before installing inference or downloading model weights."""
-    weekly = pending(root, today=today)
+    existing = {'needed': False, 'status': 'edition_exists', 'eligible_sources': None}
+    weekly = pending(root, today=today, existing=existing)
     if weekly is None:
-        return {'needed': False, 'status': 'edition_exists', 'eligible_sources': None}
+        return existing
     packet = evidence(weekly.get('items', []))
     count = len(packet)
     compact = publication_cutoff(now or today)
@@ -1043,6 +1051,10 @@ def check(root=ROOT, today=None, *, store=None):
             out.write('Weekly edition: '+result['status']+'\n\n')
             if result['eligible_sources'] is not None:
                 out.write(str(result['eligible_sources'])+' substantive previous-week sources; at least '+str(result['minimum_sources'])+' required.\n')
+            if result['status'] == 'awaiting_visual_review':
+                out.write('Review the saved draft for ' + result['edition_date'] +
+                          ' in `data/issue-editorial.json`. Choose a checked comparison or record '
+                          'why prose works better. The existing draft is preserved.\n')
             if result['status'] == 'held_unchanged_inputs':
                 out.write('Unchanged inputs remain held; saved sections and retry counts are retained. No model is downloaded.\n')
             if result['status'] == 'awaiting_substantive_sources':
