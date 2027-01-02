@@ -101,7 +101,20 @@ When the job rebuilds tracked data that is missing from the branch, its
 one-day artifact includes those files under `projection/data/`. Save the
 regenerated files back to the same branch and check the resulting run before
 merging. A source-only submission must not leave the repository queue stale.
-After merging, verify the Pages deployment and the live articles. If an
+For large generated JSON files, apply the hosted recovery patches only to
+the matching input blobs and check both merge parents. Save each rebuilt file
+as a separate UTF-8 Git blob. Require its exact recorded output SHA before
+referencing all blobs in one tree on the review branch. Check the branch head
+before advancing it. A fresh run must show no outstanding generated changes.
+This keeps runner access read-only and avoids sending the library and both
+weekly exports in one oversized request.
+
+After merging, verify the Pages deployment and the live articles. The deploy
+check compares the entire public export with the screened reader pages and
+checks every content-addressed link in the live index. It also opens the
+twelve most recently checked figures directly and logs their IDs. A missing
+or changed week or archive entry fails the check. Review any affected reading
+outside that sample individually. If an
 individual source is unavailable, save its retry and continue the batch. If
 the runner is temporarily unavailable, keep the PR and its review state for
 the next run. Leave the recurring schedule enabled.

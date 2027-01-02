@@ -145,6 +145,40 @@ class PublicationVerificationTests(unittest.TestCase):
         self.assertEqual(result['edition_sha256'], edition_hash)
         self.assertEqual(len(result['evidence_sha256']), 64)
 
+    def test_nonfeatured_article_and_prose_are_checked_without_an_issue_figure(self):
+        self.visual_fixture()
+        figure = article(self.record)
+        self.issue.pop('sources')
+        self.issue.pop('signals')
+        self.publish_fixture()
+        self.publish_article(figure)
+        self.manifest['library_pages'] = [figure]
+        self.pages[BASE + 'data/public-library.json'] = encoded([figure])
+        result = self.verify()
+        self.assertEqual(result['library_visuals_verified'], 1)
+        self.assertEqual(result['library_figures_opened'], [figure['visual']['id']])
+        self.assertEqual(result['evidence_visuals_verified'], 0)
+
+        prose = dict(figure, visual={'kind': 'illustration_only'})
+        self.pages[BASE + 'data/public-library.json'] = encoded([prose])
+        with self.assertRaisesRegex(ValueError, 'library_export_mismatch'):
+            self.verify()
+        self.manifest['library_pages'] = [prose]
+        with self.assertRaisesRegex(ValueError, 'library_article_links_mismatch'):
+            self.verify()
+        self.publish_article(prose)
+        self.assertEqual(self.verify()['library_visuals_verified'], 0)
+
+    def test_damaged_nonfeatured_article_fails_even_when_export_matches(self):
+        self.visual_fixture()
+        page = article(self.record)
+        self.manifest['library_pages'] = [page]
+        self.pages[BASE + 'data/public-library.json'] = encoded([page])
+        path = json.loads(self.pages[BASE + self.manifest['index_url']])[0]['article_payload']
+        self.pages[BASE + path] = b'{}'
+        with self.assertRaisesRegex(ValueError, 'articles_hash_mismatch'):
+            self.verify()
+
     def test_same_edition_cannot_hide_a_missing_or_changed_visual_manifest(self):
         self.visual_fixture()
         for value in ({}, deepcopy(self.manifest['evidence_visuals'])):
