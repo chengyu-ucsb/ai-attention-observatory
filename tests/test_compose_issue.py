@@ -135,6 +135,22 @@ class CompositionTests(unittest.TestCase):
                 json.dumps({'run': {'date': '2026-11-02'}, 'items': []}), encoding='utf-8')
             self.assertIsNotNone(composer.pending(root, today=date(2026, 11, 3)))
 
+    def test_draft_awaiting_a_visual_decision_is_distinct_from_a_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / 'data'
+            data.mkdir()
+            weekly = {'run': {'date': '2026-11-10'}, 'items': []}
+            (data / 'public-weekly.json').write_text(json.dumps(weekly))
+            draft = {'visual_selection': composer.pending_weekly_visual_selection({})}
+            register = data / 'issue-editorial.json'
+            register.write_text(json.dumps({'2026-11-09': draft}))
+            state = composer.readiness(root, today=date(2026, 11, 10))
+            self.assertFalse(state['needed'])
+            self.assertEqual(state['status'], 'awaiting_visual_review')
+            self.assertEqual(state['edition_date'], '2026-11-09')
+            self.assertEqual(json.loads(register.read_text())['2026-11-09'], draft)
+
     def test_same_strict_window_is_not_reissued_when_observation_date_advances(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); data = root / 'data'; data.mkdir()
