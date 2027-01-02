@@ -40,6 +40,27 @@ class EditionReplayTests(unittest.TestCase):
         self.assertEqual(drafts[self.monday], self.draft)
         self.assertEqual(drafts["2026-11-16"]["headline"], "A corrected archive")
 
+    def test_pending_visual_review_survives_concurrent_updates(self):
+        candidate = dict(self.draft, visual_selection={"review": {"status": "needs_review"}})
+        release.write(self.original / self.drafts, {self.monday: candidate})
+        pending = {"status": "awaiting_publication", "edition_date": self.monday}
+        release.write(self.current / "data/public-issue.json", pending)
+        with patch.object(release, "edition_ready", return_value={"ready": True}), \
+             patch.object(release, "verify_release"), patch.object(release.subprocess, "run") as run:
+            for coverage in (True, False):
+                with self.subTest(coverage=coverage):
+                    if not coverage:
+                        self.archive.unlink()
+                    self.assertTrue(release.replay(self.original, self.current, self.policy))
+                    self.assertEqual(self.archive.exists(), coverage)
+                    if coverage:
+                        self.assertEqual(release.read(self.archive)["edition_format"], "coverage")
+                    self.assertEqual(release.read(self.current / self.drafts)[self.monday], candidate)
+                    self.assertIn("tests/validate_weekly_issue.cjs", run.call_args.args[0])
+            release.write(self.current / "data/public-issue.json", dict(pending, headline="Leaked draft"))
+            with self.assertRaisesRegex(ValueError, "Pending visual review"):
+                release.replay(self.original, self.current, self.policy)
+
     def test_preserves_concurrent_synthesis_without_touching_any_files(self):
         release.write(self.archive, {"status": "published", "edition_format": "compact"})
         self.assertFalse(release.replay(self.original, self.current, self.policy))

@@ -29,8 +29,8 @@ def replay(original, root, checked_policy):
     weekly = read(original / "data/editorial-weekly.json")
     monday = canonical_edition_date(original, weekly["run"]["date"])
     archive_path = root / "data/approved-issues" / (monday + ".json")
-    if archive_path.exists():
-        archive = read(archive_path)
+    archive = read(archive_path) if archive_path.exists() else None
+    if archive is not None:
         if archive.get("status") == "published" and archive.get("edition_format", "full") != "coverage":
             print(f"A synthesis for {monday} is already saved on main.")
             return False
@@ -60,8 +60,18 @@ def replay(original, root, checked_policy):
     run("build_issue")
     run("build_newsletter")
     run("pipeline_status")
-    rebuilt = read(archive_path)
-    if (rebuilt.get("status") != "published" or rebuilt.get("edition_format") == "coverage"
+    rebuilt = read(archive_path) if archive_path.exists() else None
+    review = (candidate.get("visual_selection") or {}).get("review") or {}
+    if review.get("status") == "needs_review":
+        # The first push can race a source update while the draft is waiting.
+        # Keep the checked draft on main without requiring a new archive entry.
+        current = read(root / "data/public-issue.json")
+        if (current.get("edition_date") != monday or current.get("status") != "awaiting_publication"
+                or "signals" in current or "headline" in current or rebuilt != archive
+                or read(root / draft_path).get(monday) != candidate):
+            raise ValueError("Pending visual review must preserve the draft and published archive")
+        print(f"Retained the {monday} draft for visual review. No new edition published.")
+    elif (not rebuilt or rebuilt.get("status") != "published" or rebuilt.get("edition_format") == "coverage"
             or rebuilt["headline"] != candidate["headline"]):
         raise ValueError("Rebuilt archive does not contain the checked synthesis")
     subprocess.run(["node", "tests/validate_weekly_issue.cjs"], cwd=root, check=True)

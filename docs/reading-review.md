@@ -25,3 +25,10 @@ editor consumes its bounded next-work list. Use the queue's source-bound
 cooldown for unavailable material so other useful visuals can proceed.
 
 After rebuilding, inspect both the card and the reading page. Check narrow-screen labels, the table headers, the linked source and the qualification next to the comparison. The weekly composer uses earlier published headlines to consider which question this week's sources can advance. Archived issues retain their publication text.
+
+## Check each release
+
+1. Start with the Pages verification summary. It counts outstanding introductions and figure decisions for **published** readings separately from unpublished candidates. Use the published rows in [the register](../data/reading-review.json) to resolve missing copy or changed evidence first.
+2. Try the [library visual filter](https://chengyu-ucsb.github.io/ai-attention-observatory/#library?visual=all). Select a format, open a matching reading, then go back. The selected filter should persist. Companion readings have their own pages but share a library entry with the original work.
+3. For unpublished candidates, compare the [headline queue](../data/headline-review-queue.json) with the register. Give readings with checked introductions a short, accurate heading in [the headline register](../data/reading-headlines.json). Rebuild to see which still need an original cover or further source review. Keep those checks independent.
+4. If the weekly status is `awaiting_visual_review`, open the saved draft in [the edition register](../data/issue-editorial.json). Follow the [weekly visual review](evidence-visuals.md) to choose a checked comparison or record why prose works better. Rebuild the issue and newsletter. Check the permanent page and both feeds after release. A saved draft alone leaves the last approved edition visible.
