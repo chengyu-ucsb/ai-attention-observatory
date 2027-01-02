@@ -84,6 +84,18 @@ def article(record):
     return page
 
 
+def visual_format(page):
+    """Only a reviewed figure from the screened page belongs in the filter."""
+    visual = page.get('visual') or {}
+    if (visual.get('review') or {}).get('status') != 'checked':
+        return ''
+    if visual.get('kind') == 'reviewed_comparison':
+        if visual.get('chart'):
+            return 'chart'
+        return 'cards' if visual.get('layout') == 'cards' else 'table'
+    return {'reviewed_sequence': 'sequence', 'reviewed_model': 'model'}.get(visual.get('kind'), '')
+
+
 def card(record, article_url):
     reading = record.get('reading') or {}
     digest = reading.get('digest') or {}
@@ -114,6 +126,10 @@ def card(record, article_url):
                      reading.get('findings', ''), reading.get('methods', '')]
     search_values += [v for v in digest.values() if isinstance(v, str)]
     result['search_text'] = ' '.join(' '.join(search_values).split()).lower()
+    # Keep figures in the on-demand article. Only the format travels with the card.
+    display = visual_format(record)
+    if display:
+        result['visual_format'] = display
     result['article_payload'] = article_url
     return result
 
