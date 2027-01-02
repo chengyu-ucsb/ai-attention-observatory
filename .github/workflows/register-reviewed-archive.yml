@@ -1,0 +1,25 @@
+name: Register visually reviewed archive covers
+on:
+  push:
+    branches: [art/prep-archive-20270102]
+    paths: ['commission-input/reviewed.json', '.github/workflows/register-reviewed-archive.yml']
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python -m pip install Pillow
+          git show HEAD:commission-input/register.py > "$RUNNER_TEMP/register.py"
+          git fetch origin main
+          git switch --detach origin/main
+          python "$RUNNER_TEMP/register.py"
+          git add assets/editorial-covers data/article-art-state.json data/article-art-overrides.json
+          git add -u data/
+          git diff --cached --stat
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Register reviewed original illustrations for archive readings'
+          git push origin HEAD:refs/heads/art/reviewed-archive-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
